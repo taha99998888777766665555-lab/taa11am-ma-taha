@@ -30,17 +30,33 @@
     ];
 
     /* تسجيلات الكلمات (معتمدة كلها). القديمة في أماكنها الأصلية */
+    /* المكتبة النهائية: ٢٥ كلمة بصوت المعلم المستنسخ، معتمدة سمعيًا ومقفلة (words-master-lock.json). الكلمة كاملة لا تركيب. */
     var AUDIO = {
-        1: EDU + "verbs/verb_03.mp3", 2: EDU + "verbs/verb_01.mp3", 3: EDU + "words/extra_041.mp3",
-        4: EDU + "words/wbk3_04_zay-raa-ain.mp3", 5: EDU + "words/wbk3_05_alef-kaf-lam.mp3",
-        6: EDU + "words/wbk3_06_raa-faa-ain.mp3", 7: EDU + "verbs/verb_04.mp3", 8: EDU + "verbs/verb_05.mp3",
-        9: EDU + "words/wbk3_09_raa-seen-meem.mp3", 10: EDU + "verbs/verb_10.mp3",
-        11: EDU + "words/wbk3_11_ghain-raa-seen.mp3", 12: EDU + "words/extra_212.mp3", 13: EDU + "verbs/verb_06.mp3",
-        14: EDU + "words/wbk3_14_ha-raa-ba.mp3", 15: EDU + "words/wbk3_15_waw-qaf-faa.mp3",
-        16: EDU + "words/wbk3_16_noon-zaa-raa.mp3", 17: EDU + "verbs/verb_07.mp3", 18: EDU + "verbs/verb_09.mp3",
-        19: EDU + "words/wbk3_19_waw-qaf-ain.mp3", 20: EDU + "words/wbk3_20_kaf-seen-raa.mp3",
-        21: EDU + "words/wbk3_21_noon-sheen-raa.mp3", 22: EDU + "words/wbk3_22_noon-ba-ta.mp3",
-        23: EDU + "verbs/verb_08.mp3", 24: EDU + "verbs/verb_11.mp3", 25: EDU + "verbs/verb_12.mp3"
+        1: "assets/audio/educational/final/words/w01.0498de0c.mp3",
+        2: "assets/audio/educational/final/words/w02.227671c6.mp3",
+        3: "assets/audio/educational/final/words/w03.fc94a519.mp3",
+        4: "assets/audio/educational/final/words/w04.5c426b6a.mp3",
+        5: "assets/audio/educational/final/words/w05.bec058cc.mp3",
+        6: "assets/audio/educational/final/words/w06.73d5074e.mp3",
+        7: "assets/audio/educational/final/words/w07.d143933b.mp3",
+        8: "assets/audio/educational/final/words/w08.08db6911.mp3",
+        9: "assets/audio/educational/final/words/w09.78d82769.mp3",
+        10: "assets/audio/educational/final/words/w10.6d6a8ce6.mp3",
+        11: "assets/audio/educational/final/words/w11.8711466d.mp3",
+        12: "assets/audio/educational/final/words/w12.61e94c68.mp3",
+        13: "assets/audio/educational/final/words/w13.8cbe35d3.mp3",
+        14: "assets/audio/educational/final/words/w14.06f45df4.mp3",
+        15: "assets/audio/educational/final/words/w15.59ad311b.mp3",
+        16: "assets/audio/educational/final/words/w16.6e33bb60.mp3",
+        17: "assets/audio/educational/final/words/w17.b296d8de.mp3",
+        18: "assets/audio/educational/final/words/w18.e9336701.mp3",
+        19: "assets/audio/educational/final/words/w19.5040ec38.mp3",
+        20: "assets/audio/educational/final/words/w20.b4f4d86c.mp3",
+        21: "assets/audio/educational/final/words/w21.f1a649b3.mp3",
+        22: "assets/audio/educational/final/words/w22.6c4ef19b.mp3",
+        23: "assets/audio/educational/final/words/w23.6ce3b318.mp3",
+        24: "assets/audio/educational/final/words/w24.7d6a6a6f.mp3",
+        25: "assets/audio/educational/final/words/w25.095f1437.mp3"
     };
     var APPROVED = {};
     for (var k = 1; k <= 25; k++) APPROVED[k] = true;

@@ -47,7 +47,19 @@
     if (W3 && W3.WORDS) W3.WORDS.forEach(function (w) { if (w.approved && w.audio) L3BY[w.key] = w.audio; });
 
     var WORDAUDIO = {};
-    NEW_WORDS.forEach(function (n) { WORDAUDIO[n[0]] = { file: WORD_DIR + "wbk4_" + n[1] + ".mp3", src: "batch12" }; });
+    var NEW_AUDIO = {
+        "w03_noon-zay-lam": "assets/audio/educational/final/words/w26.dc1099ca.mp3",
+        "w04_raa-kaf-ain": "assets/audio/educational/final/words/w27.0538305b.mp3",
+        "w05_seen-jeem-dal": "assets/audio/educational/final/words/w28.79711f0b.mp3",
+        "w06_seen-qaf-taa": "assets/audio/educational/final/words/w29.c2ee4eb8.mp3",
+        "w07_noon-ha-dad": "assets/audio/educational/final/words/w30.533d1003.mp3",
+        "w08_taa-ba-khaa": "assets/audio/educational/final/words/w31.08426a4f.mp3",
+        "w09_seen-ba-haa": "assets/audio/educational/final/words/w32.9c6ea90d.mp3",
+        "w10_ghain-taa-seen": "assets/audio/educational/final/words/w33.3bc2f5d4.mp3",
+        "w11_thal-ha-ba": "assets/audio/educational/final/words/w34.d7a87cc2.mp3",
+        "w12_raa-jeem-ain": "assets/audio/educational/final/words/w35.292f7504.mp3"
+    };
+    NEW_WORDS.forEach(function (n) { WORDAUDIO[n[0]] = { file: NEW_AUDIO[n[1]], src: "final" }; });
 
     function pad(n) { return (n < 10 ? "0" : "") + n; }
 
@@ -98,7 +110,7 @@
     function allAudio() {
         var out = [];
         SENTENCES.forEach(function (s) { out.push({ file: s.audio, text: s.key, kind: "sentence", n: s.n }); });
-        NEW_WORDS.forEach(function (n, i) { out.push({ file: WORD_DIR + "wbk4_" + n[1] + ".mp3", text: n[0], kind: "word", n: i + 1 }); });
+        NEW_WORDS.forEach(function (n, i) { out.push({ file: NEW_AUDIO[n[1]], text: n[0], kind: "word", n: i + 1 }); });
         return out;
     }
 
@@ -113,7 +125,7 @@
         /* ملفات الصوت المخزَّنة مسبقًا (الجمل + كلمات الدفعة الجديدة). كلمات الدرس الثالث يخزّنها wbk3-data.js */
         approvedAudioFiles: function () {
             var out = SENTENCES.map(function (s) { return s.audio; });
-            NEW_WORDS.forEach(function (n) { out.push(WORD_DIR + "wbk4_" + n[1] + ".mp3"); });
+            NEW_WORDS.forEach(function (n) { out.push(NEW_AUDIO[n[1]]); });
             return out;
         }
     };

@@ -32,34 +32,33 @@
     /* الصوت: التسجيلات السبعة المعتمدة (ملفات l2_* القديمة كما هي، لا تُعدَّل)
        والتسجيلات الجديدة بأسماء wbk2_*.mp3 (غير معتمدة حتى يعتمدها صاحب المشروع).
        الستة المرفوضة (قَرَ، هَرَ، وَقَـ، حَمَـ، خَبَـ، وَجَـ) لا تُستخدم من ملفات l2_* إطلاقًا. */
+    var FINAL = "assets/audio/educational/final/syllables/";
+    /* المكتبة النهائية: ٢٤ مقطعًا بصوت المعلم المستنسخ، معتمدة سمعيًا ومقفلة بالبصمات (wbk2-syl24-lock.json). الملف الكامل لكل مقطع. */
     var AUDIO = {
-        /* معتمدة */
-        2: { file: DIR + "l2_02.mp3", approved: true },   /* كَتَـ */
-        5: { file: DIR + "l2_09.mp3", approved: true },   /* أَكَـ */
-        7: { file: DIR + "l2_12.mp3", approved: true },   /* طَلَـ */
-        10: { file: DIR + "l2_07.mp3", approved: true },  /* دَخَـ */
-        12: { file: DIR + "l2_14.mp3", approved: true },  /* فَتَـ */
-        16: { file: DIR + "l2_03.mp3", approved: true },  /* نَظَـ */
-        24: { file: DIR + "l2_04.mp3", approved: true },  /* جَمَـ */
-        /* معتمدة بعد استماع صاحب المشروع (التسجيلات الجديدة) */
-        /* مرفوضة بعد الاستماع: قيد الإعداد ولا يُشغَّل شيء (الملف غير موجود عمدًا) — قَرَ */
-        1: { file: DIR + "wbk2_01_qaf-raa.mp3", approved: false },
-        3: { file: DIR + "wbk2_03_jeem-lam.mp3", approved: true },
-        4: { file: DIR + "wbk2_04_zay-raa.mp3", approved: true },
-        6: { file: DIR + "wbk2_06_raa-faa.mp3", approved: true },
-        8: { file: DIR + "wbk2_08_haa-raa.mp3", approved: true },
-        9: { file: DIR + "wbk2_09_raa-seen.mp3", approved: true },
-        11: { file: DIR + "wbk2_11_ghain-raa.mp3", approved: true },
-        13: { file: DIR + "wbk2_13_alef-khaa.mp3", approved: true },
-        14: { file: DIR + "wbk2_14_ha-raa.mp3", approved: true },
-        15: { file: DIR + "wbk2_15_waw-qaf.mp3", approved: true },
-        17: { file: DIR + "wbk2_17_meem-kaf.mp3", approved: true },
-        18: { file: DIR + "wbk2_18_haa-meem.mp3", approved: true },
-        20: { file: DIR + "wbk2_20_sheen-raa.mp3", approved: true },
-        21: { file: DIR + "wbk2_21_noon-sheen.mp3", approved: false },  /* مرفوض: نَشَـ */
-        22: { file: DIR + "wbk2_22_noon-ba.mp3", approved: true },
-        23: { file: DIR + "wbk2_23_khaa-ba.mp3", approved: false },    /* مرفوض: خَبَـ */
-        25: { file: DIR + "wbk2_25_waw-jeem.mp3", approved: true }
+        1: { file: "assets/audio/educational/final/syllables/s01.1544cee5.mp3", approved: true }   /* قَرَ */,
+        2: { file: "assets/audio/educational/final/syllables/s02.7a2d3201.mp3", approved: true }   /* كَتَ */,
+        3: { file: "assets/audio/educational/final/syllables/s03.c66cb612.mp3", approved: true }   /* جَلَ */,
+        4: { file: "assets/audio/educational/final/syllables/s04.96fa7b08.mp3", approved: true }   /* زَرَ */,
+        5: { file: "assets/audio/educational/final/syllables/s05.107f6c3b.mp3", approved: true }   /* أَكَ */,
+        6: { file: "assets/audio/educational/final/syllables/s06.57059dbc.mp3", approved: true }   /* رَفَ */,
+        7: { file: "assets/audio/educational/final/syllables/s07.2e7c1786.mp3", approved: true }   /* طَلَ */,
+        8: { file: "assets/audio/educational/final/syllables/s08.fef0cec7.mp3", approved: true }   /* حَرَ */,
+        9: { file: "assets/audio/educational/final/syllables/s09.647078c0.mp3", approved: true }   /* رَسَ */,
+        10: { file: "assets/audio/educational/final/syllables/s10.e0a376d6.mp3", approved: true }   /* دَخَ */,
+        11: { file: "assets/audio/educational/final/syllables/s11.3b1e323b.mp3", approved: true }   /* غَرَ */,
+        12: { file: "assets/audio/educational/final/syllables/s12.9b267c07.mp3", approved: true }   /* فَتَ */,
+        13: { file: "assets/audio/educational/final/syllables/s13.25c3203b.mp3", approved: true }   /* أَخَ */,
+        14: { file: "assets/audio/educational/final/syllables/s14.5737feec.mp3", approved: true }   /* هَرَ */,
+        15: { file: "assets/audio/educational/final/syllables/s15.d7a00052.mp3", approved: true }   /* وَقَ */,
+        16: { file: "assets/audio/educational/final/syllables/s16.be437e26.mp3", approved: true }   /* نَظَ */,
+        17: { file: "assets/audio/educational/final/syllables/s17.17ff4bfc.mp3", approved: true }   /* مَكَ */,
+        18: { file: "assets/audio/educational/final/syllables/s18.7af7987c.mp3", approved: true }   /* حَمَ */,
+        20: { file: "assets/audio/educational/final/syllables/s20.0399a263.mp3", approved: true }   /* شَرَ */,
+        21: { file: "assets/audio/educational/final/syllables/s21.a3dbfa28.mp3", approved: true }   /* نَشَ */,
+        22: { file: "assets/audio/educational/final/syllables/s22.b0ff6525.mp3", approved: true }   /* نَبَ */,
+        23: { file: "assets/audio/educational/final/syllables/s23.2d074b75.mp3", approved: true }   /* خَبَ */,
+        24: { file: "assets/audio/educational/final/syllables/s24.6e0d7861.mp3", approved: true }   /* جَمَ */,
+        25: { file: "assets/audio/educational/final/syllables/s25.e1d692c6.mp3", approved: true }   /* وَجَ */
     };
 
     function pad(n) { return (n < 10 ? "0" : "") + n; }
