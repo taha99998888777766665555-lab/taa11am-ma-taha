@@ -23,9 +23,9 @@
    "index": 1,
    "text": "بَ",
    "bank_id": "L-d431deab",
-   "file": "audio/fatha/L-d431deab.6c5638d8.mp3",
-   "sha256": "6c5638d8eff9c093beb11c012e59a7709d2184c8780bfd869f061af2ee6a97c4",
-   "bytes": 13835,
+   "file": "audio/fatha/L-d431deab.b16ff4e2.mp3",
+   "sha256": "b16ff4e2eb8ed601bcd1552fbd963d93ae620dedf665111936c3364d0ee84f5a",
+   "bytes": 15090,
    "status": "approved"
   },
   {
@@ -342,10 +342,10 @@
    "index": 2,
    "text": "تِ",
    "bank_id": "L-ecbc66cf",
-   "file": "audio/kasra/L-ecbc66cf.83a0c28f.mp3",
-   "sha256": "83a0c28f4d9d5c03aad8848ca324899f8632ab97024947c712cdab1cc06ebb09",
-   "bytes": 12581,
-   "status": "provisional-listening"
+   "file": "audio/kasra/L-ecbc66cf.fef7fac5.mp3",
+   "sha256": "fef7fac5b1111ef127f9a8df275192f1fa2f98d302719119307f91e7a3be012f",
+   "bytes": 10727,
+   "status": "approved"
   },
   {
    "track": "kasra",
@@ -375,10 +375,10 @@
    "index": 5,
    "text": "حِ",
    "bank_id": "L-3aa0f2c8",
-   "file": "audio/kasra/L-3aa0f2c8.8c160cc3.mp3",
-   "sha256": "8c160cc372cd3b854345477c3923e7695ceeb3e17dbd42e0011c2e14bdda4dc6",
-   "bytes": 12581,
-   "status": "provisional-listening"
+   "file": "audio/kasra/L-3aa0f2c8.c93c75fe.mp3",
+   "sha256": "c93c75fe42eba0a255f6c2dc34eb97220d0add7c2982d4514c914d0f9982de64",
+   "bytes": 12816,
+   "status": "approved"
   },
   {
    "track": "kasra",
@@ -650,10 +650,10 @@
    "index": 2,
    "text": "تُ",
    "bank_id": "L-7d3d3519",
-   "file": "audio/damma/L-7d3d3519.221a5321.mp3",
-   "sha256": "221a5321242243b6e8d5596b80000f4a823d3b8e95d84d0b523976ddfb0df416",
-   "bytes": 12164,
-   "status": "provisional-listening"
+   "file": "audio/damma/L-7d3d3519.c7e61544.mp3",
+   "sha256": "c7e61544b541607c61a5023b65c5dfdd293945d4f715de0aa8e91924926ba825",
+   "bytes": 7567,
+   "status": "approved"
   },
   {
    "track": "damma",
@@ -661,10 +661,10 @@
    "index": 3,
    "text": "ثُ",
    "bank_id": "L-a18d3e54",
-   "file": "audio/damma/L-a18d3e54.94cd58df.mp3",
-   "sha256": "94cd58df7bf039e159798216c8d762cf1036f3c6dc9e3f7494c94fb59fed1e11",
-   "bytes": 10493,
-   "status": "provisional-listening"
+   "file": "audio/damma/L-a18d3e54.f2b98fdd.mp3",
+   "sha256": "f2b98fdd61df873732da3b83de663d6768ab9b73b675b7c3838754963161367e",
+   "bytes": 13836,
+   "status": "approved"
   },
   {
    "track": "damma",
@@ -848,10 +848,10 @@
    "index": 20,
    "text": "قُ",
    "bank_id": "L-7084c042",
-   "file": "audio/damma/L-7084c042.2152f4bd.mp3",
-   "sha256": "2152f4bdba5a17aaab5cbc82e75d6ee6489247e976593abd94d1778bf1a6dbdd",
-   "bytes": 12164,
-   "status": "provisional-listening"
+   "file": "audio/damma/L-7084c042.6037936a.mp3",
+   "sha256": "6037936ac86e858e570d2a788aa9adccbdb711c1532eae1e6d1a7a8b36c9526f",
+   "bytes": 13836,
+   "status": "approved"
   },
   {
    "track": "damma",
@@ -859,10 +859,10 @@
    "index": 21,
    "text": "كُ",
    "bank_id": "L-6f94d563",
-   "file": "audio/damma/L-6f94d563.08b05d12.mp3",
-   "sha256": "08b05d12687b4e1357b35b4cb52326bfb8c116c98cf2d890dc86d38375792378",
-   "bytes": 13418,
-   "status": "provisional-listening"
+   "file": "audio/damma/L-6f94d563.c1495707.mp3",
+   "sha256": "c1495707514c939aa5fd2fedc5ab7e0aa995ebad568cc650e0322340b335bd21",
+   "bytes": 12582,
+   "status": "approved"
   },
   {
    "track": "damma",
@@ -870,10 +870,10 @@
    "index": 22,
    "text": "لُ",
    "bank_id": "L-4fa06a5a",
-   "file": "audio/damma/L-4fa06a5a.40c4b13b.mp3",
-   "sha256": "40c4b13bef6169fd78afaeaaec735e1b48de3bca324da4ffdfcc750ef2be1b9f",
-   "bytes": 16762,
-   "status": "provisional-listening"
+   "file": "audio/damma/L-4fa06a5a.954ab569.mp3",
+   "sha256": "954ab5699003b787784b9c732a739dbed42104e19147b6b06cd7a3930e13570b",
+   "bytes": 11145,
+   "status": "approved"
   },
   {
    "track": "damma",
@@ -881,10 +881,10 @@
    "index": 23,
    "text": "مُ",
    "bank_id": "L-a41bdb0b",
-   "file": "audio/damma/L-a41bdb0b.9f70731b.mp3",
-   "sha256": "9f70731b8bb911cf070d6c200a5c6480bb7a993ef921aaa6da4d97c560e54dd8",
-   "bytes": 19688,
-   "status": "provisional-listening"
+   "file": "audio/damma/L-a41bdb0b.2a7f0361.mp3",
+   "sha256": "2a7f0361471126b7ccad2537c2817bde62dcd730a7c0504bc5f6e4089bbbd477",
+   "bytes": 13836,
+   "status": "approved"
   },
   {
    "track": "damma",
