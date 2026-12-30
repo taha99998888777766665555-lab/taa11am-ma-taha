@@ -1219,6 +1219,7 @@ var IMG_DATA={"IMG-W-01": "data:image/webp;base64,UklGRnbdAQBXRUJQVlA4WAoAAAAQAA
 
 </script>
 <script src="audio/audio-map.js"></script>
+<script src="audio/audio-alts.js"></script>
 <script>
 /* ===================================================================
    قسم الكلمات — الدفعة ١
@@ -1338,6 +1339,19 @@ function itemWord(s,id){ return s.items[+id.split('-')[1]]; }
 var AUDIO = (typeof window!=='undefined' && window.BK_AUDIO) ? window.BK_AUDIO : {};
 /* معرّفات الأنشطة الفعلية تبدأ بـ S (مثل S7-0) بينما الخريطة مفاتيحها «خطوة-فهرس»: نضيف الاسمين */
 (function(){ try{ Object.keys(AUDIO).forEach(function(k){ if(k.charAt(0)!=='S') AUDIO['S'+k]=AUDIO[k]; }); }catch(e){} })();
+/* بدائل تجريبية: ٩ تسجيلات شخصية للمالك، خلف راية مغلقة افتراضيًا.
+   بلا راية لا يتغيّر شيء إطلاقًا. مع الراية تُستبدل روابط العناصر التسعة فقط في الذاكرة،
+   ولا يُمس أي ملف معتمد ولا حالته ولا audio-map.js. */
+(function(){ try{
+  var on = false;
+  try{ on = (window.BK_AUDIO_ALTS_ENABLED === true); }catch(e){}
+  try{ if(!on){ var q = String((window.location && location.search) || ''); on = /(?:^|[?&])audioAlts=1(?:&|$)/.test(q); } }catch(e){}
+  if(!on) return;
+  var items = (window.BK_AUDIO_ALTS && window.BK_AUDIO_ALTS.items) || [];
+  for(var i=0;i<items.length;i++){ var it=items[i]; if(!it || !it.key || !it.file) continue;
+    AUDIO[it.key] = it.file; AUDIO['S'+it.key] = it.file; }
+  window.BK_AUDIO_ALTS_ACTIVE = true;
+}catch(e){} })();
 var _AUB = {}, _auCur = null, _auTok = 0;
 function stopApproved(){ _auTok++; try{ if(_auCur){ _auCur.pause(); _auCur.currentTime=0; } }catch(e){} _auCur=null; }
 function _auPlay(u){ try{ var a=new Audio(u); _auCur=a; var p=a.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){} }
@@ -1684,7 +1698,7 @@ function teacherPanel(lines){
   if(PH[A.s.track]) h+='<div>'+PH[A.s.track]+'</div>';
   var TY={letter:'حرف بحركته',pair:'مقطع تدريبي من حرفين: وحدة نطق قد لا تكون كلمة ذات معنى؛ يختلف عن الكلمة',syllable:'مقطع تدريبي: وحدة نطق قد لا تكون كلمة ذات معنى (الغرض تدريب الحرف مع الحركة)؛ يختلف عن الكلمة التي لها معنى',word:'كلمة لها معنى',sentence:'جملة'}; var ty=itemType(A.s,A.cur.id); if(TY[ty]) h+='<div><b>نوع العنصر:</b> '+TY[ty]+'</div>';
   var io=DB.items[A.cur.id]; if(io&&io.f) h+='<div><b>آخر محاولة أولى لهذا العنصر:</b> '+({ok:'صحيحة بلا مساعدة',hint:'صحيحة بعد تلميح',no:'خاطئة'})[io.f]+' · مستوى المساعدة '+ar(io.hl)+' (٠ بلا، ١ تلميح، ٢ محاولة خاطئة، ٣ أكثر)</div>';
-  h+=AUDIO[A.cur.id]?'<div>صوت هذا العنصر: '+((window.BK_AUDIO_STATUS&&window.BK_AUDIO_STATUS[A.s.track]==='provisional')?'تسجيل معتمد سمعيًا مؤقتًا بانتظار مراجعة المعلم':'تسجيل معتمد')+' (زر الاستماع يشغّله).</div>':'<div>لا صوت في هذه الدفعة: التسجيلات المعتمدة تُربط لاحقًا ولا يتوقف نشاط عند غيابها.</div>';
+  h+=AUDIO[A.cur.id]?'<div>صوت هذا العنصر: '+((window.BK_AUDIO_STATUS&&window.BK_AUDIO_STATUS[A.s.track]==='provisional')?'تسجيل معتمد سمعيًا مؤقتًا بانتظار مراجعة المعلم':(window.BK_AUDIO_ALTS_ACTIVE?'بديل تجريبي — ليس الاعتماد النهائي':'تسجيل معتمد'))+' (زر الاستماع يشغّله).</div>':'<div>لا صوت في هذه الدفعة: التسجيلات المعتمدة تُربط لاحقًا ولا يتوقف نشاط عند غيابها.</div>';
   p.innerHTML=h; return p;
 }
 function wsize(base){ return px(base); }
