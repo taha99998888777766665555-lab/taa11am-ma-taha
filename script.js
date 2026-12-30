@@ -35202,11 +35202,6 @@ const StudentData = (function () {
     const EVENT_LOG_KEY = "taha_event_log";
     const EVENT_LOG_MAX_ENTRIES = 500;
 
-    /* 🆕 مخزن IndexedDB (eventlog-idb.js). يبقى null إن لم يُحمَّل الملف،
-       فيعمل كل شيء بالمسار القديم تمامًا بلا أي تغيير في السلوك. */
-    let eventStore = null;
-    function useStore(store) { eventStore = store || null; return eventStore; }
-
     /* -----------------------------------------------------------
        🆔 معرّف الطالب الثابت — يُنشأ مرة واحدة فقط عند أول تشغيل
        بعد هذا التحديث، ثم يبقى كما هو إلى الأبد على هذا الجهاز
@@ -35235,11 +35230,6 @@ const StudentData = (function () {
     ----------------------------------------------------------- */
 
     function loadEventLog() {
-        /* إن كان مخزن IndexedDB محمّلًا فمرآته المتزامنة هي المصدر
-           (نفس شكل المصفوفة القديمة، فلا تتغير أي واجهة قارئة) */
-        if (eventStore) {
-            try { return eventStore.sync(); } catch (error) { /* يسقط للمسار القديم */ }
-        }
         try {
             return JSON.parse(localStorage.getItem(EVENT_LOG_KEY) || "[]");
         } catch (error) {
@@ -35252,17 +35242,6 @@ const StudentData = (function () {
     }
 
     function logEvent(event) {
-        if (eventStore) {
-            try {
-                /* الكتابة القديمة تبقى (المفتاح taha_event_log يُكتب كما هو)،
-                   ويُضاف الحدث نفسه إلى IndexedDB في الخلفية */
-                eventStore.append(Object.assign(
-                    { ts: new Date().toISOString(), studentId: getStudentId() },
-                    event
-                ));
-                return;
-            } catch (error) { /* يسقط للمسار القديم */ }
-        }
         try {
             const log = loadEventLog();
 
@@ -35365,31 +35344,9 @@ const StudentData = (function () {
         getStudentId,
         logEvent,
         loadEventLog,
-        getProfile,
-        useStore
+        getProfile
     };
 
-})();
-
-/* =========================================================================
-   🆕 ترحيل سجل المحاولات إلى IndexedDB — فرع dev/eventlog-idb
-   لا يُفعَّل إلا إذا حُمِّل eventlog-idb.js قبل هذا الملف. المفتاح القديم
-   taha_event_log لا يُعدّل ولا يُحذف: التحويل يقرأه ويكتب نسخة في IndexedDB
-   بمعرّفات ثابتة (تشغيله مرتين لا يضاعف)، ثم تُملأ المرآة المتزامنة.
-   لا تفعيل ولا دمج قبل موافقة المالك على بنية التخزين.
-========================================================================= */
-(function () {
-    if (typeof TahaEventStore === "undefined" || !TahaEventStore || !TahaEventStore.createStore) { return; }
-    try {
-        const store = TahaEventStore.createStore(TahaEventStore.realAdapters());
-        StudentData.useStore(store);
-        store.migrateOnce()
-            .then(function () { return store.syncLegacyTail(); })
-            .then(function () { return store.hydrate(); })
-            .catch(function () { return store.hydrate(); });
-    } catch (error) {
-        /* أي فشل هنا يُبقي السلوك القديم كما هو */
-    }
 })();
 
 /* تأكيد إنشاء معرّف الطالب من أول تحميل للصفحة بعد هذا التحديث */
