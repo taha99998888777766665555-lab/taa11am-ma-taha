@@ -2497,6 +2497,67 @@ function newAddition(silent) {
     }
 }
 
+/* =========================================================
+   🧭 رسائل خطأ تصحيحية — العيبان ١ و٦ من المراجعة التربوية
+   القاعدة: أول خطأ في النشاط يسمّي الإصلاح: يذكر الصواب صريحًا أو
+   يوضّح الفرق بين الخيارين المتشابهين، بدل «حاول مرة أخرى».
+   بلا عقوبة وبلا خصم. النصوص المحسوبة هنا لا تُنطق (لا ملف صوتي
+   لها في الخريطة) — النطق يبقى كما هو، والعرض البصري هو الذي يصحّح.
+   ========================================================= */
+const Corrective = (function () {
+    const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+    function n(x) {
+        return String(x == null ? "" : x)
+            .replace(/\d/g, function (d) { return AR_DIGITS[+d]; })
+            .replace(/-/g, "−");
+    }
+    function add(a, b) {
+        a = Number(a); b = Number(b);
+        if (!isFinite(a) || !isFinite(b)) return "";
+        let steps = "";
+        if (b >= 1 && b <= 6) {
+            const seq = [];
+            for (let i = 1; i <= b; i++) seq.push(n(a + i));
+            steps = " ابدأ من " + n(a) + " وعدّ: " + seq.join("، ");
+        }
+        return "✏️ الصواب: " + n(a) + " + " + n(b) + " = " + n(a + b) + "." + steps;
+    }
+    function sub(a, b) {
+        a = Number(a); b = Number(b);
+        if (!isFinite(a) || !isFinite(b)) return "";
+        return "✏️ الصواب: " + n(a) + " − " + n(b) + " = " + n(a - b) +
+            ". لو أخذنا " + n(b) + " من " + n(a) + " يبقى " + n(a - b);
+    }
+    function choose(label) {
+        const t = String(label == null ? "" : label).trim();
+        return t ? "✏️ الصواب هنا: «" + t + "»" : "";
+    }
+    /* أين تقع نقاط الحرف وكم عددها — أساس شرح الفرق بين المتشابهين */
+    const DOTS = {
+        "ب": "نقطة واحدة تحت", "ت": "نقطتان فوق", "ث": "ثلاث نقاط فوق",
+        "ج": "نقطة واحدة تحت", "ح": "بلا نقاط", "خ": "نقطة واحدة فوق",
+        "د": "بلا نقاط", "ذ": "نقطة واحدة فوق", "ر": "بلا نقاط",
+        "ز": "نقطة واحدة فوق", "س": "بلا نقاط", "ش": "ثلاث نقاط فوق",
+        "ص": "بلا نقاط", "ض": "نقطة واحدة فوق", "ط": "بلا نقاط",
+        "ظ": "نقطة واحدة فوق", "ع": "بلا نقاط", "غ": "نقطة واحدة فوق",
+        "ف": "نقطة واحدة فوق", "ق": "نقطتان فوق", "ك": "بلا نقاط",
+        "ل": "بلا نقاط", "م": "بلا نقاط", "ن": "نقطة واحدة فوق",
+        "ه": "بلا نقاط", "و": "بلا نقاط", "ي": "نقطتان تحت",
+        "ا": "بلا نقاط", "أ": "بلا نقاط", "إ": "بلا نقاط", "آ": "بلا نقاط",
+        "ة": "نقطتان فوق", "ء": "بلا نقاط", "ى": "بلا نقاط"
+    };
+    function base(ch) { return String(ch == null ? "" : ch).trim().charAt(0); }
+    function letters(a, b) {
+        const ca = base(a), cb = base(b);
+        const da = DOTS[ca], db = DOTS[cb];
+        if (!da || !db || ca === cb) return "";
+        return "✏️ الفرق: «" + ca + "» " + da + "، و«" + cb + "» " + db;
+    }
+    function known(ch) { return !!DOTS[base(ch)]; }
+    function dots(ch) { return DOTS[base(ch)] || ""; }
+    return { n: n, add: add, sub: sub, choose: choose, letters: letters, known: known, dots: dots, base: base };
+})();
+
 function checkAddition() {
 
     /*
@@ -2571,7 +2632,7 @@ function checkAddition() {
 
         if (message) {
             message.textContent =
-                "😊 حاول مرة أخرى";
+                Corrective.add(currentAddA, currentAddB) || "😊 حاول مرة أخرى";
 
             message.className =
                 "message wrong";
@@ -2730,7 +2791,7 @@ function checkSubtraction() {
 
         if (message) {
             message.textContent =
-                "😊 حاول مرة أخرى";
+                Corrective.sub(currentSubA, currentSubB) || "😊 حاول مرة أخرى";
 
             message.className =
                 "message wrong";
@@ -13440,8 +13501,16 @@ function handleMatchingWrong(
         }, 500);
     }
 
+    let _mFix = "";
+    try {
+        const _pair = (state.pairs || []).find(p => p.id === sourceId);
+        if (_pair) {
+            _mFix = "✏️ «" + (_pair.source || "") + "» يقترن بـ«" + (_pair.target || "") + "»";
+        }
+    } catch (_e) { _mFix = ""; }
+
     showMatchingMessage(
-        "😊 حاول مرة أخرى",
+        _mFix || "😊 حاول مرة أخرى",
         "wrong"
     );
 
@@ -14294,7 +14363,15 @@ function handleMlgWrong(btnA, btnB) {
 
     /* 🛠️ نفس المبدأ: الصوت الوحيد هنا هو صوت الحرف المحلي — تم
        إيقاف نطق "حاول مرة أخرى" عمدًا، تبقى الرسالة البصرية فقط */
-    showMlgMessage("😊 حاول مرة أخرى", "wrong");
+    const _cA = (mlgGame.cards || []).find(c => c && btnA && c.cardId === btnA.dataset.cardId);
+    const _cB = (mlgGame.cards || []).find(c => c && btnB && c.cardId === btnB.dataset.cardId);
+    let _mlgFix = "";
+    if (_cA && _cB && _cA.letter && _cB.letter && _cA.letter !== _cB.letter) {
+        _mlgFix = Corrective.letters(_cA.letter, _cB.letter);
+    } else if (_cA && _cB && _cA.letter && _cB.letter) {
+        _mlgFix = "✏️ البطاقتان لنفس الحرف «" + Corrective.base(_cA.letter) + "» — ابحث عن شكله الآخر لا عن حرف آخر";
+    }
+    showMlgMessage(_mlgFix || "😊 حاول مرة أخرى", "wrong");
 
     setTimeout(() => {
 
@@ -14796,7 +14873,13 @@ function handleNQWrong(btnA, btnB) {
         if (btn) btn.classList.add("nqg-wrong");
     });
 
-    showNQMessage("😊 حاول مرة أخرى");
+    const _nA = (nqGame.cards || []).find(c => c && btnA && c.cardId === btnA.dataset.cardId);
+    const _nB = (nqGame.cards || []).find(c => c && btnB && c.cardId === btnB.dataset.cardId);
+    let _nqFix = "";
+    if (_nA && _nB && typeof _nA.number === "number" && typeof _nB.number === "number") {
+        _nqFix = "✏️ الرقم " + Corrective.n(_nA.number) + " والكمية " + Corrective.n(_nB.number) + " — عُدّ المربعات الملوّنة واحدة واحدة";
+    }
+    showNQMessage(_nqFix || "😊 حاول مرة أخرى");
 
     setTimeout(() => {
 
@@ -15412,7 +15495,16 @@ function handleOLWrong(btnA, btnB) {
         if (btn) btn.classList.add("olg-wrong");
     });
 
-    showOLMessage("😊 حاول مرة أخرى");
+    const _oA = (olGame.cards || []).find(c => c && btnA && c.cardId === btnA.dataset.cardId);
+    const _oB = (olGame.cards || []).find(c => c && btnB && c.cardId === btnB.dataset.cardId);
+    let _olFix = "";
+    if (_oA && _oB && _oA.pair && _oB.pair) {
+        const _pic = _oA.type === "picture" ? _oA : (_oB.type === "picture" ? _oB : null);
+        const _ltr = _oA.type === "letter" ? _oA : (_oB.type === "letter" ? _oB : null);
+        if (_pic && _ltr) _olFix = "✏️ «" + _pic.pair.word + "» تبدأ بحرف «" + _ltr.pair.letter + "»";
+        else _olFix = "✏️ اختر بطاقة حرف وبطاقة صورة معًا";
+    }
+    showOLMessage(_olFix || "😊 حاول مرة أخرى");
 
     setTimeout(() => {
 
@@ -16296,6 +16388,12 @@ function handlePWWrong(first, second) {
 
     pwGame.consecutiveWrong++;
 
+    /* عيب ١: أول خطأ يسمّي الصواب — الصورة تحمل كلمتها */
+    const _pwPic = (first && first.kind === "picture") ? first : (second && second.kind === "picture" ? second : null);
+    const _pwFix = (_pwPic && _pwPic.pair && _pwPic.pair.word)
+        ? "✏️ هذه الصورة هي «" + _pwPic.pair.word + "» — ابحث عن بطاقتها"
+        : "";
+
     clearPWHints();
 
     if (pwGame.consecutiveWrong >= 2 && first) {
@@ -16314,7 +16412,7 @@ function handlePWWrong(first, second) {
 
     } else {
 
-        showPWMessage("😊 حاول مرة أخرى");
+        showPWMessage(_pwFix || "😊 حاول مرة أخرى");
     }
 
     setTimeout(() => {
@@ -19539,7 +19637,8 @@ function ajRenderChoice(stage, spec, api) {
                         uWrong++;
                         ub.classList.add("aj-opt-wrong");
                         api.later(() => ub.classList.remove("aj-opt-wrong"), 650);
-                        api.say(uWrong >= 2 ? st.hint : "😊 حاول مرة أخرى");
+                        const rightU = st.options.find(o => o.correct);
+                        api.say(uWrong >= 2 ? st.hint : (Corrective.choose(rightU && rightU.text) || "😊 حاول مرة أخرى"));
                     }
                 });
                 ubtns.push(ub);
@@ -19608,15 +19707,18 @@ function ajRenderChoice(stage, spec, api) {
                     b.classList.add("aj-opt-wrong");
                     api.later(() => b.classList.remove("aj-opt-wrong"), 650);
 
+                    /* عيب ١: أول خطأ يسمّي الصواب بدل «حاول مرة أخرى» */
+                    const rightNow = buttons.find(x => x.opt.correct);
+                    const fixNow = (rightNow && (Corrective.choose(rightNow.opt.aria || rightNow.opt.text) || "😊 حاول مرة أخرى")) || "😊 حاول مرة أخرى";
+
                     if (spec.calm) {
                         /* هادئ: لا عقوبة ولا كشف تلقائي للإجابة؛ تلميح نصي فقط */
-                        api.say(wrongRun >= 2 ? (g.hint || spec.hintText || "💡 تلميح: خذ وقتك وحاول مرة أخرى") : "😊 حاول مرة أخرى");
+                        api.say(wrongRun >= 2 ? (g.hint || spec.hintText || "💡 تلميح: خذ وقتك وحاول مرة أخرى") : fixNow);
                     } else if (wrongRun >= 2) {
-                        const right = buttons.find(x => x.opt.correct);
-                        if (right) right.btn.classList.add("aj-hint");
+                        if (rightNow) rightNow.btn.classList.add("aj-hint");
                         api.say("💡 تلميح: انظر إلى الإطار الأصفر");
                     } else {
-                        api.say("😊 حاول مرة أخرى");
+                        api.say(fixNow);
                     }
                 }
             });
@@ -26036,7 +26138,7 @@ function finishAdditionChoiceTask(isCorrect, button) {
         if (button) button.classList.add("wrong");
 
         if (messageEl) {
-            messageEl.textContent = "😊 حاول مرة أخرى";
+            messageEl.textContent = task ? (Corrective.add(task.a, task.b) || "😊 حاول مرة أخرى") : "😊 حاول مرة أخرى";
             messageEl.className = "message wrong";
         }
 
@@ -28236,7 +28338,7 @@ function finishSubtractionChoiceTask(isCorrect, button) {
         if (button) button.classList.add("wrong");
 
         if (messageEl) {
-            messageEl.textContent = "😊 حاول مرة أخرى";
+            messageEl.textContent = task ? (Corrective.sub(task.a, task.b) || "😊 حاول مرة أخرى") : "😊 حاول مرة أخرى";
             messageEl.className = "message wrong";
         }
 
@@ -29349,7 +29451,7 @@ function finishWordsChoiceTask(isCorrect, button) {
         if (button) button.classList.add("wrong");
 
         if (messageEl) {
-            messageEl.textContent = "😊 حاول مرة أخرى";
+            messageEl.textContent = task ? (Corrective.choose(task.word || task.value) || "😊 حاول مرة أخرى") : "😊 حاول مرة أخرى";
             messageEl.className = "message wrong";
         }
 
