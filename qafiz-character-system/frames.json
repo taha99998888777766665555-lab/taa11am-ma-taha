@@ -1,0 +1,200 @@
+[
+ {
+  "key": "idle",
+  "mime": "image/png",
+  "bytes": 84545,
+  "sha256": "4761d0c930a058023a4f072b4f0d6b89b51aeaa0a8bff070aadab3fb8de1d9a3",
+  "w": 166,
+  "h": 336,
+  "mode": "RGBA"
+ },
+ {
+  "key": "run3",
+  "mime": "image/png",
+  "bytes": 69917,
+  "sha256": "70d3ea6196843304f0cdaabaf39d421cc567cb0ffd32679fb3699157ff5d68ce",
+  "w": 155,
+  "h": 275,
+  "mode": "RGBA"
+ },
+ {
+  "key": "gate",
+  "mime": "image/png",
+  "bytes": 1135392,
+  "sha256": "1dc809772024612ffc66ebf53a99bfb1b5f93e795524b1835943816544d4c269",
+  "w": 783,
+  "h": 900,
+  "mode": "RGBA"
+ },
+ {
+  "key": "celebrate",
+  "mime": "image/png",
+  "bytes": 98731,
+  "sha256": "ed29e687e0d1bec2a44fe210ef17f861261ddf9d2aeea2c43eb76756a6720d6e",
+  "w": 226,
+  "h": 338,
+  "mode": "RGBA"
+ },
+ {
+  "key": "log",
+  "mime": "image/png",
+  "bytes": 228185,
+  "sha256": "d8d8102a4f9d1704e56f20eac8e8394caac2a3ea54faca5eae746b2231757c21",
+  "w": 460,
+  "h": 257,
+  "mode": "RGBA"
+ },
+ {
+  "key": "tree",
+  "mime": "image/png",
+  "bytes": 343980,
+  "sha256": "87cfd7f15466b050cce8c0362fcda5c07fe27bf2b8f4bf538c9812dae203317b",
+  "w": 460,
+  "h": 460,
+  "mode": "RGBA"
+ },
+ {
+  "key": "run4",
+  "mime": "image/png",
+  "bytes": 64956,
+  "sha256": "d037bfce95678dd50a673279e350236a3e5b7ab64373befec5cf75e6a40d2f78",
+  "w": 157,
+  "h": 275,
+  "mode": "RGBA"
+ },
+ {
+  "key": "bridge",
+  "mime": "image/png",
+  "bytes": 189340,
+  "sha256": "72871947b2aaffe02d455eb9725f773c9c8e4ff947d62f1223201011a894f050",
+  "w": 900,
+  "h": 200,
+  "mode": "RGBA"
+ },
+ {
+  "key": "run2",
+  "mime": "image/png",
+  "bytes": 62690,
+  "sha256": "3e5906b9471ac4d94a051a4093e382de557f4769c9a8301941c963b562fb9f46",
+  "w": 141,
+  "h": 275,
+  "mode": "RGBA"
+ },
+ {
+  "key": "jump",
+  "mime": "image/png",
+  "bytes": 93755,
+  "sha256": "df5d09bf4405dbe971f2f383246c7a2143ce6d116b55ce91f6b1d4da649531dd",
+  "w": 202,
+  "h": 315,
+  "mode": "RGBA"
+ },
+ {
+  "key": "earth",
+  "mime": "image/jpeg",
+  "bytes": 81737,
+  "sha256": "949987c7a0fc673b12d88813befd21f202db57d2c52510842d790f5b19a759b9",
+  "w": 512,
+  "h": 512,
+  "mode": "RGB"
+ },
+ {
+  "key": "run6",
+  "mime": "image/png",
+  "bytes": 62625,
+  "sha256": "8c0fd1c3880bb4fb048c22ee64bddbbe79fb45f9fe2d233d2ddb5bee1c64b32e",
+  "w": 156,
+  "h": 275,
+  "mode": "RGBA"
+ },
+ {
+  "key": "gateframe",
+  "mime": "image/png",
+  "bytes": 1135581,
+  "sha256": "2785d6421f69a5d97879d4fe1848e8e9946ca4776a7bca3d528c136506590a75",
+  "w": 783,
+  "h": 900,
+  "mode": "RGBA"
+ },
+ {
+  "key": "mushroom",
+  "mime": "image/png",
+  "bytes": 285435,
+  "sha256": "2a754e70bec2b4f21c7fbd617b245e2647c2fb27d0e1eac582ab66d0bb878e0d",
+  "w": 460,
+  "h": 442,
+  "mode": "RGBA"
+ },
+ {
+  "key": "run7",
+  "mime": "image/png",
+  "bytes": 69915,
+  "sha256": "dbce5c486628636e6007a4ca4d1411caf74b49ba59fb201dd31657e8f433898e",
+  "w": 157,
+  "h": 275,
+  "mode": "RGBA"
+ },
+ {
+  "key": "run1",
+  "mime": "image/png",
+  "bytes": 62012,
+  "sha256": "88b841935e0443e96571f62650039b22739a860d6ef0f1748f21f75fb49d9e5f",
+  "w": 152,
+  "h": 275,
+  "mode": "RGBA"
+ },
+ {
+  "key": "gateleft",
+  "mime": "image/png",
+  "bytes": 1128254,
+  "sha256": "b420d910764cc18f9db8eadc895223122d64a8e9479759eab2a306637f4c865f",
+  "w": 783,
+  "h": 900,
+  "mode": "RGBA"
+ },
+ {
+  "key": "star",
+  "mime": "image/png",
+  "bytes": 186905,
+  "sha256": "250979d64209c93b279d0270d60af784df7621802dcc575778e2540ba790a2c8",
+  "w": 460,
+  "h": 436,
+  "mode": "RGBA"
+ },
+ {
+  "key": "run0",
+  "mime": "image/png",
+  "bytes": 63732,
+  "sha256": "86e3d9a2454146cfe8d034f701df49e60aa7377a8407c384e75fbb9573edf44c",
+  "w": 149,
+  "h": 275,
+  "mode": "RGBA"
+ },
+ {
+  "key": "fall",
+  "mime": "image/png",
+  "bytes": 95300,
+  "sha256": "1059d9d8aed3f368ec6693ac56567a99b06cd42442215c778a9fa5dd7894ba37",
+  "w": 272,
+  "h": 280,
+  "mode": "RGBA"
+ },
+ {
+  "key": "run5",
+  "mime": "image/png",
+  "bytes": 61545,
+  "sha256": "16a858d4155f05060f531a7ee46c35b0cc3d1cbb7a737af6d9f6b078e3f7cec9",
+  "w": 138,
+  "h": 275,
+  "mode": "RGBA"
+ },
+ {
+  "key": "gateright",
+  "mime": "image/png",
+  "bytes": 1128304,
+  "sha256": "7c0e51bd1b0d79e16463738eb2149f23758fc80a0bbe90119db1ab244ef74547",
+  "w": 783,
+  "h": 900,
+  "mode": "RGBA"
+ }
+]
