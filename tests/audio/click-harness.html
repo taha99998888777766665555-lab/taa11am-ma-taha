@@ -1,0 +1,80 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>click-harness</title>
+<body><iframe id="app" style="width:900px;height:600px"></iframe><pre id="out">RUNNING</pre>
+<script>
+/* ينقر زر «استمع» الحقيقي الذي ينشئه التطبيق لكل عنصر ويسجّل الملف الذي طلبه المشغّل.
+   المرحلة أ: كل العناصر (الملف المطلوب + readyState). المرحلة ب: عيّنة، انتظار تشغيل فعلي. */
+(async function(){
+  const q = new URLSearchParams(location.search);
+  const mode = q.get('mode') || 'off';
+  const sampleN = +(q.get('sample') || 12);
+  const appSrc = '../../beit-al-kalimat/index.html' + (mode === 'on' ? '?audioAlts=1' : '');
+  const f = document.getElementById('app');
+  const done = o => { document.getElementById('out').textContent = JSON.stringify(o); };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  try {
+    await new Promise((res, rej) => { f.onload = res; f.onerror = rej; f.src = appSrc; });
+    const w = f.contentWindow;
+    await sleep(300);
+    const blobMap = {};
+    const of = w.fetch;
+    w.fetch = function(u, o){ const url = String(u);
+      return of.call(w, u, o).then(r => { const ob = r.blob.bind(r);
+        try { r.blob = function(){ return ob().then(b => { try { b.__url = url; } catch(e){} return b; }); }; } catch(e){}
+        return r; }); };
+    const coc = w.URL.createObjectURL.bind(w.URL);
+    w.URL.createObjectURL = function(b){ const u = coc(b); if (b && b.__url) blobMap[u] = b.__url; return u; };
+    const OA = w.Audio;
+    let last = null;
+    w.Audio = function(src){
+      const a = new OA(src); a.__src = String(src); a.__state = 'created'; last = a;
+      a.addEventListener('playing', () => { a.__state = 'playing'; });
+      a.addEventListener('ended', () => { a.__state = 'ended'; });
+      a.addEventListener('error', () => { a.__state = 'error'; });
+      const op = a.play.bind(a);
+      a.play = function(){ const p = op();
+        try { p.then(() => { if (a.__state === 'created') a.__state = 'started'; },
+                     e => { a.__state = 'rejected:' + (e && e.name); }); } catch(e){ a.__state = 'throw'; }
+        return p; };
+      return a;
+    };
+    const seen = new Set(); const ids = [];
+    for (const k of Object.keys(w.BK_AUDIO || {})) { const id = k.replace(/^S/, ''); if (!seen.has(id)) { seen.add(id); ids.push(id); } }
+    ids.sort();
+    const altMap = w.BK_AUDIO_ALTS_MAP || {};
+    const click = async (id, waitMs) => {
+      const expected = w.AUDIO[id] || null;
+      const btn = w.mkListen(id, 'h-' + id);
+      const rec = { id, expected, alt: altMap[id] || null, btn: !!btn, file: null, state: null, ready: null, dur: null, t: null };
+      if (!btn) return rec;
+      w.document.body.appendChild(btn);
+      last = null; btn.click();
+      const t0 = Date.now();
+      while (last === null && Date.now() - t0 < 400) await sleep(10);
+      if (last){
+        const a = last, t1 = Date.now();
+        while (!['playing','ended','error'].includes(a.__state) && !String(a.__state).startsWith('rejected') && Date.now() - t1 < waitMs) await sleep(10);
+        rec.file = blobMap[a.__src] || a.__src;
+        rec.state = a.__state; rec.ready = a.readyState;
+        rec.dur = isFinite(a.duration) ? Math.round(a.duration * 1000) / 1000 : null;
+        rec.t = Math.round((a.currentTime || 0) * 100) / 100;
+        try { a.pause(); } catch(e){}
+      }
+      btn.remove();
+      return rec;
+    };
+    const phaseA = [];
+    for (const id of ids) phaseA.push(await click(id, 60));
+    const step = Math.max(1, Math.floor(ids.length / sampleN));
+    const sampleIds = ids.filter((_, i) => i % step === 0).slice(0, sampleN);
+    const phaseB = [];
+    for (const id of sampleIds) phaseB.push(await click(id, 1500));
+    const bad = phaseA.filter(r => { if (!r.btn || !r.file) return true;
+      const want = (mode === 'on' && r.alt) ? r.alt : r.expected; return want && r.file !== want; });
+    const played = phaseB.filter(r => r.state === 'playing' || (r.t && r.t > 0));
+    done({ mode, active: !!w.BK_AUDIO_ALTS_ACTIVE, total: phaseA.length, altKeys: phaseA.filter(r=>r.alt).length,
+           bad: bad.length, badRows: bad.slice(0,10), sample: phaseB.length, played: played.length,
+           sampleRows: phaseB.map(r => ({ id: r.id, file: r.file, state: r.state, t: r.t, dur: r.dur })),
+           readyA: phaseA.filter(r => r.ready >= 2).length, results: phaseA });
+  } catch (e) { done({ error: String(e && e.message || e) }); }
+})();
+</script>
