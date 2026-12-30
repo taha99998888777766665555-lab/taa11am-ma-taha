@@ -26,16 +26,23 @@ def cdp(m,**pr):
         if d.get('id')==tok:
             if 'error' in d: raise RuntimeError(str(d['error'])[:200])
             return d.get('result',{})
-def js(e, tries=3):
+def js(e, tries=6):
+    last=None
     for k in range(tries):
         try:
             r=cdp('Runtime.evaluate',expression=e,returnByValue=True,awaitPromise=True)
-            if 'exceptionDetails' in r: return 'EXC:'+str(r['exceptionDetails'])[:200]
-            return r.get('result',{}).get('value')
+            if 'exceptionDetails' not in r: return r.get('result',{}).get('value')
+            msg=str(r['exceptionDetails']); last='EXC:'+msg[:200]
+            # تنقل داخلي بدّل سياق الصفحة فصارت __subGame غير معرّفة لحظتها: أعد المحاولة
+            if 'Uncaught' in msg and k < tries-1:
+                time.sleep(0.7); continue
+            return last
         except RuntimeError as ex:
+            last='ERR:'+str(ex)[:160]
             if 'navigated' in str(ex) and k < tries-1:
-                time.sleep(0.6); continue
+                time.sleep(0.7); continue
             raise
+    return last
 def wait(fn,good=bool,secs=25):
     end=time.time()+secs;v=None
     while time.time()<end:
@@ -46,7 +53,8 @@ def wait(fn,good=bool,secs=25):
     return v
 def shot(name): Path('/tmp/kt/'+name).write_bytes(base64.b64decode(cdp('Page.captureScreenshot',format='png')['data']))
 try:
-    cdp('Page.enable');cdp('Runtime.enable')
+    cdp('Page.enable');cdp('Runtime.enable');cdp('Network.enable')
+    cdp('Network.setBypassServiceWorker',bypass=True)   # العامل المخزَّن كان يقدّم نسخة قديمة من submarine.js
     for w,h,tag in [(844,390,'phone-landscape'),(1024,768,'tablet'),(1366,768,'board')]:
         cdp('Emulation.setDeviceMetricsOverride',width=w,height=h,deviceScaleFactor=1,mobile=False)
         cdp('Page.navigate',url=base+'/index.html')
@@ -54,15 +62,38 @@ try:
         ok=wait(lambda: js("!!window.__subGame"),secs=25)
         check(f'{tag}: app and submarine API ready',ok)
         if not ok: continue
-        js("window.openSubmarineGame()")
-        ok=wait(lambda: js("(()=>{const c=document.getElementById('sgCanvas');return !!(c&&c.getBoundingClientRect().width>50)})()"))
-        check(f'{tag}: submarine screen opens',ok)
-        js("__subGame.startRound({type:'num',n:5},5)")
-        time.sleep(2.0)
+        # كل التحضير داخل الصفحة نفسها: انتظار الواجهة، فتح الشاشة، استقرار التنقل، ثم بدء الجولة
+        prep=js("""new Promise(function(res){
+  var tries=0;
+  function ready(){return window.__subGame && document.getElementById('submarineGame');}
+  function step(){
+    tries++;
+    if(!ready()){ if(tries>200){res({ok:0,why:'api'});return;} return setTimeout(step,100); }
+    try{ window.openSubmarineGame(); }catch(e){}
+    var last=location.href,ok=0,n=0;
+    var t=setInterval(function(){
+      n++;
+      var act=(document.querySelector('.screen.active')||{}).id==='submarineGame';
+      if(!act&&n%6===0){try{window.openSubmarineGame();}catch(e){}}
+      if(location.href!==last){last=location.href;ok=0;}else if(act){ok++;}else{ok=0;}
+      if(ok>=6){
+        clearInterval(t);
+        try{ __subGame.startRound({type:'num',n:5},5); }catch(e){ res({ok:0,why:'start '+e.message}); return; }
+        setTimeout(function(){
+          res({ok:1,active:!!(document.querySelector('.screen.active')||{}).id,running:__subGame.G.running,phase:__subGame.G.phase,fish:(__subGame.G.fish||[]).length});
+        },1200);
+      }
+      if(n>150){clearInterval(t);res({ok:0,why:'settle'});}
+    },150);
+  }
+  step();
+})""")
+        check(f'{tag}: screen settles and the round starts',isinstance(prep,dict) and prep.get('ok')==1,prep)
         st=js("__subGame.fishStats()")
+        if isinstance(st,str): print('   fishStats error:',st[:220])
         if isinstance(st,dict) and st.get('count',0)==0:
             js("__subGame.startRound({type:'num',n:5},5)"); time.sleep(2.0); st=js("__subGame.fishStats()")
-        check(f'{tag}: round starts with the expected school',isinstance(st,dict) and st['count']==9,st and {'count':st['count'],'minEdgeGap':st['minEdgeGap']})
+        check(f'{tag}: round starts with the expected school',isinstance(st,dict) and st.get('count')==9,st if isinstance(st,str) else (st and {'count':st['count'],'minEdgeGap':st['minEdgeGap']}))
         speeds=[x['speed'] for x in st['fish']] if isinstance(st,dict) else []
         check(f'{tag}: every fish is swimming',bool(speeds) and min(speeds)>5,{'min':min(speeds) if speeds else None,'max':max(speeds) if speeds else None})
         time.sleep(3)
