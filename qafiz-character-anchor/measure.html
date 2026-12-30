@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>قياس ارتكاز الشخصية</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#f6f8f7; color:#123; margin:0; padding:16px; }
+  h1 { font-size:18px; margin:0 0 8px; }
+  canvas { background:#dcefe0; border:1px solid #b7cdbb; display:block; width:100%; height:auto; }
+  .panels { display:flex; gap:12px; align-items:flex-start; }
+  .panels > div { flex:1; min-width:0; }
+  .cap { font-size:12px; margin-bottom:4px; color:#38544a; }
+  table { border-collapse:collapse; margin-top:12px; font-size:13px; }
+  td,th { border:1px solid #cfd8d3; padding:4px 8px; text-align:center; }
+  .before { color:#a33; font-weight:600; } .after { color:#1a7a3d; font-weight:600; }
+  pre { font-size:12px; background:#fff; border:1px solid #cfd8d3; padding:8px; direction:ltr; text-align:left; }
+</style>
+<h1>قياس ارتكاز القدم في محرك التطبيق: قبل التعديل وبعده</h1>
+<div class="panels">
+  <div><div class="cap">قبل: ارتكاز مركزي — القدم تتأرجح بين الإطارات</div><canvas id="cvBefore" width="620" height="380"></canvas>
+  <div class="cap">تكبير منطقة القدم</div><canvas id="zoomBefore" width="620" height="170"></canvas></div>
+  <div><div class="cap">بعد: ارتكاز القدم — القدم في نقطة واحدة</div><canvas id="cvAfter" width="620" height="380"></canvas>
+  <div class="cap">تكبير منطقة القدم</div><canvas id="zoomAfter" width="620" height="170"></canvas></div>
+</div>
+<div id="tbl"></div>
+<pre id="out">جارٍ القياس…</pre>
+<script>window.__CHAR_ANCHORS_OFF__ = true; /* القياس الأول على السلوك القائم */</script>
+<script type="module" src="./measure.js"></script>
