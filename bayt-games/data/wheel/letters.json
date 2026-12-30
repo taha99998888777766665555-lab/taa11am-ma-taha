@@ -1,0 +1,1429 @@
+{
+ "ب": {
+  "slots": [
+   {
+    "item": "duck",
+    "role": "target"
+   },
+   {
+    "item": "cow",
+    "role": "target"
+   },
+   {
+    "item": "onion",
+    "role": "target"
+   },
+   {
+    "item": "watermelon",
+    "role": "target"
+   },
+   {
+    "item": "house",
+    "role": "target"
+   },
+   {
+    "item": "orange",
+    "role": "target"
+   },
+   {
+    "item": "penguin",
+    "role": "target"
+   },
+   {
+    "item": "parrot",
+    "role": "target"
+   },
+   {
+    "item": "apple",
+    "role": "distractor"
+   },
+   {
+    "item": "airplane",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "owl",
+   "egg",
+   "girl",
+   "sea",
+   "mosquito"
+  ],
+  "notes": "design باب and بالون have no image yet; بطريق and ببغاء replace them. Do not mix بط with بطة.",
+  "complete": true,
+  "conflicts": []
+ },
+ "ج": {
+  "slots": [
+   {
+    "item": "mountain",
+    "role": "target"
+   },
+   {
+    "item": "cheese",
+    "role": "target"
+   },
+   {
+    "item": "puppy",
+    "role": "target"
+   },
+   {
+    "item": "carrot",
+    "role": "target"
+   },
+   {
+    "item": "camel",
+    "role": "target"
+   },
+   {
+    "item": "bell",
+    "role": "target"
+   },
+   {
+    "item": "bridge",
+    "role": "target"
+   },
+   {
+    "item": "walnut",
+    "role": "target"
+   },
+   {
+    "item": "strawberry",
+    "role": "distractor"
+   },
+   {
+    "item": "sparrow",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "guitar",
+   "buffalo",
+   "jacket",
+   "jar",
+   "rat"
+  ],
+  "notes": "",
+  "complete": true,
+  "conflicts": [
+   [
+    "rat",
+    "mouse"
+   ]
+  ]
+ },
+ "خ": {
+  "slots": [
+   {
+    "item": "sheep",
+    "role": "target"
+   },
+   {
+    "item": "cucumber",
+    "role": "target"
+   },
+   {
+    "item": "ring",
+    "role": "target"
+   },
+   {
+    "item": "wardrobe",
+    "role": "target"
+   },
+   {
+    "item": "bread",
+    "role": "target"
+   },
+   {
+    "item": "lettuce",
+    "role": "target"
+   },
+   {
+    "item": "tent",
+    "role": "target"
+   },
+   {
+    "item": "peach",
+    "role": "target"
+   },
+   {
+    "item": "fish",
+    "role": "distractor"
+   },
+   {
+    "item": "clock",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "map",
+   "helmet",
+   "beehive",
+   "bat"
+  ],
+  "notes": "design distractors قطة/سفينة have no art: replaced.",
+  "complete": true,
+  "conflicts": []
+ },
+ "د": {
+  "slots": [
+   {
+    "item": "bear",
+    "role": "target"
+   },
+   {
+    "item": "hen",
+    "role": "target"
+   },
+   {
+    "item": "bicycle",
+    "role": "target"
+   },
+   {
+    "item": "dolphin",
+    "role": "target"
+   },
+   {
+    "item": "notebook",
+    "role": "target"
+   },
+   {
+    "item": "bucket",
+    "role": "target"
+   },
+   {
+    "item": "rooster",
+    "role": "target"
+   },
+   {
+    "item": "pushpin",
+    "role": "target"
+   },
+   {
+    "item": "orange",
+    "role": "distractor"
+   },
+   {
+    "item": "peacock",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "doll",
+   "stairs",
+   "worm",
+   "circle"
+  ],
+  "notes": "",
+  "complete": true,
+  "conflicts": []
+ },
+ "ط": {
+  "slots": [
+   {
+    "item": "tomato",
+    "role": "target"
+   },
+   {
+    "item": "airplane",
+    "role": "target"
+   },
+   {
+    "item": "drum",
+    "role": "target"
+   },
+   {
+    "item": "road",
+    "role": "target"
+   },
+   {
+    "item": "plate",
+    "role": "target"
+   },
+   {
+    "item": "doctor",
+    "role": "target"
+   },
+   {
+    "item": "table",
+    "role": "target"
+   },
+   {
+    "item": "peacock",
+    "role": "target"
+   },
+   {
+    "item": "tent",
+    "role": "distractor"
+   },
+   {
+    "item": "apple",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "child",
+   "printer",
+   "windmill",
+   "parcel"
+  ],
+  "notes": "design تمر/خيمة distractors replaced by خيمة and تفاحة; طبلة uses the existing drum.",
+  "complete": true,
+  "conflicts": []
+ },
+ "ق": {
+  "slots": [
+   {
+    "item": "monkey",
+    "role": "target"
+   },
+   {
+    "item": "pencil",
+    "role": "target"
+   },
+   {
+    "item": "padlock",
+    "role": "target"
+   },
+   {
+    "item": "moon",
+    "role": "target"
+   },
+   {
+    "item": "train",
+    "role": "target"
+   },
+   {
+    "item": "rowboat",
+    "role": "target"
+   },
+   {
+    "item": "shirt",
+    "role": "target"
+   },
+   {
+    "item": "hedgehog",
+    "role": "target"
+   },
+   {
+    "item": "candle",
+    "role": "distractor"
+   },
+   {
+    "item": "book",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "pot",
+   "hat",
+   "castle",
+   "cage"
+  ],
+  "notes": "design قدر/قفص not used; قميص and قنفذ added.",
+  "complete": true,
+  "conflicts": []
+ },
+ "ك": {
+  "slots": [
+   {
+    "item": "dog",
+    "role": "target"
+   },
+   {
+    "item": "cherry",
+    "role": "target"
+   },
+   {
+    "item": "book",
+    "role": "target"
+   },
+   {
+    "item": "mug",
+    "role": "target"
+   },
+   {
+    "item": "cake",
+    "role": "target"
+   },
+   {
+    "item": "ball",
+    "role": "target"
+   },
+   {
+    "item": "chair",
+    "role": "target"
+   },
+   {
+    "item": "pear",
+    "role": "target"
+   },
+   {
+    "item": "carrot",
+    "role": "distractor"
+   },
+   {
+    "item": "airplane",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "camera",
+   "planet",
+   "treasure",
+   "cave"
+  ],
+  "notes": "design distractor طائرة ورقية has no image: replaced.",
+  "complete": true,
+  "conflicts": []
+ },
+ "ل": {
+  "slots": [
+   {
+    "item": "meat",
+    "role": "target"
+   },
+   {
+    "item": "lemon",
+    "role": "target"
+   },
+   {
+    "item": "lightbulb",
+    "role": "target"
+   },
+   {
+    "item": "teddy",
+    "role": "target"
+   },
+   {
+    "item": "tongue",
+    "role": "target"
+   },
+   {
+    "item": "stork",
+    "role": "target"
+   },
+   {
+    "item": "night",
+    "role": "target"
+   },
+   {
+    "item": "milk",
+    "role": "target"
+   },
+   {
+    "item": "book",
+    "role": "distractor"
+   },
+   {
+    "item": "banana",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "pearl",
+   "almond"
+  ],
+  "notes": "design لوتس (unfamiliar) replaced by لبن; design ليل image regenerated.",
+  "complete": true,
+  "conflicts": []
+ },
+ "م": {
+  "slots": [
+   {
+    "item": "banana",
+    "role": "target"
+   },
+   {
+    "item": "key",
+    "role": "target"
+   },
+   {
+    "item": "scissors",
+    "role": "target"
+   },
+   {
+    "item": "comb",
+    "role": "target"
+   },
+   {
+    "item": "mosque",
+    "role": "target"
+   },
+   {
+    "item": "umbrella",
+    "role": "target"
+   },
+   {
+    "item": "apricot",
+    "role": "target"
+   },
+   {
+    "item": "ladle",
+    "role": "target"
+   },
+   {
+    "item": "apple",
+    "role": "distractor"
+   },
+   {
+    "item": "airplane",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "triangle",
+   "square",
+   "king",
+   "clown",
+   "salt",
+   "goat",
+   "water"
+  ],
+  "notes": "design ماعز image looks like a cow/goat blend: skipped; مظلة, مشمش, مغرفة added. ماء and مسطرة have no art.",
+  "complete": true,
+  "conflicts": []
+ },
+ "ي": {
+  "slots": [
+   {
+    "item": "hand",
+    "role": "target"
+   },
+   {
+    "item": "yoyo",
+    "role": "target"
+   },
+   {
+    "item": "pumpkin",
+    "role": "target"
+   },
+   {
+    "item": "yacht",
+    "role": "target"
+   },
+   {
+    "item": "jasmine",
+    "role": "target"
+   },
+   {
+    "item": "caterpillar",
+    "role": "target"
+   },
+   {
+    "item": "spring",
+    "role": "target"
+   },
+   {
+    "item": "dragonfly",
+    "role": "target"
+   },
+   {
+    "item": "banana",
+    "role": "distractor"
+   },
+   {
+    "item": "apple",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [],
+  "notes": "8th word يعسوب (dragonfly art, rare word: confirm with Taha or replace).",
+  "complete": true,
+  "conflicts": []
+ },
+ "أ": {
+  "slots": [
+   {
+    "item": "octopus",
+    "role": "target"
+   },
+   {
+    "item": "ear",
+    "role": "target"
+   },
+   {
+    "item": "rabbit",
+    "role": "target"
+   },
+   {
+    "item": "lion",
+    "role": "target"
+   },
+   {
+    "item": "pineapple",
+    "role": "target"
+   },
+   {
+    "item": "nose",
+    "role": "target"
+   },
+   {
+    "item": "sofa",
+    "role": "target"
+   },
+   {
+    "item": "needle",
+    "role": "target"
+   },
+   {
+    "item": "fish",
+    "role": "distractor"
+   },
+   {
+    "item": "apple",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "swing",
+   "jug",
+   "diamond",
+   "earth"
+  ],
+  "notes": "design أنف أريكة إبرة have new art; design distractor بطة/تفاحة replaced by fish/apple.",
+  "complete": true,
+  "conflicts": []
+ },
+ "ت": {
+  "slots": [
+   {
+    "item": "crown",
+    "role": "target"
+   },
+   {
+    "item": "apple",
+    "role": "target"
+   },
+   {
+    "item": "tv",
+    "role": "target"
+   },
+   {
+    "item": "croc",
+    "role": "target"
+   },
+   {
+    "item": "mulberry",
+    "role": "target"
+   },
+   {
+    "item": "fig",
+    "role": "target"
+   },
+   {
+    "item": "dates",
+    "role": "target"
+   },
+   {
+    "item": "student",
+    "role": "target"
+   },
+   {
+    "item": "car",
+    "role": "distractor"
+   },
+   {
+    "item": "book",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "taxi",
+   "skirt",
+   "telescope"
+  ],
+  "notes": "توت art regenerated (the old توت file was a strawberry); تلميذ added (design has only 6 ت words); distractors changed. ticket art dropped (blank paper, unclear).",
+  "complete": true,
+  "conflicts": []
+ },
+ "ث": {
+  "slots": [
+   {
+    "item": "snake",
+    "role": "target"
+   },
+   {
+    "item": "fox",
+    "role": "target"
+   },
+   {
+    "item": "ice",
+    "role": "target"
+   },
+   {
+    "item": "dress",
+    "role": "target"
+   },
+   {
+    "item": "bull",
+    "role": "target"
+   },
+   {
+    "item": "garlic",
+    "role": "target"
+   },
+   {
+    "item": "fridge",
+    "role": "target"
+   },
+   {
+    "item": "chandelier",
+    "role": "target"
+   },
+   {
+    "item": "grapes",
+    "role": "distractor"
+   },
+   {
+    "item": "clock",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [],
+  "notes": "ثقب dropped (unclear image); ثريا added.",
+  "complete": true,
+  "conflicts": []
+ },
+ "ح": {
+  "slots": [
+   {
+    "item": "rope",
+    "role": "target"
+   },
+   {
+    "item": "shoe",
+    "role": "target"
+   },
+   {
+    "item": "horse",
+    "role": "target"
+   },
+   {
+    "item": "snail",
+    "role": "target"
+   },
+   {
+    "item": "candy",
+    "role": "target"
+   },
+   {
+    "item": "donkey",
+    "role": "target"
+   },
+   {
+    "item": "whale",
+    "role": "target"
+   },
+   {
+    "item": "dove",
+    "role": "target"
+   },
+   {
+    "item": "scissors",
+    "role": "distractor"
+   },
+   {
+    "item": "apple",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "bag",
+   "garden",
+   "laptop",
+   "aquarium"
+  ],
+  "notes": "حقيبة and حليب have no art; حمامة uses the generated pigeon.",
+  "complete": true,
+  "conflicts": []
+ },
+ "ر": {
+  "slots": [
+   {
+    "item": "pomegranate",
+    "role": "target"
+   },
+   {
+    "item": "feather",
+    "role": "target"
+   },
+   {
+    "item": "baby",
+    "role": "target"
+   },
+   {
+    "item": "raccoon",
+    "role": "target"
+   },
+   {
+    "item": "radio",
+    "role": "target"
+   },
+   {
+    "item": "sand",
+    "role": "target"
+   },
+   {
+    "item": "man",
+    "role": "target"
+   },
+   {
+    "item": "rice",
+    "role": "target"
+   },
+   {
+    "item": "fish",
+    "role": "distractor"
+   },
+   {
+    "item": "grapes",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "robot",
+   "painter",
+   "shepherd"
+  ],
+  "notes": "رصيف, رمح dropped (unclear/weapon); رأس dropped (smiley art); راكون, رز, رجل added.",
+  "complete": true,
+  "conflicts": []
+ },
+ "ز": {
+  "slots": [
+   {
+    "item": "giraffe",
+    "role": "target"
+   },
+   {
+    "item": "flower",
+    "role": "target"
+   },
+   {
+    "item": "olives",
+    "role": "target"
+   },
+   {
+    "item": "bottle",
+    "role": "target"
+   },
+   {
+    "item": "button",
+    "role": "target"
+   },
+   {
+    "item": "butter",
+    "role": "target"
+   },
+   {
+    "item": "raisins",
+    "role": "target"
+   },
+   {
+    "item": "oil",
+    "role": "target"
+   },
+   {
+    "item": "apple",
+    "role": "distractor"
+   },
+   {
+    "item": "pencil",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "yogurt",
+   "vase",
+   "ginger"
+  ],
+  "notes": "زلاجة dropped (ambiguous); زيت added.",
+  "complete": true,
+  "conflicts": []
+ },
+ "س": {
+  "slots": [
+   {
+    "item": "clock",
+    "role": "target"
+   },
+   {
+    "item": "knife",
+    "role": "target"
+   },
+   {
+    "item": "turtle",
+    "role": "target"
+   },
+   {
+    "item": "ladder",
+    "role": "target"
+   },
+   {
+    "item": "fish",
+    "role": "target"
+   },
+   {
+    "item": "car",
+    "role": "target"
+   },
+   {
+    "item": "sword",
+    "role": "target"
+   },
+   {
+    "item": "bed",
+    "role": "target"
+   },
+   {
+    "item": "sun",
+    "role": "distractor"
+   },
+   {
+    "item": "chair",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "basket",
+   "squirrel",
+   "blackboard",
+   "salad"
+  ],
+  "notes": "سكر not used; سرير added.",
+  "complete": true,
+  "conflicts": []
+ },
+ "ش": {
+  "slots": [
+   {
+    "item": "truck",
+    "role": "target"
+   },
+   {
+    "item": "tea",
+    "role": "target"
+   },
+   {
+    "item": "tree",
+    "role": "target"
+   },
+   {
+    "item": "police",
+    "role": "target"
+   },
+   {
+    "item": "sun",
+    "role": "target"
+   },
+   {
+    "item": "candle",
+    "role": "target"
+   },
+   {
+    "item": "window",
+    "role": "target"
+   },
+   {
+    "item": "melon",
+    "role": "target"
+   },
+   {
+    "item": "shoe",
+    "role": "distractor"
+   },
+   {
+    "item": "ball",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "fork",
+   "beach",
+   "chocolate"
+  ],
+  "notes": "شمسية and شعلة dropped (no clear art); شباك and شمام added.",
+  "complete": true,
+  "conflicts": []
+ },
+ "ص": {
+  "slots": [
+   {
+    "item": "rocket",
+    "role": "target"
+   },
+   {
+    "item": "rock",
+    "role": "target"
+   },
+   {
+    "item": "hawk",
+    "role": "target"
+   },
+   {
+    "item": "box",
+    "role": "target"
+   },
+   {
+    "item": "chick",
+    "role": "target"
+   },
+   {
+    "item": "cactus",
+    "role": "target"
+   },
+   {
+    "item": "soap",
+    "role": "target"
+   },
+   {
+    "item": "fisherman",
+    "role": "target"
+   },
+   {
+    "item": "apple",
+    "role": "distractor"
+   },
+   {
+    "item": "clock",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "tap",
+   "frame",
+   "shell",
+   "glue"
+  ],
+  "notes": "صفارة and صيدلي dropped (design art shows trumpet/dentist).",
+  "complete": true,
+  "conflicts": []
+ },
+ "ض": {
+  "slots": [
+   {
+    "item": "officer",
+    "role": "target"
+   },
+   {
+    "item": "hyena",
+    "role": "target"
+   },
+   {
+    "item": "frog",
+    "role": "target"
+   },
+   {
+    "item": "lizard",
+    "role": "target"
+   },
+   {
+    "item": "braid",
+    "role": "target"
+   },
+   {
+    "item": "banana",
+    "role": "distractor"
+   },
+   {
+    "item": "key",
+    "role": "distractor"
+   },
+   {
+    "item": "tooth",
+    "role": "target"
+   }
+  ],
+  "bank_targets": [],
+  "notes": "Taha decision (relayed by main 6:18 PM Nov 27, msg 26115604): core = ضابط ضبع ضفدع ضب ضفيرة; ضرس is reserve until a clear molar picture exists; ضوء not adopted (bulb art). Earlier: ضرب dropped (inappropriate image), ضباب unclear, ضوء has no distinct art. Needs more ض words. | owner 2026-12-04 17:11: reserve picture promoted into the wheel (word correct, child-suitable, image in repo); still flagged incomplete until the owner confirms closure",
+  "complete": false,
+  "conflicts": []
+ },
+ "ظ": {
+  "slots": [
+   {
+    "item": "gazelle",
+    "role": "target"
+   },
+   {
+    "item": "envelope",
+    "role": "target"
+   },
+   {
+    "item": "shadow",
+    "role": "target"
+   },
+   {
+    "item": "back",
+    "role": "target"
+   },
+   {
+    "item": "rabbit",
+    "role": "distractor"
+   },
+   {
+    "item": "book",
+    "role": "distractor"
+   },
+   {
+    "item": "skunk",
+    "role": "target"
+   }
+  ],
+  "bank_targets": [],
+  "notes": "Taha decision 26115604: 4 core temporary (ظبي ظرف ظل ظهر), ظربان reserve, ظفر pending (no image until a clear fingernail-on-finger picture exists, no polish), shadow picture to be improved later. INCOMPLETE: 4 core targets (ظربان moved to reserve by Taha, relayed by main 5:36 PM Nov 27). ظفر art read as a hand, ظلام looked like ليل. Child-friendly ظ words are scarce; sectors are not padded. | owner 2026-12-04 17:11: reserve picture promoted into the wheel (word correct, child-suitable, image in repo); still flagged incomplete until the owner confirms closure",
+  "complete": false,
+  "conflicts": []
+ },
+ "ع": {
+  "slots": [
+   {
+    "item": "eye",
+    "role": "target"
+   },
+   {
+    "item": "grapes",
+    "role": "target"
+   },
+   {
+    "item": "sparrow",
+    "role": "target"
+   },
+   {
+    "item": "honey",
+    "role": "target"
+   },
+   {
+    "item": "scorpion",
+    "role": "target"
+   },
+   {
+    "item": "cart",
+    "role": "target"
+   },
+   {
+    "item": "tincan",
+    "role": "target"
+   },
+   {
+    "item": "flag",
+    "role": "target"
+   },
+   {
+    "item": "hawk",
+    "role": "distractor"
+   },
+   {
+    "item": "banana",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "nest",
+   "wheel",
+   "juice",
+   "coin",
+   "spider"
+  ],
+  "notes": "علم is the Saudi flag (Taha 23396699). Spider moved to bank (insect/arachnid unclear for the animal question).",
+  "complete": true,
+  "conflicts": []
+ },
+ "غ": {
+  "slots": [
+   {
+    "item": "crow",
+    "role": "target"
+   },
+   {
+    "item": "deer",
+    "role": "target"
+   },
+   {
+    "item": "submarine",
+    "role": "target"
+   },
+   {
+    "item": "gorilla",
+    "role": "target"
+   },
+   {
+    "item": "cloud",
+    "role": "target"
+   },
+   {
+    "item": "washer",
+    "role": "target"
+   },
+   {
+    "item": "forest",
+    "role": "target"
+   },
+   {
+    "item": "kettle",
+    "role": "target"
+   },
+   {
+    "item": "grapes",
+    "role": "distractor"
+   },
+   {
+    "item": "banana",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "branch",
+   "diver"
+  ],
+  "notes": "غابة and غلاية added, distractor count fixed to 2.",
+  "complete": true,
+  "conflicts": []
+ },
+ "ف": {
+  "slots": [
+   {
+    "item": "mouse",
+    "role": "target"
+   },
+   {
+    "item": "axe",
+    "role": "target"
+   },
+   {
+    "item": "butterfly",
+    "role": "target"
+   },
+   {
+    "item": "strawberry",
+    "role": "target"
+   },
+   {
+    "item": "frock",
+    "role": "target"
+   },
+   {
+    "item": "elephant",
+    "role": "target"
+   },
+   {
+    "item": "lantern",
+    "role": "target"
+   },
+   {
+    "item": "pepper",
+    "role": "target"
+   },
+   {
+    "item": "cake",
+    "role": "distractor"
+   },
+   {
+    "item": "bell",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "cup",
+   "mushroom",
+   "toothbrush",
+   "oven"
+  ],
+  "notes": "سنارة dropped (bare hook); فلفل added.",
+  "complete": true,
+  "conflicts": [
+   [
+    "rat",
+    "mouse"
+   ]
+  ]
+ },
+ "ن": {
+  "slots": [
+   {
+    "item": "star",
+    "role": "target"
+   },
+   {
+    "item": "river",
+    "role": "target"
+   },
+   {
+    "item": "bee",
+    "role": "target"
+   },
+   {
+    "item": "palm",
+    "role": "target"
+   },
+   {
+    "item": "tiger",
+    "role": "target"
+   },
+   {
+    "item": "ant",
+    "role": "target"
+   },
+   {
+    "item": "glasses",
+    "role": "target"
+   },
+   {
+    "item": "fire",
+    "role": "target"
+   },
+   {
+    "item": "apple",
+    "role": "distractor"
+   },
+   {
+    "item": "grapes",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "ostrich",
+   "eagle",
+   "sandal",
+   "fountain"
+  ],
+  "notes": "design labels تار and تمر(tiger) fixed to نار and نمر.",
+  "complete": true,
+  "conflicts": []
+ },
+ "ه": {
+  "slots": [
+   {
+    "item": "phone",
+    "role": "target"
+   },
+   {
+    "item": "gift",
+    "role": "target"
+   },
+   {
+    "item": "cat",
+    "role": "target"
+   },
+   {
+    "item": "crescent",
+    "role": "target"
+   },
+   {
+    "item": "hoopoe",
+    "role": "target"
+   },
+   {
+    "item": "pyramids",
+    "role": "target"
+   },
+   {
+    "item": "banana",
+    "role": "distractor"
+   },
+   {
+    "item": "pencil",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "helicopter",
+   "burger"
+  ],
+  "notes": "INCOMPLETE: 6 core targets, uneven wheel allowed (2 distractors kept). هليكوبتر is RESERVE only (Taha directive 9:42, relayed by main): not a core word. همبرغر also reserve. هرم is the Egyptian pyramids (Taha 23396699).",
+  "complete": false,
+  "conflicts": []
+ },
+ "و": {
+  "slots": [
+   {
+    "item": "rose",
+    "role": "target"
+   },
+   {
+    "item": "goose",
+    "role": "target"
+   },
+   {
+    "item": "boy",
+    "role": "target"
+   },
+   {
+    "item": "pillow",
+    "role": "target"
+   },
+   {
+    "item": "oasis",
+    "role": "target"
+   },
+   {
+    "item": "paper",
+    "role": "target"
+   },
+   {
+    "item": "bowl",
+    "role": "target"
+   },
+   {
+    "item": "scarf",
+    "role": "target"
+   },
+   {
+    "item": "banana",
+    "role": "distractor"
+   },
+   {
+    "item": "apple",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [
+   "ibex",
+   "medal"
+  ],
+  "notes": "وتد dropped (art looks like a pencil), وليمة/وجبة dropped; وسادة, واحة, ورق, وعاء, وشاح added.",
+  "complete": true,
+  "conflicts": []
+ },
+ "ذ": {
+  "slots": [
+   {
+    "item": "corn",
+    "role": "target"
+   },
+   {
+    "item": "wolf",
+    "role": "target"
+   },
+   {
+    "item": "fly",
+    "role": "target"
+   },
+   {
+    "item": "arm",
+    "role": "target"
+   },
+   {
+    "item": "tail",
+    "role": "target"
+   },
+   {
+    "item": "chin",
+    "role": "target"
+   },
+   {
+    "item": "rabbit",
+    "role": "distractor"
+   },
+   {
+    "item": "book",
+    "role": "distractor"
+   }
+  ],
+  "bank_targets": [],
+  "notes": "INCOMPLETE: 6 targets (design had 6). ذهب art is a gold coin with a star: not used. ذيل and ذقن art is weak: confirm with Taha.",
+  "complete": false,
+  "conflicts": []
+ }
+}

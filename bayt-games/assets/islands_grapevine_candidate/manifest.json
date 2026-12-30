@@ -1,0 +1,7 @@
+{"asset":"ISL-GRAPEVINE (M001)","attempt":1,"cutout":"attempt1_cutout.png","cutout_size":[1355,1013],
+ "anchors_src_px_cluster_top_centre":[[330,255],[640,255],[900,255]],
+ "layer_order":"cluster images BELOW the vine image (leaves overlap the cluster tops)",
+ "preview_placement_world":{"left":1115,"width":280,"height":209,"ground_bottom_y":600,"cluster_height":64},
+ "wired_into_scene":false,
+ "tool":"tools image edit (model-mode smart, aspect 5:4, size 2K)","references":["assets/bg/scene_garden.webp (style, downscaled to 1024x576 PNG)","assets/pics/1f347.webp (cluster)"],
+ "cost":"none reported by the tool; actual cost UNKNOWN to us","terms":"tool terms unknown, owner informed 12:21 (relay by main)","owner_seen":false}

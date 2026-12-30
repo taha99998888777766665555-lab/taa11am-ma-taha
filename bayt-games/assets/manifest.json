@@ -1,0 +1,472 @@
+{
+ "parts": {
+  "plane_fuselage_closed": {
+   "w": 634,
+   "h": 289,
+   "src": "source/sliced/plane_parts/00.png",
+   "bytes": 50072,
+   "sha256": "fd3f3c67943a9771f7d319aa238de21240d064e4df5e87959de62ea8a4d80bbe"
+  },
+  "plane_fuselage_open": {
+   "w": 633,
+   "h": 294,
+   "src": "source/sliced/plane_parts/01.png",
+   "bytes": 53518,
+   "sha256": "a8cbd4b7c66362dfc7c8095ce99727d332e297f7bfb25327d574e73c6b58487c"
+  },
+  "plane_door": {
+   "w": 109,
+   "h": 171,
+   "src": "source/sliced/plane_parts/02.png",
+   "bytes": 9386,
+   "sha256": "ef50fc42a88326cfe5fa2e943f2c113105f126effb8130dc565aeb24d8f01394"
+  },
+  "plane_stairs": {
+   "w": 260,
+   "h": 252,
+   "src": "source/sliced/plane_parts/03.png",
+   "bytes": 23040,
+   "sha256": "f3ff3c6a374294092122179250daa4f7bf4ccb0579a97877fef5fc4c7339dcc1"
+  },
+  "plane_wing": {
+   "w": 406,
+   "h": 126,
+   "src": "source/sliced/plane_parts/04.png",
+   "bytes": 20636,
+   "sha256": "9920d7456657d1823a41ec664d8d856365a90bb1d5194126a77f38ebc7380a6d"
+  },
+  "plane_prop": {
+   "w": 230,
+   "h": 210,
+   "src": "source/sliced/plane_parts/06.png",
+   "bytes": 14698,
+   "sha256": "17a4b7c7e90fd680c1b64aef1a507b48256136aebce8ffd0ccfd08af29b3ca43"
+  },
+  "plane_prop_blur": {
+   "w": 234,
+   "h": 233,
+   "src": "source/sliced/plane_parts/07.png",
+   "bytes": 23964,
+   "sha256": "4ff241cb301decb578687f218f10d5ad63184c9f50c78082bfdf72788cc20468"
+  },
+  "plane_canopy": {
+   "w": 354,
+   "h": 155,
+   "src": "source/sliced/plane_parts/08.png",
+   "bytes": 20650,
+   "sha256": "a3675b24ed048c73d85e16742ecd00e35c3b934cb76e073de098ad3c10b5ffdb"
+  },
+  "plane_gear_nose": {
+   "w": 102,
+   "h": 166,
+   "src": "source/sliced/plane_parts/09.png",
+   "bytes": 8906,
+   "sha256": "1842e9a113261c01222085139de10814c68025bc3adc16f4f7d9d35c7b043277"
+  },
+  "plane_gear_main": {
+   "w": 117,
+   "h": 186,
+   "src": "source/sliced/plane_parts/10.png",
+   "bytes": 10724,
+   "sha256": "729677a89f03dcb84485cc98d57e63601bf2dd93ebf59141f4d8182304e0da19"
+  },
+  "plane_wheel": {
+   "w": 107,
+   "h": 111,
+   "src": "source/sliced/plane_parts/11.png",
+   "bytes": 6892,
+   "sha256": "c47e5c8e83465a88987ad75a849b838f17c232f010c166ca7246db62997cd469"
+  },
+  "fx_cloud_a": {
+   "w": 188,
+   "h": 121,
+   "src": "source/sliced/plane_parts/12.png",
+   "bytes": 7258,
+   "sha256": "6199d29a48a675a81e81d474e476a3e18e8bbdedea0585e94cfffea930e4e60b"
+  },
+  "fx_cloud_b": {
+   "w": 149,
+   "h": 94,
+   "src": "source/sliced/plane_parts/13.png",
+   "bytes": 5692,
+   "sha256": "3b12086e4d4f237bb310fb9c576b7175b7018a5664348ed4171475a90dff6389"
+  },
+  "fx_dust": {
+   "w": 111,
+   "h": 81,
+   "src": "source/sliced/plane_parts/14.png",
+   "bytes": 5462,
+   "sha256": "620015da44e75673a9278f17cb0f0afa04da212f82f1af17518dae6901a82bc4"
+  },
+  "lion_head_smile": {
+   "w": 225,
+   "h": 257,
+   "src": "source/sliced/lion_parts/00.png",
+   "bytes": 24922,
+   "sha256": "fa502e33f2fca03e55cf54067b73064f3879f4abff2dad01bcacd48f45182b7e"
+  },
+  "lion_head_roar": {
+   "w": 229,
+   "h": 262,
+   "src": "source/sliced/lion_parts/03.png",
+   "bytes": 25972,
+   "sha256": "7c94bcbf2ec18ef54ce7d12b75b26f3c0a7d295465ddc94be2a14dc73d20c33a"
+  },
+  "lion_head_happy": {
+   "w": 235,
+   "h": 258,
+   "src": "source/sliced/lion_parts/01.png",
+   "bytes": 25512,
+   "sha256": "3f782537c4b2d42d506b26be841cee24b56168dfe615fb0d933a1fad5954e14e"
+  },
+  "lion_mane_back": {
+   "w": 239,
+   "h": 236,
+   "src": "source/sliced/lion_parts/02.png",
+   "bytes": 20330,
+   "sha256": "441a569fa42dab4df19aa68cc8bcd627d697412a36f59111adeefc9bd06184d5"
+  },
+  "lion_body": {
+   "w": 280,
+   "h": 181,
+   "src": "source/sliced/lion_parts/13.png",
+   "bytes": 15470,
+   "sha256": "227c7b73a1a21f7b1c314100de6afbb5c91c71d9d58cfbdea10035afe45166c1"
+  },
+  "lion_leg_front_a": {
+   "w": 114,
+   "h": 172,
+   "src": "source/sliced/lion_parts/15.png",
+   "bytes": 6960,
+   "sha256": "27ae5fc68cc4360e32ab28802f60875273ef6f95f8ccb682b70a5287d7a75988"
+  },
+  "lion_leg_front_b": {
+   "w": 100,
+   "h": 164,
+   "src": "source/sliced/lion_parts/16.png",
+   "bytes": 7144,
+   "sha256": "da613fc889716852e84ed9175eba87688efe9e1e11a59537d64c6b013cda78f0"
+  },
+  "lion_leg_hind_a": {
+   "w": 110,
+   "h": 162,
+   "src": "source/sliced/lion_parts/17.png",
+   "bytes": 7598,
+   "sha256": "2e3bc1114fd89f6b061d8bffbc4cf5b1a08f2b17de989ad395b70793254c92a7"
+  },
+  "lion_leg_hind_b": {
+   "w": 110,
+   "h": 169,
+   "src": "source/sliced/lion_parts/18.png",
+   "bytes": 7476,
+   "sha256": "15e2922de09b9bd9508d774f82634b55e7e85c127e0dc4af3f33e7d554ab5502"
+  },
+  "lion_tail": {
+   "w": 107,
+   "h": 234,
+   "src": "source/sliced/lion_parts/14.png",
+   "bytes": 10358,
+   "sha256": "a52f6255365accc96de61959d46f02654cec2716b19336c079831bd18c1344d4"
+  },
+  "prop_sign": {
+   "w": 280,
+   "h": 232,
+   "src": "source/sliced/props/00.png",
+   "bytes": 25364,
+   "sha256": "1f9cd3e64d9e7a5dc4b8e31afea0f745e017c9cc2600ed7425cbe9cf59ba48cf"
+  },
+  "prop_tile": {
+   "w": 183,
+   "h": 187,
+   "src": "source/sliced/props/02.png",
+   "bytes": 12194,
+   "sha256": "7997d2e647e318de41a27e741433c843058a34e3292e8ff917ee0a6c544e1758"
+  },
+  "prop_flowers": {
+   "w": 158,
+   "h": 108,
+   "src": "source/sliced/props/05.png",
+   "bytes": 15558,
+   "sha256": "a972e6403d78e3f956f314feb7ff906dc603ebefa83925633b8d0b3fd804f0aa"
+  },
+  "prop_bush": {
+   "w": 153,
+   "h": 106,
+   "src": "source/sliced/props/03.png",
+   "bytes": 12422,
+   "sha256": "3c336b2e8f15901add2fd54f8dc8d98762d7a44a3df3e648e991e947074f404a"
+  },
+  "prop_rocks": {
+   "w": 182,
+   "h": 106,
+   "src": "source/sliced/props/04.png",
+   "bytes": 11524,
+   "sha256": "106335990a3a7221686f9d7a03ce701353461ce7adb40c33e826860922a71d15"
+  },
+  "lion2_body": {
+   "w": 445,
+   "h": 283,
+   "src": "source/generated/gen2_lion_body.png",
+   "bytes": 26814,
+   "sha256": "45f643edcb36b3e953d76aa4953d0a64085af42ecf3fd9b50bf740b07f5ccf4f"
+  },
+  "pw0": {
+   "w": 108,
+   "h": 164,
+   "src": "source/generated/gen2_pilot_walk.png",
+   "bytes": 10544,
+   "sha256": "66dfb0535cccebd58d5fa9a5b7e50191dacaafe5156ac9f8eba34e43eeb60777"
+  },
+  "pw1": {
+   "w": 89,
+   "h": 166,
+   "src": "source/generated/gen2_pilot_walk.png",
+   "bytes": 9530,
+   "sha256": "9e8c89100475615677461c36dfd811f2ea9827ce98f9a9c4699be7c6b8870dc7"
+  },
+  "pw2": {
+   "w": 92,
+   "h": 164,
+   "src": "source/generated/gen2_pilot_walk.png",
+   "bytes": 9786,
+   "sha256": "fa0bd3c64f30e2e379f1fc94c4df62c6a3512bbc9af2546a625564d0a7d06cfd"
+  },
+  "pw3": {
+   "w": 108,
+   "h": 162,
+   "src": "source/generated/gen2_pilot_walk.png",
+   "bytes": 10372,
+   "sha256": "f21e900a5d9d1343b1bfa792304dfee248f47f3d1f20be5f809e96bc48414a49"
+  },
+  "pw4": {
+   "w": 108,
+   "h": 165,
+   "src": "source/generated/gen2_pilot_walk.png",
+   "bytes": 10484,
+   "sha256": "0856939eb6febc8579522565ea73e0ebc530ad8972a7db7f389103bf1046b63d"
+  },
+  "pw5": {
+   "w": 90,
+   "h": 165,
+   "src": "source/generated/gen2_pilot_walk.png",
+   "bytes": 9884,
+   "sha256": "964cfd93d1b00f974d748b8b9ff2afb328816fa71c031b49d0ba7822d15fef5e"
+  },
+  "pw6": {
+   "w": 97,
+   "h": 164,
+   "src": "source/generated/gen2_pilot_walk.png",
+   "bytes": 9912,
+   "sha256": "ace01e2e929a0d8ca714bdd3fdc61c0ba1e9d054b888c4ab4c85749f558bcc25"
+  },
+  "pw7": {
+   "w": 113,
+   "h": 164,
+   "src": "source/generated/gen2_pilot_walk.png",
+   "bytes": 10392,
+   "sha256": "36e5a973c49c1da6663bacbf088b78ec5ac4b25923727acc0aad7369e653f551"
+  },
+  "pp0": {
+   "w": 90,
+   "h": 167,
+   "src": "source/generated/gen2_pilot_poses.png",
+   "bytes": 9724,
+   "sha256": "f1453c0a9222f36d491b35dc20584fab410dd98a83518564adcd63690f4b4376"
+  },
+  "pp1": {
+   "w": 106,
+   "h": 168,
+   "src": "source/generated/gen2_pilot_poses.png",
+   "bytes": 10238,
+   "sha256": "414145a719fda368287761e6af1f159e8649541328936c1fefcf1ff50b4e53e0"
+  },
+  "pp2": {
+   "w": 112,
+   "h": 168,
+   "src": "source/generated/gen2_pilot_poses.png",
+   "bytes": 10746,
+   "sha256": "df47ab6da81e3ab56bbd937b6a0a5b52541391437610e52b26433880dc3b428b"
+  },
+  "pp3": {
+   "w": 116,
+   "h": 169,
+   "src": "source/generated/gen2_pilot_poses.png",
+   "bytes": 10928,
+   "sha256": "6f1d4aeec914760d3b6f96a24ea7265d93657e748ab3bc982d28dc0b9018fef9"
+  },
+  "pp4": {
+   "w": 94,
+   "h": 170,
+   "src": "source/generated/gen2_pilot_poses.png",
+   "bytes": 9894,
+   "sha256": "3a86e1ef5523d91e3c30a6f79f99953f30a3c22f25833f223befac4d249895b7"
+  },
+  "pp5": {
+   "w": 123,
+   "h": 168,
+   "src": "source/generated/gen2_pilot_poses.png",
+   "bytes": 10932,
+   "sha256": "1d3174a4007192d9a1cd339c237a0e58d6eb5f2a6828c9766e3c4d83860f8c6e"
+  },
+  "duck_walk0": {
+   "w": 257,
+   "h": 300,
+   "src": "source/sliced/duck/duck_walk0",
+   "bytes": 16446,
+   "sha256": "b44013647e64750577cb8f036568d3f8521a7a7a6ecf0e2463fd1299472ad3c1"
+  },
+  "duck_walk1": {
+   "w": 257,
+   "h": 300,
+   "src": "source/sliced/duck/duck_walk1",
+   "bytes": 17114,
+   "sha256": "a1a6492df45cd608a72874c2dc2591aa9065f63a8304be2eed95552b0971c4f1"
+  },
+  "duck_walk2": {
+   "w": 257,
+   "h": 300,
+   "src": "source/sliced/duck/duck_walk2",
+   "bytes": 17424,
+   "sha256": "b607de941478bc94df1d3353bfb8c7d30477ad0ef09b4cd372954ed1771a0ec0"
+  },
+  "duck_walk3": {
+   "w": 257,
+   "h": 300,
+   "src": "source/sliced/duck/duck_walk3",
+   "bytes": 16430,
+   "sha256": "eb5ac16950001d1eefb3db55926c5bf59cf54354fd5a1e097f0302e6c128f789"
+  },
+  "duck_walk4": {
+   "w": 257,
+   "h": 300,
+   "src": "source/sliced/duck/duck_walk4",
+   "bytes": 16746,
+   "sha256": "134ad9ed42ef4107c64181de3f14605f7ace0773f8b4b2353b03b60b78a22cf6"
+  },
+  "duck_walk5": {
+   "w": 257,
+   "h": 300,
+   "src": "source/sliced/duck/duck_walk5",
+   "bytes": 17054,
+   "sha256": "1e2f35d37ee426663b34167aa926ba18bab69548e50fd04bf7367874be060b1a"
+  },
+  "duck_swim0": {
+   "w": 257,
+   "h": 300,
+   "src": "source/sliced/duck/duck_swim0",
+   "bytes": 20690,
+   "sha256": "8f6990211e8f8d535254dc4ac064c2d92bd320ce3c5426b7544c6de8e2d6677b"
+  },
+  "duck_swim1": {
+   "w": 257,
+   "h": 300,
+   "src": "source/sliced/duck/duck_swim1",
+   "bytes": 20138,
+   "sha256": "52b9f5808b7e14237415f5e2b605144d5d0e79eefb300dad95aa915c5fa8a8d8"
+  },
+  "duck_happy": {
+   "w": 257,
+   "h": 300,
+   "src": "source/sliced/duck/duck_happy",
+   "bytes": 17340,
+   "sha256": "07a53744b80c91932ccfa56dc77fb306147ef51be5fc82d59d09615a64bd5d5f"
+  },
+  "duck_flap": {
+   "w": 257,
+   "h": 300,
+   "src": "source/sliced/duck/duck_flap",
+   "bytes": 23166,
+   "sha256": "c26492d51d7c8fc23aea3a59c895f5a7b9a3b61856aa04007d85aa4eb938a4a6"
+  },
+  "duck_sit": {
+   "w": 257,
+   "h": 300,
+   "src": "source/sliced/duck/duck_sit",
+   "bytes": 16530,
+   "sha256": "defa59e435b71a5c9c81459bd4c7f58e176ba238e6068054e41b351be12d1ae7"
+  },
+  "duck_wow": {
+   "w": 257,
+   "h": 300,
+   "src": "source/sliced/duck/duck_wow",
+   "bytes": 18078,
+   "sha256": "d266bc6552dc3bd10aa61f1b16fc8d4a07d449b7dff092b23bf567aa6f301920"
+  }
+ },
+ "bg": {
+  "far": {
+   "w": 3832,
+   "h": 238,
+   "bytes": 353124,
+   "sha256": "d7bdab03b8ab2da272f50f7f257c281d4ebb78571bd587856e3c3477711a70d6"
+  },
+  "mid": {
+   "w": 3832,
+   "h": 491,
+   "bytes": 910270,
+   "sha256": "71d12661f27057cf379a84206150099fa2210aa2287c7f1a4168abae349db2db"
+  },
+  "ground": {
+   "w": 3830,
+   "h": 261,
+   "bytes": 463930,
+   "sha256": "dac17baf5193e4934a02ce8c457b65414b98a191491b3cc25bb0d003267ffefe"
+  },
+  "fore": {
+   "w": 3832,
+   "h": 341,
+   "bytes": 544030,
+   "sha256": "d1af0e674b4258468c58a450e55fd97981716b13a973727ea38ac6365f9a0499"
+  },
+  "scene_garden": {
+   "w": 1600,
+   "h": 900,
+   "src": "source/generated/scene_garden.png",
+   "bytes": 416168,
+   "sha256": "3de462337a95d6ea7127869fcdf5881053703e6faba668b162da8256ffbab11a"
+  },
+  "scene_airport": {
+   "w": 1600,
+   "h": 900,
+   "src": "source/generated/scene_airport.png",
+   "bytes": 279446,
+   "sha256": "44884dec54ce15f7ef88af739f7fdaf9ca73184969750c5127ede4308e5817b8"
+  },
+  "scene_sky": {
+   "w": 1600,
+   "h": 900,
+   "src": "source/generated/scene_sky.png",
+   "bytes": 208424,
+   "sha256": "200baf82c75ac88355b1f766fcfcf2fa94a70cbf4467352e5cf31026e570ea66"
+  },
+  "scene_sand": {
+   "w": 1600,
+   "h": 900,
+   "src": "source/generated/scene_sand.png",
+   "bytes": 205542,
+   "sha256": "ea2e56ebc9ec23bd36c71b1eb65afa804a9776645acab78dfe71c70d3be060de"
+  },
+  "scene_night": {
+   "w": 1600,
+   "h": 900,
+   "src": "source/generated/scene_night.png",
+   "bytes": 176688,
+   "sha256": "72aa37994c263dffaef430021939ee93e89f50ddf31b0d36a39781f3d03ccf0e"
+  },
+  "scene_meadow": {
+   "w": 1600,
+   "h": 900,
+   "src": "source/generated/scene_meadow.png",
+   "bytes": 297570,
+   "sha256": "c7e93069adc3631f0bf8f47142589a8026a2ea3c6a90a843c52068a803702454"
+  },
+  "scene_workshop": {
+   "w": 1600,
+   "h": 900,
+   "src": "source/generated/scene_workshop.png",
+   "bytes": 199208,
+   "sha256": "ed7a75165b8b15a4134234e785187acbcada90a79537a3fd39283f0b1cb0fec6"
+  }
+ },
+ "total_bytes": 4931438
+}

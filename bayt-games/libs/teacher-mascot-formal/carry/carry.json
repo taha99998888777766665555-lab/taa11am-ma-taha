@@ -1,0 +1,359 @@
+{
+ "note": "PLACEHOLDER bag (carry/bag_placeholder.png) + hand overlays cropped from the existing frames (no generation). anchor = hand centre in sprite px (1280x1760); handle = point of the bag image that sits in the fist",
+ "bag": {
+  "img": "bag_placeholder.png",
+  "handle": [
+   80,
+   14
+  ],
+  "size": [
+   160,
+   250
+  ]
+ },
+ "maxSwingDeg": 8,
+ "frames": {
+  "wcyc1": {
+   "cx": 353,
+   "cy": 1029,
+   "hand": [
+    301,
+    959
+   ],
+   "swing": -5.33
+  },
+  "wcyc2": {
+   "cx": 549,
+   "cy": 1034,
+   "hand": [
+    502,
+    968
+   ],
+   "swing": 2.51
+  },
+  "wcyc3": {
+   "cx": 549,
+   "cy": 1002,
+   "hand": [
+    500,
+    933
+   ],
+   "swing": 2.51
+  },
+  "wcyc4": {
+   "cx": 543,
+   "cy": 1017,
+   "hand": [
+    497,
+    949
+   ],
+   "swing": 2.27
+  },
+  "wcyc5": {
+   "cx": 367,
+   "cy": 1042,
+   "hand": [
+    314,
+    973
+   ],
+   "swing": -4.77
+  },
+  "wcyc6": {
+   "cx": 465,
+   "cy": 1044,
+   "hand": [
+    417,
+    982
+   ],
+   "swing": -0.85
+  },
+  "wcyc7": {
+   "cx": 565,
+   "cy": 1043,
+   "hand": [
+    520,
+    977
+   ],
+   "swing": 3.15
+  },
+  "wcyc8": {
+   "cx": 499,
+   "cy": 1011,
+   "hand": [
+    453,
+    945
+   ],
+   "swing": 0.51
+  },
+  "wcycL1": {
+   "cx": 931,
+   "cy": 1029,
+   "hand": [
+    882,
+    962
+   ],
+   "swing": 4.14
+  },
+  "wcycL2": {
+   "cx": 772,
+   "cy": 1017,
+   "hand": [
+    721,
+    952
+   ],
+   "swing": -2.22
+  },
+  "wcycL3": {
+   "cx": 748,
+   "cy": 1031,
+   "hand": [
+    700,
+    967
+   ],
+   "swing": -3.18
+  },
+  "wcycL4": {
+   "cx": 802,
+   "cy": 1013,
+   "hand": [
+    758,
+    951
+   ],
+   "swing": -1.02
+  },
+  "wcycL5": {
+   "cx": 922,
+   "cy": 1038,
+   "hand": [
+    876,
+    973
+   ],
+   "swing": 3.78
+  },
+  "wcycL6": {
+   "cx": 779,
+   "cy": 1016,
+   "hand": [
+    731,
+    951
+   ],
+   "swing": -1.94
+  },
+  "wcycL7": {
+   "cx": 773,
+   "cy": 1023,
+   "hand": [
+    723,
+    954
+   ],
+   "swing": -2.18
+  },
+  "wcycL8": {
+   "cx": 893,
+   "cy": 1037,
+   "hand": [
+    847,
+    972
+   ],
+   "swing": 2.62
+  },
+  "wstartL_1": {
+   "cx": 740,
+   "cy": 1073,
+   "hand": [
+    686,
+    995
+   ],
+   "swing": 0
+  },
+  "wstartL_2": {
+   "cx": 887,
+   "cy": 1093,
+   "hand": [
+    841,
+    1032
+   ],
+   "swing": 0
+  },
+  "wstartL_3": {
+   "cx": 881,
+   "cy": 1083,
+   "hand": [
+    837,
+    1018
+   ],
+   "swing": 0
+  },
+  "wstartR_1": {
+   "cx": 515,
+   "cy": 1090,
+   "hand": [
+    461,
+    1022
+   ],
+   "swing": 0
+  },
+  "wstartR_2": {
+   "cx": 332,
+   "cy": 1079,
+   "hand": [
+    275,
+    1010
+   ],
+   "swing": 0
+  },
+  "wstartR_3": {
+   "cx": 316,
+   "cy": 1084,
+   "hand": [
+    256,
+    1013
+   ],
+   "swing": 0
+  },
+  "wstartl": {
+   "cx": 794,
+   "cy": 1080,
+   "hand": [
+    750,
+    1015
+   ],
+   "swing": 0
+  },
+  "wstartr": {
+   "cx": 575,
+   "cy": 1043,
+   "hand": [
+    526,
+    975
+   ],
+   "swing": 0
+  },
+  "wstopL_1": {
+   "cx": 901,
+   "cy": 1075,
+   "hand": [
+    856,
+    1002
+   ],
+   "swing": 0
+  },
+  "wstopL_1b": {
+   "cx": 901,
+   "cy": 1075,
+   "hand": [
+    856,
+    1002
+   ],
+   "swing": 0
+  },
+  "wstopL_2": {
+   "cx": 683,
+   "cy": 1078,
+   "hand": [
+    627,
+    1003
+   ],
+   "swing": 0
+  },
+  "wstopL_2c": {
+   "cx": 683,
+   "cy": 1078,
+   "hand": [
+    627,
+    1003
+   ],
+   "swing": 0
+  },
+  "wstopL_3": {
+   "cx": 720,
+   "cy": 1077,
+   "hand": [
+    669,
+    1004
+   ],
+   "swing": 0
+  },
+  "wstopL_3c": {
+   "cx": 720,
+   "cy": 1077,
+   "hand": [
+    669,
+    1004
+   ],
+   "swing": 0
+  },
+  "wstopR_1": {
+   "cx": 309,
+   "cy": 1088,
+   "hand": [
+    252,
+    1018
+   ],
+   "swing": 0
+  },
+  "wstopR_2": {
+   "cx": 530,
+   "cy": 1092,
+   "hand": [
+    475,
+    1018
+   ],
+   "swing": 0
+  },
+  "wstopR_3": {
+   "cx": 533,
+   "cy": 1090,
+   "hand": [
+    488,
+    1054
+   ],
+   "swing": 0
+  },
+  "idle": {
+   "cx": 416,
+   "cy": 1050,
+   "hand": [
+    376,
+    985
+   ],
+   "swing": 0
+  },
+  "a22": {
+   "cx": 474,
+   "cy": 1049,
+   "hand": [
+    426,
+    983
+   ],
+   "swing": 0
+  },
+  "a45": {
+   "cx": 483,
+   "cy": 1064,
+   "hand": [
+    425,
+    994
+   ],
+   "swing": 0
+  },
+  "a315": {
+   "cx": 511,
+   "cy": 1047,
+   "hand": [
+    462,
+    982
+   ],
+   "swing": 0
+  },
+  "a337_left_3q": {
+   "cx": 728,
+   "cy": 1085,
+   "hand": [
+    678,
+    1011
+   ],
+   "swing": 0
+  }
+ }
+}

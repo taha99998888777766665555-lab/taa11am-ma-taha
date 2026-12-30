@@ -1,0 +1,5 @@
+#baytGamesSection.active { position: fixed; inset: 0; z-index: 5000; animation: none; display:flex; flex-direction:column; padding:0; margin:0; overflow:hidden; max-width:none; max-height:none; background:#dff7ff; }
+.bayt-trial-nav { flex:0 0 auto; min-height:42px; display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:3px 1rem; background:#f2fbff; color:#182734; direction:rtl; }
+.bayt-trial-nav button { margin:0; white-space:normal; }
+#baytGamesMount { flex:1 1 auto; min-height:0; position:relative; }
+#baytGamesMount iframe { display:block; border:0; width:100%; height:100%; }

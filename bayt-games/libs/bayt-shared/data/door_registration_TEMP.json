@@ -1,0 +1,221 @@
+{
+ "blue": {
+  "closed": {
+   "size": [
+    352,
+    483
+   ],
+   "leftInner": 51,
+   "rightInner": 298,
+   "mid": 174.5,
+   "opening": 247,
+   "hingeL": [
+    51,
+    299
+   ],
+   "hingeR": [
+    298,
+    299
+   ],
+   "dx_to_match_closed_mid": 0.0,
+   "residual_left_after": 0.0,
+   "residual_right_after": 0.0
+  },
+  "half": {
+   "size": [
+    347,
+    482
+   ],
+   "leftInner": 52,
+   "rightInner": 296,
+   "mid": 174.0,
+   "opening": 244,
+   "hingeL": [
+    52,
+    299
+   ],
+   "hingeR": [
+    296,
+    299
+   ],
+   "dx_to_match_closed_mid": 0.5,
+   "residual_left_after": 1.5,
+   "residual_right_after": -1.5
+  },
+  "open": {
+   "size": [
+    357,
+    483
+   ],
+   "leftInner": 51,
+   "rightInner": 306,
+   "mid": 178.5,
+   "opening": 255,
+   "hingeL": [
+    51,
+    299
+   ],
+   "hingeR": [
+    306,
+    299
+   ],
+   "dx_to_match_closed_mid": -4.0,
+   "residual_left_after": -4.0,
+   "residual_right_after": 4.0
+  },
+  "fixed_frame_v2": {
+   "canvas": [
+    352,
+    483
+   ],
+   "inner_edges_x": [
+    51,
+    298
+   ],
+   "hinge_axes_x": [
+    51,
+    298
+   ],
+   "hinge_axis_note": "vertical axes at the inner jamb edges, hinge sprites at y about 299 on the closed canvas (same as closed.hingeL/hingeR); measured, not final",
+   "inner_arch": {
+    "type": "circle",
+    "centre": [
+     174.5,
+     192
+    ],
+    "radius": 123.5,
+    "fit": "median abs error 0.5-0.7 px against the opening hole in the open composite"
+   },
+   "opening_bottom_y": 452,
+   "sill_rows": [
+    452,
+    468
+   ],
+   "frame_layer": "blue_frame_fixed2.png (closed art with the opening removed, whole arch band, jambs, sill; centre seam in the sill interpolated)",
+   "leaf_layers": "blue_<state>_leaf{L,R}2.png clipped to the opening and split at the centre column",
+   "dir": "assets/mesk_trial_recut/door_fixed_frame_v2"
+  }
+ },
+ "green": {
+  "closed": {
+   "size": [
+    350,
+    483
+   ],
+   "leftInner": 51,
+   "rightInner": 296,
+   "mid": 173.5,
+   "opening": 245,
+   "hingeL": [
+    51,
+    299
+   ],
+   "hingeR": [
+    296,
+    299
+   ],
+   "dx_to_match_closed_mid": 0.0,
+   "residual_left_after": 0.0,
+   "residual_right_after": 0.0
+  },
+  "half": {
+   "size": [
+    347,
+    483
+   ],
+   "leftInner": 51,
+   "rightInner": 298,
+   "mid": 174.5,
+   "opening": 247,
+   "hingeL": [
+    51,
+    299
+   ],
+   "hingeR": [
+    298,
+    299
+   ],
+   "dx_to_match_closed_mid": -1.0,
+   "residual_left_after": -1.0,
+   "residual_right_after": 1.0
+  },
+  "open": {
+   "size": [
+    360,
+    483
+   ],
+   "leftInner": 51,
+   "rightInner": 307,
+   "mid": 179.0,
+   "opening": 256,
+   "hingeL": [
+    51,
+    299
+   ],
+   "hingeR": [
+    307,
+    299
+   ],
+   "dx_to_match_closed_mid": -5.5,
+   "residual_left_after": -5.5,
+   "residual_right_after": 5.5
+  },
+  "fixed_frame_v2": {
+   "canvas": [
+    350,
+    483
+   ],
+   "inner_edges_x": [
+    51,
+    296
+   ],
+   "hinge_axes_x": [
+    51,
+    296
+   ],
+   "hinge_axis_note": "vertical axes at the inner jamb edges, hinge sprites at y about 299 on the closed canvas (same as closed.hingeL/hingeR); measured, not final",
+   "inner_arch": {
+    "type": "circle",
+    "centre": [
+     173.5,
+     191
+    ],
+    "radius": 122.5,
+    "fit": "median abs error 0.5-0.7 px against the opening hole in the open composite"
+   },
+   "opening_bottom_y": 452,
+   "sill_rows": [
+    452,
+    468
+   ],
+   "frame_layer": "green_frame_fixed2.png (closed art with the opening removed, whole arch band, jambs, sill; centre seam in the sill interpolated)",
+   "leaf_layers": "green_<state>_leaf{L,R}2.png clipped to the opening and split at the centre column",
+   "dir": "assets/mesk_trial_recut/door_fixed_frame_v2"
+  }
+ },
+ "note": "TEMP measured from assets/mesk_trial_recut (plinth rows 5 px above the bottom). Register by inner edges midpoint; residuals up to 4 to 5.5 px per side at the open state come from the drawing (right pillar inner edge differs), not from the engine.",
+ "chest": {
+  "closed": {
+   "size": [
+    449,
+    369
+   ],
+   "bodyCentreX": 197.0
+  },
+  "half": {
+   "size": [
+    457,
+    410
+   ],
+   "bodyCentreX": 194.5
+  },
+  "open": {
+   "size": [
+    489,
+    491
+   ],
+   "bodyCentreX": 197.0
+  },
+  "note": "body = feet span at 30 px above the bottom: closed 14..380, half 9..380, open 12..382 (366/371/370 px wide, within 1.4%). The 8.9% wider outer bounds come from the lid."
+ }
+}

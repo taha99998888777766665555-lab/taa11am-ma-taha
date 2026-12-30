@@ -1,0 +1,140 @@
+{
+ "note": "TEMP garden PHASE 1 (zones 1 and 2 only), generated panorama garden_p1_strip_a1 (1 of 1 first attempt), cropped/upscaled in code. Items are bank-image stand-ins. Not approved.",
+ "zones": [
+  {
+   "id": "garden_z1",
+   "x0": 0,
+   "x1": 1600,
+   "background": "assets/garden_trial/p1_zone1_base_TRIAL.png"
+  },
+  {
+   "id": "garden_z2",
+   "x0": 1600,
+   "x1": 3200,
+   "background": "assets/garden_trial/p1_zone2_base_TRIAL.png"
+  }
+ ],
+ "start": {
+  "room": 5,
+  "x": 200,
+  "y": 700
+ },
+ "rooms": [
+  {
+   "id": 5,
+   "env": "garden",
+   "size": [
+    3200,
+    900
+   ],
+   "walk": [
+    [
+     [
+      0,
+      560
+     ],
+     [
+      3200,
+      560
+     ],
+     [
+      3200,
+      880
+     ],
+     [
+      0,
+      880
+     ]
+    ]
+   ],
+   "block": [
+    [
+     [
+      0,
+      790
+     ],
+     [
+      600,
+      790
+     ],
+     [
+      600,
+      900
+     ],
+     [
+      0,
+      900
+     ]
+    ],
+    [
+     [
+      2780,
+      780
+     ],
+     [
+      3200,
+      780
+     ],
+     [
+      3200,
+      900
+     ],
+     [
+      2780,
+      900
+     ]
+    ]
+   ]
+  }
+ ],
+ "furniture": [],
+ "doors": [],
+ "items": [
+  {
+   "id": "g1",
+   "name": "عنصر 1 (TEMP)",
+   "room": 5,
+   "box": [
+    760,
+    640,
+    840,
+    720
+   ],
+   "zone": "garden_z1"
+  },
+  {
+   "id": "g2",
+   "name": "عنصر 2 (TEMP)",
+   "room": 5,
+   "box": [
+    2360,
+    640,
+    2440,
+    720
+   ],
+   "zone": "garden_z2"
+  }
+ ],
+ "layers": {
+  "fg_left": {
+   "file": "assets/garden_trial/fg_left_layer_TRIAL.png",
+   "box": [
+    0,
+    620,
+    610,
+    900
+   ],
+   "foot": 685
+  },
+  "fg_right": {
+   "file": "assets/garden_trial/fg_right_layer_TRIAL.png",
+   "box": [
+    2790,
+    640,
+    3200,
+    900
+   ],
+   "foot": 900
+  }
+ }
+}
