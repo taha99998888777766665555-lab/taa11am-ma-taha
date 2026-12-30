@@ -1453,8 +1453,11 @@ function load(){
 }
 function save(){ try{ localStorage.setItem(keyOf(PROF.cur),JSON.stringify(DB)); }catch(e){ MEM=true; } }
 function it(id){ return DB.items[id]||(DB.items[id]={i:0,a:0,m:0,s:0,l:''}); }
-function recDetail(id,fa,hl){ var o=it(id); o.f=fa; o.hl=hl; (o.hist=o.hist||[]).push((fa==='ok'?'1':'0')+hl); if(o.hist.length>6) o.hist.shift(); save(); }
-function rec(id,kind){ var o=it(id); if(kind==='seen'){o.s++;} else if(kind==='ind'){o.i++;o.l='ind';} else if(kind==='asst'){o.a++;o.l='asst';} else if(kind==='miss'){o.m++;} save(); }
+function recDetail(id,fa,hl){ var o=it(id); o.f=fa; o.hl=Math.max(0,Math.min(4, (hl|0))); /* dev/mastery-v0: مستوى التلميح ٠-٤ في كل حدث */ (o.hist=o.hist||[]).push((fa==='ok'?'1':'0')+hl); if(o.hist.length>6) o.hist.shift(); save(); }
+function rec(id,kind){ var o=it(id);
+  /* dev/mastery-v0: الإتقان لا يُحتسب إلا باستقلالية تامة (مستوى تلميح ٠) */
+  if(kind==='ind' && (o.hl|0)>0){ kind='asst'; }
+  if(kind==='seen'){o.s++;} else if(kind==='ind'){o.i++;o.l='ind';} else if(kind==='asst'){o.a++;o.l='asst';} else if(kind==='miss'){o.m++;} save(); }
 /* حالة العنصر: none / learn / prac / ind / asst / rev */
 function state(id){
   var o=DB.items[id]; if(!o||(!o.i&&!o.a&&!o.m&&!o.s)) return 'none';
