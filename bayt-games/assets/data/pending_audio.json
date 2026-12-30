@@ -1,0 +1,47 @@
+[
+ {
+  "path": "assets/audio/words/extra_058.mp3",
+  "word": "ذرة",
+  "reason": "pending_fix_old_unapproved (AUD-0102 rejected 5 Dec; remove when the fixed recording replaces this path)"
+ },
+ {
+  "path": "assets/audio/words/word_15_02.mp3",
+  "word": "ضفدع",
+  "reason": "pending_fix_old_unapproved (AUD-0095 rejected 5 Dec; remove when the fixed recording replaces this path)"
+ },
+ {
+  "path": "assets/audio/words/word_19_04.mp3",
+  "word": "غوريلا",
+  "reason": "pending_fix_old_unapproved (AUD-0169 rejected 5 Dec; remove when the fixed recording replaces this path)"
+ },
+ {
+  "path": "assets/audio/words/extra_006.mp3",
+  "word": "استيقظ",
+  "reason": "hold_imperative_recording_AUD-0160 (text approved 27 Nov is استيقظ; recording is the imperative; owner decision; remove only on owner decision)"
+ },
+ {
+  "path": "assets/audio/words/extra_186.mp3",
+  "word": "يقرأ",
+  "reason": "hold_imperative_recording_AUD-0040 (text approved 27 Nov is يقرأ; recording is the imperative; owner decision; remove only on owner decision)"
+ },
+ {
+  "path": "assets/audio/ui/shoot_touch_letter.mp3",
+  "word": "shoot_touch_letter",
+  "reason": "rejected_AUD-0227 (295 table: REJECTED, no file in zip, stays blocked); playback gate only, file kept"
+ },
+ {
+  "path": "assets/audio/wheel/ww_burger.mp3",
+  "word": "burger",
+  "reason": "rejected_AUD-0619 (295 table: REJECTED, no file in zip, stays blocked); playback gate only, file kept"
+ },
+ {
+  "path": "assets/audio/wheel/ww_eagle.mp3",
+  "word": "eagle",
+  "reason": "rejected_AUD-0616 (295 table: REJECTED, no file in zip, stays blocked); playback gate only, file kept"
+ },
+ {
+  "path": "assets/audio/wheel/ww_lightbulb.mp3",
+  "word": "lightbulb",
+  "reason": "rejected_AUD-0497 (295 table: REJECTED, no file in zip, stays blocked); playback gate only, file kept"
+ }
+]

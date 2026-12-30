@@ -1,0 +1,9 @@
+{
+ "note": "PILOT case set for the FIRST VISUAL MODELS (Taha 2026-11-30 08:04, relayed via main): the four forms of ب. Cases 3/4/6 are the original draft rows (unchanged). Case 1000 (جَبَل, medial ب) is a NEW PILOT case requested by Taha for this model set: it does NOT change the 110-state table (where جبل is not a ب case) and its transformation is proposed, pending Taha's review. The medial example here is جبل instead of the octopus because the teacher does not enter the sea (point 9 of the same directive).",
+ "cases": [
+  { "case": 3, "letter": "ب", "word": "باب", "vocalized": "بَاب", "targetIndex": 2, "form": "isolated", "position": "final", "joinsPrev": false, "joinsNext": false, "env": "بيت", "draft": true, "approvedByTaha": false, "singleExample": false, "proposed": null },
+  { "case": 4, "letter": "ب", "word": "بطة", "vocalized": "بَطَّة", "targetIndex": 0, "form": "initial", "position": "initial", "joinsPrev": false, "joinsNext": true, "env": "حديقة", "draft": true, "approvedByTaha": false, "singleExample": false, "proposed": null },
+  { "case": 6, "letter": "ب", "word": "عنب", "vocalized": "عِنَب", "targetIndex": 2, "form": "final", "position": "final", "joinsPrev": true, "joinsNext": false, "env": "حديقة", "draft": true, "approvedByTaha": false, "singleExample": false, "proposed": null },
+  { "case": 1000, "letter": "ب", "word": "جبل", "vocalized": "جَبَل", "targetIndex": 1, "form": "medial", "position": "medial", "joinsPrev": true, "joinsNext": true, "env": "غابة", "draft": true, "approvedByTaha": false, "singleExample": false, "proposed": "pilot case for the four-forms visual model (Taha 2026-11-30 08:04); NOT a 110-table change; transformation proposed, pending review" }
+ ]
+}

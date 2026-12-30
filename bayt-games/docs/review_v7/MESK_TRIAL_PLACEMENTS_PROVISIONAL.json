@@ -1,0 +1,1179 @@
+{
+ "blue": [
+  {
+   "id": "blue_wardrobe",
+   "name": "wardrobe",
+   "kind": "furniture",
+   "file": null,
+   "target_box": [
+    222,
+    82,
+    497,
+    573
+   ],
+   "missing": true,
+   "box": [
+    222,
+    82,
+    497,
+    573
+   ],
+   "foot_y": 573
+  },
+  {
+   "id": "blue_step",
+   "name": "step",
+   "kind": "furniture",
+   "file": "shared/small/step_angle.png",
+   "target_box": [
+    1088,
+    380,
+    1293,
+    579
+   ],
+   "ladder": true,
+   "scale": 0.605,
+   "placed_size": [
+    198,
+    199
+   ],
+   "box": [
+    1091,
+    380,
+    1290,
+    579
+   ],
+   "foot_y": 579
+  },
+  {
+   "id": "blue_storage9",
+   "name": "storage9",
+   "kind": "furniture",
+   "file": "green/storage/empty_9.png",
+   "target_box": [
+    1299,
+    246,
+    1589,
+    576
+   ],
+   "storage9": true,
+   "scale": 0.567,
+   "placed_size": [
+    285,
+    330
+   ],
+   "box": [
+    1302,
+    246,
+    1586,
+    576
+   ],
+   "foot_y": 576
+  },
+  {
+   "id": "blue_bed",
+   "name": "bed",
+   "kind": "furniture",
+   "file": "blue/bed/closed.png",
+   "target_box": [
+    454,
+    311,
+    845,
+    591
+   ],
+   "open": "blue/bed/open.png",
+   "states": [
+    "closed",
+    "open"
+   ],
+   "scale": 0.661,
+   "placed_size": [
+    442,
+    280
+   ],
+   "box": [
+    429,
+    311,
+    870,
+    591
+   ],
+   "foot_y": 591
+  },
+  {
+   "id": "blue_nightstand",
+   "name": "nightstand",
+   "kind": "furniture",
+   "file": "blue/nightstand/closed.png",
+   "target_box": [
+    845,
+    400,
+    1004,
+    550
+   ],
+   "open": "blue/nightstand/both_open.png",
+   "states": [
+    "closed",
+    "open"
+   ],
+   "scale": 0.352,
+   "placed_size": [
+    148,
+    150
+   ],
+   "box": [
+    850,
+    400,
+    998,
+    550
+   ],
+   "foot_y": 550
+  },
+  {
+   "id": "blue_lamp",
+   "name": "lamp",
+   "kind": "decor",
+   "file": "blue/nightstand/lamp.png",
+   "target_box": [
+    878,
+    295,
+    973,
+    412
+   ],
+   "scale": 0.265,
+   "placed_size": [
+    76,
+    117
+   ],
+   "box": [
+    888,
+    295,
+    963,
+    412
+   ],
+   "foot_y": 412
+  },
+  {
+   "id": "blue_shelf_a",
+   "name": "shelf_a",
+   "kind": "wall",
+   "file": "shared/shelves/plain.png",
+   "target_box": [
+    930,
+    131,
+    1217,
+    193
+   ],
+   "scale": 0.361,
+   "placed_size": [
+    263,
+    62
+   ],
+   "box": [
+    942,
+    131,
+    1205,
+    193
+   ],
+   "foot_y": 193
+  },
+  {
+   "id": "blue_books",
+   "name": "books",
+   "kind": "wall",
+   "file": "shared/shelves/books.png",
+   "target_box": [
+    956,
+    44,
+    1100,
+    135
+   ],
+   "scale": 0.368,
+   "placed_size": [
+    136,
+    90
+   ],
+   "box": [
+    960,
+    44,
+    1096,
+    135
+   ],
+   "foot_y": 135
+  },
+  {
+   "id": "blue_globe",
+   "name": "globe",
+   "kind": "wall",
+   "file": "shared/shelves/globe.png",
+   "target_box": [
+    1100,
+    14,
+    1196,
+    135
+   ],
+   "scale": 0.369,
+   "placed_size": [
+    95,
+    121
+   ],
+   "box": [
+    1100,
+    14,
+    1195,
+    135
+   ],
+   "foot_y": 135
+  },
+  {
+   "id": "blue_shelf_b",
+   "name": "shelf_b",
+   "kind": "wall",
+   "file": "shared/shelves/star.png",
+   "target_box": [
+    983,
+    240,
+    1258,
+    302
+   ],
+   "scale": 0.261,
+   "placed_size": [
+    188,
+    62
+   ],
+   "box": [
+    1026,
+    240,
+    1214,
+    302
+   ],
+   "foot_y": 302
+  },
+  {
+   "id": "blue_trophy",
+   "name": "trophy",
+   "kind": "wall",
+   "file": "shared/shelves/trophy.png",
+   "target_box": [
+    1074,
+    173,
+    1172,
+    248
+   ],
+   "scale": 0.252,
+   "placed_size": [
+    73,
+    75
+   ],
+   "box": [
+    1087,
+    173,
+    1160,
+    248
+   ],
+   "foot_y": 248
+  },
+  {
+   "id": "blue_hang_plant",
+   "name": "hang_plant",
+   "kind": "wall",
+   "file": "shared/shelves/plant.png",
+   "target_box": [
+    1203,
+    59,
+    1320,
+    293
+   ],
+   "scale": 0.348,
+   "placed_size": [
+    117,
+    182
+   ],
+   "box": [
+    1203,
+    110,
+    1320,
+    293
+   ],
+   "foot_y": 293
+  },
+  {
+   "id": "blue_pic_tree",
+   "name": "pic_tree",
+   "kind": "wall",
+   "file": "shared/shelves/picture_tree.png",
+   "target_box": [
+    1357,
+    73,
+    1484,
+    201
+   ],
+   "scale": 0.351,
+   "placed_size": [
+    117,
+    129
+   ],
+   "box": [
+    1362,
+    73,
+    1479,
+    201
+   ],
+   "foot_y": 201
+  },
+  {
+   "id": "blue_pic_moon",
+   "name": "pic_moon",
+   "kind": "wall",
+   "file": "shared/shelves/picture_moon.png",
+   "target_box": [
+    1507,
+    73,
+    1635,
+    201
+   ],
+   "scale": 0.355,
+   "placed_size": [
+    111,
+    129
+   ],
+   "box": [
+    1515,
+    73,
+    1626,
+    201
+   ],
+   "foot_y": 201
+  },
+  {
+   "id": "blue_beanbag",
+   "name": "beanbag",
+   "kind": "furniture",
+   "file": "green/seating/beanbag.png",
+   "target_box": [
+    18,
+    589,
+    366,
+    889
+   ],
+   "scale": 0.643,
+   "placed_size": [
+    340,
+    301
+   ],
+   "box": [
+    22,
+    589,
+    362,
+    889
+   ],
+   "foot_y": 889
+  },
+  {
+   "id": "blue_rug",
+   "name": "rug",
+   "kind": "floor",
+   "file": "blue/table_rug/rug.png",
+   "target_box": [
+    377,
+    599,
+    901,
+    840
+   ],
+   "scale": 0.382,
+   "placed_size": [
+    340,
+    241
+   ],
+   "box": [
+    469,
+    599,
+    809,
+    840
+   ],
+   "foot_y": 840
+  },
+  {
+   "id": "blue_table",
+   "name": "table",
+   "kind": "furniture",
+   "file": "green/seating/table.png",
+   "target_box": [
+    933,
+    622,
+    1247,
+    860
+   ],
+   "scale": 0.577,
+   "placed_size": [
+    353,
+    238
+   ],
+   "box": [
+    913,
+    622,
+    1266,
+    860
+   ],
+   "foot_y": 860
+  },
+  {
+   "id": "blue_chair_blue",
+   "name": "chair_blue",
+   "kind": "furniture",
+   "file": "green/seating/chair_blue.png",
+   "target_box": [
+    880,
+    573,
+    983,
+    790
+   ],
+   "scale": 0.601,
+   "placed_size": [
+    126,
+    216
+   ],
+   "box": [
+    868,
+    573,
+    994,
+    790
+   ],
+   "foot_y": 790
+  },
+  {
+   "id": "blue_chair_green",
+   "name": "chair_green",
+   "kind": "furniture",
+   "file": "green/seating/chair_green.png",
+   "target_box": [
+    1076,
+    576,
+    1206,
+    761
+   ],
+   "scale": 0.519,
+   "placed_size": [
+    106,
+    185
+   ],
+   "box": [
+    1088,
+    576,
+    1195,
+    761
+   ],
+   "foot_y": 761
+  },
+  {
+   "id": "blue_chair_red",
+   "name": "chair_red",
+   "kind": "furniture",
+   "file": "green/seating/chair_red.png",
+   "target_box": [
+    969,
+    649,
+    1112,
+    883
+   ],
+   "scale": 0.603,
+   "placed_size": [
+    124,
+    234
+   ],
+   "box": [
+    978,
+    649,
+    1102,
+    883
+   ],
+   "foot_y": 883
+  },
+  {
+   "id": "blue_chair_pink",
+   "name": "chair_pink",
+   "kind": "furniture",
+   "file": "green/seating/chair_pink.png",
+   "target_box": [
+    1203,
+    608,
+    1342,
+    833
+   ],
+   "scale": 0.628,
+   "placed_size": [
+    122,
+    225
+   ],
+   "box": [
+    1211,
+    608,
+    1334,
+    833
+   ],
+   "foot_y": 833
+  },
+  {
+   "id": "blue_plant",
+   "name": "plant",
+   "kind": "furniture",
+   "file": "shared/small/plant.png",
+   "target_box": [
+    1445,
+    544,
+    1661,
+    807
+   ],
+   "scale": 0.866,
+   "placed_size": [
+    252,
+    263
+   ],
+   "box": [
+    1427,
+    544,
+    1679,
+    807
+   ],
+   "foot_y": 807
+  },
+  {
+   "id": "blue_door",
+   "name": "door",
+   "kind": "door",
+   "file": "shared/door/blue_closed.png",
+   "target_box": [
+    1320,
+    103,
+    1672,
+    700
+   ],
+   "half": "shared/door/blue_half.png",
+   "open": "shared/door/blue_open.png",
+   "scale": 1.193,
+   "placed_size": [
+    415,
+    597
+   ],
+   "box": [
+    1288,
+    103,
+    1704,
+    700
+   ],
+   "foot_y": 700
+  }
+ ],
+ "green": [
+  {
+   "id": "green_shelf_a",
+   "name": "shelf_a",
+   "kind": "wall",
+   "file": "shared/shelves/plain.png",
+   "target_box": [
+    243,
+    161,
+    474,
+    216
+   ],
+   "scale": 0.32,
+   "placed_size": [
+    233,
+    55
+   ],
+   "box": [
+    242,
+    161,
+    475,
+    216
+   ],
+   "foot_y": 216
+  },
+  {
+   "id": "green_books",
+   "name": "books",
+   "kind": "wall",
+   "file": "shared/shelves/books.png",
+   "target_box": [
+    271,
+    77,
+    410,
+    164
+   ],
+   "scale": 0.353,
+   "placed_size": [
+    131,
+    87
+   ],
+   "box": [
+    275,
+    77,
+    406,
+    164
+   ],
+   "foot_y": 164
+  },
+  {
+   "id": "green_trophy",
+   "name": "trophy",
+   "kind": "wall",
+   "file": "shared/shelves/trophy.png",
+   "target_box": [
+    330,
+    199,
+    421,
+    271
+   ],
+   "scale": 0.244,
+   "placed_size": [
+    71,
+    73
+   ],
+   "box": [
+    340,
+    199,
+    411,
+    271
+   ],
+   "foot_y": 271
+  },
+  {
+   "id": "green_shelf_b",
+   "name": "shelf_b",
+   "kind": "wall",
+   "file": "shared/shelves/plain.png",
+   "target_box": [
+    243,
+    267,
+    480,
+    293
+   ],
+   "scale": 0.15,
+   "placed_size": [
+    109,
+    26
+   ],
+   "box": [
+    307,
+    267,
+    416,
+    293
+   ],
+   "foot_y": 293
+  },
+  {
+   "id": "green_hang_plant",
+   "name": "hang_plant",
+   "kind": "wall",
+   "file": "shared/shelves/plant.png",
+   "target_box": [
+    412,
+    126,
+    515,
+    302
+   ],
+   "scale": 0.336,
+   "placed_size": [
+    113,
+    176
+   ],
+   "box": [
+    407,
+    126,
+    520,
+    302
+   ],
+   "foot_y": 302
+  },
+  {
+   "id": "green_plant_pot",
+   "name": "plant_pot",
+   "kind": "furniture",
+   "file": "shared/small/plant.png",
+   "target_box": [
+    218,
+    365,
+    381,
+    571
+   ],
+   "scale": 0.677,
+   "placed_size": [
+    197,
+    206
+   ],
+   "box": [
+    201,
+    365,
+    398,
+    571
+   ],
+   "foot_y": 571
+  },
+  {
+   "id": "green_beanbag",
+   "name": "beanbag",
+   "kind": "furniture",
+   "file": "green/seating/beanbag.png",
+   "target_box": [
+    393,
+    339,
+    688,
+    582
+   ],
+   "scale": 0.518,
+   "placed_size": [
+    274,
+    242
+   ],
+   "box": [
+    404,
+    339,
+    677,
+    582
+   ],
+   "foot_y": 582
+  },
+  {
+   "id": "green_pic_tree",
+   "name": "pic_tree",
+   "kind": "wall",
+   "file": "shared/shelves/picture_tree.png",
+   "target_box": [
+    977,
+    70,
+    1098,
+    246
+   ],
+   "scale": 0.361,
+   "placed_size": [
+    121,
+    132
+   ],
+   "box": [
+    977,
+    113,
+    1098,
+    246
+   ],
+   "foot_y": 246
+  },
+  {
+   "id": "green_step",
+   "name": "step",
+   "kind": "furniture",
+   "file": "shared/small/step_angle.png",
+   "target_box": [
+    940,
+    357,
+    1152,
+    573
+   ],
+   "ladder": true,
+   "scale": 0.658,
+   "placed_size": [
+    216,
+    216
+   ],
+   "box": [
+    938,
+    357,
+    1154,
+    573
+   ],
+   "foot_y": 573
+  },
+  {
+   "id": "green_storage9",
+   "name": "storage9",
+   "kind": "furniture",
+   "file": "green/storage/empty_9.png",
+   "target_box": [
+    1164,
+    228,
+    1509,
+    585
+   ],
+   "storage9": true,
+   "scale": 0.613,
+   "placed_size": [
+    308,
+    357
+   ],
+   "box": [
+    1183,
+    228,
+    1491,
+    585
+   ],
+   "foot_y": 585
+  },
+  {
+   "id": "green_basket",
+   "name": "basket",
+   "kind": "furniture",
+   "file": "shared/small/basket_front.png",
+   "target_box": [
+    1501,
+    445,
+    1652,
+    594
+   ],
+   "scale": 0.632,
+   "placed_size": [
+    186,
+    150
+   ],
+   "box": [
+    1484,
+    445,
+    1670,
+    594
+   ],
+   "foot_y": 594
+  },
+  {
+   "id": "green_globe",
+   "name": "globe",
+   "kind": "wall",
+   "file": "shared/shelves/globe.png",
+   "target_box": [
+    1330,
+    44,
+    1433,
+    164
+   ],
+   "scale": 0.365,
+   "placed_size": [
+    94,
+    119
+   ],
+   "box": [
+    1335,
+    44,
+    1429,
+    164
+   ],
+   "foot_y": 164
+  },
+  {
+   "id": "green_shelf_c",
+   "name": "shelf_c",
+   "kind": "wall",
+   "file": "shared/shelves/plain.png",
+   "target_box": [
+    1291,
+    164,
+    1626,
+    220
+   ],
+   "scale": 0.327,
+   "placed_size": [
+    238,
+    56
+   ],
+   "box": [
+    1339,
+    164,
+    1577,
+    220
+   ],
+   "foot_y": 220
+  },
+  {
+   "id": "green_plant_top",
+   "name": "plant_top",
+   "kind": "wall",
+   "file": "shared/small/plant.png",
+   "target_box": [
+    1458,
+    26,
+    1615,
+    164
+   ],
+   "scale": 0.454,
+   "placed_size": [
+    132,
+    138
+   ],
+   "box": [
+    1470,
+    26,
+    1602,
+    164
+   ],
+   "foot_y": 164
+  },
+  {
+   "id": "green_rug",
+   "name": "rug",
+   "kind": "floor",
+   "file": "green/seating/rug.png",
+   "target_box": [
+    263,
+    597,
+    831,
+    868
+   ],
+   "scale": 0.584,
+   "placed_size": [
+    367,
+    271
+   ],
+   "box": [
+    364,
+    597,
+    730,
+    868
+   ],
+   "foot_y": 868
+  },
+  {
+   "id": "green_cushion_yellow",
+   "name": "cushion_yellow",
+   "kind": "decor",
+   "file": "shared/small/cushion_yellow.png",
+   "target_box": [
+    53,
+    658,
+    240,
+    817
+   ],
+   "scale": 0.589,
+   "placed_size": [
+    177,
+    159
+   ],
+   "box": [
+    58,
+    658,
+    235,
+    817
+   ],
+   "foot_y": 817
+  },
+  {
+   "id": "green_cushion_red",
+   "name": "cushion_red",
+   "kind": "decor",
+   "file": "shared/small/cushion_red.png",
+   "target_box": [
+    111,
+    745,
+    325,
+    913
+   ],
+   "scale": 0.617,
+   "placed_size": [
+    183,
+    167
+   ],
+   "box": [
+    127,
+    745,
+    310,
+    913
+   ],
+   "foot_y": 913
+  },
+  {
+   "id": "green_cushion_green",
+   "name": "cushion_green",
+   "kind": "decor",
+   "file": "shared/small/cushion_green.png",
+   "target_box": [
+    304,
+    763,
+    515,
+    918
+   ],
+   "scale": 0.574,
+   "placed_size": [
+    212,
+    156
+   ],
+   "box": [
+    303,
+    763,
+    516,
+    918
+   ],
+   "foot_y": 918
+  },
+  {
+   "id": "green_table",
+   "name": "table",
+   "kind": "furniture",
+   "file": "green/seating/table.png",
+   "target_box": [
+    899,
+    611,
+    1270,
+    880
+   ],
+   "scale": 0.653,
+   "placed_size": [
+    400,
+    269
+   ],
+   "box": [
+    884,
+    611,
+    1284,
+    880
+   ],
+   "foot_y": 880
+  },
+  {
+   "id": "green_chair_blue",
+   "name": "chair_blue",
+   "kind": "furniture",
+   "file": "green/seating/chair_blue.png",
+   "target_box": [
+    825,
+    559,
+    942,
+    807
+   ],
+   "scale": 0.689,
+   "placed_size": [
+    145,
+    248
+   ],
+   "box": [
+    811,
+    559,
+    956,
+    807
+   ],
+   "foot_y": 807
+  },
+  {
+   "id": "green_chair_green",
+   "name": "chair_green",
+   "kind": "furniture",
+   "file": "green/seating/chair_green.png",
+   "target_box": [
+    1076,
+    559,
+    1240,
+    761
+   ],
+   "scale": 0.565,
+   "placed_size": [
+    116,
+    201
+   ],
+   "box": [
+    1100,
+    559,
+    1216,
+    761
+   ],
+   "foot_y": 761
+  },
+  {
+   "id": "green_chair_red",
+   "name": "chair_red",
+   "kind": "furniture",
+   "file": "green/seating/chair_red.png",
+   "target_box": [
+    945,
+    649,
+    1076,
+    910
+   ],
+   "scale": 0.672,
+   "placed_size": [
+    138,
+    261
+   ],
+   "box": [
+    942,
+    649,
+    1080,
+    910
+   ],
+   "foot_y": 910
+  },
+  {
+   "id": "green_chair_pink",
+   "name": "chair_pink",
+   "kind": "furniture",
+   "file": "green/seating/chair_pink.png",
+   "target_box": [
+    1229,
+    597,
+    1390,
+    845
+   ],
+   "scale": 0.693,
+   "placed_size": [
+    135,
+    248
+   ],
+   "box": [
+    1242,
+    597,
+    1377,
+    845
+   ],
+   "foot_y": 845
+  },
+  {
+   "id": "green_chest",
+   "name": "chest",
+   "kind": "furniture",
+   "file": "green/chest/closed.png",
+   "target_box": [
+    1182,
+    702,
+    1521,
+    889
+   ],
+   "open": "green/chest/open.png",
+   "half": "green/chest/half.png",
+   "states": [
+    "closed",
+    "half",
+    "open"
+   ],
+   "scale": 0.513,
+   "placed_size": [
+    228,
+    187
+   ],
+   "box": [
+    1237,
+    702,
+    1466,
+    889
+   ],
+   "foot_y": 889
+  },
+  {
+   "id": "green_door",
+   "name": "door",
+   "kind": "door",
+   "file": "shared/door/green_closed.png",
+   "target_box": [
+    0,
+    103,
+    328,
+    700
+   ],
+   "half": "shared/door/green_half.png",
+   "open": "shared/door/green_open.png",
+   "scale": 0.947,
+   "placed_size": [
+    328,
+    473
+   ],
+   "box": [
+    0,
+    226,
+    328,
+    700
+   ],
+   "foot_y": 700
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "_doc": "LEFT rig config for cw_rig-style acceptance on the 420x724 wl canvas. Canvas/seams measured on wl3 (cw_torso_anchor wl). T/P zones are mirrored-from-right about the wl3 knot and VALIDATED against the actual T_v1/P_v1 content below. A1/A2/H zones are mirrored ESTIMATES (no left arm art exists yet); hold/hand targets from left_carry_anchors_est.json (EST).",
+ "canvas": [
+  420,
+  724
+ ],
+ "ref": "wl3",
+ "knot": [
+  162.9,
+  225.3
+ ],
+ "hold": [
+  90.0,
+  314.0
+ ],
+ "hold_status": "measured 2026-12-03: grip curl centre of placed LA-A1 layer; replaces ESTIMATE [107.0,274.4]",
+ "item_box": [
+  46.9,
+  224.3,
+  166.9,
+  324.3
+ ],
+ "bag_opening": [
+  262.7,
+  253.9
+ ],
+ "seams": {
+  "collar_y": 200,
+  "belt_y": 373
+ },
+ "zone_tol": 25,
+ "zones": {
+  "T": [
+   82.9,
+   190,
+   262.9,
+   381
+  ],
+  "P": [
+   192.9,
+   183,
+   312.9,
+   383
+  ],
+  "A1": [
+   132.9,
+   238,
+   255.9,
+   360
+  ],
+  "A2": [
+   32.9,
+   233,
+   202.9,
+   332
+  ],
+  "H": [
+   32.9,
+   247,
+   182.9,
+   317
+  ]
+ },
+ "zones_status": {
+  "T": "validated vs T_v2 (accept ALL PASS 2026-12-03)",
+  "P": "validated vs P_v1 (accept ALL PASS 2026-12-03)",
+  "A1": "ESTIMATE (no art)",
+  "A2": "ESTIMATE (no art)",
+  "H": "ESTIMATE (no art)"
+ },
+ "hand_targets": {
+  "A1": [
+   97.0,
+   315.1
+  ],
+  "A2": [
+   55.3,
+   304.5
+  ],
+  "tol": 10,
+  "status": "measured 2026-12-03: skin centroids of placed LA-A1/LA-A2 hand regions; replaces ESTIMATE A1 [157.0,274.4] A2 [57.0,274.4]"
+ },
+ "frames": {},
+ "validation": {
+  "T": {
+   "version": "T_v2",
+   "content": [
+    136,
+    195,
+    248,
+    375
+   ],
+   "zone": [
+    82.9,
+    190,
+    262.9,
+    381
+   ],
+   "in_zone_tol25": true,
+   "top_row": 195,
+   "px_at_collar+10": 79,
+   "bottom_row": 375,
+   "px_at_belt-8": 106,
+   "skin_below_chin_px": 0,
+   "note": "v2 fixes the v1 collar loss (17px at collar+10) caused by chin-skin dilation; collar preservation zone measured on wl3"
+  },
+  "P": {
+   "version": "P_v1",
+   "content": [
+    212,
+    205,
+    299,
+    373
+   ],
+   "zone": [
+    192.9,
+    183,
+    312.9,
+    383
+   ],
+   "in_zone_tol25": true,
+   "note": "despeckled 10px donor-fill junk at the top edge (sat on source shirt, not pack)"
+  }
+ },
+ "repairs": {
+  "_doc": "Owner-approved 2026-12-03 (Main relay 52379017/52379018/52379020): hip-gap patch wl3+wl7 (existing trouser pixels only), wl8 leg defect (notch + gray hand-remnant dash), wl4 speck clean. Boxes measured on backups/left_arms_real_20261203/compose/render_*.png; applied by apply_repairs() in build/cw_layers.py. Foot positions, teacher features, body and pack proportions untouched.",
+  "wl3": [
+   {
+    "mode": "edge_left",
+    "box": [
+     130,
+     381,
+     200,
+     429
+    ],
+    "anchor_gap": 8,
+    "_why": "deleted-hand bite at hip left edge: real left edge x146-150 at y373-380 and y430-438, biten to x178-197 inside"
+   }
+  ],
+  "wl7": [
+   {
+    "mode": "edge_left",
+    "box": [
+     130,
+     381,
+     200,
+     429
+    ],
+    "anchor_gap": 8,
+    "_why": "same bite shape as wl3"
+   }
+  ],
+  "wl8": [
+   {
+    "mode": "edge_right",
+    "box": [
+     230,
+     388,
+     270,
+     440
+    ],
+    "anchor_gap": 8,
+    "_why": "notch at trailing-leg top right edge: real edge x251-258 outside, biten to x241-247 at y410-425"
+   },
+   {
+    "mode": "overwrite_gray",
+    "box": [
+     236,
+     416,
+     262,
+     434
+    ],
+    "sat": 25,
+    "_why": "gray hand-remnant dash between the legs at ~(241-254,423-429), recoloured from surrounding trouser pixels, alpha preserved"
+   }
+  ],
+  "wl4": [
+   {
+    "mode": "despeck",
+    "box": [
+     322,
+     600,
+     340,
+     622
+    ],
+    "maxpx": 100,
+    "_why": "32px detached fragment x329-333 y605-614 beside the foot (present in source art, owner ordered cleaned)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حقيبة مسك — نموذج تطويري</title>
+<style>
+@font-face{font-family:"Readex Pro";src:url("../assets/fonts/readex-pro/readex-pro-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Readex Pro";src:url("../assets/fonts/readex-pro/readex-pro-arabic-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{
+  --bg:#0f1b2b; --panel:#16263a; --panel2:#1d3149; --ink:#f3f7fb; --muted:#a9bdd4;
+  --effort:#f0a63a; --mastery:#3fb6a8; --indep:#7d8cf5; --line:#2a3f5a; --ok:#59c07b; --warn:#e0654f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{min-height:100vh;padding:16px 18px 28px}
+h1,h2,h3{margin:0;font-weight:600}
+.wrap{max-width:1400px;margin:0 auto}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.id{display:flex;gap:12px;align-items:center}
+.avatar{width:56px;height:56px;border-radius:16px;background:linear-gradient(160deg,#2b4a6f,#1a2c42);display:grid;place-items:center;font-size:28px;border:1px solid var(--line)}
+.sub{color:var(--muted);font-size:13px}
+.coins{display:flex;gap:10px;flex-wrap:wrap}
+.coin{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:44px}
+.dot{width:10px;height:10px;border-radius:50%}
+.coin b{font-size:18px}
+.coin small{color:var(--muted);font-size:11px;display:block;line-height:1.1}
+nav.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:inherit;font-size:14px;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--panel2);border-color:#3f6a99;box-shadow:0 0 0 1px #3f6a99 inset}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.card h3{font-size:16px;line-height:1.4}
+.card .meta{color:var(--muted);font-size:12px}
+.card .evidence{font-size:12px;color:#cfe0f2;background:#12202f;border:1px dashed var(--line);border-radius:10px;padding:8px}
+.badge{align-self:flex-start;font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid}
+.b-effort{color:var(--effort);border-color:var(--effort)}
+.b-mastery{color:var(--mastery);border-color:var(--mastery)}
+.b-indep{color:var(--indep);border-color:var(--indep)}
+.status{font-size:11px;color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;padding:22px;border:1px dashed var(--line);border-radius:16px;text-align:center}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.panel h2{font-size:16px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.rule{font-size:13px;color:#dbe8f6;line-height:1.7}
+.lock{display:inline-flex;gap:8px;align-items:center;background:#12202f;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button.act{min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-family:inherit;font-size:14px;cursor:pointer}
+button.act:active{transform:translateY(1px)}
+.toast{position:fixed;inset-inline:0;bottom:16px;display:flex;justify-content:center;pointer-events:none}
+.toast span{background:#0b1622;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:13px;opacity:0;transition:opacity .2s}
+.toast span.show{opacity:1}
+.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.timeline li{display:flex;gap:12px;align-items:flex-start;font-size:13px}
+.timeline .when{color:var(--muted);min-width:92px;font-variant-numeric:tabular-nums}
+footer.note{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.8}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:760px){body{padding:12px}h1{font-size:20px}.avatar{width:48px;height:48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="id">
+      <div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M9 6V5a3 3 0 0 1 6 0v1" fill="none" stroke="#cfe0f2" stroke-width="1.8" stroke-linecap="round"/><rect x="4" y="6" width="16" height="14" rx="3" fill="none" stroke="#cfe0f2" stroke-width="1.8"/><path d="M4 12h16" stroke="#cfe0f2" stroke-width="1.6"/><circle cx="12" cy="15" r="1.6" fill="#cfe0f2"/></svg></div>
+      <div>
+        <h1>حقيبة مسك</h1>
+        <div class="sub">نموذج تطويري — بيانات اصطناعية فقط · <span id="studentName"></span></div>
+      </div>
+    </div>
+    <div class="coins" id="coins" aria-label="عملات الطالب"></div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="أقسام الحقيبة"></nav>
+  <main class="grid" id="grid" role="tabpanel" aria-live="polite"></main>
+
+  <section class="panel">
+    <div class="row">
+      <div>
+        <h2>الارتباط بالشخصية</h2>
+        <p class="rule" id="characterNote"></p>
+      </div>
+      <div>
+        <h2>المتجر (مغلق في هذا النموذج)</h2>
+        <p class="rule">المتجر يُخفى في المرشح التطويري وتُحفظ أصوله. القاعدة المقترحة: الشراء بعملات <b>الجهد</b> فقط، ولا يُشترى الإتقان ولا الاستقلالية بأي ثمن — يظهران كشارات تُكتسب بالأداء.</p>
+        <div class="lock"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="#a9bdd4" stroke-width="1.8"/><path d="M8 10V8a4 4 0 0 1 8 0v2" fill="none" stroke="#a9bdd4" stroke-width="1.8"/></svg> <span>المتجر غير مفعّل — عرض تجريبي للأسعار: قبعة ٤٠ جهدًا · ثيم ٦٠ · إطار ٢٥</span></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="act" id="btnBackup">تنزيل نسخة احتياطية (JSON)</button>
+      <button class="act" id="btnRestore">استعادة من ملف</button>
+      <input type="file" id="fileInput" accept="application/json" hidden>
+      <button class="act" id="btnReset">إعادة البيانات الاصطناعية</button>
+    </div>
+  </section>
+
+  <footer class="note">
+    النموذج مستقل: لا يتصل بأي خادم، ولا يقرأ بيانات طالب حقيقي، ولا يغيّر أي مفتاح في التطبيق المنشور.
+    ما يُحفظ هنا في ذاكرة الصفحة فقط؛ النسخة الاحتياطية ملف JSON ينزّله المستخدم بنفسه.
+  </footer>
+</div>
+<div class="toast" aria-live="polite"><span id="toast"></span></div>
+
+<script>
+/* ===================== نموذج البيانات ===================== */
+const DEMO = {
+  schema: "mesk_bag_v1",
+  version: 1,
+  student: { id: "stu_demo_001", name: "طالب تجريبي (بيانات اصطناعية)", avatar: "🦁" },
+  coins: { effort: 120, mastery: 14, independence: 9 },
+  character: "مقتنيات الحقيبة تظهر على الشخصية المرافقة: الشارة على الصدر، والقبعة على الرأس، وإطار البطاقة حول الصورة. لا يغيّر أي عنصر ملامح الشخصية المعتمدة، ولا يُستبدل إطارها الأصلي.",
+  items: [
+    { id:"book-1", tab:"books", title:"كتاب الحروف — المستوى الثاني", meta:"أُضيف ٢٦ نوفمبر", reward:"mastery", evidence:"إتمام ١٨ حرفًا بمعدل إتقان ≥ ٨٠٪ في ثلاث جلسات", status:"مكتمل", onCharacter:"يظهر على رف الشخصية" },
+    { id:"book-2", tab:"books", title:"كتاب المقاطع — قيد القراءة", meta:"بدأ ١٢ ديسمبر", reward:"effort", evidence:"عدد الجلسات لا الإتقان", status:"٤ من ١٢", onCharacter:"—" },
+    { id:"game-1", tab:"games", title:"بيت الحروف — العجلة", meta:"مفضّل الطالب", reward:"effort", evidence:"يفتح بالجهد لا بالدرجات", status:"مفتوح", onCharacter:"—" },
+    { id:"game-2", tab:"games", title:"قافز المنصات", meta:"مفضّل الطالب", reward:"effort", evidence:"يفتح بالجهد", status:"مفتوح", onCharacter:"—" },
+    { id:"hw-1", tab:"homework", title:"واجب حرف الباء", meta:"مستحق ٣١ ديسمبر", reward:"effort", evidence:"التسليم يمنح جهدًا؛ الإتقان يُقاس منفصلًا", status:"لم يُسلَّم", onCharacter:"—" },
+    { id:"hw-2", tab:"homework", title:"واجب المقاطع", meta:"سُلِّم ٢٨ ديسمبر", reward:"independence", evidence:"حُلّ دون مساعدة (٦ من ٨ أول محاولة)", status:"مُقيَّم", onCharacter:"شارة استقلالية" },
+    { id:"cert-1", tab:"certificates", title:"شهادة إتمام الحروف", meta:"١٥ ديسمبر", reward:"mastery", evidence:"إتقان مستقل لا بمساعدة", status:"صادرة", onCharacter:"شارة على الصدر" },
+    { id:"cert-2", tab:"certificates", title:"شهادة الأصوات", meta:"قيد الاستحقاق", reward:"mastery", evidence:"تحتاج ثلاث جلسات متتالية ≥ ٨٠٪", status:"٦٨٪", onCharacter:"—" },
+    { id:"ach-1", tab:"achievements", title:"١٠٠ محاولة", meta:"٢٠ نوفمبر", reward:"effort", evidence:"عدد المحاولات", status:"مكتسب", onCharacter:"—" },
+    { id:"ach-2", tab:"achievements", title:"ثلاث جلسات مستقلة", meta:"٢ ديسمبر", reward:"independence", evidence:"صفر مساعدة في ثلاث جلسات", status:"مكتسب", onCharacter:"إطار البطاقة" },
+    { id:"col-1", tab:"collectibles", title:"قبعة المستكشف", meta:"من المتجر (تجريبي)", reward:"effort", evidence:"شُرِيت بالجهد", status:"مملوك", onCharacter:"قبعة على الرأس" },
+    { id:"col-2", tab:"collectibles", title:"إطار النجوم", meta:"لم يُفتح", reward:"effort", evidence:"يحتاج ٢٥ جهدًا", status:"مقفل", onCharacter:"إطار البطاقة" },
+    { id:"work-1", tab:"works", title:"تتبّع حرف الألف", meta:"٢٤ نوفمبر", reward:"mastery", evidence:"أثر القلم داخل الحرف ٩٢٪", status:"محفوظ", onCharacter:"—" },
+    { id:"work-2", tab:"works", title:"رسم الحرّاس", meta:"٥ ديسمبر", reward:"effort", evidence:"عمل حرّ لا يُقيَّم", status:"محفوظ", onCharacter:"—" },
+    { id:"j-1", tab:"journey", title:"البداية: أول حرف", meta:"١ نوفمبر", reward:"effort", evidence:"أول جلسة", status:"", onCharacter:"—" },
+    { id:"j-2", tab:"journey", title:"أول شهادة", meta:"١٥ ديسمبر", reward:"mastery", evidence:"إتمام الحروف", status:"", onCharacter:"—" },
+    { id:"j-3", tab:"journey", title:"أول استقلالية موثّقة", meta:"٢ ديسمبر", reward:"independence", evidence:"ثلاث جلسات بلا مساعدة", status:"", onCharacter:"—" }
+  ]
+};
+
+const TABS = [
+  ["books","كتبي"], ["games","ألعابي المفضلة"], ["homework","واجباتي"], ["certificates","شهاداتي"],
+  ["achievements","إنجازاتي"], ["collectibles","مقتنياتي"], ["works","أعمالي"], ["journey","رحلتي"]
+];
+const REWARD_LABEL = { effort: "مكافأة جهد", mastery: "مكافأة إتقان", independence: "مكافأة استقلالية" };
+
+let state = JSON.parse(JSON.stringify(DEMO));
+let active = "books";
+
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"), 1800);
+}
+
+function renderCoins(){
+  const c = state.coins;
+  document.getElementById("coins").innerHTML = [
+    ["effort","الجهد", c.effort, "تُكتسب بالمحاولة والوقت"],
+    ["mastery","الإتقان", c.mastery, "تُكتسب بالأداء الصحيح"],
+    ["independence","الاستقلالية", c.independence, "بلا مساعدة"]
+  ].map(([k,label,val,note]) => `
+    <div class="coin" title="${note}">
+      <span class="dot" style="background:var(--${k})"></span>
+      <span><b>${val}</b><small>${label}</small></span>
+    </div>`).join("");
+}
+
+function renderTabs(){
+  document.getElementById("tabs").innerHTML = TABS.map(([id,label]) =>
+    `<button role="tab" data-tab="${id}" aria-selected="${id===active}">${label}</button>`).join("");
+  document.getElementById("tabs").querySelectorAll("button").forEach(b =>
+    b.addEventListener("click", () => { active = b.dataset.tab; renderTabs(); renderGrid(); }));
+}
+
+function certificatesFromLog(){
+  try {
+    const raw = localStorage.getItem("taa_cert_log_demo");
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    const list = (parsed && Array.isArray(parsed.certificates)) ? parsed.certificates : [];
+    return list.filter(c => !c.revoked).map(c => ({
+      id: c.cert_id || c.id,
+      tab: "certificates",
+      title: c.title || ("شهادة " + (c.skill || "")),
+      meta: "أُصدرت <span dir=\"ltr\">" + String(c.issued_at || c.issuedAt).slice(0, 10) + "</span>" +
+            (c.print_count ? " · طُبعت " + c.print_count : (c.reprints && c.reprints.length ? " · طُبعت " + c.reprints.length : "")),
+      reward: "mastery",
+      evidence: c.body || c.achievement || "",
+      status: "غير موقّعة تشفيريًا",
+      onCharacter: "شارة على الصدر"
+    }));
+  } catch (e) { return []; }
+}
+
+function renderGrid(){
+  let items = state.items.filter(i => i.tab === active);
+  if (active === "certificates") {
+    const fromLog = certificatesFromLog();
+    /* إن وُجد سجل إصدار فهو المصدر الوحيد لتبويب الشهادات */
+    if (fromLog.length) items = fromLog;
+  }
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";                         /* كل تبويب يُرسم من جديد، لا تراكم من التبويب السابق */
+  if (!items.length){ grid.innerHTML = `<div class="empty">لا يوجد شيء هنا بعد.</div>`; return; }
+  if (active === "journey"){
+    grid.innerHTML = `<div class="panel" style="grid-column:1/-1"><h2>رحلتي</h2><ul class="timeline">${
+      items.map(i => `<li><span class="when">${i.meta}</span><span>${i.title}</span></li>`).join("")
+    }</ul></div>`;
+    return;
+  }
+  if (active === "certificates") {
+    grid.insertAdjacentHTML("beforeend", `<div class="panel" style="grid-column:1/-1">
+      <h2>سجل إصدار الشهادات</h2>
+      <p class="rule">الشهادات هنا تُقرأ من سجل الإصدار (معرّف ثابت وتاريخ إصدار حقيقي)، والسجل سجل داخلي <b>غير موقّع تشفيريًا</b>.</p>
+      <div class="actions"><a class="act" href="../cert-log/index.html" style="text-decoration:none;display:inline-flex;align-items:center">فتح سجل الشهادات</a></div>
+    </div>`);
+  }
+  grid.insertAdjacentHTML("beforeend", items.map(i => `
+    <article class="card">
+      <span class="badge b-${i.reward}">${REWARD_LABEL[i.reward]}</span>
+      <h3>${i.title}</h3>
+      <div class="meta">${i.meta}</div>
+      <div class="evidence">الدليل: ${i.evidence}</div>
+      ${i.status ? `<div class="status">الحالة: ${i.status}</div>` : ""}
+      ${i.onCharacter && i.onCharacter !== "—" ? `<div class="status">على الشخصية: ${i.onCharacter}</div>` : ""}
+    </article>`).join(""));
+}
+
+function render(){
+  document.getElementById("studentName").textContent = state.student.name;
+  document.getElementById("characterNote").textContent = state.character;
+  renderCoins(); renderTabs(); renderGrid();
+}
+
+/* ===================== نسخة احتياطية ===================== */
+document.getElementById("btnBackup").addEventListener("click", () => {
+  const text = JSON.stringify(state, null, 1);
+  const blob = new Blob([text], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "mesk-bag-backup-" + new Date().toISOString().replace(/[:.]/g, "-") + ".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("نُزّلت نسخة احتياطية");
+});
+
+document.getElementById("btnRestore").addEventListener("click", () => document.getElementById("fileInput").click());
+document.getElementById("fileInput").addEventListener("change", (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(String(reader.result));
+      if (data.schema !== "mesk_bag_v1" || !Array.isArray(data.items)) throw new Error("صيغة غير معروفة");
+      const seen = new Set(state.items.map(i => i.id));
+      const added = data.items.filter(i => !seen.has(i.id));
+      state.items = state.items.concat(added);
+      if (data.coins) state.coins = data.coins;
+      render();
+      toast("استُعيدت " + added.length + " عنصرًا (بلا تكرار)");
+    } catch (e) {
+      toast("ملف غير صالح: " + e.message);
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = "";
+});
+
+document.getElementById("btnReset").addEventListener("click", () => {
+  state = JSON.parse(JSON.stringify(DEMO));
+  render();
+  toast("أُعيدت البيانات الاصطناعية");
+});
+
+render();
+</script>
+</body>
+</html>

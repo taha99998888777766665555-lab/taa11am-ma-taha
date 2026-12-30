@@ -1,0 +1,1659 @@
+{
+  "version": "0.1.0",
+  "motions": {
+    "idle": {
+      "loop": true,
+      "desc": "natural standing, breathing and blinking (blink/breath are procedural)",
+      "steps": [
+        {
+          "f": "idle",
+          "ms": 2200,
+          "rot": 0.25
+        },
+        {
+          "f": "idle",
+          "ms": 2200,
+          "rot": -0.25
+        }
+      ]
+    },
+    "welcome": {
+      "desc": "open-hand welcome",
+      "expression": "happy",
+      "flip": false,
+      "steps": [
+        {
+          "f": "tpresA",
+          "ms": 110
+        },
+        {
+          "f": "tpresB",
+          "ms": 110
+        },
+        {
+          "f": "present",
+          "ms": 230
+        },
+        {
+          "f": "present",
+          "ms": 1300,
+          "dy": -6
+        },
+        {
+          "f": "present",
+          "ms": 300,
+          "dy": 0
+        },
+        {
+          "f": "tpresB",
+          "ms": 120
+        },
+        {
+          "f": "tpresA",
+          "ms": 120
+        },
+        {
+          "f": "idle",
+          "ms": 140
+        }
+      ]
+    },
+    "wave": {
+      "desc": "hello wave: the hand rotates at the wrist (separate hand layer)",
+      "flip": false,
+      "steps": [
+        {
+          "f": "wave_nohand",
+          "ms": 250,
+          "hand": 0
+        },
+        {
+          "f": "wave_nohand",
+          "ms": 210,
+          "hand": 14
+        },
+        {
+          "f": "wave_nohand",
+          "ms": 210,
+          "hand": -14
+        },
+        {
+          "f": "wave_nohand",
+          "ms": 210,
+          "hand": 14
+        },
+        {
+          "f": "wave_nohand",
+          "ms": 210,
+          "hand": -14
+        },
+        {
+          "f": "wave_nohand",
+          "ms": 210,
+          "hand": 14
+        },
+        {
+          "f": "wave_nohand",
+          "ms": 210,
+          "hand": -14
+        },
+        {
+          "f": "wave_nohand",
+          "ms": 200,
+          "hand": 0
+        },
+        {
+          "f": "idle",
+          "ms": 260
+        }
+      ]
+    },
+    "goodbye": {
+      "desc": "wave goodbye (own frame) then small bow",
+      "flip": false,
+      "steps": [
+        {
+          "f": "tbye",
+          "ms": 110,
+          "fade": 0,
+          "rot": -1.5,
+          "ex": "happy"
+        },
+        {
+          "f": "bye",
+          "ms": 170,
+          "fade": 0,
+          "rot": -1.5
+        },
+        {
+          "f": "bye",
+          "ms": 250,
+          "rot": 2
+        },
+        {
+          "f": "bye",
+          "ms": 250,
+          "rot": -2
+        },
+        {
+          "f": "bye",
+          "ms": 250,
+          "rot": 2
+        },
+        {
+          "f": "bye",
+          "ms": 250,
+          "rot": -2
+        },
+        {
+          "f": "bow",
+          "ms": 380,
+          "fade": 200
+        },
+        {
+          "f": "bow",
+          "ms": 500
+        },
+        {
+          "f": "idle",
+          "ms": 350,
+          "fade": 200,
+          "ex": "none"
+        }
+      ]
+    },
+    "point_right": {
+      "desc": "point right",
+      "flip": false,
+      "steps": [
+        {
+          "f": "tpointA",
+          "ms": 100
+        },
+        {
+          "f": "tpointB",
+          "ms": 100
+        },
+        {
+          "f": "point_r",
+          "ms": 160
+        },
+        {
+          "f": "point_r",
+          "ms": 1200,
+          "dy": -4
+        },
+        {
+          "f": "point_r",
+          "ms": 200,
+          "dy": 0
+        },
+        {
+          "f": "tpointB",
+          "ms": 110
+        },
+        {
+          "f": "tpointA",
+          "ms": 110
+        },
+        {
+          "f": "idle",
+          "ms": 140
+        }
+      ]
+    },
+    "point_left": {
+      "desc": "point left",
+      "flip": false,
+      "steps": [
+        {
+          "f": "point_l",
+          "ms": 230,
+          "fade": 140
+        },
+        {
+          "f": "point_l",
+          "ms": 1200,
+          "dy": -4
+        },
+        {
+          "f": "point_l",
+          "ms": 200,
+          "dy": 0
+        },
+        {
+          "f": "idle",
+          "ms": 280,
+          "fade": 160
+        }
+      ]
+    },
+    "point_up": {
+      "desc": "point up",
+      "flip": false,
+      "steps": [
+        {
+          "f": "point_up",
+          "ms": 230,
+          "fade": 140
+        },
+        {
+          "f": "point_up",
+          "ms": 1200,
+          "dy": -4
+        },
+        {
+          "f": "point_up",
+          "ms": 200,
+          "dy": 0
+        },
+        {
+          "f": "idle",
+          "ms": 280,
+          "fade": 160
+        }
+      ]
+    },
+    "point_down": {
+      "desc": "point down",
+      "flip": false,
+      "steps": [
+        {
+          "f": "point_down",
+          "ms": 230,
+          "fade": 140
+        },
+        {
+          "f": "point_down",
+          "ms": 1200,
+          "dy": -4
+        },
+        {
+          "f": "point_down",
+          "ms": 200,
+          "dy": 0
+        },
+        {
+          "f": "idle",
+          "ms": 280,
+          "fade": 160
+        }
+      ]
+    },
+    "thumbs_up": {
+      "desc": "encouragement thumbs up",
+      "flip": false,
+      "steps": [
+        {
+          "f": "tthumb",
+          "ms": 110,
+          "fade": 0,
+          "ex": "encourage"
+        },
+        {
+          "f": "thumb",
+          "ms": 110,
+          "fade": 0
+        },
+        {
+          "f": "thumb",
+          "ms": 200,
+          "dy": -12,
+          "ease": "out"
+        },
+        {
+          "f": "thumb",
+          "ms": 200,
+          "dy": 0,
+          "ease": "in"
+        },
+        {
+          "f": "thumb",
+          "ms": 700
+        },
+        {
+          "f": "tthumb",
+          "ms": 110
+        },
+        {
+          "f": "idle",
+          "ms": 260,
+          "ex": "none"
+        }
+      ]
+    },
+    "clap": {
+      "desc": "clapping",
+      "flip": false,
+      "steps": [
+        {
+          "f": "tclap",
+          "ms": 110,
+          "fade": 0,
+          "ex": "happy"
+        },
+        {
+          "f": "clap",
+          "ms": 110,
+          "fade": 0
+        },
+        {
+          "f": "clap",
+          "ms": 110,
+          "sy": 0.985,
+          "sx": 1.01
+        },
+        {
+          "f": "clap",
+          "ms": 110,
+          "sy": 1,
+          "sx": 1
+        },
+        {
+          "f": "clap",
+          "ms": 110,
+          "sy": 0.985,
+          "sx": 1.01
+        },
+        {
+          "f": "clap",
+          "ms": 110,
+          "sy": 1,
+          "sx": 1
+        },
+        {
+          "f": "clap",
+          "ms": 110,
+          "sy": 0.985,
+          "sx": 1.01
+        },
+        {
+          "f": "clap",
+          "ms": 110,
+          "sy": 1,
+          "sx": 1
+        },
+        {
+          "f": "clap",
+          "ms": 110,
+          "sy": 0.985,
+          "sx": 1.01
+        },
+        {
+          "f": "clap",
+          "ms": 110,
+          "sy": 1,
+          "sx": 1
+        },
+        {
+          "f": "clap",
+          "ms": 110,
+          "sy": 0.985,
+          "sx": 1.01
+        },
+        {
+          "f": "clap",
+          "ms": 110,
+          "sy": 1,
+          "sx": 1
+        },
+        {
+          "f": "tclap",
+          "ms": 110
+        },
+        {
+          "f": "idle",
+          "ms": 260,
+          "ex": "none"
+        }
+      ]
+    },
+    "jump": {
+      "desc": "jump (squash, take off, air, land)",
+      "flip": false,
+      "steps": [
+        {
+          "f": "tcrouch",
+          "ms": 170,
+          "ex": "excited",
+          "fade": 0
+        },
+        {
+          "f": "tjump",
+          "ms": 80,
+          "fade": 0
+        },
+        {
+          "f": "jump",
+          "ms": 260,
+          "dy": -300,
+          "ease": "launch",
+          "fade": 100,
+          "fromDy": 104
+        },
+        {
+          "f": "jump",
+          "ms": 90,
+          "dy": -320,
+          "ease": "lin"
+        },
+        {
+          "f": "jump",
+          "ms": 260,
+          "dy": 104,
+          "ease": "in"
+        },
+        {
+          "f": "tjump",
+          "ms": 70,
+          "fade": 0,
+          "fromDy": 0
+        },
+        {
+          "f": "tcrouch",
+          "ms": 130,
+          "fade": 0
+        },
+        {
+          "f": "idle",
+          "ms": 200,
+          "sy": 1,
+          "sx": 1,
+          "ex": "none"
+        }
+      ],
+      "rm": "static"
+    },
+    "celebrate": {
+      "desc": "full celebration: cheer + two jumps",
+      "flip": false,
+      "steps": [
+        {
+          "f": "tcheer",
+          "ms": 110,
+          "fade": 0,
+          "ex": "excited"
+        },
+        {
+          "f": "cheer",
+          "ms": 130,
+          "fade": 0
+        },
+        {
+          "f": "cheer",
+          "ms": 160,
+          "dy": -40,
+          "ease": "out"
+        },
+        {
+          "f": "cheer",
+          "ms": 160,
+          "dy": 0,
+          "ease": "in"
+        },
+        {
+          "f": "jump",
+          "ms": 260,
+          "dy": -300,
+          "ease": "launch",
+          "fade": 90,
+          "fromDy": 104
+        },
+        {
+          "f": "jump",
+          "ms": 260,
+          "dy": 104,
+          "ease": "in"
+        },
+        {
+          "f": "cheer",
+          "ms": 130,
+          "sy": 0.96,
+          "sx": 1.03,
+          "fade": 70,
+          "fromDy": 0
+        },
+        {
+          "f": "jump",
+          "ms": 260,
+          "dy": -300,
+          "ease": "launch",
+          "fade": 90,
+          "fromDy": 104
+        },
+        {
+          "f": "jump",
+          "ms": 260,
+          "dy": 104,
+          "ease": "in"
+        },
+        {
+          "f": "cheer",
+          "ms": 130,
+          "sy": 0.96,
+          "sx": 1.03,
+          "fade": 70,
+          "fromDy": 0
+        },
+        {
+          "f": "cheer",
+          "ms": 900,
+          "sy": 1,
+          "sx": 1
+        },
+        {
+          "f": "tcheer",
+          "ms": 110
+        },
+        {
+          "f": "idle",
+          "ms": 300,
+          "ex": "none"
+        }
+      ]
+    },
+    "cheer": {
+      "desc": "short cheer",
+      "flip": false,
+      "steps": [
+        {
+          "f": "tcheer",
+          "ms": 110,
+          "fade": 0,
+          "ex": "excited"
+        },
+        {
+          "f": "cheer",
+          "ms": 130,
+          "fade": 0
+        },
+        {
+          "f": "cheer",
+          "ms": 150,
+          "dy": -34,
+          "ease": "out"
+        },
+        {
+          "f": "cheer",
+          "ms": 150,
+          "dy": 0,
+          "ease": "in"
+        },
+        {
+          "f": "cheer",
+          "ms": 150,
+          "dy": -34,
+          "ease": "out"
+        },
+        {
+          "f": "cheer",
+          "ms": 150,
+          "dy": 0,
+          "ease": "in"
+        },
+        {
+          "f": "cheer",
+          "ms": 500
+        },
+        {
+          "f": "tcheer",
+          "ms": 110
+        },
+        {
+          "f": "idle",
+          "ms": 260,
+          "ex": "none"
+        }
+      ]
+    },
+    "think": {
+      "desc": "thinking / waiting",
+      "flip": false,
+      "steps": [
+        {
+          "f": "tthink",
+          "ms": 110,
+          "fade": 0
+        },
+        {
+          "f": "think",
+          "ms": 170,
+          "fade": 0
+        },
+        {
+          "f": "think",
+          "ms": 1800,
+          "rot": 0.6
+        },
+        {
+          "f": "think",
+          "ms": 1800,
+          "rot": -0.6
+        },
+        {
+          "f": "tthink",
+          "ms": 110
+        },
+        {
+          "f": "idle",
+          "ms": 260,
+          "fade": 160
+        }
+      ]
+    },
+    "read": {
+      "desc": "reading a book",
+      "flip": false,
+      "steps": [
+        {
+          "f": "tread",
+          "ms": 110,
+          "fade": 0
+        },
+        {
+          "f": "read",
+          "ms": 210,
+          "fade": 0
+        },
+        {
+          "f": "read",
+          "ms": 2200,
+          "dy": -3
+        },
+        {
+          "f": "tread",
+          "ms": 110
+        },
+        {
+          "f": "idle",
+          "ms": 300,
+          "fade": 180
+        }
+      ]
+    },
+    "explain": {
+      "desc": "explaining with hand gestures",
+      "flip": false,
+      "steps": [
+        {
+          "f": "explain_nohands",
+          "ms": 300,
+          "handL": 0,
+          "handR": 0
+        },
+        {
+          "f": "explain_nohands",
+          "ms": 450,
+          "handL": -9,
+          "handR": 9
+        },
+        {
+          "f": "explain_nohands",
+          "ms": 450,
+          "handL": 9,
+          "handR": -9
+        },
+        {
+          "f": "explain_nohands",
+          "ms": 450,
+          "handL": -9,
+          "handR": 9
+        },
+        {
+          "f": "explain_nohands",
+          "ms": 450,
+          "handL": 9,
+          "handR": -9
+        },
+        {
+          "f": "explain_nohands",
+          "ms": 350,
+          "handL": 0,
+          "handR": 0
+        },
+        {
+          "f": "idle",
+          "ms": 260
+        }
+      ]
+    },
+    "explain_loop": {
+      "loop": true,
+      "desc": "explaining, loops until stopped (use while speaking)",
+      "flip": false,
+      "steps": [
+        {
+          "f": "explain_nohands",
+          "ms": 650,
+          "handL": -9,
+          "handR": 9
+        },
+        {
+          "f": "explain_nohands",
+          "ms": 700,
+          "handL": 9,
+          "handR": -9
+        },
+        {
+          "f": "explain_nohands",
+          "ms": 650,
+          "handL": -9,
+          "handR": 9
+        },
+        {
+          "f": "explain_nohands",
+          "ms": 700,
+          "handL": 9,
+          "handR": -9
+        }
+      ]
+    },
+    "listen": {
+      "desc": "listening to the student",
+      "flip": false,
+      "steps": [
+        {
+          "f": "listen",
+          "ms": 280,
+          "fade": 160,
+          "ex": "listen"
+        },
+        {
+          "f": "listen",
+          "ms": 2500
+        },
+        {
+          "f": "idle",
+          "ms": 260,
+          "fade": 160,
+          "ex": "none"
+        }
+      ]
+    },
+    "bow": {
+      "desc": "polite bow (hand on chest)",
+      "flip": false,
+      "steps": [
+        {
+          "f": "bow",
+          "ms": 350,
+          "fade": 200
+        },
+        {
+          "f": "bow",
+          "ms": 700
+        },
+        {
+          "f": "idle",
+          "ms": 350,
+          "fade": 200
+        }
+      ]
+    },
+    "gentle_retry": {
+      "desc": "calm, kind reaction to a wrong answer. Never frustrated.",
+      "flip": false,
+      "steps": [
+        {
+          "f": "explain_nohands",
+          "ms": 320,
+          "handL": 0,
+          "handR": 0
+        },
+        {
+          "f": "explain_nohands",
+          "ms": 700,
+          "handL": -7,
+          "handR": 7
+        },
+        {
+          "f": "explain_nohands",
+          "ms": 700,
+          "handL": 7,
+          "handR": -7
+        },
+        {
+          "f": "explain_nohands",
+          "ms": 300,
+          "handL": 0,
+          "handR": 0
+        },
+        {
+          "f": "idle",
+          "ms": 300
+        }
+      ]
+    },
+    "shrug_kind": {
+      "desc": "soft open-hands shrug (no worries), own frame",
+      "flip": false,
+      "steps": [
+        {
+          "f": "tshrug",
+          "ms": 110,
+          "fade": 0,
+          "ex": "calm"
+        },
+        {
+          "f": "shrug",
+          "ms": 190,
+          "fade": 0
+        },
+        {
+          "f": "shrug",
+          "ms": 300,
+          "dy": -8,
+          "sy": 1.008,
+          "ease": "out"
+        },
+        {
+          "f": "shrug",
+          "ms": 700,
+          "dy": 0,
+          "sy": 1
+        },
+        {
+          "f": "tshrug",
+          "ms": 110
+        },
+        {
+          "f": "idle",
+          "ms": 260,
+          "fade": 160,
+          "ex": "none"
+        }
+      ]
+    },
+    "turn_side": {
+      "desc": "turn to profile facing right (flip for left)",
+      "steps": [
+        {
+          "f": "a22",
+          "ms": 110
+        },
+        {
+          "f": "a45",
+          "ms": 110
+        },
+        {
+          "f": "a68",
+          "ms": 110
+        },
+        {
+          "f": "a90",
+          "ms": 140
+        }
+      ],
+      "hold": true
+    },
+    "turn_front": {
+      "desc": "turn back to the front",
+      "steps": [
+        {
+          "f": "a68",
+          "ms": 110
+        },
+        {
+          "f": "a45",
+          "ms": 110
+        },
+        {
+          "f": "a22",
+          "ms": 110
+        },
+        {
+          "f": "idle",
+          "ms": 140
+        }
+      ]
+    },
+    "turn_around": {
+      "desc": "turn to show the back (180 degrees)",
+      "steps": [
+        {
+          "f": "a22",
+          "ms": 115
+        },
+        {
+          "f": "a45",
+          "ms": 115
+        },
+        {
+          "f": "a68",
+          "ms": 115
+        },
+        {
+          "f": "a90",
+          "ms": 115
+        },
+        {
+          "f": "a112",
+          "ms": 115
+        },
+        {
+          "f": "a135",
+          "ms": 115
+        },
+        {
+          "f": "a157",
+          "ms": 115
+        },
+        {
+          "f": "a180",
+          "ms": 300
+        }
+      ]
+    },
+    "walk_in_place": {
+      "loop": true,
+      "desc": "walk cycle on the spot",
+      "steps": [
+        {
+          "f": "walk1",
+          "ms": 200,
+          "fade": 70
+        },
+        {
+          "f": "walk2",
+          "ms": 200,
+          "fade": 70
+        },
+        {
+          "f": "walk3",
+          "ms": 200,
+          "fade": 70
+        },
+        {
+          "f": "walk4",
+          "ms": 200,
+          "fade": 70
+        }
+      ]
+    },
+    "turn_left_side": {
+      "desc": "turn to profile facing the viewer left (real frames, no mirroring)",
+      "hold": true,
+      "steps": [
+        {
+          "f": "a315",
+          "ms": 130
+        },
+        {
+          "f": "a270",
+          "ms": 150
+        }
+      ]
+    },
+    "turn_front_from_left": {
+      "desc": "turn back to the front from the left profile",
+      "steps": [
+        {
+          "f": "a315",
+          "ms": 130
+        },
+        {
+          "f": "idle",
+          "ms": 150
+        }
+      ]
+    },
+    "turn_around_left": {
+      "desc": "turn to the back via the left side",
+      "steps": [
+        {
+          "f": "a315",
+          "ms": 115
+        },
+        {
+          "f": "a270",
+          "ms": 115
+        },
+        {
+          "f": "a225",
+          "ms": 130
+        },
+        {
+          "f": "a180",
+          "ms": 300
+        }
+      ]
+    },
+    "encourage": {
+      "desc": "encouraging nod: warm face, small lift",
+      "flip": false,
+      "steps": [
+        {
+          "f": "idle",
+          "ms": 200,
+          "ex": "encourage"
+        },
+        {
+          "f": "idle",
+          "ms": 220,
+          "dy": -10,
+          "ease": "out"
+        },
+        {
+          "f": "idle",
+          "ms": 220,
+          "dy": 0,
+          "ease": "in"
+        },
+        {
+          "f": "idle",
+          "ms": 900
+        },
+        {
+          "f": "idle",
+          "ms": 200,
+          "ex": "none"
+        }
+      ]
+    },
+    "walk_in_place_left": {
+      "loop": true,
+      "desc": "walk cycle on the spot facing left (real frames)",
+      "steps": [
+        {
+          "f": "walkl1",
+          "ms": 200,
+          "fade": 70
+        },
+        {
+          "f": "walkl2",
+          "ms": 200,
+          "fade": 70
+        },
+        {
+          "f": "walkl3",
+          "ms": 200,
+          "fade": 70
+        },
+        {
+          "f": "walkl4",
+          "ms": 200,
+          "fade": 70
+        }
+      ]
+    },
+    "bow_deep": {
+      "desc": "bow with a real forward lean (hand on chest, then lean, then back)",
+      "expression": "happy",
+      "flip": false,
+      "steps": [
+        {
+          "f": "bow",
+          "ms": 300
+        },
+        {
+          "f": "tbow",
+          "ms": 450
+        },
+        {
+          "f": "tbow",
+          "ms": 500,
+          "dy": 3
+        },
+        {
+          "f": "bow",
+          "ms": 350,
+          "dy": 0
+        },
+        {
+          "f": "idle",
+          "ms": 300
+        }
+      ]
+    },
+    "walk_settle_r": {
+      "desc": "stop settle after walking right: 3/4 to front-ish to idle",
+      "steps": [
+        {
+          "f": "a22",
+          "ms": 90
+        },
+        {
+          "f": "idle",
+          "ms": 150,
+          "fade": 90
+        }
+      ]
+    },
+    "walk_settle_l": {
+      "desc": "stop settle after walking left: left 3/4 fades to idle",
+      "steps": [
+        {
+          "f": "idle",
+          "ms": 220,
+          "fade": 140
+        }
+      ]
+    },
+    "thumbs_up_tf": {
+      "desc": "INACTIVE ALTERNATIVE (not approved, not used by any app code; kept for later): encouragement thumbs up, t-frame pose swapped in; the original motion is unchanged",
+      "flip": false,
+      "steps": [
+        {
+          "f": "tthumb",
+          "ms": 110,
+          "fade": 0,
+          "ex": "encourage"
+        },
+        {
+          "f": "tthumb",
+          "ms": 110,
+          "fade": 0
+        },
+        {
+          "f": "tthumb",
+          "ms": 200,
+          "dy": -12,
+          "ease": "out"
+        },
+        {
+          "f": "tthumb",
+          "ms": 200,
+          "dy": 0,
+          "ease": "in"
+        },
+        {
+          "f": "tthumb",
+          "ms": 700
+        },
+        {
+          "f": "tthumb",
+          "ms": 110
+        },
+        {
+          "f": "idle",
+          "ms": 260,
+          "ex": "none"
+        }
+      ]
+    },
+    "cheer_tf": {
+      "desc": "INACTIVE ALTERNATIVE (not approved, not used by any app code; kept for later): short cheer, t-frame pose swapped in; the original motion is unchanged",
+      "flip": false,
+      "steps": [
+        {
+          "f": "tcheer",
+          "ms": 110,
+          "fade": 0,
+          "ex": "excited"
+        },
+        {
+          "f": "tcheer",
+          "ms": 130,
+          "fade": 0
+        },
+        {
+          "f": "tcheer",
+          "ms": 150,
+          "dy": -34,
+          "ease": "out"
+        },
+        {
+          "f": "tcheer",
+          "ms": 150,
+          "dy": 0,
+          "ease": "in"
+        },
+        {
+          "f": "tcheer",
+          "ms": 150,
+          "dy": -34,
+          "ease": "out"
+        },
+        {
+          "f": "tcheer",
+          "ms": 150,
+          "dy": 0,
+          "ease": "in"
+        },
+        {
+          "f": "tcheer",
+          "ms": 500
+        },
+        {
+          "f": "tcheer",
+          "ms": 110
+        },
+        {
+          "f": "idle",
+          "ms": 260,
+          "ex": "none"
+        }
+      ]
+    },
+    "shrug_kind_tf": {
+      "desc": "INACTIVE ALTERNATIVE (not approved, not used by any app code; kept for later): soft open-hands shrug (no worries), own frame, t-frame pose swapped in; the original motion is unchanged",
+      "flip": false,
+      "steps": [
+        {
+          "f": "tshrug",
+          "ms": 110,
+          "fade": 0,
+          "ex": "calm"
+        },
+        {
+          "f": "tshrug",
+          "ms": 190,
+          "fade": 0
+        },
+        {
+          "f": "tshrug",
+          "ms": 300,
+          "dy": -8,
+          "sy": 1.008,
+          "ease": "out"
+        },
+        {
+          "f": "tshrug",
+          "ms": 700,
+          "dy": 0,
+          "sy": 1
+        },
+        {
+          "f": "tshrug",
+          "ms": 110
+        },
+        {
+          "f": "idle",
+          "ms": 260,
+          "fade": 160,
+          "ex": "none"
+        }
+      ]
+    },
+    "pick_up_book": {
+      "desc": "TRIAL: book on the floor (independent layer), bend, reach, grip (baked book from here), lift, read. Start next to the book. Frames 5/6 use the blue-cover copies (hand-made polygon mask; originals kept).",
+      "flip": false,
+      "steps": [
+        {
+          "f": "idle",
+          "ms": 350,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_1_nb",
+          "ms": 300,
+          "fade": 0,
+          "book": "floor_book"
+        },
+        {
+          "f": "pickup_book_2_nb",
+          "ms": 320,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_3",
+          "ms": 260,
+          "fade": 0,
+          "book": null,
+          "keep": false
+        },
+        {
+          "f": "pickup_book_4",
+          "ms": 320,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_5b",
+          "ms": 380,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_6b",
+          "ms": 1400,
+          "fade": 0
+        },
+        {
+          "f": "tread_blue",
+          "ms": 110,
+          "fade": 0
+        },
+        {
+          "f": "idle",
+          "ms": 300,
+          "fade": 180
+        }
+      ]
+    },
+    "read_blue": {
+      "desc": "TRIAL: reading with the blue book (copies of read/tread with the cover recoloured)",
+      "flip": false,
+      "steps": [
+        {
+          "f": "tread_blue",
+          "ms": 110,
+          "fade": 0
+        },
+        {
+          "f": "read_blue",
+          "ms": 210,
+          "fade": 0
+        },
+        {
+          "f": "read_blue",
+          "ms": 2200,
+          "dy": -3
+        },
+        {
+          "f": "tread_blue",
+          "ms": 110
+        },
+        {
+          "f": "idle",
+          "ms": 300,
+          "fade": 180
+        }
+      ]
+    },
+    "pick_up_read_blue": {
+      "desc": "TRIAL: pick up the floor book, lift, open and read in one motion (no idle gap, no second book); ends with the book away.",
+      "flip": false,
+      "steps": [
+        {
+          "f": "idle",
+          "ms": 350,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_1_nb",
+          "ms": 300,
+          "fade": 0,
+          "book": "floor_book"
+        },
+        {
+          "f": "pickup_book_2_nb",
+          "ms": 320,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_3",
+          "ms": 260,
+          "fade": 0,
+          "book": null,
+          "keep": false
+        },
+        {
+          "f": "pickup_book_4",
+          "ms": 320,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_5b",
+          "ms": 380,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_6b",
+          "ms": 1400,
+          "fade": 0
+        },
+        {
+          "f": "read_blue",
+          "ms": 210,
+          "fade": 0
+        },
+        {
+          "f": "read_blue",
+          "ms": 2200,
+          "dy": -3
+        },
+        {
+          "f": "tread_blue",
+          "ms": 110
+        },
+        {
+          "f": "idle",
+          "ms": 300,
+          "fade": 180
+        }
+      ]
+    },
+    "put_down_book": {
+      "desc": "TRIAL: place the held book on the floor (pick-up frames in reverse, hard switches). Start with the book in the hands (read pose).",
+      "flip": false,
+      "steps": [
+        {
+          "f": "pickup_book_6b",
+          "ms": 250,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_5b",
+          "ms": 300,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_4",
+          "ms": 320,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_3",
+          "ms": 260,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_2_nb",
+          "ms": 320,
+          "fade": 0,
+          "book": "floor_book",
+          "keep": true
+        },
+        {
+          "f": "pickup_book_1_nb",
+          "ms": 300,
+          "fade": 0
+        },
+        {
+          "f": "idle",
+          "ms": 350,
+          "fade": 0
+        }
+      ]
+    },
+    "pick_up_carry_place": {
+      "desc": "TRIAL: pick up, lift, hold, put it back down (no frame for walking with the book exists)",
+      "flip": false,
+      "steps": [
+        {
+          "f": "idle",
+          "ms": 350,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_1_nb",
+          "ms": 300,
+          "fade": 0,
+          "book": "floor_book"
+        },
+        {
+          "f": "pickup_book_2_nb",
+          "ms": 320,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_3",
+          "ms": 260,
+          "fade": 0,
+          "book": null,
+          "keep": false
+        },
+        {
+          "f": "pickup_book_4",
+          "ms": 320,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_5b",
+          "ms": 380,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_6b",
+          "ms": 1400,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_6b",
+          "ms": 600,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_6b",
+          "ms": 250,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_5b",
+          "ms": 300,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_4",
+          "ms": 320,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_3",
+          "ms": 260,
+          "fade": 0
+        },
+        {
+          "f": "pickup_book_2_nb",
+          "ms": 320,
+          "fade": 0,
+          "book": "floor_book",
+          "keep": true
+        },
+        {
+          "f": "pickup_book_1_nb",
+          "ms": 300,
+          "fade": 0
+        },
+        {
+          "f": "idle",
+          "ms": 350,
+          "fade": 0
+        }
+      ]
+    }
+  },
+  "walk": {
+    "stepUnits": 520,
+    "frameMs": 200,
+    "note": "Stance foot travels about 520 canvas units from frame 1 (front foot) to frame 3 (same foot behind), measured from shoe centroids in walk1/walk3 (519) and walkl1/walkl3 (524). Ground speed = stepUnits per 2 frames, frame time 200 ms. Derived from frame geometry, not verified on screen by tracking a foot.",
+    "cycle8": {
+      "frames": [
+        "wcyc1",
+        "wcyc2",
+        "wcyc3",
+        "wcyc4",
+        "wcyc5",
+        "wcyc6",
+        "wcyc7",
+        "wcyc8"
+      ],
+      "delta": [
+        228,
+        24,
+        101,
+        220,
+        218,
+        60,
+        188,
+        95
+      ],
+      "frameMs": 110,
+      "plant": 1
+    },
+    "cycle8L": {
+      "frames": [
+        "wcycL1",
+        "wcycL2",
+        "wcycL3",
+        "wcycL4",
+        "wcycL5",
+        "wcycL6",
+        "wcycL7",
+        "wcycL8"
+      ],
+      "delta": [
+        142,
+        40,
+        142,
+        206,
+        187,
+        5,
+        304,
+        59
+      ],
+      "frameMs": 110,
+      "plant": 1
+    },
+    "startL": {
+      "frames": [
+        "a337_left_3q",
+        "wstartL_1",
+        "wstartL_2",
+        "wstartL_3"
+      ],
+      "ms": 130,
+      "move": 0.2,
+      "note": "TRIAL left start (Taha frames, cleaned copies)"
+    },
+    "stopL": {
+      "frames": [
+        "wstopL_1b",
+        "wstopL_2",
+        "wstopL_3"
+      ],
+      "ms": 130,
+      "move": 0.05,
+      "note": "TRIAL left stop",
+      "after": [
+        "wcycL7"
+      ],
+      "moveMin": 0,
+      "moveMax": 0.12
+    },
+    "startR": {
+      "frames": [
+        "wstartR_1",
+        "wstartR_2",
+        "wstartR_3"
+      ],
+      "ms": 130,
+      "move": 0.05,
+      "note": "TRIAL right start (colour-matched copies for _2,_3)"
+    },
+    "stopR": {
+      "frames": [
+        "wstopR_1",
+        "wstopR_2",
+        "wstopR_3"
+      ],
+      "ms": 130,
+      "move": 0.05,
+      "note": "TRIAL right stop (colour-matched copies)",
+      "after": [
+        "wcyc7"
+      ],
+      "moveMin": 0,
+      "moveMax": 0.12
+    }
+  },
+  "props": {
+    "floor_book": {
+      "img": "floor_book_layer.webp",
+      "at": [
+        696,
+        1616
+      ],
+      "note": "TRIAL: independent floor book; at = top-left in canvas units of the book in pickup_book_3 (the contact frame), so the layer and the baked book coincide at the switch"
+    }
+  }
+}

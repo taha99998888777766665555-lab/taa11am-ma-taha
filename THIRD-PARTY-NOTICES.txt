@@ -1,0 +1,130 @@
+THIRD-PARTY NOTICES
+Bayt al-Huruf publication payload (2603 files, deploy manifest f3965865291df2df86bc5b3c8ca1a8e03597806c5e5092565cab927d9750d06c)
+Merged 2026-12-28 from the fonts/OFL lane file (SHA-256 606d7253e9af1f5685878b13069060e221611fa54f43f8ed7617f7085d947044)
+plus the image-attribution lane (Twemoji). This file adds notices only; it changes no asset, font or code byte.
+
+Scope: every third-party component identified in the payload on 2026-12-28, with the
+license text that must travel with it. Project code and generated art are covered
+separately by the rights matrix
+59165492645210acfd5a1b064308316409ed8c0d3c5da317b2e46ee250766b79.
+
+0) TWEMOJI GRAPHICS - CC BY 4.0
+   Files (112): 107 SVG in bayt-games/assets/emoji/
+                5 SVG in bayt-games/assets/ui/ (1f507, 1f50a, 25ab, 2699, 2728)
+   Copyright: Copyright (c) 2014-2021 Twitter; Copyright (c) 2022-present Jason Sofonia & Justine De Caires.
+              Quoted from the Twemoji project LICENSE file; LICENSE-GRAPHICS, which covers the
+              artwork, states no separate copyright line.
+   License:   Creative Commons Attribution 4.0 International (CC BY 4.0)
+              https://creativecommons.org/licenses/by/4.0/
+   Source:    https://github.com/jdecked/twemoji
+   Version:   15.0.0, as distributed in the npm package @twemoji/svg 15.0.0
+   Modifications: none. All 112 files are byte-identical (SHA-256) to the package files.
+   Note: the npm package @twemoji/svg declares "license": "MIT" for the package itself.
+         That packaging license does not relicense the artwork; the artwork is CC BY 4.0.
+   Full notice: licenses/CC-BY-4.0-Twemoji.txt
+   Full license text: licenses/CC-BY-4.0-legalcode.txt
+   Endorsement: the licensors do not endorse this application.
+
+1) NOTO COLOR EMOJI - SIL Open Font License 1.1
+   Files (12): bayt-games/assets/fonts/emoji/noto-color-emoji-{0,1,2,3,4,5,6,7,8,9,10,emoji}-400-normal.woff2
+   Copyright: "Copyright 2021 Google Inc. All Rights Reserved." (license file in payload)
+              font name table (ID 0): "Copyright 2022 Google Inc."
+   Font version (name ID 5): 2.057;GOOG;noto-emoji:20260911:fc4ca365e7c20e78278ae702aa20434bfe704c8f
+   License text in payload: bayt-games/assets/fonts/emoji/OFL-NotoColorEmoji.txt
+              SHA-256 2f94a0638c79b1b4b3aa6e9091ca10cb2ba9813efde09772d942dbd457bad868 (4,350 bytes)
+              Status: ALREADY PRESENT and byte-identical to the upstream license; no change made.
+   Byte source of all 12 files: @fontsource/noto-color-emoji 5.3.2 (all 12 SHA-256 identical to the payload entries).
+
+2) READEX PRO - SIL Open Font License 1.1
+   Files (2): bayt-games/assets/fonts/readex-pro-arabic-400-normal.woff2
+              bayt-games/assets/fonts/readex-pro-arabic-600-normal.woff2
+   Copyright: "Copyright 2019 The Readex Pro Project Authors (https://github.com/ThomasJockin/readexpro)"
+   Font version (name ID 5): 1.205; license URL in name ID 14: https://openfontlicense.org
+   License text: bayt-games/assets/fonts/OFL-ReadexPro.txt (added with this notice)
+              SHA-256 3c9ee4cebc80a5fbdffbdbee28290ce0d3f359dbf4262fec4f80f6eb81a67ff7 (4,392 bytes)
+              Byte-identical to the upstream license shipped with the font package.
+   Byte source of both files: @fontsource/readex-pro 5.2.11 (both SHA-256 identical to the payload entries).
+   Neither font declares a Reserved Font Name; both are redistributed unmodified, so the OFL
+   name restriction does not apply. Keep the files unmodified: a modified copy may not use the names.
+
+3) PIXIJS 8.23.0 - MIT
+   Location: bundled inside bayt-games/lion/bundle.js
+             SHA-256 91cbd8c1d4d096ddf448c5c978fbbb0135e4377df22581d59460292aa0b9eeff
+   Version evidence: the bundle's own PixiJS version constant is "8.23.0" (used in the
+             "PixiJS v8.23.0" console banner and the __PIXI_APP_INIT__ hook).
+   Copyright (c) 2013-2023 Mathew Groves, Chad Engler
+   The bundle carries no PixiJS license text. Full MIT text below.
+   Upstream license: pixi.js 8.23.0 LICENSE, SHA-256 5ce7447bc57f7349ffc48338782fbcabe613696e00712b20d66bc58e780f9473
+
+4) TINY-LRU 11.4.7 - BSD-3-Clause
+   Location: bundled inside bayt-games/lion/bundle.js (same file as above)
+   The bundle carries only this header, without the conditions or the disclaimer:
+             /*! tiny-lru ... @copyright 2026 Jason Mulligan <jason.mulligan@avoidwork.com>
+                 @license BSD-3-Clause @version 11.4.7 */
+   Full BSD-3-Clause text below.
+   Upstream license: tiny-lru 11.4.7 LICENSE, SHA-256 8106f20bacca3558946439afb5e4854333f0a9944eee1c60488aa7ac7fc8f52b
+
+5) NOT FOUND / NOT APPLICABLE
+   The other 22 JavaScript files in the payload carry no bundled third-party license block
+   (scan of 2026-12-28: animal-world/world.js, garden|islands|mesk engine.bundle.js, hub.js,
+   wheel.js, src/core/blocked_audio.js, the three teacher-mascot engines and their adapter,
+   bayt-host/*.js, service-worker.js). No external font CDN is referenced: all five CSS files
+   load fonts only from the payload's own assets/fonts paths.
+
+====================================================================
+MIT LICENSE - PixiJS
+====================================================================
+
+The MIT License
+
+Copyright (c) 2013-2023 Mathew Groves, Chad Engler
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+====================================================================
+BSD-3-CLAUSE LICENSE - tiny-lru 11.4.7
+====================================================================
+
+Copyright (c) 2026, Jason Mulligan
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of tiny-lru nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

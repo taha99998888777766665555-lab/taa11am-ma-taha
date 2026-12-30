@@ -1,0 +1,105 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script data-audio-range-safe="1">/* HTTP range-safe playback. Local file playback keeps the native Audio implementation.
+   No media is fetched until play(). Concurrent consumers of the same path share the
+   full-byte fetch. Each active element owns its Blob URL until pause, end or failure. */
+(function () {
+  if (window.__audioRangeSafe || !/^https?:$/.test(location.protocol) || !window.fetch || !window.URL || !URL.createObjectURL || !URL.revokeObjectURL || !window.Audio || !window.AbortController) return;
+  var Native = window.Audio, pending = new Map(), active = new Set(), suspended = false;
+  var stats = window.__audioRangeSafe = { on: true, fetched: 0, failed: 0, played: 0, bytes: 0, pending: 0, liveUrls: 0 };
+  var media = HTMLMediaElement.prototype;
+  var time = Object.getOwnPropertyDescriptor(media, 'currentTime');
+  function abortError() { return new DOMException('The play() request was interrupted.', 'AbortError'); }
+  function unlink(p) {
+    if (pending.get(p.abs) === p) { pending.delete(p.abs); stats.pending = pending.size; }
+  }
+  function acquire(abs) {
+    var p = pending.get(abs);
+    if (!p) {
+      p = { abs: abs, controller: new AbortController(), users: 0, done: false };
+      pending.set(abs, p); stats.pending = pending.size;
+      p.promise = fetch(abs, { signal: p.controller.signal }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.arrayBuffer();
+      }).then(function (bytes) {
+        if (p.controller.signal.aborted) throw abortError();
+        stats.fetched++; stats.bytes += bytes.byteLength;
+        return new Blob([bytes], { type: /\.mp3(\?|#|$)/i.test(abs) ? 'audio/mpeg' : /\.ogg(\?|#|$)/i.test(abs) ? 'audio/ogg' : /\.wav(\?|#|$)/i.test(abs) ? 'audio/wav' : 'application/octet-stream' });
+      }).then(function (blob) { p.done = true; unlink(p); return blob; }, function (e) {
+        p.done = true; unlink(p); if (!p.controller.signal.aborted) stats.failed++; throw e;
+      });
+    }
+    p.users++;
+    return p;
+  }
+  function leave(s) {
+    var p = s.fetch;
+    if (!p) return;
+    s.fetch = null;
+    if (!--p.users && !p.done) { unlink(p); p.controller.abort(); }
+  }
+  function release(a, st, s, reason, rewind) {
+    if (st.session !== s) return;
+    st.session = null; active.delete(st);
+    st.position = rewind ? 0 : s.attached ? time.get.call(a) : st.position;
+    leave(s);
+    if (s.reject) { var reject = s.reject; s.reject = s.resolve = null; reject(reason || abortError()); }
+    if (s.attached) { a.removeAttribute('src'); media.load.call(a); }
+    if (s.url) { URL.revokeObjectURL(s.url); s.url = null; stats.liveUrls--; }
+  }
+  function attach(a, st, s, blob) {
+    if (st.session !== s) return;
+    leave(s);
+    if (blob) {
+      try { s.url = URL.createObjectURL(blob); stats.liveUrls++; }
+      catch (_) { /* retain the original URL fallback */ }
+    }
+    s.attached = true;
+    a.src = s.url || st.abs;
+    if (st.position) time.set.call(a, st.position);
+    media.play.call(a).then(function (v) {
+      if (st.session !== s) return;
+      stats.played++;
+      if (s.resolve) { var resolve = s.resolve; s.reject = s.resolve = null; resolve(v); }
+    }).catch(function (e) { release(a, st, s, e, false); });
+  }
+  function SafeAudio(src) {
+    if (arguments.length === 0 || src == null || src === '' || !time || !time.get || !time.set) return arguments.length ? new Native(src) : new Native();
+    var abs = new URL(String(src), document.baseURI);
+    if (!/^https?:$/.test(abs.protocol)) return new Native(src);
+    var a = new Native(), st = { abs: abs.href, position: 0, session: null, audio: a };
+    Object.defineProperty(a, 'currentTime', {
+      configurable: true,
+      get: function () { return st.session && st.session.attached ? time.get.call(a) : st.position; },
+      set: function (value) { var n = Number(value); if (!Number.isFinite(n)) throw new TypeError('currentTime must be finite'); if (st.session && st.session.attached) time.set.call(a, n); else st.position = n; }
+    });
+    a.play = function () {
+      if (suspended) return Promise.reject(abortError());
+      if (st.session && !a.ended) return st.session.promise;
+      if (st.session) release(a, st, st.session, null, true);
+      var s = st.session = { attached: false, url: null };
+      active.add(st);
+      s.promise = new Promise(function (resolve, reject) { s.resolve = resolve; s.reject = reject; });
+      s.fetch = acquire(st.abs);
+      s.fetch.promise.then(function (blob) { attach(a, st, s, blob); }, function () { attach(a, st, s, null); }).catch(function (e) { release(a, st, s, e, false); });
+      return s.promise;
+    };
+    a.pause = function () {
+      media.pause.call(a);
+      if (st.session) release(a, st, st.session, null, false);
+    };
+    a.addEventListener('ended', function () {
+      var s = st.session;
+      if (s && a.ended) Promise.resolve().then(function () { release(a, st, s, null, true); });
+    });
+    a.addEventListener('error', function () {
+      var s = st.session;
+      if (s && a.error) Promise.resolve().then(function () { release(a, st, s, new DOMException('Media could not play.', 'NotSupportedError'), false); });
+    });
+    return a;
+  }
+  window.addEventListener('pagehide', function () { suspended = true; active.forEach(function (st) { st.audio.pause(); st.position = 0; }); });
+  window.addEventListener('pageshow', function () { suspended = false; });
+  SafeAudio.prototype = Native.prototype;
+  window.Audio = SafeAudio;
+})();
+</script><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>بيت الحروف</title>
+<link rel="stylesheet" href="hub.css"></head><body><div id="rot">أدر الجهاز أفقيًا</div><div id="stage"><div id="view"></div></div><script src="hub.js"></script><script src="credits-link.js" defer></script></body></html>

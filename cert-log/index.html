@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجل إصدار الشهادات — نموذج تطويري</title>
+<style>
+@font-face{font-family:"Readex Pro";src:url("../assets/fonts/readex-pro/readex-pro-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Readex Pro";src:url("../assets/fonts/readex-pro/readex-pro-arabic-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#0f1b2b;--panel:#16263a;--panel2:#1d3149;--ink:#f3f7fb;--muted:#a9bdd4;--line:#2a3f5a;--warn:#e0a24f;--ok:#59c07b;--bad:#e0654f}
+*{box-sizing:border-box}
+body{margin:0;padding:16px 18px 30px;background:var(--bg);color:var(--ink);font-family:"Readex Pro",system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto}
+h1{margin:0;font-size:24px;font-weight:600}
+h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.notice{margin-top:14px;background:#2a2415;border:1px solid #5a4a22;color:#f0d9a8;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.8}
+.pending{margin-top:12px;background:#131f2f;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:12px;color:#cfe0f2}
+.pending b{color:var(--warn)}
+.pending ul{margin:6px 0 0;padding-inline-start:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:400;font-size:12px}
+.pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}
+.pill.bad{color:var(--bad);border-color:var(--bad)}
+.pill.type{color:#9cc7f5;border-color:#3f6a99}
+code{background:#0d1926;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px;direction:ltr;display:inline-block}
+button{min-height:44px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-family:inherit;font-size:13px;cursor:pointer}
+button.small{min-height:44px;padding:8px 12px;font-size:12px}
+button.primary{background:#26537f;border-color:#3f6a99}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0d1926;color:var(--ink);font-family:inherit;font-size:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cert{background:#fffdf5;color:#12202f;border-radius:14px;padding:24px;border:8px double #ffca28;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cert h3{margin:0 0 4px;font-size:22px}
+.cert .sub2{color:#6a5a3a;font-size:13px}
+.cert .body{font-size:16px;line-height:1.9;margin:14px 0}
+.cert .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;font-size:12px;color:#4a5a6a;margin-top:10px}
+.cert .disc{margin-top:16px;font-size:11px;color:#7a6a4a;border-top:1px dashed #c9b98a;padding-top:8px;line-height:1.7}
+#modal{position:fixed;inset:0;background:rgba(6,12,20,.72);display:none;place-items:center;padding:20px;z-index:50}
+#modal.open{display:grid}
+#modal .inner{max-width:760px;width:100%;max-height:88vh;overflow:auto}
+.toast{position:fixed;inset-inline:0;bottom:16px;display:flex;justify-content:center;pointer-events:none}
+.toast span{background:#0b1622;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:13px;opacity:0;transition:opacity .2s}
+.toast span.show{opacity:1}
+a.link{color:#9cc7f5}
+@media print{body{background:#fff;color:#000;padding:0}.noprint{display:none!important}.cert{border:8px double #ffca28;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>سجل إصدار شهادات الإنجاز</h1>
+  <div class="sub">نموذج تطويري — بيانات اصطناعية فقط · مبني على موديل العامل ٦ (@a7e8450) · مرتبط بعلامة تبويب «شهاداتي» في حقيبة مسك</div>
+
+  <div class="notice noprint">
+    <b>إفصاح:</b> شهادة إنجاز تعليمية داخلية، <b>غير موقّعة تشفيريًا</b>، وليست مستندًا رسميًا موثّقًا.
+    رمز المطابقة المشتق رقم داخلي للتمييز بين النسخ، وليس توقيعًا. وتُفصل تمامًا عن
+    <b>شهادات الحقوق والترخيص</b>: تلك أدلة ملكية، وهذه إقرار إنجاز تعليمي.
+  </div>
+
+  <div class="pending noprint">
+    <b>افتراضيات تعمل الآن بانتظار قرار المالك:</b>
+    <ul>
+      <li>D1: المنح عند العدد المحفوظ (حروف ≥ ٢٨، أرقام ≥ ٤٠) كما هو اليوم — ربط الإتقان لاحقًا.</li>
+      <li>D2: الحروف والأرقام فقط في هذه الجولة.</li>
+      <li>D3: إصدار آلي، مع خيار إصدار يدوي للمعلم.</li>
+      <li>D4: الاسم الافتراضي «بطل متميز» يعمل، مع تنبيه إن لم يُحفظ اسم.</li>
+    </ul>
+  </div>
+
+  <section class="panel noprint">
+    <h2>إصدار شهادة</h2>
+    <div class="row">
+      <div>
+        <label for="fType">نوع الشهادة</label>
+        <select id="fType"></select>
+        <label for="fCount">العدد المرصود (لحظة الإصدار)</label>
+        <input id="fCount" type="number" min="0" value="28">
+        <div class="sub" id="condHint"></div>
+      </div>
+      <div>
+        <label for="fName">اسم الطفل (اتركه فارغًا للتجربة بالافتراضي)</label>
+        <input id="fName" placeholder="بطل متميز">
+        <label for="fDate">تاريخ الإصدار</label>
+        <input id="fDate" type="date">
+        <label for="fBy">جهة الإصدار</label>
+        <select id="fBy"><option value="auto">آلي (حسب العدد المحفوظ)</option><option value="teacher">يدوي بواسطة المعلم</option></select>
+        <div class="actions"><button class="primary" id="btnIssue">إصدار</button><button id="btnSeed">بيانات اصطناعية</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>الشهادات الصادرة</h2>
+    <table>
+      <thead><tr><th>النوع</th><th>المعرّف</th><th>تاريخ الإصدار</th><th>الشرط لحظة الإصدار</th><th>الحالة</th><th>الطباعات</th><th>رمز المطابقة</th><th class="noprint">إجراءات</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="actions noprint">
+      <button id="btnExport">تنزيل نسخة احتياطية (JSON)</button>
+      <button id="btnImport">استعادة من ملف</button>
+      <input type="file" id="fileInput" accept="application/json" hidden>
+      <a class="link" href="../mesk-bag/index.html" style="align-self:center;font-size:13px">← عودة إلى حقيبة مسك</a>
+    </div>
+  </section>
+</div>
+
+<div id="modal" aria-hidden="true"><div class="inner"><div class="cert" id="certBody"></div>
+  <div class="actions noprint"><button class="primary" id="btnPrint">طباعة</button><button id="btnClose">إغلاق</button></div>
+</div></div>
+<div class="toast" aria-live="polite"><span id="toast"></span></div>
+
+<script src="certificates.js"></script>
+<script>
+const KEY = "taa_cert_log_demo";
+const STUDENT = "stu_demo_001";
+const log = CertLog.createLog(CertLog.localStorageAdapters(KEY));
+const TYPES = CertLog.constants.TYPES;
+const fmt = (iso) => { try { return new Date(iso).toLocaleDateString("ar-EG", { calendar: "gregory", year: "numeric", month: "long", day: "numeric" }); } catch (e) { return String(iso).slice(0, 10); } };
+let openId = null;
+
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1800); }
+
+function typeOptions(){
+  document.getElementById("fType").innerHTML = Object.values(TYPES).map(t => `<option value="${t.id}">${t.title} — ${t.required} مطلوبة</option>`).join("");
+}
+function condHint(){
+  const t = TYPES[document.getElementById("fType").value];
+  document.getElementById("condHint").innerHTML = `الشرط: <code>${t.condition}</code> · المصدر: <code>${t.source}</code>`;
+  document.getElementById("fCount").value = t.required;
+}
+
+function rows(){
+  const list = log.list(STUDENT);
+  const tbody = document.getElementById("rows");
+  if (!list.length){ tbody.innerHTML = `<tr><td colspan="8" style="color:var(--muted)">لا شهادات بعد.</td></tr>`; return; }
+  tbody.innerHTML = list.map(c => `
+    <tr data-id="${c.cert_id}">
+      <td><span class="pill type">${c.cert_type === "letters" ? "حروف" : "أرقام"}</span></td>
+      <td><code>${c.cert_id}</code></td>
+      <td>${fmt(c.issued_at)}<div class="sub"><span dir="ltr">${c.issued_at}</span></div></td>
+      <td>${c.condition_snapshot.observed} / ${c.condition_snapshot.required}</td>
+      <td><span class="pill ${c.revoked ? "bad" : "ok"}">${c.revoked ? "ملغاة" : "صادرة"}</span>
+          <div class="sub">غير موقّعة تشفيريًا</div></td>
+      <td>${c.print_count}</td>
+      <td><code>${c.verification_code}</code></td>
+      <td class="noprint">
+        <div class="actions" style="margin:0">
+          <button class="small" data-act="view">عرض</button>
+          <button class="small" data-act="print">طباعة</button>
+          <button class="small" data-act="json">JSON</button>
+          <button class="small" data-act="html">HTML</button>
+          <button class="small" data-act="revoke">إلغاء</button>
+        </div>
+      </td>
+    </tr>`).join("");
+}
+
+function certHtml(c){
+  return `<h3>${c.title}</h3>
+    <div class="sub2">${c.subtitle || ""}</div>
+    <div class="body">${c.child_name} — ${c.body}</div>
+    <div class="grid2">
+      <div>المعرّف: <code>${c.cert_id}</code></div>
+      <div>تاريخ الإصدار: ${fmt(c.issued_at)}</div>
+      <div>الشرط لحظة الإصدار: ${c.condition_snapshot.observed} / ${c.condition_snapshot.required}</div>
+      <div>المصدر: ${c.condition_snapshot.source}</div>
+      <div>جهة الإصدار: ${c.issued_by === "teacher" ? "المعلم" : "آلي"}</div>
+      <div>الطباعات: ${c.print_count}</div>
+      <div>رمز المطابقة: <code>${c.verification_code}</code> (داخلي، ليس توقيعًا)</div>
+      ${c.revoked ? `<div>ملغاة: ${c.revoked.reason || "بلا سبب مذكور"}</div>` : ""}
+    </div>
+    <div class="disc">${c.disclosure}</div>`;
+}
+
+function download(name, text, type){
+  const blob = new Blob([text], { type: type || "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+}
+
+document.getElementById("rows").addEventListener("click", (ev) => {
+  const btn = ev.target.closest("button[data-act]"); if (!btn) return;
+  const id = ev.target.closest("tr").dataset.id;
+  const c = log.get(id); if (!c) return;
+  const act = btn.dataset.act;
+  if (act === "view"){ openId = id; document.getElementById("certBody").innerHTML = certHtml(c); document.getElementById("modal").classList.add("open"); }
+  if (act === "print"){ const r = log.recordPrint(id, "teacher"); openId = id; rows(); document.getElementById("certBody").innerHTML = certHtml(r.certificate); document.getElementById("modal").classList.add("open"); toast("سُجّلت طباعة (" + r.printCount + ") — لا إنجاز جديد"); }
+  if (act === "json"){ download(c.cert_id + ".json", JSON.stringify(c, null, 1)); toast("نُزّلت الشهادة"); }
+  if (act === "html"){ download(c.cert_id + ".html", "<!doctype html><meta charset='utf-8'><title>" + c.title + "</title><body style='font-family:system-ui;padding:24px'>" + certHtml(c) + "</body>", "text/html"); toast("نُزّلت نسخة للطباعة"); }
+  if (act === "revoke"){ const reason = prompt("سبب الإلغاء (يُحفظ في السجل):", ""); if (reason === null) return; log.revoke(id, reason || null); rows(); toast("أُلغيت الشهادة مع حفظ السجل"); }
+});
+
+document.getElementById("btnPrint").addEventListener("click", () => {
+  if (openId) log.recordPrint(openId, "teacher");
+  rows();
+  window.print();
+});
+
+document.getElementById("btnIssue").addEventListener("click", () => {
+  const type = document.getElementById("fType").value;
+  const observed = Number(document.getElementById("fCount").value);
+  const name = document.getElementById("fName").value.trim();
+  const date = document.getElementById("fDate").value;
+  const by = document.getElementById("fBy").value;
+  if (!date){ toast("تاريخ الإصدار مطلوب"); return; }
+  try {
+    const r = log.issue({
+      cert_type: type, student_id: STUDENT, observed_count: observed,
+      child_name: name || null, issued_at: new Date(date + "T09:00:00").toISOString(), issued_by: by
+    });
+    rows();
+    if (r.created && !name) toast("أُصدرت — الاسم لم يُحفظ فاستُخدم «بطل متميز» (D4 بانتظار القرار)");
+    else toast(r.created ? "أُصدرت الشهادة" : "موجودة مسبقًا بنفس النوع والتاريخ");
+  } catch (e) { toast(e.message); }
+});
+
+document.getElementById("btnSeed").addEventListener("click", () => {
+  const seeds = [
+    { cert_type: "letters", observed_count: 28, issued_at: "2026-12-15T10:00:00.000Z", child_name: "طالب تجريبي" },
+    { cert_type: "numbers", observed_count: 40, issued_at: "2026-12-27T08:15:00.000Z", child_name: "طالب تجريبي" }
+  ];
+  let added = 0;
+  seeds.forEach(s => { try { if (log.issue({ ...s, student_id: STUDENT }).created) added++; } catch (e) {} });
+  rows(); toast("أُضيفت " + added + " شهادة اصطناعية");
+});
+
+document.getElementById("btnExport").addEventListener("click", () => {
+  download("cert-log-backup-" + new Date().toISOString().slice(0,10) + ".json", JSON.stringify(log.exportBackup(), null, 1));
+  toast("نُزّلت نسخة السجل");
+});
+document.getElementById("btnImport").addEventListener("click", () => document.getElementById("fileInput").click());
+document.getElementById("fileInput").addEventListener("change", (ev) => {
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { const res = log.importBackup(JSON.parse(String(r.result))); rows(); toast("استُعيد " + res.imported + " شهادة (بلا تكرار)"); } catch (e) { toast(e.message); } };
+  r.readAsText(f); ev.target.value = "";
+});
+document.getElementById("btnClose").addEventListener("click", () => document.getElementById("modal").classList.remove("open"));
+document.getElementById("fType").addEventListener("change", condHint);
+
+typeOptions(); condHint();
+document.getElementById("fDate").value = new Date().toISOString().slice(0,10);
+rows();
+</script>
+</body>
+</html>
