@@ -23236,6 +23236,41 @@ const STORE_ITEMS = [
     { id: "sticker_trophy", type: "sticker", emoji: "🏆", name: "ملصق كأس", cost: 15 }
 ];
 
+/* =========================================================
+   🛍️ راية المتجر — مغلقة افتراضيًا (قرار المالك)
+   المتجر مبني بالكامل (١١ عنصرًا وشراء بالنجوم)، لكنه يبقى مخفيًا
+   بلا زر ظاهر حتى يقرر المالك آلية الشراء. لا شراء حقيقي ولا أي
+   خدمة دفع: النجوم وحدها، والشراء معطّل تمامًا ما دامت الراية مغلقة.
+   فتح الراية قرار مالك، وليس عمل عامل.
+   ========================================================= */
+const STORE_UI_ENABLED = false;
+
+function applyStoreFlag() {
+    const section = $("storeSection");
+    const openBtn = $("storeOpenBtn");
+    const heading = $("storeHeading");
+    const note = $("storeNote");
+    const grid = $("rewardsStoreGrid");
+
+    if (!STORE_UI_ENABLED) {
+        [section, heading, note, grid, openBtn].forEach(el => {
+            if (el) el.hidden = true;
+        });
+        if (grid) grid.innerHTML = "";
+        return;
+    }
+
+    if (openBtn) openBtn.hidden = false;
+    if (section) section.hidden = true;   /* تُفتح بالزر */
+}
+
+function openStoreSection() {
+    if (!STORE_UI_ENABLED) return;
+    const section = $("storeSection");
+    if (section) section.hidden = false;
+    renderStoreGrid();
+}
+
 function getStoreOwned() {
     const canonical=BaytLedger.owned();
     if (canonical) return canonical;
@@ -23268,6 +23303,13 @@ function saveStoreEquipped(obj) {
 
 const purchasesAwaitingBalance = new Set();
 async function buyStoreItem(id) {
+
+    /* الراية مغلقة: لا شراء ولا خصم نجوم، حتى لو استُدعيت الدالة يدويًا */
+    if (!STORE_UI_ENABLED) {
+        const m0 = $("rewardsMsg");
+        if (m0) m0.textContent = "🛍️ المتجر غير متاح حاليًا";
+        return;
+    }
 
     const item = STORE_ITEMS.find(i => i.id === id);
     if (!item) return;
@@ -23341,6 +23383,8 @@ function renderStoreGrid() {
 
     const grid = $("rewardsStoreGrid");
     if (!grid) return;
+
+    if (!STORE_UI_ENABLED) { grid.innerHTML = ""; grid.hidden = true; return; }
 
     const owned = getStoreOwned();
     const equipped = getStoreEquipped();
@@ -23462,7 +23506,8 @@ function renderRewardsScreen() {
     updateStats();
     renderBadgesGrid();
     renderCertificatesGrid();
-    renderStoreGrid();
+    applyStoreFlag();
+    if (STORE_UI_ENABLED) renderStoreGrid();
 }
 
 /* =========================================================

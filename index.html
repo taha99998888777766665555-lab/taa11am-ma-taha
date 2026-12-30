@@ -5760,11 +5760,23 @@ body:not([data-ui="v2"]):not(.ta-inner) .hm-title.hp-sign {
 
     <div id="rewardsCertificatesGrid" class="certificates-grid"></div>
 
-    <h3>🛍️ متجر المكافآت</h3>
+    <button
+        id="storeOpenBtn"
+        class="primary"
+        type="button"
+        onclick="openStoreSection()"
+        hidden
+    >🛍️ متجر المكافآت</button>
 
-    <p class="teacher-note">استبدل نجومك بخلفيات وشخصيات وملصقات جميلة 🎁</p>
+    <div id="storeSection" hidden>
+
+    <h3 id="storeHeading">🛍️ متجر المكافآت</h3>
+
+    <p id="storeNote" class="teacher-note">استبدل نجومك بخلفيات وشخصيات وملصقات جميلة 🎁</p>
 
     <div id="rewardsStoreGrid" class="store-grid"></div>
+
+    </div>
 
     <div
         id="rewardsMsg"
