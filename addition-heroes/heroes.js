@@ -28,14 +28,21 @@
     }
 
     /* ---------- توليد الأسئلة ---------- */
-    function genQuestion(cfg, prevKey) {
-        var a, b, key, tries = 0;
+    /* تدرّج الصعوبة: أول المسار جمع صغير، ويتسع كلما اقترب الطفل من النهاية.
+       السقف = نصف المدى ثم يبلغ المدى الكامل عند آخر نجمة، فلا يبدأ الطفل بأصعب جمع ولا ينتهي بأسهله. */
+    function rampCap(cfg, progress) {
+        var p = Math.max(0, Math.min(1, progress || 0));
+        return Math.max(2, Math.min(cfg.max, Math.round(cfg.max * (0.5 + 0.5 * p))));
+    }
+    function genQuestion(cfg, prevKey, progress, used) {
+        var a, b, key, tries = 0, cap = rampCap(cfg, progress);
+        var seen = used || [];
         do {
-            a = 1 + rnd(cfg.max - 1);
-            b = 1 + rnd(cfg.max - a);
+            a = 1 + rnd(cap - 1);
+            b = 1 + rnd(cap - a);
             key = a + "+" + b;
             tries++;
-        } while (key === prevKey && tries < 40);
+        } while ((key === prevKey || seen.indexOf(key) >= 0) && tries < 80);
         var s = a + b;
         var near = [];
         for (var d = -2; d <= 2; d++) { var v = s + d; if (d !== 0 && v >= 1 && v <= cfg.max) near.push(v); }
@@ -225,8 +232,10 @@
     }
 
     function showQuestion(L) {
-        var q = L.q = genQuestion(L.cfg, L.prev);
-        L.prev = q.key; L.locked = false; L.helpOn = false;
+        L.lim = rampCap(L.cfg, L.correct / TOTAL);
+        L.used = L.used || [];
+        var q = L.q = genQuestion(L.cfg, L.prev, L.correct / TOTAL, L.used);
+        L.prev = q.key; if (L.used.indexOf(q.key) < 0) L.used.push(q.key); L.locked = false; L.helpOn = false;
         var body = L.qBody; body.innerHTML = "";
         if (L.cfg.kind === "pics") {
             var pics = h("div", "q-pics");
@@ -253,7 +262,7 @@
 
     function resetLane(L) {
         clearLater(L);
-        L.correct = 0; L.done = false; L.prev = null; L.wrongs = 0; L.attempts = 0;
+        L.correct = 0; L.done = false; L.prev = null; L.wrongs = 0; L.attempts = 0; L.used = [];
         L.cele.hidden = true;
         renderStars(L);
         showQuestion(L);
@@ -422,4 +431,13 @@
 
     /* واجهة للاختبار الآلي فقط */
     window.__heroes = { lanes: lanes, genQuestion: genQuestion, answer: answer, resetLane: resetLane, TOTAL: TOTAL, ar: ar, touch: function () { return { now: Object.keys(active).length, max: maxNow }; } };
+
+    /* خطّاف فحص آلي فقط */
+    window.__heroes = {
+        lanes: function () {
+            return lanes.map(function (L) {
+                return { lane: L.cfg.id, max: L.cfg.max, correct: L.correct, lim: L.lim, q: L.q ? { a: L.q.a, b: L.q.b, sum: L.q.sum, key: L.q.key, options: L.q.options.slice() } : null, done: !!L.done };
+            });
+        }
+    };
 })();
