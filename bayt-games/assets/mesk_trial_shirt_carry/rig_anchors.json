@@ -1,0 +1,160 @@
+{
+ "_doc": "External anchor data for the layer test rig (wr3 canvas 520x724). hold = grip point. item_offset = shift of the item from the hold point. frames.wrN.<layer> = extra [dx,dy] added to the measured per-frame offset of that layer (T, P, A1, A2, H). bag_opening = point where the item is placed into the pack. zones = acceptance zones x0,y0,x1,y1 with tolerance zone_tol px. seams = collar and belt rows. hand_targets = A1/A2 hand centres.",
+ "hold": [
+  360.9,
+  277.1
+ ],
+ "item_offset": [
+  0,
+  0
+ ],
+ "bag_opening": [
+  205.2,
+  256.6
+ ],
+ "frames": {},
+ "zone_tol": 25,
+ "seams": {
+  "collar_y": 200,
+  "belt_y": 372
+ },
+ "hand_targets": {
+  "A1": [
+   310.9,
+   277.1
+  ],
+  "A2": [
+   410.9,
+   277.1
+  ],
+  "tol": 10
+ },
+ "zones": {
+  "T": [
+   205,
+   190,
+   385,
+   381
+  ],
+  "P": [
+   155,
+   183,
+   275,
+   383
+  ],
+  "A1": [
+   212,
+   238,
+   335,
+   360
+  ],
+  "A2": [
+   265,
+   233,
+   435,
+   332
+  ],
+  "H": [
+   285,
+   247,
+   435,
+   317
+  ]
+ },
+ "top_from_T": true,
+ "approved": {
+  "T": "layers_right/T_v4.png",
+  "collar_y": 200,
+  "belt_y": 372,
+  "note": "file records which layer file is pinned; approvals come from the user channel, not from this file"
+ },
+ "a1_opening": {
+  "centre": [
+   233,
+   272
+  ],
+  "bbox": [
+   220,
+   247,
+   248,
+   297
+  ]
+ },
+ "p_follows_T": true,
+ "p_follows_T_clamp": 0,
+ "pants_patch": true,
+ "grip_item_left": 320,
+ "bag_mouth": {
+  "polygon": [
+   [
+    224,
+    228
+   ],
+   [
+    206,
+    228
+   ],
+   [
+    196,
+    236
+   ],
+   [
+    188,
+    248
+   ],
+   [
+    180,
+    260
+   ],
+   [
+    176,
+    266
+   ],
+   [
+    186,
+    270
+   ],
+   [
+    200,
+    280
+   ],
+   [
+    214,
+    291
+   ],
+   [
+    218,
+    291
+   ],
+   [
+    219,
+    270
+   ],
+   [
+    222,
+    250
+   ],
+   [
+    226,
+    236
+   ]
+  ],
+  "centre": [
+   205.2,
+   256.6
+  ],
+  "flap_line": [
+   [
+    176,
+    266
+   ],
+   [
+    218,
+    291
+   ]
+  ],
+  "front_layer": "layers_right/P_open_front.png",
+  "source": "read off P_open_v1.png on a 7x grid, +-3 px; replaces the guessed 222,205"
+ },
+ "fill_bag_gaps": true
+}

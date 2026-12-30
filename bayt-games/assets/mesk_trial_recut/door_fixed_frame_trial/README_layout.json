@@ -1,0 +1,54 @@
+{
+ "blue": {
+  "closed": {
+   "leftInner": 51,
+   "rightInner": 298,
+   "size": [
+    352,
+    483
+   ]
+  },
+  "half": {
+   "leftInner": 52,
+   "rightInner": 296,
+   "size": [
+    347,
+    482
+   ]
+  },
+  "open": {
+   "leftInner": 51,
+   "rightInner": 306,
+   "size": [
+    357,
+    483
+   ]
+  }
+ },
+ "green": {
+  "closed": {
+   "leftInner": 51,
+   "rightInner": 296,
+   "size": [
+    350,
+    483
+   ]
+  },
+  "half": {
+   "leftInner": 51,
+   "rightInner": 298,
+   "size": [
+    347,
+    483
+   ]
+  },
+  "open": {
+   "leftInner": 51,
+   "rightInner": 307,
+   "size": [
+    360,
+    483
+   ]
+  }
+ }
+}

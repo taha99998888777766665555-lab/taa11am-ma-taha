@@ -1,0 +1,353 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script data-audio-range-safe="1">/* HTTP range-safe playback. Local file playback keeps the native Audio implementation.
+   No media is fetched until play(). Concurrent consumers of the same path share the
+   full-byte fetch. Each active element owns its Blob URL until pause, end or failure. */
+(function () {
+  if (window.__audioRangeSafe || !/^https?:$/.test(location.protocol) || !window.fetch || !window.URL || !URL.createObjectURL || !URL.revokeObjectURL || !window.Audio || !window.AbortController) return;
+  var Native = window.Audio, pending = new Map(), active = new Set(), suspended = false;
+  var stats = window.__audioRangeSafe = { on: true, fetched: 0, failed: 0, played: 0, bytes: 0, pending: 0, liveUrls: 0 };
+  var media = HTMLMediaElement.prototype;
+  var time = Object.getOwnPropertyDescriptor(media, 'currentTime');
+  function abortError() { return new DOMException('The play() request was interrupted.', 'AbortError'); }
+  function unlink(p) {
+    if (pending.get(p.abs) === p) { pending.delete(p.abs); stats.pending = pending.size; }
+  }
+  function acquire(abs) {
+    var p = pending.get(abs);
+    if (!p) {
+      p = { abs: abs, controller: new AbortController(), users: 0, done: false };
+      pending.set(abs, p); stats.pending = pending.size;
+      p.promise = fetch(abs, { signal: p.controller.signal }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.arrayBuffer();
+      }).then(function (bytes) {
+        if (p.controller.signal.aborted) throw abortError();
+        stats.fetched++; stats.bytes += bytes.byteLength;
+        return new Blob([bytes], { type: /\.mp3(\?|#|$)/i.test(abs) ? 'audio/mpeg' : /\.ogg(\?|#|$)/i.test(abs) ? 'audio/ogg' : /\.wav(\?|#|$)/i.test(abs) ? 'audio/wav' : 'application/octet-stream' });
+      }).then(function (blob) { p.done = true; unlink(p); return blob; }, function (e) {
+        p.done = true; unlink(p); if (!p.controller.signal.aborted) stats.failed++; throw e;
+      });
+    }
+    p.users++;
+    return p;
+  }
+  function leave(s) {
+    var p = s.fetch;
+    if (!p) return;
+    s.fetch = null;
+    if (!--p.users && !p.done) { unlink(p); p.controller.abort(); }
+  }
+  function release(a, st, s, reason, rewind) {
+    if (st.session !== s) return;
+    st.session = null; active.delete(st);
+    st.position = rewind ? 0 : s.attached ? time.get.call(a) : st.position;
+    leave(s);
+    if (s.reject) { var reject = s.reject; s.reject = s.resolve = null; reject(reason || abortError()); }
+    if (s.attached) { a.removeAttribute('src'); media.load.call(a); }
+    if (s.url) { URL.revokeObjectURL(s.url); s.url = null; stats.liveUrls--; }
+  }
+  function attach(a, st, s, blob) {
+    if (st.session !== s) return;
+    leave(s);
+    if (blob) {
+      try { s.url = URL.createObjectURL(blob); stats.liveUrls++; }
+      catch (_) { /* retain the original URL fallback */ }
+    }
+    s.attached = true;
+    a.src = s.url || st.abs;
+    if (st.position) time.set.call(a, st.position);
+    media.play.call(a).then(function (v) {
+      if (st.session !== s) return;
+      stats.played++;
+      if (s.resolve) { var resolve = s.resolve; s.reject = s.resolve = null; resolve(v); }
+    }).catch(function (e) { release(a, st, s, e, false); });
+  }
+  function SafeAudio(src) {
+    if (arguments.length === 0 || src == null || src === '' || !time || !time.get || !time.set) return arguments.length ? new Native(src) : new Native();
+    var abs = new URL(String(src), document.baseURI);
+    if (!/^https?:$/.test(abs.protocol)) return new Native(src);
+    var a = new Native(), st = { abs: abs.href, position: 0, session: null, audio: a };
+    Object.defineProperty(a, 'currentTime', {
+      configurable: true,
+      get: function () { return st.session && st.session.attached ? time.get.call(a) : st.position; },
+      set: function (value) { var n = Number(value); if (!Number.isFinite(n)) throw new TypeError('currentTime must be finite'); if (st.session && st.session.attached) time.set.call(a, n); else st.position = n; }
+    });
+    a.play = function () {
+      if (suspended) return Promise.reject(abortError());
+      if (st.session && !a.ended) return st.session.promise;
+      if (st.session) release(a, st, st.session, null, true);
+      var s = st.session = { attached: false, url: null };
+      active.add(st);
+      s.promise = new Promise(function (resolve, reject) { s.resolve = resolve; s.reject = reject; });
+      s.fetch = acquire(st.abs);
+      s.fetch.promise.then(function (blob) { attach(a, st, s, blob); }, function () { attach(a, st, s, null); }).catch(function (e) { release(a, st, s, e, false); });
+      return s.promise;
+    };
+    a.pause = function () {
+      media.pause.call(a);
+      if (st.session) release(a, st, st.session, null, false);
+    };
+    a.addEventListener('ended', function () {
+      var s = st.session;
+      if (s && a.ended) Promise.resolve().then(function () { release(a, st, s, null, true); });
+    });
+    a.addEventListener('error', function () {
+      var s = st.session;
+      if (s && a.error) Promise.resolve().then(function () { release(a, st, s, new DOMException('Media could not play.', 'NotSupportedError'), false); });
+    });
+    return a;
+  }
+  window.addEventListener('pagehide', function () { suspended = true; active.forEach(function (st) { st.audio.pause(); st.position = 0; }); });
+  window.addEventListener('pageshow', function () { suspended = false; });
+  SafeAudio.prototype = Native.prototype;
+  window.Audio = SafeAudio;
+})();
+</script><meta charset="utf-8">
+<title>جزر الأسرار</title>
+<style>
+@font-face{font-family:'readex';src:url('../assets/fonts/readex-pro-arabic-400-normal.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'readex';src:url('../assets/fonts/readex-pro-arabic-600-normal.woff2') format('woff2');font-weight:600}
+html,body{margin:0;height:100%;background:#16301c;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#7ec8e3;flex:none}
+#wl{position:absolute;left:0;top:0;transform-origin:0 0}
+#bgimg{position:absolute;left:0;top:0}
+.el{position:absolute;pointer-events:none}
+.el.interactive{pointer-events:auto;cursor:pointer}
+#duck{display:none;transition:opacity .5s}
+#duck.on{display:block}
+.appear{opacity:0;transition:opacity .7s}
+.appear.on{opacity:1}
+.flag{opacity:0;transform:translateY(60px);transition:opacity 1.6s ease-out,transform 1.6s ease-out;position:absolute;pointer-events:none}
+.flag.on{opacity:1;transform:translateY(0)}
+.stem{position:absolute;background:#6b4423;border-radius:3px;pointer-events:none}
+.dgroup{position:absolute;pointer-events:none}
+.dleaf{position:absolute;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden;transition:transform .8s ease-out .8s,opacity 0s linear .8s}
+.dleaf.hL{transform-origin:left center}.dleaf.hR{transform-origin:right center}
+.dleaf.off{opacity:0;transition:transform .8s ease-in 0s,opacity 0s linear .8s}
+.dleaf.cL.off{transform:perspective(900px) rotateY(-88deg)}.dleaf.cR.off{transform:perspective(900px) rotateY(88deg)}
+.dopen{opacity:0;transform:scale(0,.92);transition:transform .8s ease-in 0s,opacity 0s linear .8s}
+.dopen.on{opacity:1;transform:scale(1,1);transition:transform .8s ease-out .8s,opacity 0s linear .8s}
+/* door: the house body never changes; the closed leaves (cut from the closed image) swing OUTWARD about their hinges until edge-on, then the open leaves (cut from the open image) unfold from the same hinge. Candidate art, owner-supplied. */
+@keyframes drift{to{transform:translateX(46px)}}
+.glow{filter:brightness(1.14) drop-shadow(0 0 26px rgba(255,196,80,.95)) drop-shadow(0 0 60px rgba(255,170,40,.5));transition:filter .8s}
+.chip{position:absolute;z-index:90;background:rgba(255,255,255,.92);border:2px solid #4a7c59;border-radius:999px;padding:6px 14px;font:600 20px readex,sans-serif;color:#2c5237;cursor:pointer;user-select:none;top:44px}
+#hud{position:absolute;left:6px;top:4px;z-index:99;font:12px monospace;color:#fff;text-shadow:0 1px 2px #000;direction:ltr}
+#note{position:absolute;right:6px;top:4px;z-index:99;background:rgba(180,30,30,.9);color:#fff;padding:2px 8px;font:13px readex,sans-serif;border-radius:6px}
+/* ---- question panel: simple professional child UI (approved direction 2026-11-30: keep it simple, keep choice size) ---- */
+#panel{position:absolute;right:50%;bottom:0;transform:translateX(50%);width:1256px;z-index:1000;display:none;
+ background:#fffdf6;border:4px solid #3f7d54;border-bottom:none;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);padding:10px 20px 12px;
+ font-family:readex,sans-serif;color:#24351f;align-items:center;gap:20px}
+#panel.on{display:flex}
+#pClose{border:none;background:#eee3d0;color:#6b5233;font:600 22px readex;border-radius:12px;width:44px;height:44px;cursor:pointer}
+#pWordBox{text-align:center;min-width:230px}
+#pTitle{font:600 22px readex;color:#3f7d54}
+#pWord{font:600 46px readex;line-height:1.4}
+#pWord .slot{display:inline-block;min-width:58px;min-height:60px;border:3px dashed #c8a24a;border-radius:14px;background:#fff8e6;margin:0 2px;box-shadow:inset 0 2px 6px rgba(168,131,47,.25)}
+#pWord .slot.pulse{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{border-color:#e0862a;background:#ffefd2}}
+#pWord .filled{color:#1c7a34}
+#pChoices{display:flex;justify-content:center;gap:18px;flex:1}
+.choice{min-width:140px;height:100px;font:600 50px readex;background:#ffffff;border:3px solid #b9c9bd;border-radius:20px;cursor:pointer;color:#1e3a26}
+.choice:hover{border-color:#3f7d54;background:#f2f9f3}
+.choice.glow{border-color:#e0862a;background:#fff3dd;animation:pulse 1.1s ease-in-out infinite}
+.choice.right{border-color:#1c7a34;background:#dcf2e0}
+.choice.wrong{border-color:#c0392b;background:#fbe4e0;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+#pSide{display:flex;flex-direction:column;align-items:center;gap:8px}
+#pHint{border:2px solid #c8a24a;background:#fff8e6;color:#7a5c17;font:600 20px readex;border-radius:14px;padding:6px 14px;cursor:pointer}
+#pHint:disabled{opacity:.4;cursor:default}
+#pFeed{font:600 20px readex;color:#3f7d54;min-height:26px}
+#pFeed.err{color:#b0492f}
+.fly{position:absolute;z-index:1001;font:600 58px readex;color:#1c7a34;pointer-events:none;transition:transform .35s linear,opacity .35s}
+body:not(.debug) #hud,body:not(.debug) #note{display:none}
+.restoring *{transition:none!important}
+</style></head><body>
+<div id="stage">
+ <div id="wl"><img id="bgimg" alt=""></div>
+ <div id="note">نماذج بصرية أولى — تجريبية، ليست اعتماداً نهائياً</div>
+ <div id="hud"></div>
+ <div id="panel">
+  <div><button id="pClose" title="إغلاق">✕</button></div>
+  <div id="pWordBox"><div id="pTitle">أكملِ الكلمةَ بشكلِ الحرفِ الصحيح</div><div id="pWord"></div><span id="pFeed"></span></div>
+  <div id="pChoices"></div>
+  <div id="pSide"><button id="pHint"></button></div>
+ </div>
+</div>
+<script src="engine.bundle.js"></script>
+<script type="module">
+import { createMascot } from '../libs/teacher-mascot-letters/engine/mascot.js';
+import { loadBlockedList, isBlockedAudio, blockedState } from '../src/core/blocked_audio.js';
+// Student audio goes through the SHARED central gate (fail-closed until the list loads; blocked files never play). No second list here.
+window.__audio = { log: [], blocked: [], state: blockedState, ready: loadBlockedList('../assets/data/pending_audio.json') };
+let curAu = null, voiceTok = 0; // one voice at a time (same behaviour as the shared core voice: a new voice or leaving stops the old one)
+const audioOk = new Map(); // HEAD check cache: a recording that is not installed yet is skipped (no 404 request, nothing plays)
+async function audioExists(url) { if (audioOk.has(url)) return audioOk.get(url); let ok = false; try { ok = (await fetch('../' + url, { method: 'HEAD' })).ok; } catch (e) { ok = false; } audioOk.set(url, ok); return ok; }
+function stopVoice() { voiceTok++; if (curAu) { curAu.pause(); curAu.currentTime = 0; curAu = null; } }
+window.__audio.cur = () => curAu; window.__audio.stop = stopVoice; window.__audio.missing = [];
+const childSilent = new URLSearchParams(location.search).get('child') === '1';
+async function islandsVoice(url) { stopVoice(); if (childSilent || !url) return; const tok = voiceTok; if (isBlockedAudio(url)) { window.__audio.blocked.push(url); return; } if (!(await audioExists(url))) { window.__audio.missing.push(url); return; } if (tok !== voiceTok) return; /* superseded or left while checking */ window.__audio.log.push(url); const au = new Audio('../' + url); curAu = au; await au.play().catch(() => {}); }
+const E = window.BaytEngine, J = (u) => fetch(u).then((r) => r.json());
+const AR = '٠١٢٣٤٥٦٧٨٩', ar = (s) => String(s).replace(/[0-9]/g, (d) => AR[d]);
+const [scene, settings, cases] = await Promise.all([J('../libs/bayt-shared/data/scene_islands_visual_TEMP.json'), J('../libs/bayt-shared/data/engine_settings_TEMP.json'), J('../libs/bayt-shared/data/islands_cases_visual_pilot_TEMP.json')]);
+const stage = document.getElementById('stage'), wl = document.getElementById('wl'), bgimg = document.getElementById('bgimg'),
+ hud = document.getElementById('hud'), panel = document.getElementById('panel'),
+ pWord = document.getElementById('pWord'), pChoices = document.getElementById('pChoices'), pFeed = document.getElementById('pFeed'), pHint = document.getElementById('pHint');
+const H = settings.teacherHeight || 340;
+// real teacher character on its own animation engine (shirt mascot), driven by the shared world through the driver
+// 16 Dec (owner field directive): the teacher chosen in the hub ('wheel.teacher', same preference as the wheel, Mesk and the garden) carries into the islands; ?teacher= still wins. Same adapter as garden/index.html.
+const qT = new URLSearchParams(location.search), tKind = (() => { if (qT.has('teacher')) return qT.get('teacher') === 'suit' ? 'suit' : 'shirt'; try { return localStorage.getItem('wheel.teacher') === 'suit' ? 'suit' : 'shirt'; } catch (_) { return 'shirt'; } })();
+const shirtT = async () => { const m = await createMascot(stage, { base: '../libs/teacher-mascot-letters/', height: H, x: 0, y: 0, manualClock: true }); return { kind: 'shirt', root: m.root, man: m.man, setFacing: (f) => m.setFacing(f), play: (c) => m.man.clips[c] && m.play(c), setPose: (p) => m.setPose(p, 0), advance: (dt) => m.advance(dt, dt), walk: (f, k) => { try { m._showFrame((f === 'left' ? 'wl' : 'wr') + k, 0); } catch (e) {} }, setHeight: (h) => m.setHeight(h), setPosition: (x, y) => m.setPosition(x, y), frames: 8 }; };
+const suitT = async () => { await new Promise((res, rej) => { if (window.TeacherMascot) return res(); const sc = document.createElement('script'); sc.src = '../libs/teacher-mascot-formal/engine/mascot.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); const host = document.createElement('div'); host.style.cssText = 'position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none'; stage.appendChild(host);
+  const m = await window.TeacherMascot.create({ container: host, basePath: '../libs/teacher-mascot-formal', quality: 'hd', height: H, x: 0, y: 0 }); m.stop && m.stop(); return { kind: 'suit', root: host, setFacing: () => { m.flip = false; }, play: () => {}, setPose: () => { m.stop(); m.cur.frame = 'idle'; }, advance: () => { m.update(0); m.draw(); }, walk: (f, k) => { m.stop(); m.flip = false; m.cur.frame = (f === 'left' ? 'wcycL' : 'wcyc') + k; }, setHeight: (h) => m.setScale(h), setPosition: (x, y) => m.setPosition(x, y), frames: 8 }; };
+const mm = tKind === 'suit' ? await suitT() : await shirtT(); window.__T = mm.kind;
+mm.root.style.pointerEvents = 'none';
+let travelled = 0, lastPos = null;
+const driver = { setPosition() {}, setFacing(f) { if (f === 'left' || f === 'right') mm.setFacing(f); }, play(c) { mm.play(c); } };
+const w = E.createWorld(scene, settings, { driver });
+const a = E.createIslands(cases, { choiceMode: 'forms' });
+const b = E.bindIslandsToWorld(a, w, scene.casesMap);
+const stats = { worldChanges: 0, wrong: 0, answers: 0, transitions: [], restored: [] };
+a.on('world-change', () => stats.worldChanges++); a.on('transition', (e) => stats.transitions.push(e.phase)); b.on('restored', (e) => stats.restored.push(e));
+// case id per furniture per room (from casesMap, reversed)
+const CASE_AT = {}; Object.entries(scene.casesMap).forEach(([cid, m]) => { const f = scene.furniture.find((x) => x.id === m.item); (CASE_AT[f.room] = CASE_AT[f.room] || {})[m.item] = +cid; });
+// ---- world elements from the scene's visual descriptors (no rectangles anywhere) ----
+const els = {};
+let duckAnim = null;
+function buildElements() {
+  scene.furniture.forEach((f) => {
+    const v = f.visual, mk = (img, extra) => { const i = document.createElement('img'); i.src = '../' + img; i.className = 'el ' + (extra || ''); i.dataset.furn = f.id; wl.appendChild(i); return i; };
+    if (v.kind === 'duck') { const i = mk(v.sprites.swim[0]); i.id = 'duck'; i.style.left = v.left + 'px'; i.style.top = v.top + 'px'; i.style.height = v.height + 'px'; els[f.id] = { main: i, kind: v.kind, vis: v }; }
+    if (v.kind === 'imgAppear') { const i = mk(v.img, 'appear'); i.style.left = v.left + 'px'; i.style.top = v.top + 'px'; i.style.height = v.height + 'px'; const st = v.stem ? document.createElement('div') : null; if (st) { st.className = 'stem appear'; st.style.cssText = 'left:' + v.stem.left + 'px;top:' + v.stem.top + 'px;width:' + v.stem.width + 'px;height:' + v.stem.height + 'px'; wl.appendChild(st); } els[f.id] = { main: i, flag: st ? [st] : [], kind: v.kind, vis: v }; }
+    if (v.kind === 'pergola') { const cl = v.clusters.map((c) => { const i = mk(c.img, 'appear'); i.classList.add('pcl'); i.style.height = c.height + 'px'; i.style.left = Math.round(c.cx - c.height * 288 / 315 / 2) + 'px'; i.style.top = c.top + 'px'; i.style.transitionDelay = (c.delaySec || 0) + 's'; return i; }); const vn = mk(v.vine.img); vn.classList.add('pvine'); vn.style.left = v.vine.left + 'px'; vn.style.top = v.vine.top + 'px'; vn.style.width = v.vine.width + 'px'; vn.style.height = v.vine.height + 'px'; els[f.id] = { main: cl[0], flag: cl.slice(1), dgroup: vn, kind: v.kind, vis: v }; }
+    if (v.kind === 'mountain') { const i = mk(v.img); i.style.left = v.left + 'px'; i.style.top = v.top + 'px'; i.style.height = v.height + 'px'; const fl = v.flag ? [mk(v.flag.img, 'flag')] : []; fl.forEach((q) => { q.style.left = v.flag.left + 'px'; q.style.top = v.flag.top + 'px'; q.style.height = v.flag.height + 'px'; }); els[f.id] = { main: i, flag: fl, kind: v.kind, vis: v }; }
+    if (v.kind === 'house') { const F = v.facade, sc = F.scale, i = mk(F.img); i.style.left = F.left + 'px'; i.style.top = F.top + 'px'; i.style.width = Math.round(F.srcSize[0] * sc) + 'px'; i.style.height = Math.round(F.srcSize[1] * sc) + 'px'; const dg = document.createElement('div'); dg.className = 'dgroup'; dg.style.left = F.left + 'px'; dg.style.top = F.top + 'px'; dg.style.width = Math.round(F.srcSize[0] * sc) + 'px'; dg.style.height = Math.round(F.srcSize[1] * sc) + 'px'; const at = (o, cls) => { const q = document.createElement('img'); q.src = '../' + o.img; q.className = cls + ' h' + (o.hingeSide === 'left' ? 'L' : 'R'); q.style.left = (o.boxSrc[0] * sc) + 'px'; q.style.top = (o.boxSrc[1] * sc) + 'px'; q.style.width = ((o.boxSrc[2] - o.boxSrc[0]) * sc) + 'px'; q.style.height = ((o.boxSrc[3] - o.boxSrc[1]) * sc) + 'px'; dg.appendChild(q); return q; }; const cl = at(v.closed.L, 'dleaf cL'), cr = at(v.closed.R, 'dleaf cR'), ol = at(v.open.L, 'dleaf dopen oL'), or2 = at(v.open.R, 'dleaf dopen oR'); wl.appendChild(dg); els[f.id] = { main: i, dgroup: dg, dclosed: [cl, cr], dopen: [ol, or2], kind: v.kind, vis: v }; }
+    if (v.kind === 'door') { const i = mk(v.img); i.style.left = v.left + 'px'; i.style.top = v.top + 'px'; i.style.height = v.height + 'px'; els[f.id] = { main: i, kind: v.kind, vis: v }; }
+  });
+}
+function duckShow(on) { // rAF-driven (engine-time), not setInterval: headless timers can throttle
+  duckAnim = null; const i = els.pond.main;
+  if (!on) { i.classList.remove('on'); i.style.transform = ''; return; }
+  i.classList.add('on');
+  if (document.getElementById('wl').classList.contains('restoring') || (typeof restoredRoomRender !== 'undefined' && restoredRoomRender)) { i.src = '../' + els.pond.vis.sprites.swim[0]; duckAnim = { phase: 'swim', t: 0, k: 0, elapsed: 0 }; }
+  else { i.src = '../' + els.pond.vis.sprites.appear; duckAnim = { phase: 'appear', t: 0, k: 0, elapsed: 0 }; }
+}
+function duckTick(dt) {
+  if (!duckAnim) return; const v = els.pond.vis, i = els.pond.main; duckAnim.t += dt; duckAnim.elapsed += dt;
+  if (duckAnim.phase === 'appear' && duckAnim.t >= v.appearSec) { duckAnim.phase = 'swim'; duckAnim.t = 0; i.src = '../' + v.sprites.swim[0]; }
+  else if (duckAnim.phase === 'swim' && duckAnim.t >= v.swimFrameSec) { duckAnim.t = 0; duckAnim.k = 1 - duckAnim.k; i.src = '../' + v.sprites.swim[duckAnim.k]; }
+  if (duckAnim.phase === 'swim' && v.driftPx) i.style.transform = 'translateX(' + Math.round(v.driftPx * Math.sin((2 * Math.PI * duckAnim.elapsed) / (v.driftSec || 4))) + 'px)'; // slow drift in the pond; translate only, no scale/zoom
+}
+function elementRender(f) { // draws one element from its LIVE world state
+  const e = els[f.id], on = f.state === 'after';
+  if (e.kind === 'duck') duckShow(on && w.state.room === f.room);
+  if (e.kind === 'imgAppear') { e.main.classList.toggle('on', on); (e.flag || []).forEach((q) => q.classList.toggle('on', on)); }
+  if (e.kind === 'pergola') { e.main.classList.toggle('on', on); (e.flag || []).forEach((q) => q.classList.toggle('on', on)); }
+  if (e.kind === 'mountain') (e.flag || []).forEach((c) => c.classList.toggle('on', on));
+  if (e.kind === 'house') (e.dopen || []).forEach((d) => d.classList.toggle('on', on)); (e.dclosed || []).forEach((d) => d.classList.toggle('off', on)); // crossfade closed -> open leaves over the lit passage (shared fixed2 door set)
+}
+let chips = [];
+function roomRender() { // draws the CURRENT room from world state (exit/re-entry restores what was there)
+  const room = w.rooms.get(w.state.room);
+  if (bgimg.dataset.room !== room.id) { bgimg.src = '../' + room.background; bgimg.dataset.room = room.id; bgimg.style.width = room.size[0] + 'px'; bgimg.style.height = room.size[1] + 'px'; wl.style.width = room.size[0] + 'px'; wl.style.height = room.size[1] + 'px'; }
+  scene.furniture.forEach((sf) => { const e = els[sf.id]; const vis = sf.room === room.id; [e.main, e.dgroup].concat(e.flag || []).filter(Boolean).forEach((i) => (i.style.display = vis ? '' : 'none')); if (vis) elementRender(w.furn.get(sf.id)); });
+  chips.forEach((c) => c.remove()); chips = [];
+  scene.doors.forEach((d) => { const side = d.sides.find((s) => s.room === room.id); if (!side) return; const other = d.sides.find((s) => s !== side); const env = w.rooms.get(other.room).env;
+    const chip = document.createElement('div'); chip.className = 'chip'; const right = side.spot[0] > room.size[0] / 2;
+    chip.textContent = right ? env + ' →' : '← ' + env; chip.style[right ? 'right' : 'left'] = '14px'; chip.style.top = (44 + chips.filter((c) => c.dataset.side === (right ? 'r' : 'l')).length * 52) + 'px'; chip.dataset.side = right ? 'r' : 'l'; chip.dataset.door = d.id;
+    chip.addEventListener('pointerdown', (ev) => { ev.stopPropagation(); w.tap(side.spot[0], side.spot[1]); });
+    stage.appendChild(chip); chips.push(chip); });
+}
+w.on('furniture', (e) => { if (e.effect) { const f = w.furn.get(e.id); if (f.room === w.state.room) elementRender(f); } });
+w.on('room', roomRender);
+function slotHtml(p) { // the word with a CLEAR EMPTY slot where the target letter belongs (no '?'; tashkeel + joining kept on neighbours)
+  const seg = p.marked.split(/【|】/); // [before, target, after]
+  return '<span>' + seg[0] + '</span><span class="slot" id="slot">&nbsp;</span><span>' + (seg[2] || '') + '</span>';
+}
+let hintCount = 0, payload = null;
+function openPanel(p) {
+  payload = p; hintCount = 0; pFeed.textContent = ''; pFeed.className = '';
+  islandsVoice(scene.instructionAudio); // instruction line when a case opens (plays only if the recording is installed; stops when a word or a close/leave replaces it)
+  pWord.innerHTML = slotHtml(p);
+  pChoices.innerHTML = '';
+  p.choiceForms.forEach((cf, i) => { const btn = document.createElement('button'); btn.className = 'choice'; btn.dataset.i = i; btn.textContent = cf.display; btn.onclick = () => pick(cf, btn); pChoices.appendChild(btn); });
+  pHint.textContent = 'تلميح (' + ar(2) + ')'; pHint.disabled = a.mode() !== 'training';
+  panel.classList.add('on'); driver.play('explain');
+}
+a.on('open', openPanel);
+document.getElementById('pClose').onclick = () => { stopVoice(); panel.classList.remove('on'); };
+w.on('room', stopVoice); // leaving the room stops a word that is still playing
+pHint.onclick = () => { // graduated hints, TRAINING ONLY (the engine refuses in assessment; the button is also disabled)
+  const r = a.hint(); if (!r.ok) return; hintCount++;
+  const slot = document.getElementById('slot');
+  if (hintCount === 1 && slot) slot.classList.add('pulse'); // level 1: calm pulse on the empty slot
+  if (hintCount >= 2) { const btns = [...pChoices.children]; const ci = payload.choiceForms.findIndex((c) => c.correct); btns[ci] && btns[ci].classList.add('glow'); } // level 2: the correct form glows
+  pHint.textContent = 'تلميح (' + ar(Math.max(0, 2 - hintCount)) + ')'; if (hintCount >= 2) pHint.disabled = true;
+};
+function pick(cf, btn) {
+  stats.answers++;
+  const r = a.answer({ letter: cf.letter, form: cf.form });
+  if (!r.ok) return; if (r.alreadyDone) return;
+  if (!r.correct) { // wrong: calm feedback, NO world change (engine guarantees; binder negative control)
+    stats.wrong++; btn.classList.add('wrong'); pFeed.textContent = 'حاولْ مرةً أخرى'; pFeed.className = 'err';
+    mm.setPose('think'); setTimeout(() => { btn.classList.remove('wrong'); mm.setPose('idle'); }, 900);
+    return;
+  }
+  btn.classList.add('right'); pFeed.textContent = ''; driver.play('clap');
+  islandsVoice((scene.wordAudio || {})[payload.word]); // word recording on the correct answer only (never on wrong/hint)
+  const slot = document.getElementById('slot'); slot.classList.remove('pulse');
+  [...pChoices.children].forEach((x) => x.classList.remove('glow'));
+  // letter-travel: the chosen glyph moves to its place (translate only; no scale/zoom as motion substitute)
+  const br = btn.getBoundingClientRect(), sr = slot.getBoundingClientRect(), st = stage.getBoundingClientRect();
+  const fly = document.createElement('span'); fly.className = 'fly'; fly.textContent = cf.display;
+  fly.style.left = br.left - st.left + br.width / 2 - 30 + 'px'; fly.style.top = br.top - st.top + 'px';
+  stage.appendChild(fly); requestAnimationFrame(() => { fly.style.transform = 'translate(' + (sr.left - br.left + (sr.width - br.width) / 2) + 'px,' + (sr.top - br.top - 30) + 'px)'; });
+  setTimeout(() => fly.remove(), 420);
+}
+a.on('transition', (e) => { // the word completes visually once the letter arrives, with correct Arabic joining + tashkeel
+  if (e.phase === 'word-complete' && payload) { pWord.innerHTML = '<span class="filled">' + e.vocalized + '</span>'; }
+});
+// taps: the panel is a sibling overlay, so its taps never reach the world; the world layer handles scene taps
+wl.addEventListener('pointerdown', (e) => {
+  if (panel.classList.contains('on')) return; // question open: the child answers, no scene taps
+  const r = wl.getBoundingClientRect();
+  const x = (e.clientX - r.left), y = (e.clientY - r.top);
+  const f = [...w.furn.values()].find((q) => q.room === w.state.room && x >= q.box[0] && x <= q.box[2] && y >= q.box[1] && y <= q.box[3]);
+  const cid = f && CASE_AT[w.state.room] && CASE_AT[w.state.room][f.id];
+  if (cid) { const done = w.furn.get(f.id).state === 'after'; if (done) return; /* completed element: progress is kept, no re-open (the engine would reset it to before and replay the celebration) */ a.open(cid); a.focus(); return; }
+  w.tap(x, y);
+});
+function frame(dt) {
+  a.advance(dt); w.advance(dt); mm.advance(dt); duckTick(dt);
+  const s = w.snapshot(), t = s.teacher, room = w.rooms.get(s.room).size;
+  const cx = Math.max(0, Math.min(room[0] - 1280, s.camera.x)), cy = Math.max(0, Math.min(room[1] - 720, s.camera.y));
+  wl.style.left = -cx + 'px'; wl.style.top = -cy + 'px';
+  if (lastPos && t.moving) travelled += Math.hypot(t.x - lastPos[0], t.y - lastPos[1]);
+  if (t.moving) mm.walk(t.facing, 1 + (Math.floor(travelled / 22) % mm.frames));
+  else if (lastPos && lastPos.moving) mm.setPose('idle');
+  lastPos = [t.x, t.y]; lastPos.moving = t.moving;
+  mm.setHeight(H * t.scale); mm.setPosition(t.x - cx, t.y - cy); mm.root.style.zIndex = Math.round(t.y);
+  hud.textContent = s.room + ' | x ' + Math.round(t.x) + ' | wc ' + stats.worldChanges + ' | wrong ' + stats.wrong;
+}
+// ---- progress persistence (child's reload keeps the world; restoring emits NO events, so no reward replays). Trial only (Taha 41213283/86/90 via main): localStorage is per browser/profile; clearing browser data erases the saved progress ----
+const KEY = 'bayt_islands_progress_v1', Q = new URLSearchParams(location.search);
+if (Q.get('debug') === '1') document.body.classList.add('debug');
+if (Q.get('fresh') === '1') { try { localStorage.removeItem(KEY); } catch (e) {} }
+let restoredRoomRender = false; const doneIds = new Set();
+function saveProgress() { try { const s = w.snapshot(); localStorage.setItem(KEY, JSON.stringify({ v: 1, done: [...doneIds], room: s.room, tx: Math.round(s.teacher.x), ty: Math.round(s.teacher.y) })); } catch (e) {} }
+function loadProgress() {
+  let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (!d || d.v !== 1 || !Array.isArray(d.done)) return false;
+  d.done.forEach((id) => { const m = scene.casesMap[String(id)]; const f = m && w.furn.get(m.item); if (!f) return; f.state = m.afterState; doneIds.add(id); a.session().set(+id, { element: 'done', attempts: 1, wrong: 0, done: true }); });
+  const r = w.rooms.get(d.room); if (r) { w.state.room = d.room; w.camera.setScene(r.size); w.teacher.teleport(d.tx, d.ty); w.camera.snapTo(d.tx, d.ty); }
+  return true;
+}
+const restored = loadProgress(); restoredRoomRender = restored;
+b.on('restored', (e) => { if (e.ok) { doneIds.add(+e.id); saveProgress(); } });
+w.on('room', saveProgress);
+wl.classList.add('restoring');
+buildElements(); roomRender();
+setTimeout(() => { restoredRoomRender = false; wl.classList.remove('restoring'); }, 700);
+window.__vis = { w, a, b, stats, KEY, doneIds, restored, mm, els, panel, pWord, pChoices, CASE_AT, payload: () => payload, duckAnim: () => duckAnim,
+  tick: (dt) => frame(dt), setMode: (m) => a.setMode(m) };
+let last = performance.now(); (function loop(now) { const dt = Math.min(0.1, (now - last) / 1000); last = now; frame(dt); requestAnimationFrame(loop); })(last);
+window.__ready = true;
+</script>

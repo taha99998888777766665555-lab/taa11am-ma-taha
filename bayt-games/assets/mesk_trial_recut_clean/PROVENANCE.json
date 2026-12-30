@@ -1,0 +1,9 @@
+{
+ "source": "assets/mesk_trial_recut/bed_open_recut.png",
+ "source_sha256": "331e9c2006bf9b9a4f59afb67e4de18d6e516a7a3f1647dab9b57419f5def5d9",
+ "source_commit": "ff1fafa2 (Instinct Agent, 2026-11-29)",
+ "output_sha256": "2a1feb2c4b717371e078058cdc069eebceba10a8ceba3a75e859982cf59cfe96",
+ "operation": "rows 425..470 (baked caption pill \"السرير كامل (الدرج مفتوح)\") made fully transparent; rows 0..424 byte-identical; canvas 676x471 unchanged so placement is unchanged",
+ "date": "2026-12-16",
+ "by": "Claude (no generation)"
+}

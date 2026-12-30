@@ -1,0 +1,1862 @@
+[
+  {
+    "path": "shared/door/blue_closed.png",
+    "source_crop": [
+      0,
+      120,
+      362,
+      620
+    ],
+    "trim": [
+      12,
+      0,
+      360,
+      500
+    ],
+    "size": [
+      348,
+      500
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/door/blue_half.png",
+    "source_crop": [
+      362,
+      120,
+      724,
+      620
+    ],
+    "trim": [
+      6,
+      0,
+      362,
+      500
+    ],
+    "size": [
+      356,
+      500
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/door/blue_open.png",
+    "source_crop": [
+      724,
+      120,
+      1086,
+      620
+    ],
+    "trim": [
+      0,
+      0,
+      349,
+      500
+    ],
+    "size": [
+      349,
+      500
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/door/green_closed.png",
+    "source_crop": [
+      1086,
+      120,
+      1448,
+      620
+    ],
+    "trim": [
+      16,
+      0,
+      362,
+      500
+    ],
+    "size": [
+      346,
+      500
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/door/green_half.png",
+    "source_crop": [
+      1448,
+      120,
+      1810,
+      620
+    ],
+    "trim": [
+      7,
+      0,
+      362,
+      500
+    ],
+    "size": [
+      355,
+      500
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/door/green_open.png",
+    "source_crop": [
+      1810,
+      120,
+      2172,
+      620
+    ],
+    "trim": [
+      0,
+      0,
+      352,
+      500
+    ],
+    "size": [
+      352,
+      500
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/bed/closed.png",
+    "source_crop": [
+      0,
+      0,
+      768,
+      435
+    ],
+    "trim": [
+      44,
+      12,
+      712,
+      435
+    ],
+    "size": [
+      668,
+      423
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/bed/open.png",
+    "source_crop": [
+      768,
+      0,
+      1536,
+      435
+    ],
+    "trim": [
+      40,
+      12,
+      712,
+      435
+    ],
+    "size": [
+      672,
+      423
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/bed/frame_mattress.png",
+    "source_crop": [
+      0,
+      480,
+      620,
+      778
+    ],
+    "trim": [
+      45,
+      0,
+      574,
+      298
+    ],
+    "size": [
+      529,
+      298
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/bed/pillow.png",
+    "source_crop": [
+      620,
+      500,
+      970,
+      770
+    ],
+    "trim": [
+      27,
+      53,
+      317,
+      221
+    ],
+    "size": [
+      290,
+      168
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/bed/cover.png",
+    "source_crop": [
+      975,
+      500,
+      1536,
+      770
+    ],
+    "trim": [
+      15,
+      41,
+      524,
+      263
+    ],
+    "size": [
+      509,
+      222
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/bed/drawer_front.png",
+    "source_crop": [
+      0,
+      830,
+      510,
+      970
+    ],
+    "trim": [
+      70,
+      30,
+      470,
+      125
+    ],
+    "size": [
+      400,
+      95
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/bed/drawer_open.png",
+    "source_crop": [
+      510,
+      830,
+      990,
+      970
+    ],
+    "trim": [
+      28,
+      7,
+      434,
+      140
+    ],
+    "size": [
+      406,
+      133
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/bed/drawer_inside.png",
+    "source_crop": [
+      1000,
+      830,
+      1536,
+      970
+    ],
+    "trim": [
+      50,
+      11,
+      456,
+      132
+    ],
+    "size": [
+      406,
+      121
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/closed.png",
+    "source_crop": [
+      0,
+      0,
+      512,
+      380
+    ],
+    "trim": [
+      45,
+      79,
+      491,
+      363
+    ],
+    "size": [
+      446,
+      284
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/top_open.png",
+    "source_crop": [
+      512,
+      0,
+      1024,
+      380
+    ],
+    "trim": [
+      12,
+      79,
+      512,
+      365
+    ],
+    "size": [
+      500,
+      286
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/all_open.png",
+    "source_crop": [
+      1024,
+      0,
+      1536,
+      380
+    ],
+    "trim": [
+      0,
+      79,
+      462,
+      367
+    ],
+    "size": [
+      462,
+      288
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/body.png",
+    "source_crop": [
+      0,
+      390,
+      440,
+      675
+    ],
+    "trim": [
+      19,
+      14,
+      429,
+      274
+    ],
+    "size": [
+      410,
+      260
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/drawer_front_1.png",
+    "source_crop": [
+      440,
+      400,
+      670,
+      495
+    ],
+    "trim": [
+      17,
+      16,
+      213,
+      90
+    ],
+    "size": [
+      196,
+      74
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/drawer_front_2.png",
+    "source_crop": [
+      440,
+      495,
+      670,
+      580
+    ],
+    "trim": [
+      20,
+      4,
+      211,
+      77
+    ],
+    "size": [
+      191,
+      73
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/drawer_front_3.png",
+    "source_crop": [
+      440,
+      580,
+      670,
+      675
+    ],
+    "trim": [
+      20,
+      3,
+      213,
+      76
+    ],
+    "size": [
+      193,
+      73
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/drawer_1.png",
+    "source_crop": [
+      675,
+      400,
+      930,
+      495
+    ],
+    "trim": [
+      13,
+      12,
+      255,
+      92
+    ],
+    "size": [
+      242,
+      80
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/drawer_2.png",
+    "source_crop": [
+      675,
+      495,
+      930,
+      580
+    ],
+    "trim": [
+      13,
+      6,
+      237,
+      82
+    ],
+    "size": [
+      224,
+      76
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/drawer_3.png",
+    "source_crop": [
+      675,
+      580,
+      930,
+      675
+    ],
+    "trim": [
+      13,
+      6,
+      237,
+      82
+    ],
+    "size": [
+      224,
+      76
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/lamp.png",
+    "source_crop": [
+      945,
+      385,
+      1145,
+      670
+    ],
+    "trim": [
+      13,
+      7,
+      196,
+      270
+    ],
+    "size": [
+      183,
+      263
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/lamp_base.png",
+    "source_crop": [
+      1145,
+      570,
+      1270,
+      670
+    ],
+    "trim": [
+      3,
+      23,
+      122,
+      79
+    ],
+    "size": [
+      119,
+      56
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/lamp_arm.png",
+    "source_crop": [
+      1270,
+      425,
+      1380,
+      670
+    ],
+    "trim": [
+      3,
+      9,
+      94,
+      222
+    ],
+    "size": [
+      91,
+      213
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/lamp_shade.png",
+    "source_crop": [
+      1380,
+      460,
+      1536,
+      630
+    ],
+    "trim": [
+      22,
+      20,
+      134,
+      148
+    ],
+    "size": [
+      112,
+      128
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/chair_front.png",
+    "source_crop": [
+      0,
+      680,
+      300,
+      1024
+    ],
+    "trim": [
+      53,
+      4,
+      276,
+      316
+    ],
+    "size": [
+      223,
+      312
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/chair_back.png",
+    "source_crop": [
+      300,
+      680,
+      580,
+      1024
+    ],
+    "trim": [
+      60,
+      8,
+      244,
+      305
+    ],
+    "size": [
+      184,
+      297
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/desk/chair_side.png",
+    "source_crop": [
+      580,
+      680,
+      850,
+      1024
+    ],
+    "trim": [
+      25,
+      11,
+      226,
+      306
+    ],
+    "size": [
+      201,
+      295
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/chest/closed.png",
+    "source_crop": [
+      0,
+      0,
+      512,
+      570
+    ],
+    "trim": [
+      50,
+      185,
+      495,
+      550
+    ],
+    "size": [
+      445,
+      365
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/chest/half.png",
+    "source_crop": [
+      512,
+      0,
+      1024,
+      570
+    ],
+    "trim": [
+      26,
+      143,
+      512,
+      549
+    ],
+    "size": [
+      486,
+      406
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/chest/open.png",
+    "source_crop": [
+      1024,
+      0,
+      1536,
+      570
+    ],
+    "trim": [
+      0,
+      63,
+      481,
+      550
+    ],
+    "size": [
+      481,
+      487
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/chest/body.png",
+    "source_crop": [
+      0,
+      570,
+      512,
+      1024
+    ],
+    "trim": [
+      45,
+      26,
+      507,
+      347
+    ],
+    "size": [
+      462,
+      321
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/chest/lid.png",
+    "source_crop": [
+      512,
+      570,
+      1024,
+      1024
+    ],
+    "trim": [
+      31,
+      87,
+      509,
+      275
+    ],
+    "size": [
+      478,
+      188
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/chest/front_panel.png",
+    "source_crop": [
+      1024,
+      570,
+      1536,
+      1024
+    ],
+    "trim": [
+      40,
+      97,
+      440,
+      329
+    ],
+    "size": [
+      400,
+      232
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/table_rug/table.png",
+    "source_crop": [
+      0,
+      0,
+      850,
+      887
+    ],
+    "trim": [
+      25,
+      133,
+      844,
+      773
+    ],
+    "size": [
+      819,
+      640
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/table_rug/rug.png",
+    "source_crop": [
+      850,
+      0,
+      1774,
+      887
+    ],
+    "trim": [
+      15,
+      160,
+      906,
+      791
+    ],
+    "size": [
+      891,
+      631
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/nightstand/closed.png",
+    "source_crop": [
+      0,
+      0,
+      512,
+      500
+    ],
+    "trim": [
+      67,
+      54,
+      487,
+      479
+    ],
+    "size": [
+      420,
+      425
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/nightstand/top_open.png",
+    "source_crop": [
+      512,
+      0,
+      1024,
+      500
+    ],
+    "trim": [
+      36,
+      54,
+      455,
+      479
+    ],
+    "size": [
+      419,
+      425
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/nightstand/both_open.png",
+    "source_crop": [
+      1024,
+      0,
+      1536,
+      500
+    ],
+    "trim": [
+      4,
+      54,
+      423,
+      479
+    ],
+    "size": [
+      419,
+      425
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/nightstand/body.png",
+    "source_crop": [
+      0,
+      510,
+      512,
+      1024
+    ],
+    "trim": [
+      68,
+      16,
+      487,
+      442
+    ],
+    "size": [
+      419,
+      426
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/nightstand/drawer_1.png",
+    "source_crop": [
+      550,
+      530,
+      1000,
+      750
+    ],
+    "trim": [
+      46,
+      32,
+      411,
+      203
+    ],
+    "size": [
+      365,
+      171
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/nightstand/drawer_2.png",
+    "source_crop": [
+      550,
+      750,
+      1000,
+      1000
+    ],
+    "trim": [
+      46,
+      17,
+      412,
+      188
+    ],
+    "size": [
+      366,
+      171
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "blue/nightstand/lamp.png",
+    "source_crop": [
+      1050,
+      500,
+      1500,
+      1000
+    ],
+    "trim": [
+      52,
+      11,
+      338,
+      452
+    ],
+    "size": [
+      286,
+      441
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/shelves/plain.png",
+    "source_crop": [
+      0,
+      100,
+      810,
+      310
+    ],
+    "trim": [
+      53,
+      29,
+      782,
+      201
+    ],
+    "size": [
+      729,
+      172
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/shelves/star.png",
+    "source_crop": [
+      0,
+      310,
+      810,
+      565
+    ],
+    "trim": [
+      53,
+      3,
+      775,
+      241
+    ],
+    "size": [
+      722,
+      238
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/shelves/books.png",
+    "source_crop": [
+      810,
+      60,
+      1210,
+      350
+    ],
+    "trim": [
+      23,
+      22,
+      393,
+      267
+    ],
+    "size": [
+      370,
+      245
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/shelves/globe.png",
+    "source_crop": [
+      1210,
+      0,
+      1536,
+      375
+    ],
+    "trim": [
+      32,
+      33,
+      289,
+      360
+    ],
+    "size": [
+      257,
+      327
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/shelves/trophy.png",
+    "source_crop": [
+      820,
+      380,
+      1140,
+      715
+    ],
+    "trim": [
+      18,
+      23,
+      307,
+      320
+    ],
+    "size": [
+      289,
+      297
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/shelves/plant.png",
+    "source_crop": [
+      1140,
+      380,
+      1536,
+      980
+    ],
+    "trim": [
+      12,
+      22,
+      348,
+      545
+    ],
+    "size": [
+      336,
+      523
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/shelves/picture_tree.png",
+    "source_crop": [
+      50,
+      565,
+      450,
+      970
+    ],
+    "trim": [
+      41,
+      9,
+      375,
+      376
+    ],
+    "size": [
+      334,
+      367
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/shelves/picture_moon.png",
+    "source_crop": [
+      450,
+      565,
+      810,
+      970
+    ],
+    "trim": [
+      30,
+      13,
+      343,
+      376
+    ],
+    "size": [
+      313,
+      363
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/empty_9.png",
+    "source_crop": [
+      0,
+      0,
+      640,
+      630
+    ],
+    "trim": [
+      97,
+      32,
+      599,
+      614
+    ],
+    "size": [
+      502,
+      582
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/filled_6_reference.png",
+    "source_crop": [
+      640,
+      0,
+      1200,
+      630
+    ],
+    "trim": [
+      35,
+      30,
+      528,
+      609
+    ],
+    "size": [
+      493,
+      579
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/red_closed.png",
+    "source_crop": [
+      1220,
+      0,
+      1536,
+      190
+    ],
+    "trim": [
+      26,
+      45,
+      253,
+      187
+    ],
+    "size": [
+      227,
+      142
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/red_open.png",
+    "source_crop": [
+      1220,
+      190,
+      1536,
+      345
+    ],
+    "trim": [
+      24,
+      8,
+      247,
+      152
+    ],
+    "size": [
+      223,
+      144
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/yellow_closed.png",
+    "source_crop": [
+      1220,
+      345,
+      1536,
+      495
+    ],
+    "trim": [
+      24,
+      9,
+      254,
+      150
+    ],
+    "size": [
+      230,
+      141
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/yellow_open.png",
+    "source_crop": [
+      1220,
+      495,
+      1536,
+      640
+    ],
+    "trim": [
+      24,
+      3,
+      249,
+      145
+    ],
+    "size": [
+      225,
+      142
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/blue_closed.png",
+    "source_crop": [
+      0,
+      640,
+      215,
+      800
+    ],
+    "trim": [
+      35,
+      13,
+      214,
+      141
+    ],
+    "size": [
+      179,
+      128
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/blue_open.png",
+    "source_crop": [
+      215,
+      640,
+      405,
+      800
+    ],
+    "trim": [
+      4,
+      11,
+      180,
+      142
+    ],
+    "size": [
+      176,
+      131
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/green_closed.png",
+    "source_crop": [
+      405,
+      640,
+      590,
+      800
+    ],
+    "trim": [
+      7,
+      12,
+      185,
+      141
+    ],
+    "size": [
+      178,
+      129
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/green_open.png",
+    "source_crop": [
+      590,
+      640,
+      770,
+      800
+    ],
+    "trim": [
+      0,
+      12,
+      172,
+      143
+    ],
+    "size": [
+      172,
+      131
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/purple_closed.png",
+    "source_crop": [
+      770,
+      640,
+      950,
+      800
+    ],
+    "trim": [
+      6,
+      10,
+      180,
+      140
+    ],
+    "size": [
+      174,
+      130
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/purple_open.png",
+    "source_crop": [
+      950,
+      640,
+      1135,
+      800
+    ],
+    "trim": [
+      0,
+      8,
+      178,
+      143
+    ],
+    "size": [
+      178,
+      135
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/pink_closed.png",
+    "source_crop": [
+      1135,
+      640,
+      1325,
+      800
+    ],
+    "trim": [
+      12,
+      13,
+      190,
+      144
+    ],
+    "size": [
+      178,
+      131
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/pink_open.png",
+    "source_crop": [
+      1325,
+      640,
+      1536,
+      800
+    ],
+    "trim": [
+      0,
+      0,
+      182,
+      145
+    ],
+    "size": [
+      182,
+      145
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/cubby_1.png",
+    "source_crop": [
+      0,
+      800,
+      195,
+      1024
+    ],
+    "trim": [
+      25,
+      14,
+      183,
+      182
+    ],
+    "size": [
+      158,
+      168
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/cubby_2.png",
+    "source_crop": [
+      195,
+      800,
+      470,
+      1024
+    ],
+    "trim": [
+      5,
+      14,
+      266,
+      182
+    ],
+    "size": [
+      261,
+      168
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/cubby_3.png",
+    "source_crop": [
+      470,
+      800,
+      800,
+      1024
+    ],
+    "trim": [
+      8,
+      14,
+      323,
+      182
+    ],
+    "size": [
+      315,
+      168
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/arch.png",
+    "source_crop": [
+      800,
+      800,
+      1085,
+      1024
+    ],
+    "trim": [
+      10,
+      40,
+      276,
+      122
+    ],
+    "size": [
+      266,
+      82
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/panel.png",
+    "source_crop": [
+      1085,
+      800,
+      1285,
+      1024
+    ],
+    "trim": [
+      6,
+      38,
+      189,
+      131
+    ],
+    "size": [
+      183,
+      93
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/storage/star_panel.png",
+    "source_crop": [
+      1285,
+      800,
+      1536,
+      1024
+    ],
+    "trim": [
+      12,
+      42,
+      231,
+      131
+    ],
+    "size": [
+      219,
+      89
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/seating/beanbag.png",
+    "source_crop": [
+      0,
+      0,
+      770,
+      500
+    ],
+    "trim": [
+      142,
+      32,
+      671,
+      500
+    ],
+    "size": [
+      529,
+      468
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/seating/table.png",
+    "source_crop": [
+      770,
+      0,
+      1536,
+      500
+    ],
+    "trim": [
+      49,
+      74,
+      661,
+      486
+    ],
+    "size": [
+      612,
+      412
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/seating/chair_blue.png",
+    "source_crop": [
+      0,
+      510,
+      260,
+      960
+    ],
+    "trim": [
+      50,
+      33,
+      260,
+      393
+    ],
+    "size": [
+      210,
+      360
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/seating/chair_red.png",
+    "source_crop": [
+      260,
+      510,
+      465,
+      960
+    ],
+    "trim": [
+      0,
+      0,
+      205,
+      388
+    ],
+    "size": [
+      205,
+      388
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/seating/chair_green.png",
+    "source_crop": [
+      465,
+      510,
+      670,
+      960
+    ],
+    "trim": [
+      0,
+      31,
+      205,
+      387
+    ],
+    "size": [
+      205,
+      356
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/seating/chair_pink.png",
+    "source_crop": [
+      670,
+      510,
+      865,
+      960
+    ],
+    "trim": [
+      0,
+      29,
+      195,
+      387
+    ],
+    "size": [
+      195,
+      358
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "green/seating/rug.png",
+    "source_crop": [
+      865,
+      500,
+      1536,
+      1024
+    ],
+    "trim": [
+      0,
+      6,
+      628,
+      471
+    ],
+    "size": [
+      628,
+      465
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/small/plant.png",
+    "source_crop": [
+      0,
+      0,
+      385,
+      325
+    ],
+    "trim": [
+      56,
+      19,
+      347,
+      323
+    ],
+    "size": [
+      291,
+      304
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/small/plant_parts_reference.png",
+    "source_crop": [
+      385,
+      0,
+      770,
+      325
+    ],
+    "trim": [
+      24,
+      20,
+      356,
+      321
+    ],
+    "size": [
+      332,
+      301
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/small/basket_front.png",
+    "source_crop": [
+      770,
+      0,
+      1150,
+      325
+    ],
+    "trim": [
+      66,
+      65,
+      360,
+      302
+    ],
+    "size": [
+      294,
+      237
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/small/basket_angle.png",
+    "source_crop": [
+      1150,
+      0,
+      1536,
+      325
+    ],
+    "trim": [
+      27,
+      70,
+      308,
+      290
+    ],
+    "size": [
+      281,
+      220
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/small/curtain_closed.png",
+    "source_crop": [
+      0,
+      325,
+      400,
+      680
+    ],
+    "trim": [
+      40,
+      12,
+      381,
+      330
+    ],
+    "size": [
+      341,
+      318
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/small/curtain_open_reference.png",
+    "source_crop": [
+      400,
+      325,
+      800,
+      680
+    ],
+    "trim": [
+      33,
+      12,
+      384,
+      328
+    ],
+    "size": [
+      351,
+      316
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/small/step_front.png",
+    "source_crop": [
+      800,
+      325,
+      1150,
+      680
+    ],
+    "trim": [
+      20,
+      10,
+      335,
+      340
+    ],
+    "size": [
+      315,
+      330
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/small/step_angle.png",
+    "source_crop": [
+      1150,
+      325,
+      1536,
+      680
+    ],
+    "trim": [
+      21,
+      18,
+      349,
+      347
+    ],
+    "size": [
+      328,
+      329
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/small/cushion_yellow.png",
+    "source_crop": [
+      0,
+      680,
+      384,
+      1024
+    ],
+    "trim": [
+      81,
+      19,
+      381,
+      289
+    ],
+    "size": [
+      300,
+      270
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/small/cushion_red.png",
+    "source_crop": [
+      384,
+      680,
+      768,
+      1024
+    ],
+    "trim": [
+      48,
+      19,
+      345,
+      290
+    ],
+    "size": [
+      297,
+      271
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/small/cushion_green.png",
+    "source_crop": [
+      768,
+      680,
+      1152,
+      1024
+    ],
+    "trim": [
+      14,
+      19,
+      384,
+      290
+    ],
+    "size": [
+      370,
+      271
+    ],
+    "status": "trial_crop_not_registered"
+  },
+  {
+    "path": "shared/small/cushion_purple.png",
+    "source_crop": [
+      1152,
+      680,
+      1536,
+      1024
+    ],
+    "trim": [
+      0,
+      19,
+      279,
+      292
+    ],
+    "size": [
+      279,
+      273
+    ],
+    "status": "trial_crop_not_registered"
+  }
+]

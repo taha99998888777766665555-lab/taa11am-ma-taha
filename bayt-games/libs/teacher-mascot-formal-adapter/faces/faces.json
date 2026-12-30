@@ -1,0 +1,261 @@
+{
+ "canvas": [
+  1280,
+  1760
+ ],
+ "faces": {
+  "encourage": {
+   "x": 544,
+   "y": 370,
+   "w": 152,
+   "h": 123,
+   "align": [
+    0,
+    -1
+   ],
+   "alignScore": 0.989
+  },
+  "happy": {
+   "x": 563,
+   "y": 292,
+   "w": 134,
+   "h": 160,
+   "align": [
+    0,
+    0
+   ],
+   "alignScore": 0.992
+  },
+  "excited": {
+   "x": 537,
+   "y": 274,
+   "w": 181,
+   "h": 221,
+   "align": [
+    0,
+    0
+   ],
+   "alignScore": 0.914
+  },
+  "think": {
+   "x": 537,
+   "y": 270,
+   "w": 181,
+   "h": 274,
+   "align": [
+    1,
+    -1
+   ],
+   "alignScore": 0.971
+  },
+  "focus": {
+   "x": 535,
+   "y": 288,
+   "w": 183,
+   "h": 265,
+   "align": [
+    1,
+    0
+   ],
+   "alignScore": 0.984
+  },
+  "surprised": {
+   "x": 541,
+   "y": 270,
+   "w": 176,
+   "h": 229,
+   "align": [
+    0,
+    0
+   ],
+   "alignScore": 0.909
+  },
+  "listen": {
+   "x": 560,
+   "y": 298,
+   "w": 141,
+   "h": 194,
+   "align": [
+    0,
+    0
+   ],
+   "alignScore": 0.987
+  },
+  "calm": {
+   "x": 575,
+   "y": 286,
+   "w": 112,
+   "h": 189,
+   "align": [
+    0,
+    0
+   ],
+   "alignScore": 0.987
+  },
+  "blink": {
+   "x": 558,
+   "y": 305,
+   "w": 149,
+   "h": 188,
+   "align": [
+    0,
+    0
+   ],
+   "alignScore": 0.99
+  },
+  "look_l": {
+   "x": 535,
+   "y": 268,
+   "w": 183,
+   "h": 227,
+   "align": [
+    0,
+    -1
+   ],
+   "alignScore": 0.863
+  },
+  "look_r": {
+   "x": 535,
+   "y": 274,
+   "w": 183,
+   "h": 219,
+   "align": [
+    0,
+    -1
+   ],
+   "alignScore": 0.973
+  },
+  "look_up": {
+   "x": 521,
+   "y": 284,
+   "w": 189,
+   "h": 245,
+   "align": [
+    0,
+    -1
+   ],
+   "alignScore": 0.963
+  },
+  "look_down": {
+   "x": 536,
+   "y": 288,
+   "w": 182,
+   "h": 207,
+   "align": [
+    0,
+    0
+   ],
+   "alignScore": 0.949
+  },
+  "brow": {
+   "x": 541,
+   "y": 276,
+   "w": 167,
+   "h": 218,
+   "align": [
+    0,
+    0
+   ],
+   "alignScore": 0.938
+  },
+  "m_closed": {
+   "x": 566,
+   "y": 398,
+   "w": 114,
+   "h": 94,
+   "align": [
+    0,
+    0
+   ],
+   "alignScore": 0.992
+  },
+  "m_a": {
+   "x": 563,
+   "y": 398,
+   "w": 124,
+   "h": 106,
+   "align": [
+    0,
+    0
+   ],
+   "alignScore": 0.991
+  },
+  "m_o": {
+   "x": 564,
+   "y": 398,
+   "w": 134,
+   "h": 96,
+   "align": [
+    0,
+    0
+   ],
+   "alignScore": 0.991
+  },
+  "m_e": {
+   "x": 541,
+   "y": 398,
+   "w": 113,
+   "h": 93,
+   "align": [
+    0,
+    0
+   ],
+   "alignScore": 0.987
+  },
+  "m_u": {
+   "x": 557,
+   "y": 398,
+   "w": 140,
+   "h": 89,
+   "align": [
+    0,
+    0
+   ],
+   "alignScore": 0.993
+  },
+  "m_m": {
+   "x": 567,
+   "y": 398,
+   "w": 119,
+   "h": 95,
+   "align": [
+    0,
+    0
+   ],
+   "alignScore": 0.993
+  },
+  "m_f": {
+   "x": 567,
+   "y": 398,
+   "w": 119,
+   "h": 95,
+   "align": [
+    0,
+    0
+   ],
+   "alignScore": 0.993
+  },
+  "m_th": {
+   "x": 577,
+   "y": 398,
+   "w": 94,
+   "h": 36,
+   "align": [
+    0,
+    0
+   ],
+   "note": "TRIAL (teacher-formal-trial21): th/s reference shape from the FORMAL_TEACHER_21 package, blended to the idle mouth area only; not approved as final"
+  },
+  "m_s": {
+   "x": 577,
+   "y": 398,
+   "w": 94,
+   "h": 36,
+   "align": [
+    0,
+    0
+   ],
+   "note": "TRIAL (teacher-formal-trial21): th/s reference shape from the FORMAL_TEACHER_21 package, blended to the idle mouth area only; not approved as final"
+  }
+ }
+}

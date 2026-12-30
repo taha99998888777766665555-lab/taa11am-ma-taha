@@ -1,0 +1,951 @@
+{
+  "id": "teacher-mascot-letters",
+  "version": 1,
+  "frameScale": 0.5208333333333334,
+  "standHeight": 747,
+  "frames": {
+    "book": {
+      "file": "assets/frames/book.webp",
+      "w": 333,
+      "h": 768,
+      "ax": 135.6,
+      "ay": 768.2,
+      "alpha": true,
+      "headScale": 1.0137
+    },
+    "bow": {
+      "file": "assets/frames/bow.webp",
+      "w": 223,
+      "h": 695,
+      "ax": 116.6,
+      "ay": 694.7,
+      "alpha": true,
+      "headScale": 0.9645
+    },
+    "bye": {
+      "file": "assets/frames/bye.webp",
+      "w": 323,
+      "h": 760,
+      "ax": 175.9,
+      "ay": 759.7,
+      "alpha": true,
+      "headScale": 1.0067
+    },
+    "calm": {
+      "file": "assets/frames/calm.webp",
+      "w": 453,
+      "h": 751,
+      "ax": 220.8,
+      "ay": 751.5,
+      "alpha": true,
+      "headScale": 0.9964
+    },
+    "cheer": {
+      "file": "assets/frames/cheer.webp",
+      "w": 487,
+      "h": 731,
+      "ax": 249.4,
+      "ay": 730.9,
+      "alpha": true,
+      "headScale": 0.9938
+    },
+    "clap": {
+      "file": "assets/frames/clap.webp",
+      "w": 270,
+      "h": 726,
+      "ax": 128.6,
+      "ay": 726,
+      "alpha": true,
+      "headScale": 0.9548
+    },
+    "explain": {
+      "file": "assets/frames/explain.webp",
+      "w": 355,
+      "h": 751,
+      "ax": 222.7,
+      "ay": 750.9,
+      "alpha": true,
+      "headScale": 1.0082
+    },
+    "fists": {
+      "file": "assets/frames/fists.webp",
+      "w": 351,
+      "h": 726,
+      "ax": 191.2,
+      "ay": 726,
+      "alpha": true,
+      "headScale": 0.9606
+    },
+    "idle": {
+      "file": "assets/frames/idle.webp",
+      "w": 269,
+      "h": 747,
+      "ax": 141,
+      "ay": 747.4,
+      "alpha": true,
+      "headScale": 1
+    },
+    "jump": {
+      "file": "assets/frames/jump.webp",
+      "w": 487,
+      "h": 674,
+      "ax": 265.1,
+      "ay": 736.9,
+      "alpha": true,
+      "headScale": 1.0006
+    },
+    "listen": {
+      "file": "assets/frames/listen.webp",
+      "w": 295,
+      "h": 737,
+      "ax": 144.8,
+      "ay": 736.7,
+      "alpha": true,
+      "headScale": 0.9688
+    },
+    "pickup": {
+      "file": "assets/frames/pickup.webp",
+      "w": 368,
+      "h": 569,
+      "ax": 189.4,
+      "ay": 569.3,
+      "alpha": true,
+      "headScale": 1
+    },
+    "pointDown": {
+      "file": "assets/frames/pointDown.webp",
+      "w": 324,
+      "h": 761,
+      "ax": 179.3,
+      "ay": 760.9,
+      "alpha": true,
+      "headScale": 1
+    },
+    "pointL": {
+      "file": "assets/frames/pointL.webp",
+      "w": 420,
+      "h": 738,
+      "ax": 277.3,
+      "ay": 737.5,
+      "alpha": true,
+      "headScale": 1
+    },
+    "pointR": {
+      "file": "assets/frames/pointR.webp",
+      "w": 384,
+      "h": 722,
+      "ax": 144.2,
+      "ay": 722,
+      "alpha": true,
+      "headScale": 0.9488
+    },
+    "pointUp": {
+      "file": "assets/frames/pointUp.webp",
+      "w": 354,
+      "h": 756,
+      "ax": 149,
+      "ay": 756.1,
+      "alpha": true,
+      "headScale": 1.011
+    },
+    "t135": {
+      "file": "assets/frames/t135.webp",
+      "w": 281,
+      "h": 754,
+      "ax": 165.4,
+      "ay": 753.6,
+      "alpha": true,
+      "headScale": 1
+    },
+    "t180": {
+      "file": "assets/frames/t180.webp",
+      "w": 281,
+      "h": 758,
+      "ax": 142.3,
+      "ay": 758.3,
+      "alpha": true,
+      "headScale": 1
+    },
+    "t225": {
+      "file": "assets/frames/t225.webp",
+      "w": 277,
+      "h": 750,
+      "ax": 165.2,
+      "ay": 750,
+      "alpha": true,
+      "headScale": 1
+    },
+    "t270": {
+      "file": "assets/frames/t270.webp",
+      "w": 204,
+      "h": 752,
+      "ax": 77.9,
+      "ay": 752.1,
+      "alpha": true,
+      "headScale": 1
+    },
+    "t315": {
+      "file": "assets/frames/t315.webp",
+      "w": 265,
+      "h": 764,
+      "ax": 122.5,
+      "ay": 763.5,
+      "alpha": true,
+      "headScale": 1
+    },
+    "t45": {
+      "file": "assets/frames/t45.webp",
+      "w": 278,
+      "h": 764,
+      "ax": 138.5,
+      "ay": 764.1,
+      "alpha": true,
+      "headScale": 1
+    },
+    "t90": {
+      "file": "assets/frames/t90.webp",
+      "w": 213,
+      "h": 754,
+      "ax": 133.2,
+      "ay": 753.6,
+      "alpha": true,
+      "headScale": 1
+    },
+    "think": {
+      "file": "assets/frames/think.webp",
+      "w": 261,
+      "h": 754,
+      "ax": 131.5,
+      "ay": 754.5,
+      "alpha": true,
+      "headScale": 0.9956
+    },
+    "thumb": {
+      "file": "assets/frames/thumb.webp",
+      "w": 292,
+      "h": 740,
+      "ax": 153.2,
+      "ay": 739.6,
+      "alpha": true,
+      "headScale": 0.9726
+    },
+    "wave": {
+      "file": "assets/frames/wave.webp",
+      "w": 330,
+      "h": 770,
+      "ax": 189.7,
+      "ay": 770,
+      "alpha": true,
+      "headScale": 1.0259
+    },
+    "welcome": {
+      "file": "assets/frames/welcome.webp",
+      "w": 512,
+      "h": 757,
+      "ax": 258.5,
+      "ay": 756.9,
+      "alpha": true,
+      "headScale": 0.9967
+    },
+    "wl1": {
+      "file": "assets/frames/wl1.webp",
+      "w": 389,
+      "h": 735,
+      "ax": 199.4,
+      "ay": 735,
+      "alpha": true,
+      "headScale": 2.4543
+    },
+    "wl2": {
+      "file": "assets/frames/wl2.webp",
+      "w": 354,
+      "h": 735,
+      "ax": 150.8,
+      "ay": 735,
+      "alpha": true,
+      "headScale": 2.4543
+    },
+    "wl3": {
+      "file": "assets/frames/wl3.webp",
+      "w": 251,
+      "h": 740,
+      "ax": 131.7,
+      "ay": 740.1,
+      "alpha": true,
+      "headScale": 2.4543
+    },
+    "wl4": {
+      "file": "assets/frames/wl4.webp",
+      "w": 306,
+      "h": 735,
+      "ax": 155.9,
+      "ay": 735,
+      "alpha": true,
+      "headScale": 2.4543
+    },
+    "wl5": {
+      "file": "assets/frames/wl5.webp",
+      "w": 409,
+      "h": 736,
+      "ax": 216,
+      "ay": 736.3,
+      "alpha": true,
+      "headScale": 2.4543
+    },
+    "wl6": {
+      "file": "assets/frames/wl6.webp",
+      "w": 350,
+      "h": 735,
+      "ax": 148.3,
+      "ay": 735,
+      "alpha": true,
+      "headScale": 2.4543
+    },
+    "wl7": {
+      "file": "assets/frames/wl7.webp",
+      "w": 249,
+      "h": 738,
+      "ax": 135.5,
+      "ay": 737.6,
+      "alpha": true,
+      "headScale": 2.4543
+    },
+    "wl8": {
+      "file": "assets/frames/wl8.webp",
+      "w": 275,
+      "h": 735,
+      "ax": 138.1,
+      "ay": 735,
+      "alpha": true,
+      "headScale": 2.4543
+    },
+    "wr1": {
+      "file": "assets/frames/wr1.webp",
+      "w": 373,
+      "h": 734,
+      "ax": 176.4,
+      "ay": 733.7,
+      "alpha": true,
+      "headScale": 2.4543
+    },
+    "wr2": {
+      "file": "assets/frames/wr2.webp",
+      "w": 327,
+      "h": 734,
+      "ax": 116.3,
+      "ay": 733.7,
+      "alpha": true,
+      "headScale": 2.4543
+    },
+    "wr3": {
+      "file": "assets/frames/wr3.webp",
+      "w": 243,
+      "h": 734,
+      "ax": 148.3,
+      "ay": 733.7,
+      "alpha": true,
+      "headScale": 2.4543
+    },
+    "wr4": {
+      "file": "assets/frames/wr4.webp",
+      "w": 376,
+      "h": 734,
+      "ax": 209.6,
+      "ay": 733.7,
+      "alpha": true,
+      "headScale": 2.4543
+    },
+    "wr5": {
+      "file": "assets/frames/wr5.webp",
+      "w": 368,
+      "h": 734,
+      "ax": 147,
+      "ay": 733.7,
+      "alpha": true,
+      "headScale": 2.4543
+    },
+    "wr6": {
+      "file": "assets/frames/wr6.webp",
+      "w": 336,
+      "h": 734,
+      "ax": 166.2,
+      "ay": 733.7,
+      "alpha": true,
+      "headScale": 2.4543
+    },
+    "wr7": {
+      "file": "assets/frames/wr7.webp",
+      "w": 249,
+      "h": 735,
+      "ax": 152.1,
+      "ay": 735,
+      "alpha": true,
+      "headScale": 2.4543
+    },
+    "wr8": {
+      "file": "assets/frames/wr8.webp",
+      "w": 394,
+      "h": 738,
+      "ax": 208.4,
+      "ay": 737.6,
+      "alpha": true,
+      "headScale": 2.4543
+    }
+  },
+  "alpha": true,
+  "face": {
+    "expressions": {
+      "happy": "assets/face/face_happy.webp",
+      "surprise": "assets/face/face_surprise.webp",
+      "focus": "assets/face/face_focus.webp",
+      "encourage": "assets/face/face_encourage.webp",
+      "calm": "assets/face/face_calm.webp",
+      "lookl": "assets/face/eyes_lookl.webp",
+      "lookr": "assets/face/eyes_lookr.webp",
+      "looku": "assets/face/eyes_looku.webp",
+      "lookd": "assets/face/eyes_lookd.webp"
+    },
+    "blink": "assets/face/eyes_blink.webp",
+    "mouths": {
+      "a": "assets/face/mouth_a.webp",
+      "e": "assets/face/mouth_e.webp",
+      "o": "assets/face/mouth_o.webp",
+      "u": "assets/face/mouth_u.webp",
+      "fv": "assets/face/mouth_fv.webp",
+      "mb": "assets/face/mouth_mb.webp"
+    },
+    "anchors": {
+      "book": {
+        "face": {
+          "x": 59.2,
+          "y": 52.9,
+          "w": 134
+        },
+        "eyes": {
+          "x": 65,
+          "y": 61.7,
+          "w": 125.3
+        },
+        "mouth": {
+          "x": 97,
+          "y": 116.4,
+          "w": 78.1
+        }
+      },
+      "bye": {
+        "face": {
+          "x": 103.6,
+          "y": 46.5,
+          "w": 122.4
+        },
+        "eyes": {
+          "x": 108.9,
+          "y": 54.4,
+          "w": 114.4
+        },
+        "mouth": {
+          "x": 138.2,
+          "y": 104.5,
+          "w": 71.3
+        }
+      },
+      "cheer": {
+        "face": {
+          "x": 169.6,
+          "y": 44.5,
+          "w": 128.9
+        },
+        "eyes": {
+          "x": 175.2,
+          "y": 52.9,
+          "w": 120.5
+        },
+        "mouth": {
+          "x": 206,
+          "y": 105.6,
+          "w": 75.1
+        }
+      },
+      "clap": {
+        "face": {
+          "x": 33.6,
+          "y": 46.6,
+          "w": 128
+        },
+        "eyes": {
+          "x": 39.2,
+          "y": 55,
+          "w": 119.7
+        },
+        "mouth": {
+          "x": 69.8,
+          "y": 107.3,
+          "w": 74.6
+        }
+      },
+      "explain": {
+        "face": {
+          "x": 138.3,
+          "y": 46,
+          "w": 127.6
+        },
+        "eyes": {
+          "x": 143.8,
+          "y": 54.3,
+          "w": 119.3
+        },
+        "mouth": {
+          "x": 174.4,
+          "y": 106.5,
+          "w": 74.3
+        }
+      },
+      "fists": {
+        "face": {
+          "x": 96.5,
+          "y": 46.1,
+          "w": 123.4
+        },
+        "eyes": {
+          "x": 101.9,
+          "y": 54.1,
+          "w": 115.3
+        },
+        "mouth": {
+          "x": 131.4,
+          "y": 104.6,
+          "w": 71.9
+        }
+      },
+      "idle": {
+        "face": {
+          "x": 66.7,
+          "y": 51,
+          "w": 119.8
+        },
+        "eyes": {
+          "x": 71.9,
+          "y": 58.9,
+          "w": 112
+        },
+        "mouth": {
+          "x": 100.5,
+          "y": 107.8,
+          "w": 69.8
+        }
+      },
+      "jump": {
+        "face": {
+          "x": 164.9,
+          "y": 59.3,
+          "w": 131
+        },
+        "eyes": {
+          "x": 170.6,
+          "y": 67.9,
+          "w": 122.5
+        },
+        "mouth": {
+          "x": 201.9,
+          "y": 121.4,
+          "w": 76.3
+        }
+      },
+      "pointR": {
+        "face": {
+          "x": 43.6,
+          "y": 45.6,
+          "w": 129
+        },
+        "eyes": {
+          "x": 49.2,
+          "y": 54,
+          "w": 120.5
+        },
+        "mouth": {
+          "x": 80,
+          "y": 106.8,
+          "w": 75.1
+        }
+      },
+      "pointUp": {
+        "face": {
+          "x": 37.3,
+          "y": 41.5,
+          "w": 130.5
+        },
+        "eyes": {
+          "x": 42.9,
+          "y": 50,
+          "w": 122
+        },
+        "mouth": {
+          "x": 74.2,
+          "y": 103.3,
+          "w": 76
+        }
+      },
+      "think": {
+        "face": {
+          "x": 21.6,
+          "y": 45.4,
+          "w": 129.1
+        },
+        "eyes": {
+          "x": 27.2,
+          "y": 53.8,
+          "w": 120.7
+        },
+        "mouth": {
+          "x": 58.1,
+          "y": 106.6,
+          "w": 75.2
+        }
+      },
+      "thumb": {
+        "face": {
+          "x": 61.7,
+          "y": 48,
+          "w": 125.5
+        },
+        "eyes": {
+          "x": 67.1,
+          "y": 56.2,
+          "w": 117.4
+        },
+        "mouth": {
+          "x": 97.2,
+          "y": 107.5,
+          "w": 73.1
+        }
+      },
+      "wave": {
+        "face": {
+          "x": 136.5,
+          "y": 50.1,
+          "w": 116.4
+        },
+        "eyes": {
+          "x": 141.5,
+          "y": 57.7,
+          "w": 108.8
+        },
+        "mouth": {
+          "x": 169.4,
+          "y": 105.2,
+          "w": 67.8
+        }
+      },
+      "welcome": {
+        "face": {
+          "x": 173.4,
+          "y": 48.5,
+          "w": 127.4
+        },
+        "eyes": {
+          "x": 179,
+          "y": 56.8,
+          "w": 119.1
+        },
+        "mouth": {
+          "x": 209.4,
+          "y": 108.9,
+          "w": 74.2
+        }
+      }
+    },
+    "aliases": {
+      "joy": "happy",
+      "think": "focus",
+      "thinking": "focus",
+      "wrong": "calm",
+      "retry": "calm",
+      "encourage": "encourage",
+      "listen": "lookr",
+      "wow": "surprise",
+      "neutral": null
+    }
+  },
+  "sideFrames": [],
+  "poses": {
+    "idle": {
+      "frame": "idle"
+    },
+    "wave": {
+      "frame": "wave"
+    },
+    "thumb": {
+      "frame": "thumb"
+    },
+    "clap": {
+      "frame": "clap"
+    },
+    "think": {
+      "frame": "think"
+    },
+    "book": {
+      "frame": "book"
+    },
+    "cheer": {
+      "frame": "cheer"
+    },
+    "jump": {
+      "frame": "jump"
+    },
+    "explain": {
+      "frame": "explain"
+    },
+    "listen": {
+      "frame": "listen"
+    },
+    "calm": {
+      "frame": "calm"
+    },
+    "bye": {
+      "frame": "bye"
+    },
+    "pointRight": {
+      "frame": "pointR"
+    },
+    "pointLeft": {
+      "frame": "pointL"
+    },
+    "pointUp": {
+      "frame": "pointUp"
+    },
+    "pointDown": {
+      "frame": "pointDown"
+    },
+    "t45": {
+      "frame": "t45"
+    },
+    "t90": {
+      "frame": "t90"
+    },
+    "t135": {
+      "frame": "t135"
+    },
+    "t180": {
+      "frame": "t180"
+    },
+    "t225": {
+      "frame": "t225"
+    },
+    "t270": {
+      "frame": "t270"
+    },
+    "t315": {
+      "frame": "t315"
+    },
+    "bow": {
+      "frame": "bow"
+    },
+    "welcome": {
+      "frame": "welcome"
+    },
+    "pickup": {
+      "frame": "pickup"
+    },
+    "fists": {
+      "frame": "fists"
+    }
+  },
+  "clips": {
+    "walk": {
+      "loop": true,
+      "frames": [
+        "wr1",
+        "wr2",
+        "wr3",
+        "wr4",
+        "wr5",
+        "wr6",
+        "wr7",
+        "wr8"
+      ],
+      "fps": 6,
+      "bob": 4,
+      "facing": "right",
+      "stride": 1.4
+    },
+    "wave": {
+      "frames": [
+        "idle",
+        "wave",
+        "idle",
+        "wave",
+        "idle"
+      ],
+      "fps": 4
+    },
+    "welcome": {
+      "frames": [
+        "idle",
+        "welcome",
+        "welcome",
+        "welcome",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "clap": {
+      "frames": [
+        "idle",
+        "clap",
+        "idle",
+        "clap",
+        "idle",
+        "clap",
+        "idle"
+      ],
+      "fps": 6
+    },
+    "celebrate": {
+      "frames": [
+        "idle",
+        "cheer",
+        "jump",
+        "cheer",
+        "jump",
+        "cheer",
+        "idle"
+      ],
+      "fps": 5
+    },
+    "thumbsUp": {
+      "frames": [
+        "idle",
+        "thumb",
+        "thumb",
+        "idle"
+      ],
+      "fps": 4
+    },
+    "think": {
+      "frames": [
+        "idle",
+        "think",
+        "think",
+        "think",
+        "idle"
+      ],
+      "fps": 2
+    },
+    "read": {
+      "frames": [
+        "idle",
+        "book",
+        "book",
+        "book",
+        "idle"
+      ],
+      "fps": 2
+    },
+    "explain": {
+      "frames": [
+        "explain",
+        "idle",
+        "explain",
+        "idle"
+      ],
+      "fps": 2.5
+    },
+    "bye": {
+      "frames": [
+        "idle",
+        "bye",
+        "idle",
+        "bye",
+        "idle"
+      ],
+      "fps": 4
+    },
+    "retry": {
+      "frames": [
+        "idle",
+        "calm",
+        "calm",
+        "idle"
+      ],
+      "fps": 2.5
+    },
+    "walkL": {
+      "loop": true,
+      "frames": [
+        "wl1",
+        "wl2",
+        "wl3",
+        "wl4",
+        "wl5",
+        "wl6",
+        "wl7",
+        "wl8"
+      ],
+      "fps": 6,
+      "bob": 4,
+      "facing": "left",
+      "stride": 1.2
+    },
+    "bow": {
+      "frames": [
+        "idle",
+        "bow",
+        "bow",
+        "bow",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "pickup": {
+      "frames": [
+        "idle",
+        "pickup",
+        "pickup",
+        "idle"
+      ],
+      "fps": 3
+    },
+    "cheerFists": {
+      "frames": [
+        "idle",
+        "fists",
+        "fists",
+        "jump",
+        "fists",
+        "idle"
+      ],
+      "fps": 4
+    }
+  },
+  "angles": {
+    "0": "idle",
+    "45": "t45",
+    "90": "t90",
+    "135": "t135",
+    "180": "t180",
+    "225": "t225",
+    "270": "t270",
+    "315": "t315"
+  },
+  "tips": {
+    "note": "approximate fingertip per pointing frame (alpha extremes), frame px relative to the feet anchor; not hand-placed",
+    "frames": {
+      "pointR": {
+        "x": 238.8,
+        "y": -544.0
+      },
+      "pointL": {
+        "x": -277.3,
+        "y": -578.5
+      },
+      "pointUp": {
+        "x": 197.0,
+        "y": -716.1
+      },
+      "pointDown": {
+        "x": -168.3,
+        "y": -397.9
+      }
+    }
+  }
+}
