@@ -1,0 +1,1313 @@
+{
+ "note": "TEMP layout v3 = v3 with step candidate B (Taha 8:04 AM relay). Not approved visually. | v3i: TEMP container items from existing assets (generator docs/tools/make_scene_mesk_v3_items.py)",
+ "start": {
+  "room": 1,
+  "x": 800,
+  "y": 860
+ },
+ "rooms": [
+  {
+   "id": 1,
+   "name": "blue room (package trial, TEMP)",
+   "size": [
+    1672,
+    941
+   ],
+   "walk": [
+    [
+     [
+      40,
+      625
+     ],
+     [
+      1632,
+      625
+     ],
+     [
+      1632,
+      925
+     ],
+     [
+      40,
+      925
+     ]
+    ]
+   ],
+   "block": [
+    [
+     [
+      404,
+      633
+     ],
+     [
+      775,
+      633
+     ],
+     [
+      775,
+      661
+     ],
+     [
+      404,
+      661
+     ]
+    ],
+    [
+     [
+      801,
+      617
+     ],
+     [
+      927,
+      617
+     ],
+     [
+      927,
+      645
+     ],
+     [
+      801,
+      645
+     ]
+    ],
+    [
+     [
+      146,
+      622
+     ],
+     [
+      392,
+      622
+     ],
+     [
+      392,
+      650
+     ],
+     [
+      146,
+      650
+     ]
+    ],
+    [
+     [
+      984,
+      662
+     ],
+     [
+      1246,
+      662
+     ],
+     [
+      1246,
+      690
+     ],
+     [
+      984,
+      690
+     ]
+    ],
+    [
+     [
+      1051,
+      772
+     ],
+     [
+      1170,
+      772
+     ],
+     [
+      1170,
+      800
+     ],
+     [
+      1051,
+      800
+     ]
+    ]
+   ],
+   "tempCoords": true
+  },
+  {
+   "id": 2,
+   "name": "green room (package trial, TEMP)",
+   "size": [
+    1672,
+    941
+   ],
+   "walk": [
+    [
+     [
+      40,
+      625
+     ],
+     [
+      1632,
+      625
+     ],
+     [
+      1632,
+      925
+     ],
+     [
+      40,
+      925
+     ]
+    ]
+   ],
+   "block": [
+    [
+     [
+      355,
+      662
+     ],
+     [
+      522,
+      662
+     ],
+     [
+      522,
+      690
+     ],
+     [
+      355,
+      690
+     ]
+    ],
+    [
+     [
+      625,
+      662
+     ],
+     [
+      856,
+      662
+     ],
+     [
+      856,
+      690
+     ],
+     [
+      625,
+      690
+     ]
+    ],
+    [
+     [
+      1027,
+      597
+     ],
+     [
+      1173,
+      597
+     ],
+     [
+      1173,
+      625
+     ],
+     [
+      1027,
+      625
+     ]
+    ],
+    [
+     [
+      1207,
+      642
+     ],
+     [
+      1467,
+      642
+     ],
+     [
+      1467,
+      670
+     ],
+     [
+      1207,
+      670
+     ]
+    ],
+    [
+     [
+      1498,
+      672
+     ],
+     [
+      1656,
+      672
+     ],
+     [
+      1656,
+      700
+     ],
+     [
+      1498,
+      700
+     ]
+    ],
+    [
+     [
+      963,
+      772
+     ],
+     [
+      1205,
+      772
+     ],
+     [
+      1205,
+      800
+     ],
+     [
+      963,
+      800
+     ]
+    ],
+    [
+     [
+      895,
+      719
+     ],
+     [
+      984,
+      719
+     ],
+     [
+      984,
+      747
+     ],
+     [
+      895,
+      747
+     ]
+    ],
+    [
+     [
+      1102,
+      686
+     ],
+     [
+      1173,
+      686
+     ],
+     [
+      1173,
+      714
+     ],
+     [
+      1102,
+      714
+     ]
+    ],
+    [
+     [
+      989,
+      794
+     ],
+     [
+      1074,
+      794
+     ],
+     [
+      1074,
+      822
+     ],
+     [
+      989,
+      822
+     ]
+    ],
+    [
+     [
+      1205,
+      747
+     ],
+     [
+      1288,
+      747
+     ],
+     [
+      1288,
+      775
+     ],
+     [
+      1205,
+      775
+     ]
+    ],
+    [
+     [
+      1348,
+      879
+     ],
+     [
+      1541,
+      879
+     ],
+     [
+      1541,
+      907
+     ],
+     [
+      1348,
+      907
+     ]
+    ]
+   ],
+   "tempCoords": true
+  }
+ ],
+ "furniture": [
+  {
+   "id": "blue_bed",
+   "name": "السرير",
+   "room": 1,
+   "box": [
+    369,
+    381,
+    810,
+    661
+   ],
+   "depthY": 661,
+   "states": [
+    "closed",
+    "open"
+   ],
+   "interactive": true,
+   "useSpot": [
+    590,
+    711
+   ],
+   "occluder": true,
+   "tempCoords": true,
+   "file": "blue/bed/closed.png"
+  },
+  {
+   "id": "blue_nightstand",
+   "name": "الكومودينو",
+   "room": 1,
+   "box": [
+    790,
+    495,
+    938,
+    645
+   ],
+   "depthY": 645,
+   "states": [
+    "closed",
+    "open"
+   ],
+   "interactive": true,
+   "useSpot": [
+    864,
+    735
+   ],
+   "occluder": true,
+   "tempCoords": true,
+   "file": "blue/nightstand/closed.png",
+   "slots": [
+    [
+     815,
+     575
+    ],
+    [
+     870,
+     575
+    ]
+   ]
+  },
+  {
+   "id": "blue_wardrobe",
+   "name": "خزانة الملابس",
+   "room": 1,
+   "box": [
+    123,
+    159,
+    415,
+    650
+   ],
+   "depthY": 650,
+   "states": [
+    "closed",
+    "open"
+   ],
+   "interactive": true,
+   "useSpot": [
+    354,
+    717
+   ],
+   "occluder": true,
+   "tempCoords": true,
+   "file": "GEN:wardrobe_closed_full_cut.png",
+   "stateFiles": {
+    "closed": "GEN:wardrobe_closed_full_cut.png",
+    "open": "GEN:wardrobe_body_empty_cut.png"
+   },
+   "slots": [
+    [
+     215,
+     560
+    ],
+    [
+     290,
+     540
+    ],
+    [
+     335,
+     610
+    ]
+   ]
+  },
+  {
+   "id": "green_plant_pot",
+   "name": "plant_pot",
+   "room": 2,
+   "box": [
+    340,
+    484,
+    537,
+    690
+   ],
+   "depthY": 690,
+   "states": [
+    "static"
+   ],
+   "interactive": false,
+   "useSpot": [
+    439,
+    759
+   ],
+   "occluder": true,
+   "tempCoords": true,
+   "file": "shared/small/plant.png"
+  },
+  {
+   "id": "green_beanbag",
+   "name": "beanbag",
+   "room": 2,
+   "box": [
+    604,
+    447,
+    877,
+    690
+   ],
+   "depthY": 690,
+   "states": [
+    "static"
+   ],
+   "interactive": false,
+   "useSpot": [
+    740,
+    748
+   ],
+   "occluder": true,
+   "tempCoords": true,
+   "file": "green/seating/beanbag.png"
+  },
+  {
+   "id": "green_step",
+   "name": "الدرجة",
+   "room": 2,
+   "box": [
+    1014,
+    452,
+    1186,
+    625
+   ],
+   "depthY": 625,
+   "states": [
+    "static"
+   ],
+   "interactive": false,
+   "useSpot": [
+    1100,
+    692
+   ],
+   "occluder": true,
+   "tempCoords": true,
+   "file": "shared/small/step_angle.png"
+  },
+  {
+   "id": "green_storage9",
+   "name": "وحدة الخانات التسع",
+   "room": 2,
+   "box": [
+    1183,
+    313,
+    1491,
+    670
+   ],
+   "depthY": 670,
+   "states": [
+    "closed",
+    "open"
+   ],
+   "interactive": true,
+   "useSpot": [
+    1337,
+    725
+   ],
+   "occluder": true,
+   "tempCoords": true,
+   "file": "green/storage/empty_9.png",
+   "slots": [
+    [
+     1215,
+     545
+    ],
+    [
+     1310,
+     545
+    ],
+    [
+     1405,
+     545
+    ]
+   ]
+  },
+  {
+   "id": "green_basket",
+   "name": "basket",
+   "room": 2,
+   "box": [
+    1484,
+    551,
+    1670,
+    700
+   ],
+   "depthY": 700,
+   "states": [
+    "static"
+   ],
+   "interactive": true,
+   "useSpot": [
+    1577,
+    750
+   ],
+   "occluder": true,
+   "tempCoords": true,
+   "file": "shared/small/basket_front.png",
+   "slots": [
+    [
+     1505,
+     565
+    ],
+    [
+     1565,
+     565
+    ]
+   ]
+  },
+  {
+   "id": "green_table",
+   "name": "table",
+   "room": 2,
+   "box": [
+    940,
+    606,
+    1228,
+    800
+   ],
+   "depthY": 800,
+   "states": [
+    "static"
+   ],
+   "interactive": false,
+   "useSpot": [
+    1084,
+    833
+   ],
+   "occluder": true,
+   "tempCoords": true,
+   "file": "green/seating/table.png"
+  },
+  {
+   "id": "green_chair_blue",
+   "name": "chair_blue",
+   "room": 2,
+   "box": [
+    887,
+    569,
+    992,
+    747
+   ],
+   "depthY": 747,
+   "states": [
+    "static"
+   ],
+   "interactive": false,
+   "useSpot": [
+    940,
+    791
+   ],
+   "occluder": true,
+   "tempCoords": true,
+   "file": "green/seating/chair_blue.png"
+  },
+  {
+   "id": "green_chair_green",
+   "name": "chair_green",
+   "room": 2,
+   "box": [
+    1096,
+    569,
+    1179,
+    714
+   ],
+   "depthY": 714,
+   "states": [
+    "static"
+   ],
+   "interactive": false,
+   "useSpot": [
+    1137,
+    758
+   ],
+   "occluder": true,
+   "tempCoords": true,
+   "file": "green/seating/chair_green.png"
+  },
+  {
+   "id": "green_chair_red",
+   "name": "chair_red",
+   "room": 2,
+   "box": [
+    982,
+    634,
+    1081,
+    822
+   ],
+   "depthY": 822,
+   "states": [
+    "static"
+   ],
+   "interactive": false,
+   "useSpot": [
+    1031,
+    833
+   ],
+   "occluder": true,
+   "tempCoords": true,
+   "file": "green/seating/chair_red.png"
+  },
+  {
+   "id": "green_chair_pink",
+   "name": "chair_pink",
+   "room": 2,
+   "box": [
+    1198,
+    596,
+    1295,
+    775
+   ],
+   "depthY": 775,
+   "states": [
+    "static"
+   ],
+   "interactive": false,
+   "useSpot": [
+    1247,
+    819
+   ],
+   "occluder": true,
+   "tempCoords": true,
+   "file": "green/seating/chair_pink.png"
+  },
+  {
+   "id": "green_chest",
+   "name": "صندوق اللعب",
+   "room": 2,
+   "box": [
+    1330,
+    720,
+    1559,
+    907
+   ],
+   "depthY": 907,
+   "states": [
+    "closed",
+    "half",
+    "open"
+   ],
+   "interactive": true,
+   "useSpot": [
+    1445,
+    915
+   ],
+   "occluder": true,
+   "tempCoords": true,
+   "file": "green/chest/closed.png",
+   "slots": [
+    [
+     1380,
+     740
+    ],
+    [
+     1440,
+     740
+    ],
+    [
+     1500,
+     740
+    ],
+    [
+     1380,
+     800
+    ]
+   ]
+  },
+  {
+   "id": "blue_desk",
+   "name": "desk",
+   "room": 1,
+   "box": [
+    960,
+    491,
+    1270,
+    690
+   ],
+   "depthY": 690,
+   "states": [
+    "closed",
+    "open"
+   ],
+   "interactive": true,
+   "occluder": true,
+   "tempCoords": true,
+   "file": "blue/desk/closed.png",
+   "useSpot": [
+    1000,
+    725
+   ],
+   "slots": [
+    [
+     990,
+     598
+    ],
+    [
+     1075,
+     598
+    ],
+    [
+     1160,
+     598
+    ]
+   ]
+  },
+  {
+   "id": "blue_desk_chair",
+   "name": "desk_chair",
+   "room": 1,
+   "box": [
+    1040,
+    604,
+    1181,
+    800
+   ],
+   "depthY": 800,
+   "states": [
+    "static"
+   ],
+   "interactive": false,
+   "occluder": true,
+   "tempCoords": true,
+   "file": "blue/desk/chair_front.png"
+  }
+ ],
+ "items": [
+  {
+   "id": "m1",
+   "name": "كرة",
+   "room": 1,
+   "box": [
+    560,
+    780,
+    630,
+    850
+   ],
+   "word": "كرة",
+   "tempCoords": true,
+   "image": "assets/pics/26bd.webp",
+   "imageNote": "app word image for ball (assets/pics/26bd.webp, wheel items.json id ball, generated:false); emoji-derived, rights/final art not verified"
+  },
+  {
+   "id": "m2",
+   "name": "لعبة داخل الصندوق",
+   "room": 2,
+   "box": [
+    1414,
+    736,
+    1474,
+    786
+   ],
+   "word": "لعبة",
+   "tempCoords": true,
+   "furniture": "green_chest",
+   "hiddenUntil": {
+    "furniture": "green_chest",
+    "state": "open"
+   },
+   "visible": false
+  },
+  {
+   "id": "m3",
+   "name": "لعبة داخل الخزانة",
+   "room": 1,
+   "box": [
+    254,
+    441,
+    314,
+    491
+   ],
+   "word": "جمل",
+   "tempCoords": true,
+   "furniture": "blue_wardrobe",
+   "hiddenUntil": {
+    "furniture": "blue_wardrobe",
+    "state": "open"
+   },
+   "visible": false,
+   "stand": [
+    354,
+    666
+   ]
+  },
+  {
+   "id": "d1",
+   "name": "قلم (TEMP)",
+   "room": 1,
+   "box": [
+    990,
+    598,
+    1044,
+    652
+   ],
+   "tempCoords": true,
+   "furniture": "blue_desk",
+   "slot": 0,
+   "itemNote": "SUBSTITUTE: pencil image for pen; emoji-derived app image, rights not verified",
+   "hiddenUntil": {
+    "furniture": "blue_desk",
+    "state": "open"
+   },
+   "visible": false,
+   "image": "assets/pics/270f.webp",
+   "imageNote": "SUBSTITUTE: pencil image for pen; emoji-derived app image, rights not verified",
+   "stand": [
+    1000,
+    725
+   ]
+  },
+  {
+   "id": "d2",
+   "name": "ممحاة (TEMP)",
+   "room": 1,
+   "box": [
+    1075,
+    598,
+    1129,
+    652
+   ],
+   "tempCoords": true,
+   "furniture": "blue_desk",
+   "slot": 1,
+   "itemNote": "TEMP item, no approved art",
+   "hiddenUntil": {
+    "furniture": "blue_desk",
+    "state": "open"
+   },
+   "visible": false,
+   "stand": [
+    1000,
+    725
+   ]
+  },
+  {
+   "id": "d3",
+   "name": "مسطرة (TEMP)",
+   "room": 1,
+   "box": [
+    1160,
+    598,
+    1214,
+    652
+   ],
+   "tempCoords": true,
+   "furniture": "blue_desk",
+   "slot": 2,
+   "itemNote": "TEMP item, no approved art",
+   "hiddenUntil": {
+    "furniture": "blue_desk",
+    "state": "open"
+   },
+   "visible": false,
+   "stand": [
+    1000,
+    725
+   ]
+  },
+  {
+   "id": "n1",
+   "name": "ساعة (TEMP)",
+   "room": 1,
+   "box": [
+    815,
+    575,
+    869,
+    629
+   ],
+   "tempCoords": true,
+   "furniture": "blue_nightstand",
+   "slot": 0,
+   "itemNote": "emoji-derived app image, rights not verified",
+   "hiddenUntil": {
+    "furniture": "blue_nightstand",
+    "state": "open"
+   },
+   "visible": false,
+   "image": "assets/pics/23f0.webp",
+   "imageNote": "emoji-derived app image, rights not verified",
+   "stand": [
+    864,
+    735
+   ]
+  },
+  {
+   "id": "n2",
+   "name": "مشط (TEMP)",
+   "room": 1,
+   "box": [
+    870,
+    575,
+    924,
+    629
+   ],
+   "tempCoords": true,
+   "furniture": "blue_nightstand",
+   "slot": 1,
+   "itemNote": "TEMP item, no approved art",
+   "hiddenUntil": {
+    "furniture": "blue_nightstand",
+    "state": "open"
+   },
+   "visible": false,
+   "stand": [
+    864,
+    735
+   ]
+  },
+  {
+   "id": "w1",
+   "name": "قميص (TEMP)",
+   "room": 1,
+   "box": [
+    215,
+    560,
+    269,
+    614
+   ],
+   "tempCoords": true,
+   "furniture": "blue_wardrobe",
+   "slot": 0,
+   "itemNote": "emoji-derived app image, rights not verified",
+   "hiddenUntil": {
+    "furniture": "blue_wardrobe",
+    "state": "open"
+   },
+   "visible": false,
+   "image": "assets/pics/1f455.webp",
+   "imageNote": "emoji-derived app image, rights not verified",
+   "stand": [
+    354,
+    717
+   ]
+  },
+  {
+   "id": "w2",
+   "name": "حذاء (TEMP)",
+   "room": 1,
+   "box": [
+    290,
+    540,
+    344,
+    594
+   ],
+   "tempCoords": true,
+   "furniture": "blue_wardrobe",
+   "slot": 1,
+   "itemNote": "emoji-derived app image, rights not verified",
+   "hiddenUntil": {
+    "furniture": "blue_wardrobe",
+    "state": "open"
+   },
+   "visible": false,
+   "image": "assets/pics/1f45f.webp",
+   "imageNote": "emoji-derived app image, rights not verified",
+   "stand": [
+    354,
+    717
+   ]
+  },
+  {
+   "id": "w3",
+   "name": "قبعة (TEMP)",
+   "room": 1,
+   "box": [
+    335,
+    610,
+    389,
+    664
+   ],
+   "tempCoords": true,
+   "furniture": "blue_wardrobe",
+   "slot": 2,
+   "itemNote": "wheel image, rights not verified",
+   "hiddenUntil": {
+    "furniture": "blue_wardrobe",
+    "state": "open"
+   },
+   "visible": false,
+   "image": "assets/pics/wheel_hat.webp",
+   "imageNote": "wheel image, rights not verified",
+   "stand": [
+    354,
+    717
+   ]
+  },
+  {
+   "id": "c1",
+   "name": "كرة (TEMP)",
+   "room": 2,
+   "box": [
+    1380,
+    740,
+    1434,
+    794
+   ],
+   "tempCoords": true,
+   "furniture": "green_chest",
+   "slot": 0,
+   "itemNote": "emoji-derived app image, rights not verified",
+   "hiddenUntil": {
+    "furniture": "green_chest",
+    "state": "open"
+   },
+   "visible": false,
+   "image": "assets/pics/26bd.webp",
+   "imageNote": "emoji-derived app image, rights not verified",
+   "stand": [
+    1445,
+    915
+   ]
+  },
+  {
+   "id": "c2",
+   "name": "مكعبات (TEMP)",
+   "room": 2,
+   "box": [
+    1440,
+    740,
+    1494,
+    794
+   ],
+   "tempCoords": true,
+   "furniture": "green_chest",
+   "slot": 1,
+   "itemNote": "TEMP item, no approved art",
+   "hiddenUntil": {
+    "furniture": "green_chest",
+    "state": "open"
+   },
+   "visible": false,
+   "stand": [
+    1445,
+    915
+   ]
+  },
+  {
+   "id": "c3",
+   "name": "سيارة لعبة (TEMP)",
+   "room": 2,
+   "box": [
+    1500,
+    740,
+    1554,
+    794
+   ],
+   "tempCoords": true,
+   "furniture": "green_chest",
+   "slot": 2,
+   "itemNote": "emoji-derived app image, rights not verified",
+   "hiddenUntil": {
+    "furniture": "green_chest",
+    "state": "open"
+   },
+   "visible": false,
+   "image": "assets/pics/1f697.webp",
+   "imageNote": "emoji-derived app image, rights not verified",
+   "stand": [
+    1445,
+    915
+   ]
+  },
+  {
+   "id": "s1",
+   "name": "حرف (TEMP)",
+   "room": 2,
+   "box": [
+    1215,
+    545,
+    1269,
+    599
+   ],
+   "tempCoords": true,
+   "furniture": "green_storage9",
+   "slot": 0,
+   "itemNote": "TEMP item, no approved art",
+   "hiddenUntil": {
+    "furniture": "green_storage9",
+    "state": "open"
+   },
+   "visible": false,
+   "stand": [
+    1337,
+    725
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "رقم (TEMP)",
+   "room": 2,
+   "box": [
+    1310,
+    545,
+    1364,
+    599
+   ],
+   "tempCoords": true,
+   "furniture": "green_storage9",
+   "slot": 1,
+   "itemNote": "TEMP item, no approved art",
+   "hiddenUntil": {
+    "furniture": "green_storage9",
+    "state": "open"
+   },
+   "visible": false,
+   "stand": [
+    1337,
+    725
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "شكل (TEMP)",
+   "room": 2,
+   "box": [
+    1405,
+    545,
+    1459,
+    599
+   ],
+   "tempCoords": true,
+   "furniture": "green_storage9",
+   "slot": 2,
+   "itemNote": "SUBSTITUTE: triangle image for a generic shape; emoji-derived app image, rights not verified",
+   "hiddenUntil": {
+    "furniture": "green_storage9",
+    "state": "open"
+   },
+   "visible": false,
+   "image": "assets/pics/1f53a.webp",
+   "imageNote": "SUBSTITUTE: triangle image for a generic shape; emoji-derived app image, rights not verified",
+   "stand": [
+    1337,
+    725
+   ]
+  },
+  {
+   "id": "b1",
+   "name": "دمية (TEMP)",
+   "room": 2,
+   "box": [
+    1505,
+    565,
+    1559,
+    619
+   ],
+   "tempCoords": true,
+   "furniture": "green_basket",
+   "slot": 0,
+   "itemNote": "emoji-derived app image, rights not verified",
+   "image": "assets/pics/1f9f8.webp",
+   "imageNote": "emoji-derived app image, rights not verified",
+   "stand": [
+    1577,
+    750
+   ]
+  },
+  {
+   "id": "b2",
+   "name": "لعبة صغيرة (TEMP)",
+   "room": 2,
+   "box": [
+    1565,
+    565,
+    1619,
+    619
+   ],
+   "tempCoords": true,
+   "furniture": "green_basket",
+   "slot": 1,
+   "itemNote": "TEMP item, no approved art",
+   "stand": [
+    1577,
+    750
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "id": "door12",
+   "sides": [
+    {
+     "room": 1,
+     "spot": [
+      1496,
+      780
+     ],
+     "box": [
+      1288,
+      103,
+      1704,
+      700
+     ]
+    },
+    {
+     "room": 2,
+     "spot": [
+      164,
+      780
+     ],
+     "box": [
+      0,
+      226,
+      328,
+      700
+     ]
+    }
+   ],
+   "files": {
+    "blue": {
+     "closed": "shared/door/blue_closed.png",
+     "ajar": "shared/door/blue_half.png",
+     "open": "shared/door/blue_open.png"
+    },
+    "green": {
+     "closed": "shared/door/green_closed.png",
+     "ajar": "shared/door/green_half.png",
+     "open": "shared/door/green_open.png"
+    }
+   }
+  }
+ ]
+}

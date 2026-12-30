@@ -35,7 +35,7 @@
         return a ? a.id : "home";
     }
     /* شاشات تُعرَض كاملة بمجرد showScreen (قوائم الأقسام). غيرها (دروس، ألعاب، لعب) تحتاج دالة بدء */
-    var SAFE = { home: 1, letters: 1, words: 1, writing: 1, numbers: 1, addition: 1, subtraction: 1, quran: 1, hadith: 1, duas: 1, games: 1, matchingModes: 1, rewards: 1, dailyQuest: 1, teacher: 1, profile: 1, settings: 1 };
+    var SAFE = { home: 1, letters: 1, words: 1, writing: 1, numbers: 1, addition: 1, subtraction: 1, quran: 1, hadith: 1, duas: 1, games: 1, baytGamesSection: 1, matchingModes: 1, rewards: 1, dailyQuest: 1, teacher: 1, profile: 1, settings: 1 };
     function mk(i, screen) { return { taNav: 1, sid: SID, idx: i, screen: screen, path: S.slice(0, i).concat(screen) }; }
     /* أقرب شاشة آمنة في مسار الإدخال (الأمام/الرجوع إلى إدخال نشاط لا يمكن إعادة بنائه) */
     function safeFor(st) {

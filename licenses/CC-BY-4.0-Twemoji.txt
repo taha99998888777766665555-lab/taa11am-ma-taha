@@ -1,0 +1,34 @@
+TWEMOJI GRAPHICS — ATTRIBUTION AND LICENSE NOTICE
+==================================================
+
+Work:      Twemoji graphics (SVG)
+Files:     112 SVG files in this payload
+           107 in bayt-games/assets/emoji/
+           5 in bayt-games/assets/ui/ (1f507, 1f50a, 25ab, 2699, 2728)
+Copyright: Copyright (c) 2014-2021 Twitter; Copyright (c) 2022-present Jason Sofonia & Justine De Caires.
+           (Both lines are quoted from the Twemoji project LICENSE file. LICENSE-GRAPHICS,
+           the license that covers the artwork, states no separate copyright line.)
+License:   Creative Commons Attribution 4.0 International (CC BY 4.0)
+License:   https://creativecommons.org/licenses/by/4.0/
+Source:    https://github.com/jdecked/twemoji
+Version:   15.0.0, as distributed in the npm package @twemoji/svg 15.0.0
+Modifications: none. Every one of the 112 files is byte-identical (SHA-256) to the
+           corresponding file in @twemoji/svg 15.0.0.
+Endorsement: the licensors do not endorse this application.
+Warranty:  the work is provided as-is, without warranties of any kind.
+
+Note on the package: the npm package @twemoji/svg declares "license": "MIT" for the
+package itself. That is the packaging license and does not relicense the Twemoji
+artwork. The artwork is licensed under CC BY 4.0, as stated in the Twemoji project's
+LICENSE-GRAPHICS file and its README ("Graphics licensed under CC-BY 4.0").
+
+إسناد رسوم Twemoji
+==================
+العمل: رسوم Twemoji بصيغة SVG، 112 ملفًا في هذه الحمولة (107 في bayt-games/assets/emoji
+و5 في bayt-games/assets/ui).
+الحقوق: Copyright (c) 2014-2021 Twitter; Copyright (c) 2022-present Jason Sofonia & Justine De Caires.
+        (السطران منقولان من ملف LICENSE في مشروع Twemoji؛ وملف LICENSE-GRAPHICS الذي يحكم الرسوم لا يذكر سطر حقوق مستقلًا.)
+الترخيص: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+المصدر: https://github.com/jdecked/twemoji — الإصدار 15.0.0 عبر حزمة @twemoji/svg.
+التعديلات: لا يوجد؛ كل ملف مطابق بايتًا (SHA-256) لملفه في الحزمة.
+لا يقدّم المؤلفون أي ضمان، ولا يعني هذا الإسناد أنهم يتبنّون التطبيق.

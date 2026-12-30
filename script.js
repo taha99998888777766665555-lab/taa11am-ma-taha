@@ -1,3 +1,9 @@
+// Build pin: leave empty until a dedicated HTTPS origin is approved. Do not expose a URL switch.
+const BAYT_REAL_RECOVERY_ORIGIN = '';
+const BAYT_REAL_RECOVERY_MODE = 'on'; // Recovery-only rollback builds pin 'read' on the same origin.
+const atPinnedBaytOrigin = () => !!BAYT_REAL_RECOVERY_ORIGIN && location.protocol==='https:' && location.origin===BAYT_REAL_RECOVERY_ORIGIN;
+const baytTeacherSelection = Symbol('explicit-teacher-student-selection');
+const baytRealStudentId = id => typeof id==='string' && /^stu_(?:[a-z0-9]{1,24}_[a-z0-9]{1,8}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/.test(id);
 /* =========================================================
    👥 نظام ملفات الطلاب المتعددة — طبقة التخزين
    كل بيانات التعلّم تُحفظ تحت بادئة خاصة بالطالب الحالي
@@ -15,6 +21,7 @@ var StudentStore = (function () {
     var MAX_STUDENTS = 30;
     var cur = null;
     var list = [];
+    var rewardProjection=null;
 
     function isPerStudent(k) {
         if (typeof k !== "string") return false;
@@ -30,17 +37,196 @@ var StudentStore = (function () {
     function rset(k, v) { try { real.setItem(k, v); } catch (e) { /* ممتلئ */ } }
     function saveReg() { rset(REG, JSON.stringify({ list: list })); }
 
+    // A different store contains membership only, never progress, results, awards or account cuts.
+    const MEMBERS_DB='bayt-student-members-v1', MEMBERS='profiles', TAB='taha_bayt_member_tab_v1', TAB_PROOF='taha_bayt_member_proof_v1';
+    let memberDB, openingMembers, checkingMembers, membersOK=false;
+    const durableMembers=new Map(), memberChannel=atPinnedBaytOrigin()&&typeof BroadcastChannel==='function'?new BroadcastChannel('bayt-member-metadata-v1'):null;
+    const tabChoice=()=>{try {
+        const id=sessionStorage.getItem(TAB),proof=JSON.parse(sessionStorage.getItem(TAB_PROOF));
+        return baytRealStudentId(id)&&proof?.id===id&&typeof proof.token==='string'&&window.name==='bayt-member-tab:'+proof.token?id:null;
+    }catch(_){return null;}};
+    const shadowedProfile=new Map();
+    const inactiveProfile=()=>atPinnedBaytOrigin()&&(tabChoice()!==cur||durableMembers.get(cur)?.struck);
+    const liveMember=id=>{const p=durableMembers.get(id);return p&&!p.struck?p:null;};
+    const mergedList=(...items)=>Array.from(new Set(items.flat())).filter(id=>!durableMembers.get(id)?.struck);
+    const rawIdentity=id=>rawList().includes(id)&&rget(pfx(id)+'taha_student_id')===id;
+    function notifyMember(id,broadcast=false) {
+        window.dispatchEvent(new CustomEvent('bayt-member-metadata-changed',{detail:{id}}));
+        if(broadcast)memberChannel?.postMessage({id});
+    }
+    if(memberChannel)memberChannel.onmessage=({data})=>{
+        if(!baytRealStudentId(data?.id))return;
+        void freshMembers().then(()=>notifyMember(data.id));
+    };
+    const rawList=()=>{try{const a=JSON.parse(real.getItem(REG)||'null');return Array.isArray(a?.list)?a.list.filter(id=>typeof id==='string'):[];}catch(_){return [];}};
+    function records(rows) {
+        const seen=new Set();
+        for(const x of rows) {
+            if(!x||x.v!==1||!baytRealStudentId(x.id)||typeof x.name!=='string'||x.name.length>24||
+                typeof x.avatar!=='string'||x.avatar.length>40||(x.struck!==undefined&&x.struck!==true)||seen.has(x.id))throw new DOMException('Invalid student directory','DataError');
+            seen.add(x.id);
+        }
+        return rows;
+    }
+    function directory(create) {
+        if(memberDB)return Promise.resolve(memberDB);
+        if(openingMembers)return openingMembers;
+        const job=new Promise((resolve,reject)=>{
+            let expired=false,missing=false;
+            const req=indexedDB.open(MEMBERS_DB,1);
+            const timer=setTimeout(()=>{expired=true;reject(new DOMException('Student directory opening timed out','TimeoutError'));},8000);
+            req.onupgradeneeded=()=>{
+                if(!create||expired){missing=!create;req.transaction.abort();return;}
+                req.result.createObjectStore(MEMBERS,{keyPath:'id'});
+            };
+            req.onblocked=()=>{clearTimeout(timer);expired=true;reject(new DOMException('Student directory opening blocked','InvalidStateError'));};
+            req.onerror=()=>{clearTimeout(timer);if(missing)resolve(null);else reject(req.error);};
+            req.onsuccess=()=>{clearTimeout(timer);const db=req.result;if(expired){db.close();return;}
+                memberDB=db;db.onversionchange=()=>{db.close();if(memberDB===db){memberDB=null;membersOK=false;}};resolve(db);};
+        });
+        openingMembers=job;
+        job.finally(()=>{if(openingMembers===job)openingMembers=null;}).catch(()=>{});
+        return job;
+    }
+    function memberTxn(db,write,fn) {
+        return new Promise((resolve,reject)=>{
+            const tx=write?db.transaction([MEMBERS],'readwrite',{durability:'strict'}):db.transaction([MEMBERS],'readonly');
+            let value,failure;
+            const fail=(error)=>{failure=error;try{tx.abort();}catch(_){};};
+            // Bound reads only. A writer cannot report success until the real commit completes.
+            const timer=write?0:setTimeout(()=>{const e=new DOMException('Student directory read timed out','TimeoutError');fail(e);reject(e);},5000);
+            tx.oncomplete=()=>{clearTimeout(timer);failure?reject(failure):resolve(value);};
+            tx.onabort=()=>{clearTimeout(timer);reject(failure||tx.error||new DOMException('Student directory transaction aborted','AbortError'));};
+            if(write&&tx.durability!=='strict'){fail(new DOMException('Strict student directory unavailable','NotSupportedError'));return;}
+            try{fn(tx.objectStore(MEMBERS),v=>{value=v;},fail);}catch(e){fail(e);}
+        });
+    }
+    function refreshMembers() {
+        if(!atPinnedBaytOrigin())return Promise.resolve(false);
+        if(checkingMembers)return checkingMembers;
+        const job=(async()=>{
+            try {
+                const db=await directory(false);
+                const got=db?await memberTxn(db,false,(st,out,fail)=>{const all=st.getAll();all.onsuccess=()=>{try{out(records(all.result));}catch(e){fail(e);}};}):[];
+                durableMembers.clear();for(const profile of got)durableMembers.set(profile.id,profile);
+                list=mergedList(list,rawList(),Array.from(durableMembers.keys()));membersOK=true;
+                return true;
+            }catch(_){membersOK=false;return false;}
+        })();
+        checkingMembers=job;job.finally(()=>{if(checkingMembers===job)checkingMembers=null;}).catch(()=>{});
+        return job;
+    }
+    let changesBusy=false;
+    function memberChange(task,failure) {
+        if(!navigator.locks?.request)return Promise.resolve(failure);
+        return navigator.locks.request('bayt-student-directory-change',task).catch(()=>failure);
+    }
+    function memberLock(id,mode,task) {
+        if(!baytRealStudentId(id)||!navigator.locks?.request)return Promise.reject(new DOMException('Membership lock unavailable','SecurityError'));
+        return navigator.locks.request('bayt-member-writes:'+id,{mode},task);
+    }
+    function identityKind(id) {
+        if(!membersOK||!baytRealStudentId(id)||id!==cur||tabChoice()!==id||!list.includes(id))return '';
+        const mark=rget(pfx(id)+'taha_student_id'), entry=durableMembers.get(id);
+        if(entry)return !entry.struck&&(mark===null||mark===id)?'protected':'';
+        return rawIdentity(id)?'legacy':'';
+    }
+    function withMemberLease(id,kind,task) {
+        return memberLock(id,'shared',async()=>{
+            if(!await freshMembers()||identityKind(id)!==kind)throw new DOMException('Member selection is not active','SecurityError');
+            return await task();
+        });
+    }
+    function canStrike(id) {
+        return atPinnedBaytOrigin()&&BAYT_REAL_RECOVERY_MODE==='on'&&membersOK&&!!liveMember(id);
+    }
+    async function strikeMember(id) {
+        if(!canStrike(id))return false;
+        return memberChange(()=>memberLock(id,'exclusive',async()=>{
+            if(!await freshMembers()||!canStrike(id))return false;
+            const db=await directory(false);if(!db)return false;
+            const saved=await memberTxn(db,true,(st,out,fail)=>{
+                const q=st.get(id);q.onsuccess=()=>{try {
+                    const prior=q.result;if(!prior||prior.struck){out(null);return;}
+                    records([prior]);const struck={...prior,struck:true};st.put(struck);out(struck);
+                }catch(e){fail(e);}};
+            });
+            if(!saved)return false;
+            // Never delete a learner's data or intake. Even the old LS mirrors are left intact.
+            durableMembers.set(id,saved);list=mergedList(list);notifyMember(id,true);return true;
+        }),false);
+    }
+    async function freshMembers() {
+        if(checkingMembers)await checkingMembers;
+        return refreshMembers();
+    }
+    async function protectMember(profile, existing=false) {
+        if(!atPinnedBaytOrigin()||BAYT_REAL_RECOVERY_MODE!=='on'||changesBusy)return null;
+        changesBusy=true;
+        try {return await memberChange(async()=>{
+            records([profile]);
+            if(existing&&(!rawList().includes(profile.id)||rget(pfx(profile.id)+'taha_student_id')!==profile.id))return null;
+            if(!await freshMembers())return null;
+            const db=await directory(true);
+            const saved=await memberLock(profile.id,'exclusive',()=>memberTxn(db,true,(st,out,fail)=>{
+                const q=st.getAll();q.onsuccess=()=>{try{
+                    const all=records(q.result), before=all.find(x=>x.id===profile.id);
+                    if(before){out(existing&&!before.struck?before:null);return;}
+                    if(!existing&&(rawList().includes(profile.id)||list.includes(profile.id)||new Set([...mergedList(rawList(),list),...all.filter(x=>!x.struck).map(x=>x.id)].filter(id=>!all.some(x=>x.id===id&&x.struck))).size>=MAX_STUDENTS)){out(null);return;}
+                    st.add(profile);out(profile);
+                }catch(e){fail(e);}};
+            }));
+            if(!saved)return null;
+            durableMembers.set(saved.id,saved);list=mergedList(list,rawList(),[saved.id]);membersOK=true;
+            if(!existing){
+                rset(pfx(saved.id)+'taha_student_id',saved.id);rset(pfx(saved.id)+'taha_child_name',saved.name);
+                rset(pfx(saved.id)+'taha_child_avatar',saved.avatar);saveReg();
+            }
+            notifyMember(saved.id,true);
+            return saved.id;
+        },null);}finally{changesBusy=false;}
+    }
+    function memberValue(id,k) {
+        const p=liveMember(id);
+        return p ? (k==='taha_student_id'?id:k==='taha_child_name'?p.name:k==='taha_child_avatar'?p.avatar:null) : null;
+    }
+    function prepareMemberSelection(id) {
+        if(!membersOK||!baytRealStudentId(id)||durableMembers.get(id)?.struck)return false;
+        const p=liveMember(id);
+        if(!p&&!rawIdentity(id))return false;
+        if(p){
+            const marker=rget(pfx(id)+'taha_student_id');if(marker!==null&&marker!==id)return false;
+            // Mirror only on the teacher/learner's explicit selection, never automatic enrollment or result copying.
+            // Existing account and game records remain untouched. Recreate missing picker shadows only.
+            if(marker===null)rset(pfx(id)+'taha_student_id',id);
+            if(rget(pfx(id)+'taha_child_name')===null)rset(pfx(id)+'taha_child_name',p.name);
+            if(rget(pfx(id)+'taha_child_avatar')===null)rset(pfx(id)+'taha_child_avatar',p.avatar);
+            list=mergedList(list,rawList(),Array.from(durableMembers.keys()));saveReg();
+            // Selection still works if the LS mirror cannot be rewritten; membership and explicit tab choice are authoritative.
+            if(rget(pfx(id)+'taha_student_id')!==null&&rget(pfx(id)+'taha_student_id')!==id)return false;
+        }
+        try {
+            const token=crypto.randomUUID();window.name='bayt-member-tab:'+token;
+            sessionStorage.setItem(TAB_PROOF,JSON.stringify({id,token}));sessionStorage.setItem(TAB,id);
+            if(tabChoice()!==id)return false;
+        }catch(_){return false;}
+        return true;
+    }
+
     function init() {
         var reg = null;
         try { reg = JSON.parse(rget(REG)); } catch (e) { reg = null; }
         if (reg && Array.isArray(reg.list) && reg.list.length) {
             list = reg.list.filter(function (x) { return typeof x === "string"; });
         }
+        if (!list.length&&atPinnedBaytOrigin()) {
+            cur=tabChoice()||'unselected';return;
+        }
         if (!list.length) {
             var id = rget("taha_student_id") || gen();
             var keys = [];
             try { for (var i = 0; i < real.length; i++) keys.push(real.key(i)); } catch (e) { /* لا شيء */ }
-            keys.forEach(function (k) {
+            if(!atPinnedBaytOrigin())keys.forEach(function (k) {
                 if (isPerStudent(k)) { var v = rget(k); if (v !== null) rset(pfx(id) + k, v); }
             });
             rset(pfx(id) + "taha_student_id", id);
@@ -49,14 +235,19 @@ var StudentStore = (function () {
             rset(CUR, id);
         }
         var c = rget(CUR);
-        cur = (c && list.indexOf(c) >= 0) ? c : list[0];
-        rset(CUR, cur);
+        const tab=atPinnedBaytOrigin()?tabChoice():null;
+        cur = baytRealStudentId(tab) ? tab : (c && list.indexOf(c) >= 0) ? c : list[0];
+        if(!atPinnedBaytOrigin())rset(CUR, cur);
     }
 
     var shim = {
-        getItem: function (k) { return real.getItem(isPerStudent(k) ? pfx(cur) + k : k); },
-        setItem: function (k, v) { real.setItem(isPerStudent(k) ? pfx(cur) + k : k, v); },
-        removeItem: function (k) { real.removeItem(isPerStudent(k) ? pfx(cur) + k : k); },
+        getItem: function (k) {
+            const per=isPerStudent(k); if(per&&inactiveProfile())return shadowedProfile.get(k)??null;
+            const value=real.getItem(per?pfx(cur)+k:k);
+            return value===null&&per?memberValue(cur,k):value;
+        },
+        setItem: function (k, v) { if(isPerStudent(k)&&inactiveProfile()){shadowedProfile.set(k,String(v));return;}real.setItem(isPerStudent(k) ? pfx(cur) + k : k, v); },
+        removeItem: function (k) { if(isPerStudent(k)&&inactiveProfile()){shadowedProfile.delete(k);return;}real.removeItem(isPerStudent(k) ? pfx(cur) + k : k); },
         key: function (i) { return real.key(i); },
         get length() { return real.length; },
         clear: function () { real.clear(); }
@@ -67,24 +258,50 @@ var StudentStore = (function () {
         Object.defineProperty(window, "localStorage", { configurable: true, get: function () { return shim; } });
     } catch (e) { /* المتصفح لا يسمح — يبقى الملف الواحد */ }
 
-    function read(id, k) { return rget(pfx(id) + k); }
+    function read(id, k) { return rget(pfx(id) + k) ?? memberValue(id,k); }
     function num(id, k, d) { var n = Number(read(id, k)); return isFinite(n) && read(id, k) !== null ? n : d; }
 
+    function rewardNumbers(id) {
+        if (!rewardProjection) return null;
+        var live=rewardProjection(id);
+        if (live===undefined) return null;
+        if (live) return {stars:live.stars,level:live.level,completed:live.completed};
+        return {stars:num(id,"taha_app_stars",0),level:num(id,"taha_app_level",1),completed:num(id,"taha_quests_completed_total",0)};
+    }
     function info(id) {
+        var r=rewardNumbers(id);
         return {
             id: id,
             name: read(id, "taha_child_name") || "",
             avatar: read(id, "taha_child_avatar") || "🦁",
-            stars: num(id, "taha_app_stars", 0),
-            level: num(id, "taha_app_level", 1),
+            stars: r?.stars??null,
+            level: r?.level??null,
             override: read(id, OVR) === "1",
-            current: id === cur
+            current: id === cur && (!atPinnedBaytOrigin() || !!identityKind(id))
         };
     }
 
     return {
         MAX: MAX_STUDENTS,
         currentId: function () { return cur; },
+        prepareRecoveryDirectory: refreshMembers,
+        // Teacher display is about this member's eligibility, not which student this tab selected.
+        directoryProtectionStatus: function(id) {
+            if(!atPinnedBaytOrigin())return 'unprotected';
+            if(!membersOK)return 'unknown';
+            const mark=rget(pfx(id)+'taha_student_id');
+            if(!liveMember(id)||(mark!==null&&mark!==id))return 'unprotected';
+            if(BAYT_REAL_RECOVERY_MODE==='read')return 'read';
+            return BAYT_REAL_RECOVERY_MODE==='on'&&typeof navigator.locks?.request==='function'?'eligible':'unprotected';
+        },
+        canBindRecovery: function(id) {return atPinnedBaytOrigin()&&BAYT_REAL_RECOVERY_MODE==='on'&&membersOK&&baytRealStudentId(id)&&!durableMembers.has(id)&&rawList().includes(id)&&rget(pfx(id)+'taha_student_id')===id;},
+        bindRecovery: function(id) {return protectMember({id,name:(read(id,'taha_child_name')||'').slice(0,24),avatar:(read(id,'taha_child_avatar')||'🦁').slice(0,40),v:1},true);},
+        hasStoredRecoveryIdentity: id=>identityKind(id)==='protected',
+        identityKind, withMemberLease, canStrike, strikeMember, inactiveProfile,
+        hasMembershipMirror: id=>rawIdentity(id)&&rget(pfx(id)+'taha_child_name')!==null&&rget(pfx(id)+'taha_child_avatar')!==null,
+        needsTeacherSelection: ()=>atPinnedBaytOrigin()&&!identityKind(cur),
+        setRewardProjection: function(fn) { rewardProjection=fn; },
+        rewardNumbers: function(id) { return rewardNumbers(id||cur); },
         count: function () { return list.length; },
         list: function () { return list.map(info); },
         get: info,
@@ -93,6 +310,7 @@ var StudentStore = (function () {
         /* المستوى الفعلي لعرض الأقفال فقط — لا يُكتب أبدًا في التقدّم */
         eff: function (n) { return read(cur, OVR) === "1" ? 99 : n; },
         add: function (name, avatar) {
+            if(atPinnedBaytOrigin())return protectMember({id:gen(),name:String(name||'').slice(0,24),avatar:String(avatar||'🦁').slice(0,40),v:1});
             if (list.length >= MAX_STUDENTS) return null;
             var id = gen();
             rset(pfx(id) + "taha_student_id", id);
@@ -107,7 +325,9 @@ var StudentStore = (function () {
             rset(pfx(id) + "taha_child_name", String(name || "").slice(0, 24));
             rset(pfx(id) + "taha_child_avatar", avatar || "🦁");
         },
+        removeBlocked: function () {return atPinnedBaytOrigin();},
         remove: function (id) {
+            const removeRaw=()=>{
             if (list.length <= 1 || list.indexOf(id) < 0) return false;
             var p = pfx(id), keys = [];
             try { for (var i = 0; i < real.length; i++) keys.push(real.key(i)); } catch (e) { /* لا شيء */ }
@@ -116,14 +336,17 @@ var StudentStore = (function () {
             saveReg();
             if (cur === id) { cur = list[0]; rset(CUR, cur); return "switched"; }
             return true;
+            };
+            return atPinnedBaytOrigin()?'protected':removeRaw();
         },
         /* التبديل = حفظ المؤشر ثم إعادة تحميل التطبيق، فلا يبقى أي
            متغيّر في الذاكرة من الطالب السابق */
-        switchTo: function (id) {
-            if (list.indexOf(id) < 0) return;
+        switchTo: function (id,approval) {
+            if (list.indexOf(id) < 0) return false;
+            if(atPinnedBaytOrigin()&&((!identityKind(cur)&&approval!==baytTeacherSelection)||!prepareMemberSelection(id)))return false;
             if (id !== cur) rset(CUR, id);
             try { sessionStorage.setItem("taha_stu_switched", "1"); } catch (e) { /* لا شيء */ }
-            location.reload();
+            location.reload();return true;
         }
     };
 })();
@@ -1761,80 +1984,64 @@ function getStars() {
     return stars;
 }
 
-function saveCounters() {
+// Activity saves write only their own counter; an unrelated write cannot interrupt a correct answer.
+function saveCounters(only = null) {
 
-    localStorage.setItem(
-        "taha_correct_letters",
-        correctLetters
-    );
+    if (!only || only === "letters") localStorage.setItem("taha_correct_letters", correctLetters);
 
-    localStorage.setItem(
-        "taha_correct_words",
-        correctWords
-    );
+    if (!only || only === "words") localStorage.setItem("taha_correct_words", correctWords);
 
-    localStorage.setItem(
-        "taha_correct_numbers",
-        correctNumbers
-    );
+    if (!only || only === "numbers") localStorage.setItem("taha_correct_numbers", correctNumbers);
 
-    localStorage.setItem(
-        "taha_correct_addition",
-        correctAddition
-    );
+    if (!only || only === "addition") localStorage.setItem("taha_correct_addition", correctAddition);
 
-    localStorage.setItem(
-        "taha_correct_subtraction",
-        correctSubtraction
-    );
+    if (!only || only === "subtraction") localStorage.setItem("taha_correct_subtraction", correctSubtraction);
+}
+
+function recordCorrectAdditionCounter() {
+    let counterWriteFailed=false;
+    try { saveCounters("addition"); } catch (_) { counterWriteFailed=true; }
+    BaytLedger.recordActivity("addition",counterWriteFailed);
+    if (!counterWriteFailed) return;
+    const message=document.getElementById('addMessage');
+    if (message && !document.getElementById('additionCounterWriteNotice')) {
+        const note=document.createElement('p');note.id='additionCounterWriteNotice';note.setAttribute('role','status');
+        note.textContent='لم يثبت حفظ تحديث إحصاء الجمع. يُتابَع رصيد المهمة بصورة منفصلة.';message.after(note);
+    }
+}
+
+function clearAdditionCounterWriteNotice() {
+    document.getElementById('additionCounterWriteNotice')?.remove();
 }
 
 function addStars(amount) {
-
-    amount = Number(amount) || 0;
-
-    stars += amount;
-
-    if (stars < 0) {
-        stars = 0;
-    }
-
-    level =
-        Math.floor(stars / 100) + 1;
-
-    localStorage.setItem(
-        "taha_app_stars",
-        stars
-    );
-
-    localStorage.setItem(
-        "taha_app_level",
-        level
-    );
-
-    updateStats();
+    amount=Number(amount)||0;
+    const requested=BaytLedger.currentDay();
+    if (amount>0) return BaytLedger.recordStars(amount);
+    return BaytLedger.adjust(amount,amount<0).then(r=>r.accepted,()=>{BaytLedger.report(requested,true);return false;});
 }
 
 function updateStats() {
+    const rewards=StudentStore.rewardNumbers();
 
     const starsEl = $("stars");
     const levelEl = $("level");
 
     if (starsEl) {
         starsEl.textContent =
-            arabicNumber(stars);
+            rewardNumber(rewards?.stars);
     }
 
     if (levelEl) {
         levelEl.textContent =
-            arabicNumber(level);
+            rewardNumber(rewards?.level);
     }
 
     const rewardStars = $("rewardStars");
 
     if (rewardStars) {
         rewardStars.textContent =
-            arabicNumber(stars);
+            rewardNumber(rewards?.stars);
     }
 
     const teacherStars = $("teacherStars");
@@ -1842,12 +2049,12 @@ function updateStats() {
 
     if (teacherStars) {
         teacherStars.textContent =
-            arabicNumber(stars);
+            rewardNumber(rewards?.stars);
     }
 
     if (teacherLevel) {
         teacherLevel.textContent =
-            arabicNumber(level);
+            rewardNumber(rewards?.level);
     }
 
     const teacherLetters = $("teacherLetters");
@@ -1925,6 +2132,7 @@ function stopAllAudio() {
 ========================================================= */
 
 function showScreen(screenId) {
+    clearAdditionCounterWriteNotice();
 
     stopAllAudio();
     invalidateLetterGameSession();
@@ -2231,6 +2439,7 @@ let currentAddB = 1;
 let additionTimer = null;
 
 function newAddition(silent) {
+    clearAdditionCounterWriteNotice();
 
     if (additionTimer) {
         clearTimeout(additionTimer);
@@ -2328,7 +2537,7 @@ function checkAddition() {
 
         if (message) {
             message.textContent =
-                "🎉 أحسنت! إجابة صحيحة ⭐";
+                "🎉 أحسنت! إجابة صحيحة";
 
             message.className =
                 "message correct";
@@ -2336,9 +2545,11 @@ function checkAddition() {
 
         correctAddition++;
 
-        saveCounters();
+        recordCorrectAdditionCounter();
 
-        addStars(5);
+        if (!additionLevelModeActive) void addStars(5).then(saved=>{
+            if (saved && document.querySelector('.screen.active')?.id==="addition" && message?.textContent==='🎉 أحسنت! إجابة صحيحة') message.textContent += ' ⭐';
+        });
 
         speakEducational(
             "أحسنت! إجابة صحيحة",
@@ -2483,7 +2694,7 @@ function checkSubtraction() {
 
         if (message) {
             message.textContent =
-                "🎉 أحسنت! إجابة صحيحة ⭐";
+                "🎉 أحسنت! إجابة صحيحة";
 
             message.className =
                 "message correct";
@@ -2491,10 +2702,13 @@ function checkSubtraction() {
 
         correctSubtraction++;
 
-        saveCounters();
+        saveCounters("subtraction");
+        BaytLedger.recordActivity("subtraction");
 
         /* في المستويات تُمنح النجوم مرة واحدة عند الاستحقاق (awardSubtractionTaskStars) */
-        if (!subtractionLevelModeActive) addStars(5);
+        if (!subtractionLevelModeActive) void addStars(5).then(saved=>{
+            if (saved && document.querySelector('.screen.active')?.id==="subtraction" && message?.textContent==='🎉 أحسنت! إجابة صحيحة') message.textContent += ' ⭐';
+        });
 
         speakEducational(
             "أحسنت! إجابة صحيحة",
@@ -5728,7 +5942,7 @@ if (
 🏆 تصفير التقدم
 ========================================================= */
 
-function resetProgress() {
+async function resetProgress() {
 
     const confirmed =
         confirm(
@@ -5737,24 +5951,12 @@ function resetProgress() {
 
     if (!confirmed) return;
 
-    stars = 0;
-    level = 1;
-
+    try { await BaytLedger.reset(); } catch (_) { return; }
     correctLetters = 0;
     correctWords = 0;
     correctNumbers = 0;
     correctAddition = 0;
     correctSubtraction = 0;
-
-    localStorage.setItem(
-        "taha_app_stars",
-        0
-    );
-
-    localStorage.setItem(
-        "taha_app_level",
-        1
-    );
 
     saveCounters();
 
@@ -22011,9 +22213,14 @@ const Analytics = (function () {
     }
 
     function bumpWrongTotal() {
-        const total = getWrongTotal() + 1;
-        localStorage.setItem("taha_wrong_total", String(total));
-        return total;
+        try {
+            const total = getWrongTotal() + 1;
+            localStorage.setItem("taha_wrong_total", String(total));
+            return total;
+        } catch (error) {
+            if (error?.name === "SecurityError" || error?.name === "QuotaExceededError") return false;
+            throw error;
+        }
     }
 
     function getLetterAttempts() {
@@ -22034,19 +22241,23 @@ const Analytics = (function () {
     }
 
     function markLetterAttempt(letter, correct) {
-        const data = getLetterAttempts();
-
-        if (!data[letter]) {
-            data[letter] = { correct: 0, wrong: 0 };
+        try {
+            const raw = localStorage.getItem("taha_letter_attempts");
+            const data = raw === null ? {} : JSON.parse(raw);
+            if (!data || typeof data !== "object" || Array.isArray(data)) return false;
+            const saved = Object.prototype.hasOwnProperty.call(data, letter)
+                ? data[letter] : { correct: 0, wrong: 0 };
+            if (!saved || !Number.isSafeInteger(saved.correct) || !Number.isSafeInteger(saved.wrong)) return false;
+            const field = correct ? "correct" : "wrong";
+            if (!Number.isSafeInteger(saved[field] + 1)) return false;
+            data[letter] = { ...saved, [field]: saved[field] + 1 };
+            saveLetterAttempts(data);
+            return true;
+        } catch (error) {
+            if (error?.name === "SyntaxError" || error?.name === "SecurityError" ||
+                error?.name === "QuotaExceededError") return false;
+            throw error;
         }
-
-        if (correct) {
-            data[letter].correct++;
-        } else {
-            data[letter].wrong++;
-        }
-
-        saveLetterAttempts(data);
     }
 
     function getLearnedLetters() {
@@ -22060,14 +22271,18 @@ const Analytics = (function () {
     }
 
     function markLetterLearned(letter) {
-        const arr = getLearnedLetters();
-
-        if (!arr.includes(letter)) {
-            arr.push(letter);
-            localStorage.setItem(
-                "taha_letters_learned",
-                JSON.stringify(arr)
-            );
+        try {
+            const key = "taha_letters_learned";
+            const raw = localStorage.getItem(key);
+            const saved = raw === null ? [] : JSON.parse(raw);
+            if (!Array.isArray(saved)) return false;
+            if (saved.includes(letter)) return true;
+            localStorage.setItem(key, JSON.stringify([...saved, letter]));
+            return true;
+        } catch (error) {
+            if (error?.name === "SyntaxError" || error?.name === "SecurityError" ||
+                error?.name === "QuotaExceededError") return false;
+            throw error;
         }
     }
 
@@ -22082,14 +22297,25 @@ const Analytics = (function () {
     }
 
     function markNumberLearned(num) {
-        const arr = getLearnedNumbers();
-
-        if (!arr.includes(num)) {
-            arr.push(num);
-            localStorage.setItem(
-                "taha_numbers_learned",
-                JSON.stringify(arr)
-            );
+        const key = "taha_numbers_learned";
+        let saved;
+        try {
+            const raw = localStorage.getItem(key);
+            saved = raw === null ? [] : JSON.parse(raw);
+        } catch (error) {
+            if (error?.name === "SyntaxError" || error?.name === "SecurityError" ||
+                error?.name === "QuotaExceededError") return false;
+            throw error;
+        }
+        if (!Array.isArray(saved)) return false;
+        if (saved.includes(num)) return true;
+        try {
+            localStorage.setItem(key, JSON.stringify([...saved, num]));
+            return true;
+        } catch (error) {
+            // Do not count an unsaved number. A later render may try it again.
+            if (error?.name === "QuotaExceededError" || error?.name === "SecurityError") return false;
+            throw error;
         }
     }
 
@@ -22225,15 +22451,15 @@ const TimeTracker = (function () {
 
         byDate[key] = (byDate[key] || 0) + seconds;
 
-        localStorage.setItem(
-            "taha_time_by_date",
-            JSON.stringify(byDate)
-        );
-
-        localStorage.setItem(
-            "taha_time_total_seconds",
-            String(getTotal() + seconds)
-        );
+        try {
+            localStorage.setItem("taha_time_by_date", JSON.stringify(byDate));
+            localStorage.setItem("taha_time_total_seconds", String(getTotal() + seconds));
+            return true;
+        } catch (error) {
+            // Timing is telemetry. It must not throw on each interval or invent elapsed time.
+            if (error?.name === "QuotaExceededError" || error?.name === "SecurityError") return false;
+            throw error;
+        }
     }
 
     function getTodaySeconds() {
@@ -22271,18 +22497,16 @@ const Badges = (function () {
     }
 
     function award(id) {
-        const list = getEarned();
-
-        if (!list.includes(id)) {
-            list.push(id);
-            localStorage.setItem(
-                "taha_badges",
-                JSON.stringify(list)
-            );
-            return true;
-        }
-
-        return false;
+        // A denied write must not abort startup or report an unconfirmed award.
+        // Leave the existing bytes alone if the stored list cannot be read.
+        try {
+            const raw = localStorage.getItem("taha_badges");
+            const list = raw === null ? [] : JSON.parse(raw);
+            if (!Array.isArray(list) || list.includes(id)) return false;
+            const next = JSON.stringify([...list, id]);
+            try { localStorage.setItem("taha_badges", next); } catch (_) {}
+            return localStorage.getItem("taha_badges") === next;
+        } catch (_) { return false; }
     }
 
     return { getEarned, isEarned, award };
@@ -22348,18 +22572,14 @@ const BADGE_DEFS = [
         emoji: "🗓️",
         name: "٥ مهام يومية",
         test: () =>
-            Number(
-                localStorage.getItem("taha_quests_completed_total") || 0
-            ) >= 5
+            (StudentStore.rewardNumbers()?.completed??0) >= 5
     },
     {
         id: "quest_20",
         emoji: "🏆",
         name: "٢٠ مهمة يومية",
         test: () =>
-            Number(
-                localStorage.getItem("taha_quests_completed_total") || 0
-            ) >= 20
+            (StudentStore.rewardNumbers()?.completed??0) >= 20
     }
 ];
 
@@ -22382,6 +22602,473 @@ function checkBadges() {
    🗓️ المهمة اليومية
 ========================================================= */
 
+// Daily records and their rewards commit together, per student and UTC date.
+const BaytLedger = (() => {
+    const GAMES = ['friend','journey','shoot','passengers','sand','colour','ninja','missing','shapes','formsmem','assemble','wheel'];
+    const DB = 'taallam-daily-ledger-v2', OUT = 'taha_bayt_daily_unconfirmed_v2_';
+    const TYPES = ['words','numbers','addition','subtraction','writing'];
+    const currentDay = () => new Date().toISOString().slice(0,10);
+    const validDate = date => typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date);
+    const validPair = (g,n) => GAMES.includes(g) && Number.isInteger(n) && n >= 1 && n <= 28;
+    const asNumber = (v,d=0) => Number.isFinite(Number(v)) && v !== null ? Number(v) : d;
+    const summaries=new Map();
+    const dayCache = new Map(), inFlight = new Map(), volatile = new Map(), errors = new Set();
+    let opened, channel;
+    try { channel = new BroadcastChannel(DB); } catch (_) {}
+    const safeRead = key => { try { return localStorage.getItem(key); } catch (_) { return null; } };
+    const readJSON = (key,fallback) => { try { return JSON.parse(safeRead(key)) ?? fallback; } catch (_) { return fallback; } };
+    const mirror = (key,value) => { try { localStorage.setItem(key,String(value)); } catch (_) {} };
+    function db() {
+        if (!opened) {
+            const attempt = new Promise((resolve,reject) => {
+                const r = indexedDB.open(DB,2);
+                r.onupgradeneeded = () => {
+                    if (!r.result.objectStoreNames.contains('accounts')) r.result.createObjectStore('accounts',{keyPath:'id'});
+                    if (!r.result.objectStoreNames.contains('days')) r.result.createObjectStore('days',{keyPath:['id','date']});
+                    if (!r.result.objectStoreNames.contains('credits')) r.result.createObjectStore('credits',{keyPath:['id','op']});
+                };
+                r.onerror = () => reject(r.error);
+                r.onblocked = () => reject(new Error('Daily ledger upgrade blocked'));
+                r.onsuccess = () => {
+                    const c = r.result;
+                    c.onversionchange = () => { c.close(); if (opened === attempt) opened = null; };
+                    resolve(c);
+                };
+            });
+            opened = attempt;
+            attempt.catch(() => { if (opened === attempt) opened = null; });
+        }
+        return opened;
+    }
+    const get = (s,k) => new Promise((resolve,reject) => {
+        const r = s.get(k); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error);
+    });
+    const keyFor = (date,game,letter) => `${date}_${game}_${letter}`;
+    const dayRecord = (id,date) => ({id,date,quests:null,pairs:Array(GAMES.length).fill(0)});
+    function mark(day,game,letter) {
+        const ix = GAMES.indexOf(game), bit = 1 << (letter-1);
+        if (day.pairs[ix] & bit) return false;
+        day.pairs[ix] |= bit; return true;
+    }
+    function total(day) {
+        let count = 0;
+        if (day) for (let n of day.pairs) while (n) { n &= n-1; count++; }
+        return count;
+    }
+    function canonicalSeed(id) {
+        // Copy only durable daily markers already recorded, never engine logs or old mastery.
+        const before = new Map(), q = readJSON('taha_daily_quest',null);
+        const use = date => { if (!before.has(date)) before.set(date, dayRecord(id,date)); return before.get(date); };
+        if (q && validDate(q.date) && Array.isArray(q.quests)) { const day=use(q.date); day.quests=q.quests; day.stamp=operationId(); }
+        for (const game of GAMES) for (let letter=1;letter<=28;letter++) {
+            const date=safeRead(`taha_bayt_daily_v1_${game}_${letter}`);
+            if (!validDate(date)) continue;
+            const target=use(date);
+            if (target.quests?.some(item=>item.id==='letters')) mark(target,game,letter);
+            else {
+                // Kept verbatim in the legacy keys and as archive evidence here, never eligible.
+                target.archivedPairs=target.archivedPairs||Array(GAMES.length).fill(0);
+                mark({pairs:target.archivedPairs},game,letter);
+            }
+        }
+        return {
+            account:{id,stars:asNumber(safeRead('taha_app_stars')),level:asNumber(safeRead('taha_app_level'),1),completed:asNumber(safeRead('taha_quests_completed_total')),owned:readJSON('taha_store_owned',[]),rev:0},
+            before
+        };
+    }
+    async function transact(date, edit, op=null, strictProtected=false) {
+        if(StudentStore.inactiveProfile())throw new DOMException('No selected student','SecurityError');
+        const id=StudentStore.currentId(), c=await db();
+        let tx;
+        try { tx=c.transaction(op?['accounts','days','credits']:['accounts','days'],'readwrite',{durability:'strict'}); }
+        catch (error) { if (strictProtected || !(error instanceof TypeError)) throw error; tx=c.transaction(op?['accounts','days','credits']:['accounts','days'],'readwrite'); }
+        if(strictProtected&&tx.durability!=='strict') {
+            tx.abort();throw new DOMException('Strict daily durability unavailable','NotSupportedError');
+        }
+        const finished = new Promise((resolve,reject) => {
+            tx.oncomplete=resolve;
+            tx.onabort=() => reject(tx.error || new Error('Daily ledger transaction aborted'));
+        });
+        finished.catch(() => {});
+        const accounts=tx.objectStore('accounts'), days=tx.objectStore('days'), credits=op?tx.objectStore('credits'):null;
+        let account, day, result, seeded, priorCredit;
+        try {
+            [account,day,priorCredit]=await Promise.all([get(accounts,id),get(days,[id,date]),credits?get(credits,[id,op]):null]);
+            if (!account) {
+                if (StudentStore.currentId() !== id) throw new Error('Student changed while initializing ledger');
+                seeded=canonicalSeed(id); account=seeded.account;
+                if (!day) day=seeded.before.get(date);
+                for (const old of seeded.before.values()) if (old.date!==date) days.put(old);
+            }
+            day=day || dayRecord(id,date);
+            result=priorCredit?{accepted:true}:edit(account,day)||{};
+            if (result.changed || result.dayChanged || seeded) {
+                account.rev++;
+                accounts.put(account);
+            }
+            if (result.dayChanged || seeded?.before.has(date)) days.put(day);
+            if (credits && !priorCredit && result.accepted) credits.put({id,op,date});
+            await finished;
+        } catch (error) {
+            try { tx.abort(); } catch (_) {}
+            try { await finished; } catch (_) {}
+            throw error;
+        }
+        publish(account,day,result.awarded || []);
+        if (result.changed || result.dayChanged) try { channel?.postMessage({id}); } catch (_) {}
+        return {account,day,...result};
+    }
+    let revision=-1, ownership=null;
+    let revisionNotice=false;
+    function updateProjection(id, account) {
+        const old=summaries.get(id);
+        if (account && old && account.rev<old.rev) return;
+        if (old===account || (old&&account&&old.rev===account.rev)) return;
+        summaries.set(id,account);
+        if (!revisionNotice) {
+            revisionNotice=true;
+            queueMicrotask(()=>{revisionNotice=false;document.dispatchEvent(new Event('bayt-rewards-readback'));});
+        }
+    }
+    async function warmProfiles(ids) {
+        try {
+            const c=await db(), tx=c.transaction('accounts'), store=tx.objectStore('accounts');
+            const rows=await Promise.all(ids.map(id=>get(store,id)));
+            ids.forEach((id,i)=>updateProjection(id,rows[i]||null));
+        } catch (_) {
+            for (const id of ids) if (id!==StudentStore.currentId()||!summaries.has(id)) updateProjection(id,undefined);
+        }
+    }
+    const projection=id=>summaries.get(id);
+    function publish(account,day,awarded) {
+        if (StudentStore.currentId() !== account.id) return;
+        if (account.rev < revision) return;
+        dayCache.set(day.date,day);
+        updateProjection(account.id,account);
+        revision=account.rev;
+        const gain=account.stars>stars;
+        stars=account.stars; level=account.level;
+        mirror('taha_app_stars',stars); mirror('taha_app_level',level);
+        mirror('taha_quests_completed_total',account.completed);
+        ownership=Array.isArray(account.owned)?account.owned:[];
+        mirror('taha_store_owned',JSON.stringify(ownership));
+        // These legacy keys are compatibility mirrors, never the award receipt.
+        if (day.date===currentDay() && day.quests) mirror('taha_daily_quest',JSON.stringify({date:day.date,quests:day.quests}));
+        try { updateStats(); } catch (_) {}
+        if (gain||awarded.length) try { checkBadges(); } catch (_) {}
+        if (awarded.length) {
+            for (const q of awarded) try { StudentData.logEvent({type:'quest_completed',subject:'daily_quest',skill:q.id,activity:q.label,correct:true}); } catch (_) {}
+        }
+    }
+    function setBalance(account, value) {
+        account.stars=Math.max(0,value); account.level=Math.floor(account.stars/100)+1;
+    }
+    function adjust(amount, requireFunds=false) {
+        return transact(currentDay(), a => {
+            if (requireFunds && a.stars+amount<0) return {accepted:false};
+            setBalance(a,a.stars+amount); return {accepted:true,changed:true};
+        });
+    }
+    function buy(id,cost) {
+        return transact(currentDay(),a=>{
+            if (!Array.isArray(a.owned)) a.owned=[];
+            if (a.owned.includes(id)) return {accepted:true};
+            if (!(a.stars>=cost)) return {accepted:false};
+            setBalance(a,a.stars-cost); a.owned.push(id);
+            return {accepted:true,changed:true};
+        });
+    }
+    function owned() { return ownership ? [...ownership] : null; }
+    function reset() { return transact(currentDay(), a => {setBalance(a,0);return {changed:true};}); }
+    const validOp=op=>typeof op==='string'&&/^[0-9a-f]{32}$/.test(op);
+    const operationId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+    function saveOutbox(k,entry) {
+        volatile.set(k,entry);
+        try {
+            const raw=JSON.stringify(entry);
+            localStorage.setItem(OUT+k,raw);
+            entry.durable=localStorage.getItem(OUT+k)===raw;
+        } catch (_) {}
+    }
+    function bindExistingDocument(entry,stamp) {
+        if (!stamp||entry.stamp) return;
+        const k=entry.kind==='pair'?keyFor(entry.date,entry.game,entry.letter):`${entry.date}_activity_${entry.type}_${entry.op}`;
+        // Only the persisted day already read for the live event may bind a waiting record.
+        entry.stamp=stamp;saveOutbox(k,entry);
+    }
+    function clearOutbox(k) {
+        volatile.delete(k);
+        try { localStorage.removeItem(OUT+k); } catch (_) {}
+    }
+    // Per-student in the existing credits store, across dates and page lifetimes.
+    // The logical reward key is independent of the transient outbox operation ID.
+    function letterRewardKey(letter, activity) {
+        if (typeof letter!=='string' || !LETTER_UNITS.some(unit=>unit.letter===letter)) return null;
+        if (activity===null) return `ltr:v1:${letter}:completion`;
+        if (typeof activity!=='string' || !/^[a-z-]{1,40}#[0-9]{1,3}$/.test(activity) || !LTR_STAGE_IDS.includes(activity.split('#')[0])) return null;
+        return `ltr:v1:${letter}:activity:${activity}`;
+    }
+    function commitLetterStars(entry, strict=false) {
+        const key=letterRewardKey(entry.letter,entry.activity), student=StudentStore.currentId();
+        if (!key) return Promise.reject(new Error('Invalid letter reward'));
+        const amount=entry.activity===null?LTR_STARS_PER_NEW_LETTER:LTR_STARS_PER_NEW_ACTIVITY;
+        return transact(entry.date,account=>{
+            if (StudentStore.currentId()!==student || StudentStore.inactiveProfile()) return {accepted:false};
+            setBalance(account,account.stars+amount);
+            return {changed:true,accepted:true,letterPaidNow:true};
+        },key,strict);
+    }
+    function findOutbox() {
+        const result=new Map(volatile), prefix='taha_s_'+StudentStore.currentId()+'__'+OUT;
+        try {
+            for (let i=0;i<localStorage.length;i++) {
+                const raw=localStorage.key(i); if (!raw) continue;
+                const offset=raw.startsWith(prefix)?prefix.length:raw.startsWith(OUT)?OUT.length:-1;
+                if (offset<0) continue;
+                const suffix=raw.slice(offset), value=safeRead(OUT+suffix);
+                if (!value) continue;
+                let entry;
+                if (value==='1') {
+                    const [date,game,n,...extra]=suffix.split('_');
+                    if (!extra.length) entry={kind:'pair',date,game,letter:Number(n)};
+                } else entry=JSON.parse(value);
+                if (!entry || !validDate(entry.date)) continue;
+                const valid=entry.kind==='star' ? Number.isSafeInteger(entry.amount)&&entry.amount>0&&validOp(entry.op)&&suffix===`${entry.date}_star_${entry.op}`
+                   : entry.kind==='letter-star' ? !!letterRewardKey(entry.letter,entry.activity)&&validOp(entry.op)&&suffix===`${entry.date}_letter-star_${entry.op}`
+                   : entry.kind==='pair' ? validPair(entry.game,entry.letter)&&suffix===keyFor(entry.date,entry.game,entry.letter)
+                   : entry.kind==='activity' && TYPES.includes(entry.type)&&entry.delta===1 &&
+                     validOp(entry.op) && suffix===`${entry.date}_activity_${entry.type}_${entry.op}`;
+                if (valid) result.set(suffix,{...entry,durable:true});
+            }
+        } catch (_) {}
+        return result;
+    }
+    function report(date,failed) {
+        if (failed) errors.add(date); else errors.delete(date);
+        refreshBaytDailySaveNotice();
+    }
+    function attempt(k,entry,recovery=false) {
+        if (inFlight.has(k)) return inFlight.get(k);
+        const historical=entry.date!==currentDay();
+        if (historical&&!entry.durable) return Promise.resolve(false);
+        const commit=entry.kind==='star'?transact(entry.date,a=>{
+            setBalance(a,a.stars+entry.amount); return {changed:true,accepted:true};
+        },entry.op):entry.kind==='letter-star'?commitLetterStars(entry):DailyQuest.commitLive(entry,historical||recovery,mark);
+        const p=commit.then(result => {
+            clearOutbox(k); report(entry.date,false);
+            // A preexisting durable receipt is a successful no-op, not a newly paid reward.
+            return entry.kind!=='letter-star' || result.letterPaidNow===true;
+        },() => { report(entry.date,true); return false; }).finally(() => inFlight.delete(k));
+        inFlight.set(k,p); return p;
+    }
+    function record(game,letter) {
+        if (!validPair(game,letter)) return false;
+        const date=currentDay(), k=keyFor(date,game,letter), entry={kind:'pair',date,game,letter,stamp:dayCache.get(date)?.stamp||null};
+        saveOutbox(k,entry); void attempt(k,entry); return true; // accepted, not committed yet
+    }
+    function preparePair(game,letter) {
+        if (!validPair(game,letter)) return undefined;
+        const id=StudentStore.currentId(), date=currentDay(), stamp=dayCache.get(date)?.stamp;
+        let used=false;
+        const afterSave=delayed=>{
+            if (used || StudentStore.currentId()!==id || currentDay()!==date) return false;
+            used=true;
+            if (!delayed) return record(game,letter);
+            // A delayed win may use the same confirmed day only. Never reconstruct a quest.
+            if (!stamp || dayCache.get(date)?.stamp!==stamp) return false;
+            const k=keyFor(date,game,letter), entry={kind:'pair',date,game,letter,stamp};
+            saveOutbox(k,entry); void attempt(k,entry,true);
+            return true;
+        };
+        if (stamp && allowsBaytRejectedLab(id)) Object.defineProperty(afterSave,'baytRecovery',{value:Object.freeze({student:id,date,stamp,game,letter})});
+        return afterSave;
+    }
+    function mergeRejectedCut(...cuts) {
+        const merged=new Map();
+        for(const cut of cuts) {
+            if(!Array.isArray(cut))throw new DOMException('Invalid account cut','DataError');
+            for(const pair of cut){
+                if(!Array.isArray(pair)||pair.length!==2||typeof pair[0]!=='string'||!/^[a-z0-9-]{1,96}$/.test(pair[0])||!Number.isSafeInteger(pair[1])||pair[1]<1)throw new DOMException('Invalid account cut bound','DataError');
+                merged.set(pair[0],Math.max(merged.get(pair[0])||0,pair[1]));
+            }
+        }
+        return Array.from(merged).sort(([a],[b])=>a.localeCompare(b));
+    }
+    async function withRejectedFence(id,inspect) {
+        if(!allowsBaytRejectedLab(id)||StudentStore.currentId()!==id||typeof inspect!=='function')throw new DOMException('Fence scope changed','SecurityError');
+        const c=await db();
+        return new Promise((resolve,reject)=>{
+            const tx=c.transaction(['accounts'],'readonly'), req=tx.objectStore('accounts').get(id);
+            let value,error;
+            req.onsuccess=()=>{try {
+                if(StudentStore.currentId()!==id||!allowsBaytRejectedLab(id))throw new DOMException('Fence scope changed','SecurityError');
+                // Do not yield: local journal replay must linearize before a competing account cut.
+                value=inspect(mergeRejectedCut(req.result?.baytRejectedCutV2??[]));
+            }catch(e){error=e;}};
+            tx.oncomplete=()=>error?reject(error):resolve(value);
+            tx.onabort=()=>reject(error||tx.error||new DOMException('Fence reading aborted','AbortError'));
+        });
+    }
+    const readRejectedFence = id => withRejectedFence(id,cut=>cut);
+    const invalidateRejectedView = id => {
+        if(id===StudentStore.currentId())window.dispatchEvent(new CustomEvent('bayt-rejected-cut-invalidated',{detail:{id}}));
+    };
+    async function commitRejectedFence(id,cut) {
+        if(!allowsBaytRejectedLab(id)||StudentStore.currentId()!==id)throw new DOMException('Fence scope changed','SecurityError');
+        const supplied=mergeRejectedCut(cut);
+        let merged,notify=false;
+        await transact(currentDay(),account=>{
+            if(StudentStore.currentId()!==id||!allowsBaytRejectedLab(id))throw new DOMException('Fence scope changed','SecurityError');
+            const before=mergeRejectedCut(account.baytRejectedCutV2??[]);merged=mergeRejectedCut(before,supplied);
+            const changed=JSON.stringify(merged)!==JSON.stringify(before);
+            if(changed){account.baytRejectedCutV2=merged;notify=true;}
+            return {changed};
+        },null,atPinnedBaytOrigin());
+        if(notify){
+            invalidateRejectedView(id);
+            try {channel?.postMessage({id,cutInvalidated:true});}catch(_){}
+        }
+        return merged;
+    }
+    const rejectedFenceHas = (account,writer,seq) => new Map(mergeRejectedCut(account.baytRejectedCutV2??[])).get(writer)>=seq;
+    async function replayRejectedPair(ticket,writer,seq) {
+        if (!ticket || !allowsBaytRejectedLab(ticket.student) || StudentStore.currentId()!==ticket.student ||
+            ticket.date!==currentDay() || !validOp(ticket.stamp) || !validPair(ticket.game,ticket.letter))return 'excluded';
+        if(typeof writer!=='string'||!/^[a-z0-9-]{1,96}$/.test(writer)||!Number.isSafeInteger(seq)||seq<1)return 'pending';
+        return DailyQuest.commitRecoveredPair(ticket,mark,account=>rejectedFenceHas(account,writer,seq));
+    }
+    function recordActivity(type, counterWriteFailed=false) {
+        if (!TYPES.includes(type)) return;
+        const date=currentDay(), op=operationId();
+        const k=`${date}_activity_${type}_${op}`, entry={kind:'activity',op,date,type,delta:1,stamp:dayCache.get(date)?.stamp||null};
+        if (type==='addition' && counterWriteFailed) entry.counterWriteFailed=true;
+        saveOutbox(k,entry); void attempt(k,entry);
+    }
+    function recordStars(amount) {
+        if (!Number.isSafeInteger(amount)||amount<=0) return Promise.resolve(false);
+        const date=currentDay(),op=operationId(),k=`${date}_star_${op}`,entry={kind:'star',op,date,amount};
+        saveOutbox(k,entry); return attempt(k,entry);
+    }
+    function recordLetterStars(letter, activity, liveOnly=false) {
+        if (!letterRewardKey(letter,activity)) return Promise.resolve(false);
+        const date=currentDay(), op=operationId(), entry={kind:'letter-star',op,date,letter,activity};
+        // Preserve the one-shot behavior on a refused advisory activity counter only.
+        if (liveOnly) return commitLetterStars(entry,true).then(result=>result.letterPaidNow===true,()=>false);
+        const k=`${date}_letter-star_${op}`;
+        saveOutbox(k,entry); return attempt(k,entry);
+    }
+    async function retry(date) {
+        // A stored outbox record is a concrete actual activity, not a scan of older results.
+        // An older date may use only its previously persisted quest, never a new document.
+        const work=[...findOutbox()].filter(([,x])=>x.date===date || x.durable);
+        await Promise.all(work.map(([k,x])=>attempt(k,x,true)));
+    }
+    function pendingToday() {
+        const date=currentDay();
+        return errors.has(date) || [...findOutbox()].some(([k,x])=>x.date===date&&!inFlight.has(k));
+    }
+    function pendingOtherDay() {
+        const date=currentDay();
+        return [...findOutbox()].some(([,x])=>x.date!==date&&(x.durable||errors.has(x.date)));
+    }
+    if (channel) channel.onmessage = e => {
+        if (e.data?.id===StudentStore.currentId()) {if(e.data.cutInvalidated)invalidateRejectedView(e.data.id);void DailyQuest.refresh();}
+        else if (typeof e.data?.id==='string'&&StudentStore.get(e.data.id).name) void warmProfiles([e.data.id]);
+    };
+    document.addEventListener('visibilitychange',() => { if (!document.hidden) void DailyQuest.checkProgress(); });
+    return {transact,adjust,buy,owned,reset,record,preparePair,replayRejectedPair,readRejectedFence,withRejectedFence,commitRejectedFence,recordStars,recordLetterStars,recordActivity,retry,report,pendingToday,pendingOtherDay,projection,warmProfiles,operationId,bindExistingDocument,count:date=>total(dayCache.get(date)),currentDay,total};
+})();
+const BaytDaily = BaytLedger;
+StudentStore.setRewardProjection(BaytLedger.projection);
+function rewardNumber(value) { return value==null?'غير متاح':arabicNumber(value); }
+document.addEventListener('DOMContentLoaded',async()=>{if(atPinnedBaytOrigin())await StudentStore.prepareRecoveryDirectory();void BaytLedger.warmProfiles(StudentStore.list().map(s=>s.id));});
+document.addEventListener('bayt-rewards-readback',()=>{
+    if (document.querySelector('#profile.screen.active')) try { renderProfileStudentCard(); } catch (_) {}
+});
+
+const BAYT_DAILY_SAVE_NOTICE = 'تعذّر حفظ بعض التقدّم أو النجوم. افتح مهمة اليوم لإعادة المحاولة.';
+const BAYT_DAILY_OLDER_NOTICE = 'توجد نتيجة بتاريخ آخر لم يكتمل حفظها. لا تُحتسب ضمن رصيد اليوم.';
+function currentBaytSaveNotice() { return BaytDaily.pendingToday()?BAYT_DAILY_SAVE_NOTICE:BaytDaily.pendingOtherDay()?BAYT_DAILY_OLDER_NOTICE:''; }
+function refreshBaytDailySaveNotice() {
+    const mount=document.getElementById('baytGamesMount');
+    if (!mount) return;
+    let notice=document.getElementById('baytDailySaveNotice');
+    const reason=currentBaytSaveNotice();
+    if (!notice && reason) {
+        notice=document.createElement('p'); notice.id='baytDailySaveNotice';
+        notice.setAttribute('role','status'); notice.style.margin='0'; notice.style.padding='8px 14px';
+        notice.textContent=BAYT_DAILY_SAVE_NOTICE; mount.before(notice);
+    }
+    if (notice) { notice.textContent=reason; notice.hidden=!reason; }
+}
+function validatesBaytFrame(caller,game) {
+    try {
+        const hub=document.querySelector('#baytGamesSection.active #baytGamesMount > iframe');
+        if (!hub) return false;
+        const expected=game==='wheel'?hub.contentDocument?.querySelector('iframe.wheelframe')?.contentWindow:hub.contentWindow;
+        return !!expected && caller===expected;
+    } catch (_) { return false; }
+}
+const baytLabHost = () => ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+function baytRecoveryStudentPolicy(student) {
+    if (window !== window.top) return {mode:'blocked',lab:false};
+    if (atPinnedBaytOrigin()) {
+        const subject=StudentStore.identityKind(student);
+        if(subject==='legacy')return {mode:'',lab:false,legacy:true};
+        return {mode:subject==='protected'&&['on','read'].includes(BAYT_REAL_RECOVERY_MODE)?BAYT_REAL_RECOVERY_MODE:'blocked',lab:false};
+    }
+    if (baytLabHost() && typeof student==='string' && /^synthetic-[a-z0-9-]{1,48}$/.test(student) && student===StudentStore.currentId()) {
+        const mode=new URL(location.href).searchParams.get('baytRejectedIdbLab');
+        if(mode==='on'||mode==='read')return {mode,lab:true};
+    }
+    return {mode:'',lab:false};
+}
+function allowsBaytRejectedLab(student) { return ['on','read'].includes(baytRecoveryStudentPolicy(student).mode); }
+function validatesRecoveryPeer(caller,game) {
+    if(!validatesBaytFrame(caller,game))return false;
+    if(!atPinnedBaytOrigin())return true;
+    try {
+        const expected=new URL(game==='wheel'?'./bayt-games/wheel/index.html':'./bayt-games/index.html',document.baseURI);
+        return caller.location.origin===expected.origin&&caller.location.pathname===expected.pathname;
+    } catch (_) { return false; }
+}
+const validatesRejectedLabFrame = caller => validatesRecoveryPeer(caller,'hub') || validatesRecoveryPeer(caller,'wheel');
+window.baytRecoveryPolicy = function (caller,student) {
+    return validatesRejectedLabFrame(caller) && student===StudentStore.currentId()
+        ? baytRecoveryStudentPolicy(student) : {mode:'blocked',lab:false};
+};
+window.withBaytMemberLease = function (caller,student,run) {
+    if(!validatesRejectedLabFrame(caller)||student!==StudentStore.currentId()||typeof run!=='function'||!atPinnedBaytOrigin())throw new DOMException('No live result frame','SecurityError');
+    const kind=StudentStore.identityKind(student);
+    if(!['protected','legacy'].includes(kind))throw new DOMException('No confirmed active student','SecurityError');
+    return StudentStore.withMemberLease(student,kind,run);
+};
+window.noteBaytDailyCompletion = function (caller,game,letter) {
+    return validatesBaytFrame(caller,game) && !baytRecoveryStudentPolicy(StudentStore.currentId()).mode && BaytDaily.record(game,letter);
+};
+window.prepareBaytDailyCompletion = function (caller,game,letter) {
+    if (validatesRecoveryPeer(caller,game)) {
+        const policy=baytRecoveryStudentPolicy(StudentStore.currentId());
+        if(policy.mode!=='blocked'&&policy.mode!=='read')return BaytDaily.preparePair(game,letter);
+    }
+};
+window.replayBaytRejectedPair = function (caller,ticket,writer,seq) {
+    if(validatesRejectedLabFrame(caller))return BaytDaily.replayRejectedPair(ticket,writer,seq);
+    return 'pending';
+};
+window.readBaytRejectedFence = function (caller,id) {
+    if(!validatesRejectedLabFrame(caller))throw new DOMException('No live result frame','SecurityError');
+    return BaytDaily.readRejectedFence(id);
+};
+window.withBaytRejectedFence = function (caller,id,inspect) {
+    if(!validatesRejectedLabFrame(caller))throw new DOMException('No live result frame','SecurityError');
+    return BaytDaily.withRejectedFence(id,inspect);
+};
+window.commitBaytRejectedFence = function (caller,id,through) {
+    if(!validatesRejectedLabFrame(caller))throw new DOMException('No live result frame','SecurityError');
+    return BaytDaily.commitRejectedFence(id,through);
+};
+
 const DailyQuest = (function () {
 
     const TEMPLATES = [
@@ -22389,7 +23076,7 @@ const DailyQuest = (function () {
             id: "letters",
             label: "أجب بشكل صحيح في تحدي الحروف",
             emoji: "🔤",
-            counterRef: () => correctLetters
+            counterRef: () => BaytDaily.count(BaytLedger.currentDay())
         },
         {
             id: "words",
@@ -22426,27 +23113,6 @@ const DailyQuest = (function () {
         }
     ];
 
-    function todayKey() {
-        return new Date().toISOString().slice(0, 10);
-    }
-
-    function load() {
-        try {
-            return JSON.parse(
-                localStorage.getItem("taha_daily_quest") || "null"
-            );
-        } catch (error) {
-            return null;
-        }
-    }
-
-    function save(data) {
-        localStorage.setItem(
-            "taha_daily_quest",
-            JSON.stringify(data)
-        );
-    }
-
     function seededRandom(seedStr) {
 
         let seed = 0;
@@ -22461,91 +23127,95 @@ const DailyQuest = (function () {
         };
     }
 
-    function generate() {
-
-        const today = todayKey();
-        const rand = seededRandom(today);
-
-        const shuffled = [...TEMPLATES].sort(() => rand() - 0.5);
-        const picked = shuffled.slice(0, 3);
-
-        const targetBase =
-            3 + Math.min(typeof level !== "undefined" ? level : 1, 6);
-
-        const quests = picked.map(t => ({
-            id: t.id,
-            label: t.label,
-            emoji: t.emoji,
-            target: targetBase,
-            baseline: t.counterRef(),
-            reward: 10,
-            doneAwarded: false
-        }));
-
-        const data = { date: today, quests };
-
-        save(data);
-
-        return data;
+    const activeDate = BaytLedger.currentDay;
+    function missionFor(date, account, counts) {
+        const rand = seededRandom(date);
+        const picked = [...TEMPLATES].sort(() => rand() - 0.5).slice(0, 3);
+        const target = 3 + Math.min(account.level, 6);
+        return picked.map(t => ({id:t.id,label:t.label,emoji:t.emoji,target,baseline:t.id==='letters'?0:counts.get(t.id),reward:10,doneAwarded:false}));
     }
-
-    function getToday() {
-        let data = load();
-
-        if (!data || data.date !== todayKey()) {
-            data = generate();
+    function snapshotCounters() {
+        return new Map(TEMPLATES.filter(t=>t.id!=='letters').map(t=>[t.id,t.counterRef()]));
+    }
+    function apply(account, day, counts, opts={}) {
+        let dayChanged=false, awarded=[];
+        if (opts.recovery && !(day.quests && opts.entry.stamp && opts.entry.stamp===day.stamp)) {
+            throw new Error('The committed quest from the event is not provable');
+        }
+        if (!opts.recovery && opts.entry && day.quests && day.stamp) BaytLedger.bindExistingDocument(opts.entry,day.stamp);
+        if (!day.quests) {
+            if (day.archivedPairs && !opts.entry) return {dayChanged:false,changed:false,awarded};
+            day.quests=missionFor(day.date,account,counts); day.stamp=BaytLedger.operationId(); dayChanged=true;
+        }
+        if (opts.entry?.kind==='pair'&&opts.mark(day,opts.entry.game,opts.entry.letter)) dayChanged=true;
+        if (opts.entry?.kind==='activity' && opts.entry.type==='addition' && opts.entry.counterWriteFailed && !day.additionCounterWriteFailed) {
+            // Diagnostic only: it cannot award credit or rewrite the cumulative count.
+            day.additionCounterWriteFailed=true;dayChanged=true;
         }
 
-        return data;
-    }
-
-    function checkProgress() {
-
-        const data = getToday();
-
-        const templateById = {};
-        TEMPLATES.forEach(t => { templateById[t.id] = t; });
-
-        let changed = false;
-
-        data.quests.forEach(quest => {
-
-            const template = templateById[quest.id];
-            if (!template) return;
-
-            const current = template.counterRef();
-            const progress = Math.max(0, current - quest.baseline);
-
-            if (progress >= quest.target && !quest.doneAwarded) {
-
-                quest.doneAwarded = true;
-                changed = true;
-
-                addStars(quest.reward);
-
-                const totalCompleted =
-                    Number(
-                        localStorage.getItem(
-                            "taha_quests_completed_total"
-                        ) || 0
-                    ) + 1;
-
-                localStorage.setItem(
-                    "taha_quests_completed_total",
-                    String(totalCompleted)
-                );
-
-                checkBadges();
+        if (!opts.readOnly) for (const quest of day.quests) {
+            if (quest.doneAwarded || !TEMPLATES.some(t=>t.id===quest.id)) continue;
+            if (opts.entry?.kind==='pair'&&quest.id!=='letters') continue;
+            if (opts.entry?.kind==='activity'&&quest.id!==opts.entry.type) continue;
+            if (!opts.entry) continue; // opening a day is not a new qualifying event
+            let n;
+            if (quest.id==='letters') n=BaytLedger.total(day);
+            else {
+                day.legacyProgress=day.legacyProgress||{};
+                day.legacyReceipts=day.legacyReceipts||{};
+                const e=opts.entry;
+                if (!day.legacyReceipts[e.op]) {
+                    day.legacyReceipts[e.op]=true;
+                    day.legacyProgress[quest.id]=Math.min(quest.target,(day.legacyProgress[quest.id]||0)+e.delta);
+                    dayChanged=true;
+                }
+                n=day.legacyProgress[quest.id]||0;
             }
-        });
-
-        if (changed) save(data);
-
-        return data;
+            if (n>=quest.target) {
+                quest.doneAwarded=true;
+                account.stars+=quest.reward;
+                account.level=Math.floor(account.stars/100)+1;
+                account.completed++; dayChanged=true; awarded.push(quest);
+            }
+        }
+        return {dayChanged,changed:awarded.length>0,awarded};
     }
-
-    return { getToday, checkProgress, TEMPLATES };
-
+    function commitLive(entry,recovery,mark) {
+        // Historical recovery uses the exact saved quest, never current counters or a new template.
+        const captured=recovery?null:snapshotCounters();
+        return BaytLedger.transact(entry.date,(account,day)=>apply(account,day,captured,{entry,recovery,mark}));
+    }
+    async function commitRecoveredPair(ticket, mark, fenced) {
+        let effect='excluded';
+        const entry={kind:'pair',date:ticket.date,game:ticket.game,letter:ticket.letter,stamp:ticket.stamp};
+        try {
+            await BaytLedger.transact(ticket.date,(account,day)=>{
+                if (StudentStore.currentId()!==ticket.student || !allowsBaytRejectedLab(ticket.student) || activeDate()!==ticket.date || !day.quests || day.stamp!==ticket.stamp || fenced(account))return {};
+                const outcome=apply(account,day,null,{entry,recovery:true,mark});
+                effect='complete';
+                return outcome;
+            },null,atPinnedBaytOrigin());
+            return effect;
+        } catch (_) { return 'pending'; }
+    }
+    async function checkProgress({readOnly=false}={}) {
+        const date=activeDate(), counts=snapshotCounters();
+        try {
+            if (!readOnly) await BaytLedger.retry(date);
+            const result=await BaytLedger.transact(date,(account,day)=>apply(account,day,counts,{readOnly}));
+            if (!readOnly) BaytLedger.report(date,false);
+            return result.day;
+        } catch (_) {
+            BaytLedger.report(date,true);
+            return null;
+        }
+    }
+    function progressOf(q,template,data) {
+        if (q.doneAwarded) return q.target;
+        if (q.id==='letters') return BaytLedger.total(data);
+        return data.legacyProgress?.[q.id]||0;
+    }
+    return {checkProgress,refresh:()=>checkProgress({readOnly:true}),progressOf,TEMPLATES,commitLive,commitRecoveredPair};
 })();
 
 /* =========================================================
@@ -22567,6 +23237,8 @@ const STORE_ITEMS = [
 ];
 
 function getStoreOwned() {
+    const canonical=BaytLedger.owned();
+    if (canonical) return canonical;
     try {
         return JSON.parse(
             localStorage.getItem("taha_store_owned") || "[]"
@@ -22594,7 +23266,8 @@ function saveStoreEquipped(obj) {
     localStorage.setItem("taha_store_equipped", JSON.stringify(obj));
 }
 
-function buyStoreItem(id) {
+const purchasesAwaitingBalance = new Set();
+async function buyStoreItem(id) {
 
     const item = STORE_ITEMS.find(i => i.id === id);
     if (!item) return;
@@ -22614,10 +23287,14 @@ function buyStoreItem(id) {
         return;
     }
 
-    addStars(-item.cost);
-
-    owned.push(id);
-    saveStoreOwned(owned);
+    if (purchasesAwaitingBalance.has(id)) return;
+    purchasesAwaitingBalance.add(id);
+    let paid;
+    try { paid=(await BaytLedger.buy(id,item.cost)).accepted; }
+    catch (_) { paid=false; }
+    finally { purchasesAwaitingBalance.delete(id); }
+    if (!paid) return;
+    void DailyQuest.checkProgress();
 
     if (msgEl) {
         msgEl.textContent = "🎉 تم الشراء بنجاح!";
@@ -22848,10 +23525,10 @@ function renderProfileStudentCard() {
     if (idEl) idEl.textContent = profile.studentId;
 
     if ($("profileCardStars")) {
-        $("profileCardStars").textContent = arabicNumber(profile.stars);
+        $("profileCardStars").textContent = rewardNumber(profile.stars);
     }
     if ($("profileCardLevel")) {
-        $("profileCardLevel").textContent = arabicNumber(profile.level);
+        $("profileCardLevel").textContent = rewardNumber(profile.level);
     }
     if ($("profileCardTimeToday")) {
         $("profileCardTimeToday").textContent =
@@ -23058,6 +23735,92 @@ function attemptTeacherUnlock() {
         renderTeacherLockOrContent();
     }
 }
+
+(() => {
+/* Common historical Bayt store. This function only reads the explicitly named legacy storage keys. */
+function readBaytSharedArchive(storage) {
+    const base = 'bhl.demo.v1', archive = 'bhl.demo.archive.v1.';
+    const issues = [];
+    const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+    const natural = v => Number.isSafeInteger(v) && v >= 0;
+    const symbol = v => typeof v === 'string' && /^[a-zA-Z0-9_:-]{1,80}$/.test(v);
+    const isRow = x => record(x) && Number.isFinite(x.t) && symbol(x.game) && natural(x.letter) && symbol(x.kind);
+    const read = (key, validator, fallback) => {
+        const raw = storage.getItem(key);
+        if (raw === null) return {state:'absent', value:fallback};
+        let x;
+        try { x = JSON.parse(raw); } catch (_) {}
+        if (!validator(x)) { issues.push({code:'malformed', key}); return {state:'malformed', value:fallback}; }
+        return {state:'present', value:x};
+    };
+    const rows = (input, src) => {
+        const out = [];
+        for (let n = 0; n < input.length; n++) {
+            const x = input[n];
+            if (!isRow(x)) { issues.push({code:'unreadable-row', source:src, row:n}); continue; }
+            const r = {t:x.t, game:x.game, letter:x.letter, kind:x.kind};
+            for (const k of ['result','phase','wmode','aid','sub','did','state','qid']) if (symbol(x[k])) r[k] = x[k];
+            for (const k of ['round','rounds','wrongs','attempts','found','unique','total','taps','step','of']) if (natural(x[k])) r[k] = x[k];
+            if (typeof x.summary === 'boolean') r.summary=x.summary;
+            out.push(r);
+        }
+        return out;
+    };
+    const chunksAvailable = new Set();
+    for (let n=0; n<storage.length; n++) {
+        const k=storage.key(n);
+        if (typeof k !== 'string' || !k.startsWith(archive+'c')) continue;
+        const tail=k.slice((archive+'c').length);
+        if (/^(0|[1-9]\d*)$/.test(tail) && natural(Number(tail))) chunksAvailable.add(Number(tail));
+    }
+    const index=read(archive+'idx', x=>record(x)&&natural(x.chunks)&&natural(x.rows), {});
+    const selected=[...chunksAvailable].sort((a,b)=>a-b);
+    const chunks=selected.map(number=>{
+        const c=read(archive+'c'+number, Array.isArray, []);
+        const indexed=index.state==='present' ? number<index.value.chunks : null;
+        if (indexed===false) issues.push({code:'outside-index',chunk:number});
+        return {number,indexed,state:c.state,storedRows:c.value.length,rows:rows(c.value,'c'+number)};
+    });
+    const indexed=chunks.filter(c=>c.indexed===true && c.state==='present');
+    if (index.state==='present' && indexed.length!==index.value.chunks) issues.push({code:'index-chunk-count-mismatch',expected:index.value.chunks,found:indexed.length});
+    const found=indexed.reduce((n,c)=>n+c.storedRows,0);
+    if (index.state==='present' && found!==index.value.rows) issues.push({code:'index-row-count-mismatch',expected:index.value.rows,found});
+    if (index.state==='absent' && selected.length) issues.push({code:'unindexed-chunks'});
+    const recent=read(base,record,{});
+    const live=recent.value;
+    if (Object.hasOwn(live,'log') && !Array.isArray(live.log)) issues.push({code:'malformed-live-log'});
+    const legacyRows = rows(Array.isArray(live.log)?live.log:[],'legacyLive');
+    return {schema:'bayt-shared-history.v1', category:'historical-shared-unattributed', readOnly:true,
+        completeness:issues.length?'partial':!chunks.length&&!legacyRows.length?'empty':'snapshot',
+        shared:{index:index.state==='present'?{state:index.state,declaredChunks:index.value.chunks,declaredRows:index.value.rows}:{state:index.state},chunks,
+            legacyLive:{state:recent.state,rows:legacyRows}}, issues};
+}
+
+// This reads only the shared historical namespace and only while the real teacher page is unlocked.
+// Query at click time: an off-screen or relocked page must not read or download anything.
+document.addEventListener('DOMContentLoaded', () => {
+    const b = $("baytTeacherSharedArchiveDownload"), note = $("baytTeacherSharedArchiveStatus");
+    if (!b || !note) return;
+    b.addEventListener('click', () => {
+        if (teacherUnlockedSession !== true || !$('teacher')?.classList.contains('active') || $('teacherContent')?.style.display !== 'block') return;
+        let url;
+        try {
+            const archive = readBaytSharedArchive(localStorage);
+            const blob = new Blob([JSON.stringify(archive, null, 2) + '\n'], {type:'application/json;charset=utf-8'});
+            url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'bayt-shared-historical-archive.json';
+            link.click();
+            note.textContent = archive.completeness === 'partial' ? 'نزّل المتاح من الأرشيف. توجد أجزاء غير مكتملة، والتفاصيل في الملف.' : archive.completeness === 'empty' ? 'لا توجد سجلات تاريخية مشتركة محفوظة على هذا الجهاز.' : 'تم طلب تنزيل نسخة من الأرشيف التاريخي المشترك.';
+        } catch (_) {
+            note.textContent = 'تعذّر تنزيل الأرشيف. لم تتغيّر البيانات الأصلية.';
+        } finally {
+            if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+    });
+});
+})();
 
 function lockTeacherPanel() {
     teacherUnlockedSession = false;
@@ -23491,9 +24254,12 @@ function renderTeacherRecentActivity() {
    🗓️ عرض شاشة المهمة اليومية
 ========================================================= */
 
-function renderDailyQuestScreen() {
+let dailyRenderRequest = 0;
+async function renderDailyQuestScreen() {
+    const renderRequest=++dailyRenderRequest;
 
-    const data = DailyQuest.checkProgress();
+    const data = await DailyQuest.checkProgress();
+    if (renderRequest!==dailyRenderRequest) return;
 
     const list = $("dailyQuestList");
     const dateEl = $("dailyQuestDate");
@@ -23505,15 +24271,26 @@ function renderDailyQuestScreen() {
     }
 
     if (!list) return;
+    if (data && !data.quests) {
+        list.innerHTML='<p role="status">لا توجد مهمة محفوظة لهذا التاريخ. الرصيد المؤرشف لا يضيف مكافأة.</p>';
+        if (allDoneMsg) allDoneMsg.style.display="none";
+        return;
+    }
+    if (!data) {
+        list.innerHTML=`<p role="status" id="dailyQuestBaytSaveNotice">${BAYT_DAILY_SAVE_NOTICE}</p>`;
+        if (allDoneMsg) allDoneMsg.style.display="none";
+        return;
+    }
 
     const templateById = {};
     DailyQuest.TEMPLATES.forEach(t => { templateById[t.id] = t; });
 
-    list.innerHTML = data.quests.map(q => {
+    const saveNotice = currentBaytSaveNotice() ? `<p role="status" id="dailyQuestBaytSaveNotice">${currentBaytSaveNotice()}</p>` : '';
+    const counterNotice=data.additionCounterWriteFailed?'<p role="status" id="dailyAdditionCounterWriteNotice">تعذّر حفظ تحديث واحد على الأقل لإحصاء الجمع القديم في هذا التاريخ. رصيد المهمة مستقل عنه.</p>':'';
+    list.innerHTML = saveNotice + counterNotice + data.quests.map(q => {
 
         const template = templateById[q.id];
-        const current = template ? template.counterRef() : 0;
-        const progress = Math.min(q.target, Math.max(0, current - q.baseline));
+        const progress = Math.min(q.target, DailyQuest.progressOf(q, template, data));
         const percent = Math.round((progress / q.target) * 100);
         const isDone = progress >= q.target;
 
@@ -23590,7 +24367,7 @@ window.addEventListener("beforeinstallprompt", event => {
    📲 تسجيل Service Worker لدعم العمل دون إنترنت والتثبيت
 ========================================================= */
 
-if ("serviceWorker" in navigator) {
+if ("serviceWorker" in navigator && !document.querySelector('meta[name="bayt-private-local-trial"]')) {
     window.addEventListener("load", () => {
         navigator.serviceWorker
             .register("service-worker.js")
@@ -23645,28 +24422,10 @@ showScreen = function (screenId) {
 /* --- ربط النجوم (addStars) بالتحليلات والمهمة اليومية والاهتزاز --- */
 
 const originalAddStars = addStars;
-let addStarsReentrant = false;
-
 addStars = function (amount) {
-
-    originalAddStars(amount);
-
-    if (addStarsReentrant) return;
-
-    addStarsReentrant = true;
-
-    try {
-        const amt = Number(amount) || 0;
-
-        if (amt > 0) {
-            Analytics.recordCorrectEvent();
-        }
-
-        DailyQuest.checkProgress();
-
-    } finally {
-        addStarsReentrant = false;
-    }
+    // Correctness is captured while the originating activity is still active, not after I/O.
+    if (Number(amount)>0) try { Analytics.recordCorrectEvent(); } catch (_) {}
+    return originalAddStars(amount);
 };
 
 /* --- ربط الصوت بإعداد تشغيل/إيقاف الصوت --- */
@@ -23685,7 +24444,8 @@ const originalNextWord = nextWord;
 nextWord = function () {
     originalNextWord();
     correctWords++;
-    saveCounters();
+    saveCounters("words");
+    BaytLedger.recordActivity("words");
     updateStats();
     DailyQuest.checkProgress();
 };
@@ -23697,7 +24457,8 @@ const originalNextNumber = nextNumber;
 nextNumber = function () {
     originalNextNumber();
     correctNumbers++;
-    saveCounters();
+    saveCounters("numbers");
+    BaytLedger.recordActivity("numbers");
     updateStats();
     DailyQuest.checkProgress();
 };
@@ -24483,6 +25244,14 @@ function additionStaleNoteText() {
 
 /* ⭐ نجمة المهمة: ٥ نجوم فقط عند تجاوز أعلى عدد إجابات سبق أن دُفع عنه،
    فلا يمكن جمع نجوم بإعادة المستوى، ولا يُحرم الطفل من اللعب أو التعلم */
+function trackConfirmedStars(ctx, field, promise) {
+    if (!ctx) return;
+    ctx.creditPending=(ctx.creditPending||0)+1;
+    Promise.resolve(promise).then(amount=>{
+        ctx.creditPending--;
+        if (amount>0) ctx[field]+=amount;
+    },()=>{ctx.creditPending--;});
+}
 function awardAdditionTaskStars(levelId, runCorrect) {
     const progress = loadAdditionProgress();
     const entry = getAdditionLevelEntry(progress, levelId);
@@ -24490,8 +25259,7 @@ function awardAdditionTaskStars(levelId, runCorrect) {
     if (count > entry.paid) {
         entry.paid = count;
         saveAdditionProgress(progress);
-        addStars(5);
-        return 5;
+        return addStars(5).then(confirmed=>confirmed?5:0);
     }
     return 0;
 }
@@ -24503,8 +25271,7 @@ function awardAdditionCompletionStars(levelId) {
     if (entry.rewarded) return 0;
     entry.rewarded = true;
     saveAdditionProgress(progress);
-    addStars(10);
-    return 10;
+    return addStars(10).then(confirmed=>confirmed?10:0);
 }
 
 /* =========================================================
@@ -25123,6 +25890,7 @@ function renderChoiceResultTask(stage, task) {
 ========================================================= */
 
 function renderCurrentAdditionTask() {
+    clearAdditionCounterWriteNotice();
 
     const level = ADDITION_LEVELS[additionLevelState.levelId - 1];
     const task = additionLevelState.tasks[additionLevelState.taskIndex];
@@ -25236,18 +26004,18 @@ function finishAdditionChoiceTask(isCorrect, button) {
         if (button) button.classList.add("correct");
 
         correctAddition++;
-        saveCounters();
+        recordCorrectAdditionCounter();
 
         if (additionLevelModeActive) {
             /* العدّ أولًا ثم النجوم حسب أعلى عدد سبق الدفع عنه */
             onAdditionLevelTaskCorrect();
-            state.starsEarned += awardAdditionTaskStars(state.levelId, state.correctCount);
+            trackConfirmedStars(state,"starsEarned",awardAdditionTaskStars(state.levelId,state.correctCount));
         } else {
             onAdditionLevelTaskCorrect();
         }
 
         if (messageEl) {
-            messageEl.textContent = "🎉 أحسنت! إجابة صحيحة ⭐";
+            messageEl.textContent = "🎉 أحسنت! إجابة صحيحة";
             messageEl.className = "message correct";
         }
 
@@ -25323,21 +26091,15 @@ checkAddition = function () {
     /* بعد الإجابة الصحيحة: تجاهل الضغط المتكرر (كان يضاعف العدّ) */
     if (additionTimer || (task && task.solved)) return;
 
-    /* نجوم الدالة الأصلية تُحجب مؤقتًا وتُمنح عبر نظام الحدّ الأعلى */
-    const realAddStars = addStars;
-    addStars = function () { /* محجوب أثناء النداء الأصلي فقط */ };
-    try {
-        originalCheckAdditionForLevels();
-    } finally {
-        addStars = realAddStars;
-    }
+    // The original check skips its free-play reward in level mode. The level owns payment.
+    originalCheckAdditionForLevels();
 
     if (wasAnswered) {
 
         if (answer === correct) {
             if (task) task.solved = true;
             onAdditionLevelTaskCorrect();
-            state.starsEarned += awardAdditionTaskStars(state.levelId, state.correctCount);
+            trackConfirmedStars(state,"starsEarned",awardAdditionTaskStars(state.levelId,state.correctCount));
         }
         /* في حال الخطأ: لا عقوبة، الرسالة والصوت تمت معالجتهما
            بالفعل داخل الدالة الأصلية — الطفل يعيد المحاولة بنفس
@@ -25377,7 +26139,7 @@ function finishAdditionLevel() {
     saveAdditionLevelBest(level.id, score);
 
     if (passed) {
-        additionLevelState.starsEarned += awardAdditionCompletionStars(level.id);
+        trackConfirmedStars(additionLevelState,"starsEarned",awardAdditionCompletionStars(level.id));
     }
 
     renderAdditionLevelResultScreen(level, score, passed);
@@ -27433,10 +28195,11 @@ function finishSubtractionChoiceTask(isCorrect, button) {
         if (button) button.classList.add("correct");
 
         correctSubtraction++;
-        saveCounters();
+        saveCounters("subtraction");
+        BaytLedger.recordActivity("subtraction");
 
         if (messageEl) {
-            messageEl.textContent = "🎉 أحسنت! إجابة صحيحة ⭐";
+            messageEl.textContent = "🎉 أحسنت! إجابة صحيحة";
             messageEl.className = "message correct";
         }
 
@@ -28542,7 +29305,8 @@ function finishWordsChoiceTask(isCorrect, button) {
         if (button) button.classList.add("correct");
 
         correctWords++;
-        saveCounters();
+        saveCounters("words");
+        BaytLedger.recordActivity("words");
         addStars(5);
 
         if (typeof updateStats === "function") updateStats();
@@ -28551,7 +29315,7 @@ function finishWordsChoiceTask(isCorrect, button) {
         }
 
         if (messageEl) {
-            messageEl.textContent = "🎉 أحسنت! إجابة صحيحة ⭐";
+            messageEl.textContent = "🎉 أحسنت! إجابة صحيحة";
             messageEl.className = "message correct";
         }
 
@@ -29172,9 +29936,14 @@ function ltrLoadCompletedLetters() {
 
 function ltrMarkLetterCompleted(letterChar) {
     const list = ltrLoadCompletedLetters();
-    if (!list.includes(letterChar)) {
-        list.push(letterChar);
-        localStorage.setItem("taha_ltr2_completed_letters", JSON.stringify(list));
+    if (list.includes(letterChar)) return true;
+    const raw = JSON.stringify([...list, letterChar]);
+    try {
+        localStorage.setItem("taha_ltr2_completed_letters", raw);
+        return true;
+    } catch (error) {
+        if (error?.name === "SecurityError" || error?.name === "QuotaExceededError") return false;
+        throw error;
     }
 }
 
@@ -29202,7 +29971,14 @@ function ltrLoadAdaptive() {
 }
 
 function ltrSaveAdaptive(data) {
-    localStorage.setItem("taha_ltr2_adaptive", JSON.stringify(data));
+    const raw = JSON.stringify(data);
+    try {
+        localStorage.setItem("taha_ltr2_adaptive", raw);
+        return true;
+    } catch (error) {
+        if (error?.name === "SecurityError" || error?.name === "QuotaExceededError") return false;
+        throw error;
+    }
 }
 
 function ltrRecordOutcome(letterChar, activityId, correct, promptLevel) {
@@ -29350,13 +30126,44 @@ function ltrLoadRewards() {
     return rewards;
 }
 
+function ltrTrySaveRewardClaim(rewards, verify = false) {
+    const raw = JSON.stringify(rewards);
+    try {
+        localStorage.setItem(LTR_REWARDS_KEY, raw);
+        return !verify || localStorage.getItem(LTR_REWARDS_KEY) === raw;
+    } catch (error) {
+        if (error?.name === "SecurityError" || error?.name === "QuotaExceededError") return false;
+        throw error;
+    }
+}
+
 function ltrClaimActivityReward(letter, key) {
-    const rewards = ltrLoadRewards();
-    const entry = rewards[letter] || (rewards[letter] = { a: [], done: 0 });
-    if (entry.a.indexOf(key) !== -1) return false;
-    entry.a.push(key);
-    ltrWriteJSON(LTR_REWARDS_KEY, rewards);
-    return true;
+    if (StudentStore.inactiveProfile()) return false;
+    try {
+        const raw = localStorage.getItem(LTR_REWARDS_KEY);
+        // Seed missing legacy data as before, but do not replace or award against unreadable data.
+        const rewards = raw === null ? ltrLoadRewards() : JSON.parse(raw);
+        if (!rewards || typeof rewards !== 'object' || Array.isArray(rewards)) return false;
+        const entry = rewards[letter] || (rewards[letter] = { a: [], done: 0 });
+        if (!Array.isArray(entry.a) || entry.a.includes(key)) return false;
+        entry.a.push(key);
+        return ltrTrySaveRewardClaim(rewards, true);
+    } catch (error) {
+        if (error?.name === 'SyntaxError' || error?.name === 'SecurityError' || error?.name === 'QuotaExceededError') return false;
+        throw error;
+    }
+}
+
+function ltrRecordActivityCounter() {
+    const next = correctLetters + 1;
+    try {
+        localStorage.setItem('taha_correct_letters', next);
+        correctLetters = next;
+        return true;
+    } catch (error) {
+        if (error?.name === 'SecurityError' || error?.name === 'QuotaExceededError') return false;
+        throw error;
+    }
 }
 
 function ltrClaimLetterReward(letter) {
@@ -29364,8 +30171,7 @@ function ltrClaimLetterReward(letter) {
     const entry = rewards[letter] || (rewards[letter] = { a: [], done: 0 });
     if (entry.done) return false;
     entry.done = 1;
-    ltrWriteJSON(LTR_REWARDS_KEY, rewards);
-    return true;
+    return ltrTrySaveRewardClaim(rewards);
 }
 
 function ltrRecordMastery(letter, stageId, correct, firstTry) {
@@ -29943,7 +30749,7 @@ function retryCurrentLetterActivity() {
 
 /* =========================================================
    🏆 معالج نتيجة موحّد (يستخدم نفس نظام النجوم والتقدم
-   الحالي بالضبط — addStars/correctLetters/saveCounters —
+   الحالي — addStars/correctLetters —
    لا نظام مكافآت منفصل)
 ========================================================= */
 
@@ -30003,17 +30809,18 @@ function finishLtrChoiceTask(isCorrect, button) {
         const firstClaim = ltrClaimActivityReward(ltrState.letter, activity.key);
 
         if (firstClaim) {
-            correctLetters++;
-            saveCounters();
-            addStars(LTR_STARS_PER_NEW_ACTIVITY);
-            if (ltrState.session) ltrState.session.starsGained += LTR_STARS_PER_NEW_ACTIVITY;
-            ltrStarPop(LTR_STARS_PER_NEW_ACTIVITY);
+            const counterSaved = ltrRecordActivityCounter();
+            // Keep foreground correctness separate from transactional reward confirmation.
+            try { Analytics.recordCorrectEvent(); } catch (_) {}
+            const paid=BaytLedger.recordLetterStars(ltrState.letter,activity.key,!counterSaved);
+            trackConfirmedStars(ltrState.session,"starsGained",paid.then(x=>x?LTR_STARS_PER_NEW_ACTIVITY:0));
+            void paid.then(x=>{if(x&&sid===ltrState.sid&&ltrState.mode==="run") ltrStarPop(LTR_STARS_PER_NEW_ACTIVITY);});
         }
         if (activity.practice && ltrState.session) ltrState.session.practiceDone = (ltrState.session.practiceDone || 0) + 1;
         const praise = ltrNextPraise(!!activity.practice);
 
         if (messageEl) {
-            messageEl.textContent = praise.text + (firstClaim ? " ⭐" : "");
+            messageEl.textContent = praise.text;
             messageEl.className = "message correct";
         }
 
@@ -30086,25 +30893,26 @@ function finishLetterUnit() {
 
     /* الحرف «مكتمل» عند إنجاز كل المراحل التسع مرة واحدة على الأقل
        (المسار الموجّه الكامل يحقق ذلك مباشرة كما كان سابقًا) */
+    let completionUnconfirmed = false;
     if (ltrLetterStagesDone(letter) >= LTR_STAGE_IDS.length) {
-        ltrMarkLetterCompleted(letter);
+        completionUnconfirmed = !ltrMarkLetterCompleted(letter);
 
-        if (ltrClaimLetterReward(letter)) {
-            addStars(LTR_STARS_PER_NEW_LETTER);
-            session.starsGained += LTR_STARS_PER_NEW_LETTER;
+        if (!completionUnconfirmed && ltrClaimLetterReward(letter)) {
+            try { Analytics.recordCorrectEvent(); } catch (_) {}
+            trackConfirmedStars(session,"starsGained",BaytLedger.recordLetterStars(letter,null).then(x=>x?LTR_STARS_PER_NEW_LETTER:0));
         }
     }
 
-    const allDone = ltrIsLevelCompleted(ltrState.levelId);
+    const allDone = !completionUnconfirmed && ltrIsLevelCompleted(ltrState.levelId);
 
     if (allDone) {
         ltrUnlockLevel(ltrState.levelId + 1);   // توافق مع لوحة المعلم فقط — لا قفل
     }
 
-    renderLtrResultScreen(allDone);
+    renderLtrResultScreen(allDone, completionUnconfirmed);
 }
 
-function renderLtrResultScreen(levelJustCompleted) {
+function renderLtrResultScreen(levelJustCompleted, completionUnconfirmed = false) {
     const stage = $("ltrActivityStage");
     const messageEl = $("letterMessage");
     const goalEl = $("ltrActivityGoal");
@@ -30131,6 +30939,8 @@ function renderLtrResultScreen(levelJustCompleted) {
         title = `أحسنت! أنهيت جلسة قصيرة لحرف ${letterGlyph}`;
     }
 
+    if (completionUnconfirmed) title = 'تعذّر حفظ إتمام الحرف';
+
     const sum = ltrLetterSummary(ltrState.letter);
     const suggest = ltrSuggestStage(ltrState.letter);
     const suggestMeta = LTR_STAGE_META[suggest.id];
@@ -30147,9 +30957,9 @@ function renderLtrResultScreen(levelJustCompleted) {
 
     stage.innerHTML = `
         <div class="ltr-result-card">
-            <div class="ltr-result-emoji">${ltrArt("🏆")}</div>
+            <div class="ltr-result-emoji">${ltrArt(completionUnconfirmed ? "ℹ️" : "🏆")}</div>
             <div class="ltr-result-title">${title}</div>
-            ${starsLine}
+            ${completionUnconfirmed ? '<div class="ltr-result-score ltr-result-soft" role="status">لم يُسجَّل إتمام الحرف ولم تُمنح مكافأة الإتمام. يمكنك إكماله من جديد بعد إتاحة مساحة للتخزين.</div>' : starsLine}
             ${levelJustCompleted ? `
                 <div class="ltr-result-score">🎊 أكملت كل حروف هذه المجموعة!</div>
             ` : ""}
@@ -30175,7 +30985,7 @@ function renderLtrResultScreen(levelJustCompleted) {
     const card = $("letterDetailCard");
     if (card) card.dataset.ltrView = "result";
 
-    speakEducational(
+    if (!completionUnconfirmed) speakEducational(
         levelJustCompleted && EduAudio.has("أحسنت! أكملت المستوى بنجاح")
             ? "أحسنت! أكملت المستوى بنجاح"
             : (session.kind === "full" ? "أحسنت! أتممت هذا الحرف بنجاح" : "أحسنت! إجابة صحيحة"),
@@ -34477,6 +35287,7 @@ const StudentData = (function () {
     ----------------------------------------------------------- */
 
     function getProfile() {
+        const rewards=StudentStore.rewardNumbers();
         return {
             studentId: getStudentId(),
 
@@ -34485,8 +35296,8 @@ const StudentData = (function () {
             avatar: localStorage.getItem("taha_child_avatar") || null,
 
             /* من النظام العام للنجوم والمستوى */
-            stars: Number(localStorage.getItem("taha_app_stars") || 0),
-            level: Number(localStorage.getItem("taha_app_level") || 1),
+            stars: rewards?.stars??null,
+            level: rewards?.level??null,
 
             /* عدّادات الإجابات الصحيحة الحالية لكل قسم (كما هي) */
             counters: {
@@ -34522,7 +35333,7 @@ const StudentData = (function () {
                 subtraction: SUBTRACTION_MAIN_LEVELS.length /* كل مستويات الطرح مفتوحة دائمًا */
             },
 
-            questsCompletedTotal: Number(localStorage.getItem("taha_quests_completed_total") || 0),
+            questsCompletedTotal: rewards?.completed??null,
 
             /* 🆕 سجل الأحداث الجديد (فارغ حتى الآن ما لم تُسجَّل أحداث بعد) */
             eventLogCount: loadEventLog().length
@@ -34650,56 +35461,6 @@ finishSubtractionChoiceTask = function (isCorrect, button) {
 };
 
 /* --- إكمال مهمة اليوم --- */
-
-/* 🛡️ حارس عدم التداخل: addStars() الحالية (من جلسة سابقة) تستدعي
-   DailyQuest.checkProgress() كأثر جانبي عند منح النجوم — وبما أن
-   checkProgress() الأصلية تستدعي addStars() أثناء منح مكافأة إكمال
-   المهمة (قبل حفظ الحالة)، يحدث استدعاء متداخل يُعيد معالجة نفس
-   الإكمال مرتين (مما كان يُضاعف النجوم الممنوحة فعليًا قبل هذا
-   الإصلاح، بصمت، دون أي علاقة بسجل الأحداث). هذا الحارس يمنع
-   إعادة المعالجة أثناء التداخل فيضمن معالجة كل إكمال مرة واحدة
-   فقط فعليًا — يستعيد السلوك الصحيح المقصود، ولا "يغيّر" نظام
-   المكافآت (١٠ نجوم لكل مهمة هو المقصود أصلًا حسب reward: 10). */
-
-let dailyQuestCheckProgressReentrant = false;
-
-const originalDailyQuestCheckProgressForLog = DailyQuest.checkProgress;
-
-DailyQuest.checkProgress = function () {
-
-    if (dailyQuestCheckProgressReentrant) {
-        return DailyQuest.getToday();
-    }
-
-    dailyQuestCheckProgressReentrant = true;
-
-    try {
-
-        const beforeData = DailyQuest.getToday();
-        const beforeDoneIds = beforeData.quests.filter(q => q.doneAwarded).map(q => q.id);
-
-        const result = originalDailyQuestCheckProgressForLog();
-
-        const afterDoneIds = result.quests.filter(q => q.doneAwarded).map(q => q.id);
-        const newlyCompleted = afterDoneIds.filter(id => !beforeDoneIds.includes(id));
-
-        newlyCompleted.forEach(id => {
-            const quest = result.quests.find(q => q.id === id);
-            StudentData.logEvent({
-                type: "quest_completed",
-                subject: "daily_quest",
-                skill: id,
-                activity: quest ? quest.label : null,
-                correct: true
-            });
-        });
-
-        return result;
-
-    } finally {
-        dailyQuestCheckProgressReentrant = false;
-    }
-};
 
 /* =========================================================
    🔚 نهاية طبقة بيانات الطالب الموحّدة — المرحلة الأولى
@@ -35508,6 +36269,7 @@ function wrCompleteActivity() {
     try { addStars(1); } catch (e) { /* لا شيء */ }
     try {
         localStorage.setItem("taha_correct_writing", String(Number(localStorage.getItem("taha_correct_writing") || 0) + 1));
+        BaytLedger.recordActivity("writing");
         if (typeof DailyQuest !== "undefined" && DailyQuest.checkProgress) DailyQuest.checkProgress();
     } catch (e) { /* لا شيء */ }
     try {
@@ -37127,6 +37889,9 @@ window.zoo = zoo;
         if (view === "manage") return renderManage();
         if (view === "edit") return renderEdit();
         if (view === "confirm") return renderConfirm();
+        if (view === "bind-confirm") return renderBindConfirm();
+        if (view === "choose-confirm") return renderChooseConfirm();
+        if (view === "strike-confirm") return renderStrikeConfirm();
     }
 
     function renderPick() {
@@ -37140,8 +37905,8 @@ window.zoo = zoo;
             b.appendChild(el("span", "stu-card-avatar", s.avatar));
             b.appendChild(el("span", "stu-card-name", nm(s, i)));
             var stt = el("span", "stu-card-stats");
-            stt.appendChild(el("span", "", "⭐ " + arabicNumber(s.stars)));
-            stt.appendChild(el("span", "", "🎯 " + arabicNumber(s.level)));
+            stt.appendChild(el("span", "", "⭐ " + rewardNumber(s.stars)));
+            stt.appendChild(el("span", "", "🎯 " + rewardNumber(s.level)));
             b.appendChild(stt);
             if (s.current) b.appendChild(el("span", "stu-card-check", "✓ الحالي"));
             grid.appendChild(b);
@@ -37176,7 +37941,20 @@ window.zoo = zoo;
     }
 
     function renderManage() {
+        const verify=gateOK&&atPinnedBaytOrigin();
+        const p=paintManage(verify?'pending':'ready');
+        if(verify)void StudentStore.prepareRecoveryDirectory().then(ok=>{
+            if(gateOK&&!root.hidden&&view==='manage'&&p.parentNode===root)paintManage(ok?'ready':'unknown');
+        });
+    }
+
+    function paintManage(directoryState) {
         var p = panel("⚙️ إدارة الطلاب");
+        if(gateOK&&directoryState!=='ready') {
+            var check=el('p','stu-hint',directoryState==='pending'?'جارٍ التحقق من حماية الملفات…':'تعذّر التحقق من حماية الملفات المحلية الآن.');
+            check.setAttribute('role','status');
+            p.appendChild(check);
+        }
         var list = el("div", "stu-rows");
         StudentStore.list().forEach(function (s, i) {
             var r = el("div", "stu-row" + (s.current ? " current" : ""));
@@ -37184,9 +37962,18 @@ window.zoo = zoo;
             var info = el("span", "stu-row-info");
             info.appendChild(el("b", "", nm(s, i) + (s.current ? "  ✓" : "")));
             var sm = el("small", "stu-card-stats");
-            sm.appendChild(el("span", "", "⭐ " + arabicNumber(s.stars)));
-            sm.appendChild(el("span", "", "🎯 " + arabicNumber(s.level)));
+            sm.appendChild(el("span", "", "⭐ " + rewardNumber(s.stars)));
+            sm.appendChild(el("span", "", "🎯 " + rewardNumber(s.level)));
             info.appendChild(sm);
+            if(gateOK&&directoryState==='ready') {
+                const state=StudentStore.directoryProtectionStatus(s.id);
+                if(state==='unprotected'||state==='read') {
+                    const badge=el('span','stu-protection-badge',state==='read'?'قراءة فقط':'غير محمي');
+                    badge.dataset.protection=state;
+                    badge.title=state==='read'?'يمكن قراءة النتائج المحمية السابقة دون كتابة نتائج محمية جديدة.':'هذا الملف غير مؤهل حاليًا لحفظ نتائج محمية جديدة.';
+                    info.appendChild(badge);
+                }
+            }
             r.appendChild(info);
             var ob = btn("stu-mini" + (s.override ? " on" : ""), s.override ? "🔓 مفتوحة" : "🔒 عادي", "ovr", s.id);
             ob.setAttribute("aria-pressed", s.override ? "true" : "false");
@@ -37197,8 +37984,10 @@ window.zoo = zoo;
             r.appendChild(eb);
             var db = btn("stu-mini danger", "🗑", "del", s.id);
             db.setAttribute("aria-label", "حذف " + nm(s, i));
-            if (StudentStore.count() <= 1) db.disabled = true;
-            r.appendChild(db);
+            if (StudentStore.count() <= 1||StudentStore.removeBlocked(s.id)) db.disabled = true;
+            if(gateOK&&directoryState==='ready'&&StudentStore.canBindRecovery(s.id))r.appendChild(btn('stu-mini','تثبيت الحماية','bind',s.id));
+            if(gateOK&&directoryState==='ready'&&StudentStore.canStrike(s.id))r.appendChild(btn('stu-mini danger','إخفاء الملف','strike',s.id));
+            if(!atPinnedBaytOrigin())r.appendChild(db);
             list.appendChild(r);
         });
         p.appendChild(list);
@@ -37210,6 +37999,7 @@ window.zoo = zoo;
         row.appendChild(add);
         row.appendChild(btn("stu-btn ghost", "رجوع", "pick"));
         p.appendChild(row);
+        return p;
     }
 
     function renderEdit() {
@@ -37250,6 +38040,27 @@ window.zoo = zoo;
         p.appendChild(row);
     }
 
+    function renderChooseConfirm() {
+        var s=StudentStore.get(confirmId),p=panel('تأكيد اختيار ملف الطالب');
+        p.appendChild(el('p','stu-q','اختر «'+(s.name||'الطالب')+'» لهذا التبويب فقط.'));
+        var row=el('div','stu-actions');row.appendChild(btn('stu-btn','فتح هذا الملف','chooseok',confirmId));
+        row.appendChild(btn('stu-btn ghost','إلغاء','pick'));p.appendChild(row);
+    }
+    function renderStrikeConfirm() {
+        var s=StudentStore.get(confirmId),p=panel('إخفاء ملف الطالب من المنتقي؟');
+        p.appendChild(el('p','stu-q','سيُخفى «'+(s.name||'الطالب')+'» على هذا المتصفح وتُوقف كتابة نتائجه المحمية. لا تُحذف بياناته، ولا يمكن إعادة إظهاره من هذه الشاشة.'));
+        var row=el('div','stu-actions');row.appendChild(btn('stu-btn danger','تأكيد الإخفاء','strikeok',confirmId));
+        row.appendChild(btn('stu-btn ghost','إلغاء','manage'));p.appendChild(row);
+    }
+    function renderBindConfirm() {
+        var s=StudentStore.get(confirmId);
+        var p=panel('تثبيت حماية ملف الطالب');
+        p.appendChild(el('p','stu-q','تثبيت «'+(s.name||'الطالب')+'» يحفظ معرف الملف واسمه وصورته الرمزية داخل هذا المتصفح فقط. لا يحمي النتائج القديمة بأثر رجعي، ولا ينقلها أو يحذفها.'));
+        var row=el('div','stu-actions');
+        row.appendChild(btn('stu-btn','تثبيت لهذا الطالب','bindok',confirmId));
+        row.appendChild(btn('stu-btn ghost','إلغاء','manage'));
+        p.appendChild(row);
+    }
     function need(next) {
         if (gateOK) { view = next; note = ""; render(); return; }
         gateNext = next;
@@ -37258,18 +38069,37 @@ window.zoo = zoo;
         render();
     }
 
-    function onClick(e) {
+    async function onClick(e) {
         var t = e.target;
         if (t === root) { close(); return; }
         var b = t && t.closest ? t.closest("[data-act]") : null;
         if (!b || b.disabled) return;
         var act = b.dataset.act, id = b.dataset.id;
         if (act === "switch") {
+            if(StudentStore.needsTeacherSelection()){confirmId=id;need('choose-confirm');return;}
             if (id === StudentStore.currentId()) { close(); return; }
             var s = StudentStore.get(id);
             var p = panel("🔄 جارٍ التبديل…");
             p.appendChild(el("p", "stu-q", s.avatar + " " + (s.name || "")));
-            StudentStore.switchTo(id);
+            if(StudentStore.switchTo(id)===false){note='تعذّر فتح ملف الطالب المحلي. لم يتغيّر الطالب.';render();}
+        } else if(act==='chooseok') {
+            if(!gateOK||view!=='choose-confirm'||confirmId!==id)return;
+            if(!StudentStore.switchTo(id,baytTeacherSelection)){note='تعذّر فتح هذا الملف. اختر ملفًا مؤكّدًا.';view='pick';render();}
+        } else if(act==='strike') {
+            if(!gateOK||!StudentStore.canStrike(id))return;
+            confirmId=id;view='strike-confirm';render();
+        } else if(act==='strikeok') {
+            if(!gateOK||view!=='strike-confirm'||confirmId!==id||!StudentStore.canStrike(id))return;
+            b.disabled=true;const hidden=await StudentStore.strikeMember(id);
+            if(root.hidden)return;view='manage';note=hidden?'أُخفي الملف من المنتقي دون حذف بياناته.':'تعذّر تأكيد إخفاء الملف محليًا.';render();
+        } else if(act==='bind') {
+            if(!gateOK||!StudentStore.canBindRecovery(id))return;
+            confirmId=id;view='bind-confirm';render();
+        } else if(act==='bindok') {
+            if(!gateOK||view!=='bind-confirm'||confirmId!==id||!StudentStore.canBindRecovery(id))return;
+            b.disabled=true;const saved=await StudentStore.bindRecovery(id);
+            if(root.hidden)return;view='manage';
+            note=saved?'ثُبّتت حماية هذا الملف محليًا. افتح بيت الحروف مجددًا.':'تعذّر تثبيت حماية الملف. لم تُؤكد العضوية.';render();
         } else if (act === "close") close();
         else if (act === "pick") { view = "pick"; note = ""; render(); }
         else if (act === "back") { view = "pick"; note = ""; render(); }
@@ -37305,22 +38135,32 @@ window.zoo = zoo;
                 if (editId === StudentStore.currentId() && typeof applyProfileToHeader === "function") applyProfileToHeader();
                 note = "✅ تم الحفظ";
             } else {
-                var nid = StudentStore.add(name, editAvatar);
-                note = nid ? "✅ تمت إضافة " + name : "لا يمكن إضافة أكثر من " + arabicNumber(StudentStore.MAX) + " طالبًا";
+                b.disabled=true;
+                var nid = await StudentStore.add(name, editAvatar);
+                note = nid ? (atPinnedBaytOrigin()&&!StudentStore.hasMembershipMirror(nid)?"حُفظ الملف في الدليل المحلي، لكن تعذّر تحديث نسخة المنتقي في التخزين العادي.":"✅ تمت إضافة " + name) : atPinnedBaytOrigin()?"تعذّر تأكيد إضافة الطالب في التخزين المحلي.":"لا يمكن إضافة أكثر من " + arabicNumber(StudentStore.MAX) + " طالبًا";
             }
             view = "manage"; render();
         } else if (act === "del") {
             confirmId = id; view = "confirm"; render();
         } else if (act === "delok") {
-            var r = StudentStore.remove(confirmId);
+            var r = await StudentStore.remove(confirmId);
             if (r === "switched") { StudentStore.switchTo(StudentStore.currentId()); return; }
-            note = r ? "✅ تم الحذف" : "";
+            note = r==='protected'?"الحذف غير متاح في وضع حماية الملفات.":r?"✅ تم الحذف":"";
             view = "manage"; render();
         }
     }
 
-    window.openStudentPicker = function () { open("pick"); };
-    window.openStudentManager = function () { open("manage"); };
+    const refreshRewardsInPicker = () => BaytLedger.warmProfiles(StudentStore.list().map(s=>s.id));
+    window.addEventListener('bayt-member-metadata-changed',()=>{if(root&&!root.hidden&&(view==='pick'||view==='manage'))render();});
+    document.addEventListener('bayt-rewards-readback',()=>{ if(root&&!root.hidden&&(view==='pick'||view==='manage')) render(); });
+    async function openWithDirectory(view) {
+        const directoryOK=!atPinnedBaytOrigin()||await StudentStore.prepareRecoveryDirectory();
+        open(view);
+        if(!directoryOK){note='تعذّر التحقق من دليل الطلاب المحلي. قد لا تظهر كل الملفات المحمية الآن.';render();}
+        void refreshRewardsInPicker();
+    }
+    window.openStudentPicker = function () { void openWithDirectory('pick'); };
+    window.openStudentManager = function () { void openWithDirectory('manage'); };
 
     /* تجاوز القفل داخل لوحة المعلم (للطالب الحالي) */
     window.toggleTeacherOverride = function (on) {
@@ -40255,7 +41095,7 @@ function openAdditionRace(lv) {
                 if (r.firstTry <= rec.paid) return false;
                 rec.paid = r.firstTry;
                 if (!arSave(p)) return false;        /* الحفظ قبل منح النجوم */
-                try { addStars(AR_STARS_PER_ANSWER); r.starsEarned += AR_STARS_PER_ANSWER; } catch (e) { /* لا شيء */ }
+                trackConfirmedStars(r,"starsEarned",addStars(AR_STARS_PER_ANSWER).then(x=>x?AR_STARS_PER_ANSWER:0));
                 return true;
             },
             stars: function () { return arabicNumber(typeof stars !== "undefined" ? stars : 0); },
@@ -40279,7 +41119,7 @@ function openAdditionRace(lv) {
                     if (passed && !rec.rewarded) {
                         rec.rewarded = true;
                         if (arSave(p)) {              /* الحفظ قبل منح النجوم */
-                            try { addStars(AR_STARS_COMPLETION); r.starsEarned += AR_STARS_COMPLETION; } catch (e) { /* لا شيء */ }
+                            trackConfirmedStars(r,"starsEarned",addStars(AR_STARS_COMPLETION).then(x=>x?AR_STARS_COMPLETION:0));
                         }
                     } else {
                         arSave(p);

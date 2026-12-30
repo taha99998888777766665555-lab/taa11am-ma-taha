@@ -3,7 +3,7 @@
    service-worker.js — دعم العمل دون إنترنت والتثبيت
 ========================================================= */
 
-const CACHE_VERSION = "taha-app-v78";
+const CACHE_VERSION = "taha-app-v79";
 const CACHE_NAME = CACHE_VERSION;
 
 /* لعبة «مغامرة الفارس – تعلّم العد»: كاش مستقل لا يُمسح عند تحديث التطبيق (13 MB لا تُنزَّل من جديد
@@ -70,7 +70,17 @@ const APP_SHELL = [
     "./icons/icon-192.png",
     "./icons/icon-512.png",
     "./icons/icon-maskable-512.png",
-    "./icons/apple-touch-icon.png"
+    "./icons/apple-touch-icon.png",
+    "./bayt-games/index.html",
+    "./bayt-games/hub.js",
+    "./bayt-games/hub.css",
+    "./bayt-games/assets/data/letters.json",
+    "./bayt-games/assets/data/letter_art.json",
+    "./bayt-games/assets/data/pending_audio.json",
+    "./bayt-games/assets/data/ui_audio_present.json",
+    "./bayt-section-trial.js",
+    "./bayt-section-trial.css",
+    "./knight-app.js",
 ];
 
 /* رسومات قسم الحروف (SVG محلية) — تُخزَّن بأفضل جهد ومنفصلة عن الهيكل:
@@ -373,6 +383,14 @@ function ensureLessonAudio() {
    📦 التثبيت: تخزين ملفات التطبيق الأساسية
 ========================================================= */
 
+/* تسامح التثبيت: فشل ملف واحد لا يفشل العامل كله ولا يمنع تنشيطه.
+   لا يستخدم Promise.allSettled (غير متاح في المتصفحات الأقدم من Chrome 76). */
+function settleEach(list, fn) {
+    return Promise.all(list.map(function (item) {
+        return Promise.resolve().then(function () { return fn(item); }).catch(function () { return null; });
+    }));
+}
+
 self.addEventListener("install", event => {
 
     /* cache: "reload" يتجاوز كاش المتصفح (HTTP) فلا تُخزَّن نسخة قديمة من
@@ -381,23 +399,17 @@ self.addEventListener("install", event => {
         caches
             .open(CACHE_NAME)
             .then(cache =>
-                Promise.all(
-                    APP_SHELL.map(url =>
-                        fetch(new Request(url, { cache: "reload" })).then(response => {
-                            if (!response || !response.ok) {
-                                throw new Error("bad response for " + url);
-                            }
-                            return cache.put(url, response);
-                        })
-                    )
+                settleEach(APP_SHELL, url =>
+                    fetch(new Request(url, { cache: "reload" })).then(response => {
+                        if (response && response.ok) return cache.put(url, response);
+                        return null;
+                    })
                 ).then(() =>
-                    Promise.allSettled(
-                        LETTER_ART.concat(CREDIT_FILES).map(url =>
-                            fetch(url).then(response =>
-                                response && response.ok ? cache.put(url, response) : null
-                            )
+                    settleEach(LETTER_ART.concat(CREDIT_FILES), url =>
+                        fetch(url).then(response =>
+                            response && response.ok ? cache.put(url, response) : null
                         )
-                    ).then(() => precacheLessonAudio(cache))
+                    ).then(() => precacheLessonAudio(cache).catch(() => {}))
                 )
             )
             .catch(() => {})
@@ -409,6 +421,22 @@ self.addEventListener("install", event => {
 /* =========================================================
    🧹 التفعيل: حذف النسخ القديمة من الكاش
 ========================================================= */
+
+/* إكمال أي ثغرة في ملفات القشرة: التثبيت المتسامح قد يتخطى ملفًا فشل لحظيًا
+   (مثل لحظة تبشير النشر). نعيد المحاولة عند التفعيل وعند أول زيارة متصلة. */
+function fillShellGaps() {
+    return caches.open(CACHE_NAME).then(function (cache) {
+        return settleEach(APP_SHELL, function (url) {
+            return cache.match(url).then(function (hit) {
+                if (hit) return null;
+                return fetch(new Request(url, { cache: "reload" })).then(function (response) {
+                    if (response && response.ok) return cache.put(url, response);
+                    return null;
+                });
+            });
+        });
+    }).catch(function () {});
+}
 
 self.addEventListener("activate", event => {
 
@@ -426,6 +454,8 @@ self.addEventListener("activate", event => {
 
     /* إكمال أي صوت ناقص إن فشل جزء من التحميل المسبق وقت التثبيت */
     event.waitUntil(ensureLessonAudio().catch(() => {}));
+
+    event.waitUntil(fillShellGaps());
 
     self.clients.claim();
 });
@@ -657,6 +687,23 @@ self.addEventListener("fetch", event => {
     /* لعبة الفارس: مسار مستقل بكاشها (لا يمس بقية الطلبات) */
     if (request.url.indexOf(KNIGHT_PATH) !== -1) {
         event.respondWith(knightResponse(request));
+        return;
+    }
+
+    /* التنقل: الشبكة أولًا ثم الكاش — حتى لا يرى جهاز يحمل كاشًا قديمًا صفحة قديمة بعد أي نشر.
+       عند انقطاع الشبكة نرجع للكاش، فيبقى العمل دون اتصال كما هو. */
+    if (request.mode === "navigate" && request.destination !== "iframe") {
+        event.respondWith(
+            fetch(new Request(request.url, { cache: "reload" }))
+                .then(response => {
+                    if (response && response.status === 200) {
+                        const clone = response.clone();
+                        caches.open(CACHE_NAME).then(c => c.put(request, clone)).catch(() => {});
+                    }
+                    return response;
+                })
+                .catch(() => caches.match(request).then(hit => hit || caches.match("./index.html")))
+        );
         return;
     }
 

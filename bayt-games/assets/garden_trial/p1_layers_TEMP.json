@@ -1,0 +1,22 @@
+{
+ "fg_left": {
+  "file": "assets/garden_trial/fg_left_layer_TRIAL.png",
+  "box": [
+   0,
+   620,
+   610,
+   900
+  ],
+  "foot": 900
+ },
+ "fg_right": {
+  "file": "assets/garden_trial/fg_right_layer_TRIAL.png",
+  "box": [
+   2790,
+   640,
+   3200,
+   900
+  ],
+  "foot": 900
+ }
+}

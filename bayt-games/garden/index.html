@@ -1,0 +1,178 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script data-audio-range-safe="1">/* HTTP range-safe playback. Local file playback keeps the native Audio implementation.
+   No media is fetched until play(). Concurrent consumers of the same path share the
+   full-byte fetch. Each active element owns its Blob URL until pause, end or failure. */
+(function () {
+  if (window.__audioRangeSafe || !/^https?:$/.test(location.protocol) || !window.fetch || !window.URL || !URL.createObjectURL || !URL.revokeObjectURL || !window.Audio || !window.AbortController) return;
+  var Native = window.Audio, pending = new Map(), active = new Set(), suspended = false;
+  var stats = window.__audioRangeSafe = { on: true, fetched: 0, failed: 0, played: 0, bytes: 0, pending: 0, liveUrls: 0 };
+  var media = HTMLMediaElement.prototype;
+  var time = Object.getOwnPropertyDescriptor(media, 'currentTime');
+  function abortError() { return new DOMException('The play() request was interrupted.', 'AbortError'); }
+  function unlink(p) {
+    if (pending.get(p.abs) === p) { pending.delete(p.abs); stats.pending = pending.size; }
+  }
+  function acquire(abs) {
+    var p = pending.get(abs);
+    if (!p) {
+      p = { abs: abs, controller: new AbortController(), users: 0, done: false };
+      pending.set(abs, p); stats.pending = pending.size;
+      p.promise = fetch(abs, { signal: p.controller.signal }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.arrayBuffer();
+      }).then(function (bytes) {
+        if (p.controller.signal.aborted) throw abortError();
+        stats.fetched++; stats.bytes += bytes.byteLength;
+        return new Blob([bytes], { type: /\.mp3(\?|#|$)/i.test(abs) ? 'audio/mpeg' : /\.ogg(\?|#|$)/i.test(abs) ? 'audio/ogg' : /\.wav(\?|#|$)/i.test(abs) ? 'audio/wav' : 'application/octet-stream' });
+      }).then(function (blob) { p.done = true; unlink(p); return blob; }, function (e) {
+        p.done = true; unlink(p); if (!p.controller.signal.aborted) stats.failed++; throw e;
+      });
+    }
+    p.users++;
+    return p;
+  }
+  function leave(s) {
+    var p = s.fetch;
+    if (!p) return;
+    s.fetch = null;
+    if (!--p.users && !p.done) { unlink(p); p.controller.abort(); }
+  }
+  function release(a, st, s, reason, rewind) {
+    if (st.session !== s) return;
+    st.session = null; active.delete(st);
+    st.position = rewind ? 0 : s.attached ? time.get.call(a) : st.position;
+    leave(s);
+    if (s.reject) { var reject = s.reject; s.reject = s.resolve = null; reject(reason || abortError()); }
+    if (s.attached) { a.removeAttribute('src'); media.load.call(a); }
+    if (s.url) { URL.revokeObjectURL(s.url); s.url = null; stats.liveUrls--; }
+  }
+  function attach(a, st, s, blob) {
+    if (st.session !== s) return;
+    leave(s);
+    if (blob) {
+      try { s.url = URL.createObjectURL(blob); stats.liveUrls++; }
+      catch (_) { /* retain the original URL fallback */ }
+    }
+    s.attached = true;
+    a.src = s.url || st.abs;
+    if (st.position) time.set.call(a, st.position);
+    media.play.call(a).then(function (v) {
+      if (st.session !== s) return;
+      stats.played++;
+      if (s.resolve) { var resolve = s.resolve; s.reject = s.resolve = null; resolve(v); }
+    }).catch(function (e) { release(a, st, s, e, false); });
+  }
+  function SafeAudio(src) {
+    if (arguments.length === 0 || src == null || src === '' || !time || !time.get || !time.set) return arguments.length ? new Native(src) : new Native();
+    var abs = new URL(String(src), document.baseURI);
+    if (!/^https?:$/.test(abs.protocol)) return new Native(src);
+    var a = new Native(), st = { abs: abs.href, position: 0, session: null, audio: a };
+    Object.defineProperty(a, 'currentTime', {
+      configurable: true,
+      get: function () { return st.session && st.session.attached ? time.get.call(a) : st.position; },
+      set: function (value) { var n = Number(value); if (!Number.isFinite(n)) throw new TypeError('currentTime must be finite'); if (st.session && st.session.attached) time.set.call(a, n); else st.position = n; }
+    });
+    a.play = function () {
+      if (suspended) return Promise.reject(abortError());
+      if (st.session && !a.ended) return st.session.promise;
+      if (st.session) release(a, st, st.session, null, true);
+      var s = st.session = { attached: false, url: null };
+      active.add(st);
+      s.promise = new Promise(function (resolve, reject) { s.resolve = resolve; s.reject = reject; });
+      s.fetch = acquire(st.abs);
+      s.fetch.promise.then(function (blob) { attach(a, st, s, blob); }, function () { attach(a, st, s, null); }).catch(function (e) { release(a, st, s, e, false); });
+      return s.promise;
+    };
+    a.pause = function () {
+      media.pause.call(a);
+      if (st.session) release(a, st, st.session, null, false);
+    };
+    a.addEventListener('ended', function () {
+      var s = st.session;
+      if (s && a.ended) Promise.resolve().then(function () { release(a, st, s, null, true); });
+    });
+    a.addEventListener('error', function () {
+      var s = st.session;
+      if (s && a.error) Promise.resolve().then(function () { release(a, st, s, new DOMException('Media could not play.', 'NotSupportedError'), false); });
+    });
+    return a;
+  }
+  window.addEventListener('pagehide', function () { suspended = true; active.forEach(function (st) { st.audio.pause(); st.position = 0; }); });
+  window.addEventListener('pageshow', function () { suspended = false; });
+  SafeAudio.prototype = Native.prototype;
+  window.Audio = SafeAudio;
+})();
+</script><meta charset="utf-8"><title>TEMP garden 5-zone, real teachers (stand-in backgrounds, bank-image stand-in items)</title>
+<style>html,body{margin:0;background:#222;color:#fff;font:13px monospace;overflow:hidden}#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#400}#wl{position:absolute;left:0;top:0;width:8000px;height:900px}#hud{padding:4px 8px;direction:ltr;height:20px}#note{position:absolute;right:6px;top:4px;background:#c00;color:#fff;padding:2px 6px;z-index:999;font-family:sans-serif}.z{position:absolute;top:0;width:1600px;height:900px}.it{position:absolute;width:80px;height:80px;background:center/contain no-repeat}</style></head><body>
+<div id="hud"></div><div id="stage"><div id="note">TEMP: stand-in backgrounds and items, not final art</div><div id="wl"></div></div>
+<script>if (new URLSearchParams(location.search).get('child') === '1') { document.getElementById('hud').hidden = true; document.getElementById('note').hidden = true; document.title = 'الحديقة'; }</script>
+<script src="engine.bundle.js"></script>
+<script type="module">
+import { createMascot } from '../libs/teacher-mascot-letters/engine/mascot.js';
+import { createHandsSwap } from '../libs/bayt-shared/harness/hands_swap.mjs';
+const E = window.BaytEngine, J = (u) => fetch(u).then((r) => r.json()); const q = new URLSearchParams(location.search);
+const [scene, settings, manifest] = await Promise.all([J('../libs/bayt-shared/data/scene_garden_p1_TEMP.json'), J('../libs/bayt-shared/data/engine_settings_TEMP.json'), J('../libs/bayt-shared/data/assets_manifest_TEMP.json')]);
+const stage = document.getElementById('stage'), wl = document.getElementById('wl'), hud = document.getElementById('hud'); const H = settings.teacherHeight || 340;
+
+const shirtT = async () => { const mm = await createMascot(stage, { base: '../libs/teacher-mascot-letters/', height: H, x: 0, y: 0, manualClock: true }); if (mm.man.frames.pickup && !mm.man.frames.pickupNoBook) { mm.man.frames.pickupNoBook = Object.assign({}, mm.man.frames.pickup, { file: '../bayt-shared/assets_trial/grip_nobook_20261214/shirt_pickup_nobook.webp' }); mm.man.clips.pickupItem = { frames: ['idle', 'pickupNoBook', 'pickupNoBook', 'idle'], fps: 3 }; new Image().src = '../libs/bayt-shared/assets_trial/grip_nobook_20261214/shirt_pickup_nobook.webp'; } return { kind: 'shirt', lib: 'teacher-mascot-letters', m: mm, el: mm.root, setHeight: (h) => mm.setHeight(h), setPos: (x, y) => mm.setPosition(x, y), face: (f) => (f === 'left' || f === 'right') && mm.setFacing(f), walk: (f, k) => { try { mm._showFrame((f === 'left' ? 'wl' : 'wr') + k, 0); } catch (e) {} }, idle: () => mm.setPose('idle', 0), adv: (dt) => mm.advance(dt, dt), play: (c) => { if (c === 'pickup' && mm.man.clips.pickupItem) c = 'pickupItem'; /* garden items are fruit and animals, never a book: the shirt bends with the no-book frame (owner 14 Dec, section 5) */ return mm.man.clips[c] && mm.play(c); }, frames: 8 }; };
+const suitT = async () => { await new Promise((res, rej) => { if (window.TeacherMascot) return res(); const sc = document.createElement('script'); sc.src = '../libs/teacher-mascot-formal/engine/mascot.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); const host = document.createElement('div'); host.style.cssText = 'position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none'; stage.appendChild(host);
+  const mm = await window.TeacherMascot.create({ container: host, basePath: '../libs/teacher-mascot-formal', quality: 'hd', height: H, x: 0, y: 0 }); mm.stop && mm.stop(); return { kind: 'suit', lib: 'teacher-mascot-formal', m: mm, el: host, setHeight: (h) => mm.setScale(h), setPos: (x, y) => mm.setPosition(x, y), face: (f) => { mm.flip = false; }, walk: (f, k) => { mm.stop(); mm.flip = false; mm.cur.frame = (f === 'left' ? 'wcycL' : 'wcyc') + (1 + ((k - 1) % 8)); }, idle: () => { mm.stop(); mm.cur.frame = 'idle'; }, adv: (dt) => { mm.update(0); mm.draw(); }, play: () => {}, frames: 8 }; };
+let T = null, last = null, travelled = 0; /* teacher switch (night 17 Dec): one build at a time, the newest request wins, and the old teacher leaves only once the new one exists (no gap, no orphan body from overlapping calls) */ let tWant = null, tChain = Promise.resolve(); const setTeacher = (kind) => { tWant = kind; return (tChain = tChain.then(() => setTeacher1(kind)).catch((e) => { if (!T) throw e; console.warn('teacher switch failed', e); return T.kind; })); }; const setTeacher1 = async (kind) => { if (kind !== tWant) return T ? T.kind : null; const nt = kind === 'suit' ? await suitT() : await shirtT(); if (kind !== tWant) { nt.el && nt.el.remove(); nt.m.destroy && nt.m.destroy(); return T ? T.kind : null; } if (T) { T.el && T.el.remove(); T.m.destroy && T.m.destroy(); } T = nt; T.el.style.zIndex = 50; T.el.style.pointerEvents = 'none'; last = null; window.__T = T.kind; if (window.__w) window.__w.setTeacherKind(T.kind); return T.kind; };
+window.__setTeacher = setTeacher; window.__teacherEl = () => T && T.el; window.__gT = () => T; await setTeacher((() => { /* owner night directive section 11: the teacher chosen in the hub (shared 'wheel.teacher' preference, same as the wheel and Mesk) carries into the garden; an explicit ?teacher= still wins */ if (q.has('teacher')) return q.get('teacher') === 'suit' ? 'suit' : 'shirt'; try { return localStorage.getItem('wheel.teacher') === 'suit' ? 'suit' : 'shirt'; } catch (_) { return 'shirt'; } })());
+const BG = { garden_z1: '../assets/bg/scene_garden.webp', garden_z2: '../assets/bg/wheel_garden.webp', garden_z3: '../assets/bg/scene_meadow.webp', garden_z4: '../assets/bg/scene_sky.webp', garden_z5: '../assets/bg/scene_night.webp' };
+const IMG = ['assets/pics/bank_014.webp', 'assets/pics/1f34a.webp', 'assets/pics/1f349.webp', 'assets/pics/1f986.webp', 'assets/pics/bank_012.webp']; // apple, orange, watermelon, duck, owl: app bank images as stand-ins for the placeholder slots (NOT the garden's educational items)
+scene.items.forEach((i, k) => { i.image = IMG[k]; }); const NAMES = ['تفاحة', 'برتقالة', 'بطيخة', 'بطة', 'بومة']; const itemNames = Object.fromEntries(scene.items.map((i, k) => [i.id, NAMES[k] || 'الغرض']));
+const driver = { setPosition() {}, setFacing(f) { T.face(f); }, play(c) { T.play(c); } };
+const w = E.createWorld(scene, settings, { manifest, driver }); w.setTeacherKind(T.kind); const z = E.createZones(scene.zones, { viewWidth: 1280 });
+const zel = new Map(), stats = { loads: 0, unloads: 0, gaps: 0, frames: 0, loadMs: [] };
+z.on('load', async (e) => { const t0 = performance.now(); const im = document.createElement('img'); im.className = 'z'; im.style.left = scene.zones.find((q) => q.id === e.id).x0 + 'px'; zel.set(e.id, im); wl.appendChild(im); im.src = scene.zones.find((q) => q.id === e.id).background ? '../' + scene.zones.find((q) => q.id === e.id).background : BG[e.id]; try { await im.decode(); } catch (x) {} stats.loads++; stats.loadMs.push(performance.now() - t0); });
+z.on('unload', (e) => { const im = zel.get(e.id); if (im) { im.src = ''; im.remove(); zel.delete(e.id); } stats.unloads++; });
+w.camera.snapTo(200, 700); z.update(200, w.camera.state.x);
+const els = {}; scene.items.forEach((i) => { const e = els[i.id] = document.createElement('div'); e.className = 'it'; e.style.left = i.box[0] + 'px'; e.style.top = i.box[1] + 'px'; e.style.backgroundImage = `url(../${i.image})`; e.title = i.id; wl.appendChild(e); });
+(scene.layers ? Object.values(scene.layers) : []).forEach((L) => { const e = document.createElement('img'); e.src = '../' + L.file; e.style.cssText = `position:absolute;left:${L.box[0]}px;top:${L.box[1]}px;z-index:${L.foot + 5};pointer-events:none`; e.dataset.layer = L.file; wl.appendChild(e); });
+const carriedEl = document.createElement('div'); carriedEl.className = 'it'; carriedEl.style.cssText += ';width:60px;height:60px;z-index:60;display:none'; wl.appendChild(carriedEl);
+const tsh = document.createElement('div'); tsh.style.cssText = 'position:absolute;border-radius:50%;background:radial-gradient(rgba(0,0,0,.4),rgba(0,0,0,0) 70%);pointer-events:none;z-index:49'; stage.appendChild(tsh);
+const frame = () => { const s = w.snapshot(), t = s.teacher; const cx = s.camera.x, cy = Math.max(0, Math.min(900 - 720, s.camera.y)); wl.style.left = -cx + 'px'; wl.style.top = -cy + 'px';
+  const left = cx, right = cx + 1280; scene.zones.forEach((zz) => { const im = zel.get(zz.id); if (!(im && im.complete && im.naturalWidth) && zz.x1 > left && zz.x0 < right) stats.gaps++; }); stats.frames++;
+  const loaded = z.loaded();
+  w.items.forEach((i) => { const e = els[i.id]; const x = (i.box[0] + i.box[2]) / 2; const zone = scene.zones.find(zz => zz.x0 <= x && x < zz.x1); const on = i.visible && i.where.kind === 'room' && i.room === s.room && zone && loaded.includes(zone.id); e.style.display = on ? '' : 'none'; e.style.zIndex = Math.round(i.box[3]); if (on) { /* PLACED-ITEM POSITION (owner night directive section 11): draw the item where the engine put it; the element was only positioned once at load, so a fruit the child put down elsewhere was still drawn at its spawn spot (measured 221 px off) */ const L0 = i.box[0] + 'px', T0 = i.box[1] + 'px'; if (e.style.left !== L0) e.style.left = L0; if (e.style.top !== T0) e.style.top = T0; } });
+  const c = s.carried[0]; if (c) { const hp = w.attachPoint('hand'); const it = w.items.get(c); carriedEl.dataset.carried = '1'; carriedEl.style.display = ''; carriedEl.style.zIndex = q.get('carryz') ? q.get('carryz') : Math.round(t.y) + 1; /* TRIAL: carried item follows the teacher layer (z=y+1), so a foreground layer covers item and body together; ?carryz=60 reproduces the old fixed-z defect */ carriedEl.style.backgroundImage = `url(../${it.image})`; carriedEl.style.left = hp[0] - 30 + 'px'; carriedEl.style.top = hp[1] - 30 + 'px'; } else carriedEl.style.display = 'none';
+  T.el.style.zIndex = Math.round(t.y); T.setHeight(H * t.scale); T.setPos(t.x - cx, t.y - cy); const sw = 120 * t.scale * (H / 340), sh = 18 * t.scale; Object.assign(tsh.style, { left: t.x - cx - sw / 2 + 'px', top: t.y - cy - sh / 2 + 'px', width: sw + 'px', height: sh + 'px' }); tsh.style.zIndex = Math.round(t.y) - 1;
+  if (t.moving) { if (last) travelled += Math.hypot(t.x - last[0], t.y - last[1]); T.walk(t.facing, 1 + (Math.floor(travelled / 22) % T.frames)); } else if (last && last.moving) T.idle(); last = [t.x, t.y]; last.moving = t.moving;
+  hud.textContent = `x ${Math.round(t.x)} | loaded ${z.loaded().join(',')} | carried [${s.carried}] bag [${s.bag}] | gaps ${stats.gaps}`; };
+const m = { advance: (a) => T.adv(a) };
+window.__g = { w, z, zel, stats, scene, tick: (sec, dt = 1 / 30) => { for (let t = 0; t < sec - 1e-9; t += dt) { w.advance(dt); z.update(w.teacher.state.x, w.camera.state.x); m.advance(dt); frame(); } }, decodedBytes: () => [...zel.values()].reduce((a, im) => a + (im.naturalWidth || 0) * (im.naturalHeight || 0) * 4, 0) };
+// Preview entry: development engine, unchanged navigation, room state and layers.
+/* Shared item handling (owner 14 Dec, section 10): the same engine and the same "hands full" choice as Mesk. Holding an item and touching another
+   one asks the child: put the held item down and pick the new one, or cancel. No bag here: the garden has no bag put-in motion yet, so no item may vanish into it. */
+const tools = document.createElement('div'); tools.dir = 'rtl'; tools.style.cssText = 'position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:9000;display:flex;gap:8px;align-items:center;font:17px system-ui,sans-serif';
+const placeBtn = document.createElement('button'); placeBtn.type = 'button'; placeBtn.id = 'garden-place'; placeBtn.textContent = 'ضع الغرض هنا'; placeBtn.style.cssText = 'min-height:48px;padding:4px 14px;border-radius:10px;border:2px solid #e9def5;background:#584176;color:#fff;font:inherit;touch-action:manipulation';
+const gmsg = document.createElement('span'); gmsg.id = 'garden-msg'; gmsg.style.cssText = 'background:rgba(0,0,0,.55);color:#fff;padding:4px 10px;border-radius:8px';
+tools.append(placeBtn, gmsg); document.body.appendChild(tools);
+const tell = (v) => { gmsg.textContent = v; };
+let placing = false;
+const syncTools = () => { const held = !!(w.state.carried && w.state.carried.length); if (!held) placing = false; placeBtn.disabled = !held; placeBtn.style.opacity = held ? '1' : '.5'; placeBtn.setAttribute('aria-pressed', String(placing)); placeBtn.style.background = placing ? '#f5d576' : '#584176'; placeBtn.style.color = placing ? '#252036' : '#fff'; };
+placeBtn.addEventListener('click', (e) => { e.stopPropagation(); placing = !placing; tell(placing ? 'المس مكانًا فارغًا على الأرض.' : 'المس المكان للمشي.'); syncTools(); });
+const swap = createHandsSwap({ w, host: document.body, names: itemNames, bagOption: () => false, tell });
+window.__gardenSwap = swap;
+w.on('item', (e) => { if (e.carried) tell('الغرض في يد المعلم.'); else if (e.placed) tell('وُضع الغرض. المسه لالتقاطه من جديد.'); syncTools(); });
+setInterval(syncTools, 300); syncTools();
+stage.addEventListener('pointerdown', (e) => {
+  const r = stage.getBoundingClientRect();
+  const s = w.snapshot();
+  const x = (e.clientX-r.left)*1280/r.width+s.camera.x;
+  const y = (e.clientY-r.top)*720/r.height+Math.max(0,Math.min(180,s.camera.y));
+  if (swap.isOpen()) return;
+  if (placing) { const a = w.placeAt(x, y, (res) => { if (!res.ok) tell('اختر مكانًا فارغًا على الأرض.'); }); if (!a.ok) tell(a.reason === 'busy' ? 'انتظر قليلًا.' : 'اختر مكانًا فارغًا على الأرض.'); else placing = false; window.__gardenLastTap = a; syncTools(); return; }
+  if (swap.offer(x, y)) { window.__gardenLastTap = { ok: false, reason: 'choice' }; return; }
+  window.__gardenLastTap = w.tap(x,y);
+});
+let previous = performance.now();
+let handle;
+const tick = (now) => {
+  const dt = Math.min(.05,Math.max(0,(now-previous)/1000)); previous=now;
+  if (dt>0) __g.tick(dt,dt);
+  handle=requestAnimationFrame(tick);
+};
+frame(); window.__ready = true; handle=requestAnimationFrame(tick);
+addEventListener('pagehide',()=>cancelAnimationFrame(handle));
+</script>

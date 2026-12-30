@@ -1,0 +1,69 @@
+{
+ "note": "Asset manifest: every item is TEMP until Taha approves it. exists=false means a programmatic stand-in is used for engine tests only.",
+ "clips": {
+  "pickup": {
+   "exists": true,
+   "temp": true,
+   "source": "teacher-mascot-letters/manifest.json",
+   "note": "one pickup frame only; bend/pick/carry sequence is not designed yet"
+  },
+  "carry": {
+   "exists": false,
+   "temp": true,
+   "source": "MISSING: Taha designs it (teacher motion, final design)"
+  },
+  "putBag": {
+   "exists": false,
+   "temp": true,
+   "source": "MISSING: Taha designs it (teacher motion, final design)"
+  },
+  "openFurniture": {
+   "exists": false,
+   "temp": true,
+   "source": "MISSING: Taha designs it (teacher motion, final design)"
+  },
+  "closeFurniture": {
+   "exists": false,
+   "temp": true,
+   "source": "MISSING: Taha designs it (teacher motion, final design)"
+  },
+  "walk": {
+   "exists": true,
+   "temp": true,
+   "source": "teacher-mascot-letters/manifest.json"
+  },
+  "idle": {
+   "exists": true,
+   "temp": true,
+   "source": "teacher-mascot-letters/manifest.json"
+  }
+ },
+ "assets": [
+  {
+   "id": "room1_bg",
+   "file": "mesk-original-designs zip (design 3 crop)",
+   "status": "TEMP",
+   "note": "not a clean background"
+  },
+  {
+   "id": "room2_bg",
+   "file": null,
+   "status": "MISSING"
+  },
+  {
+   "id": "furniture_parts",
+   "file": null,
+   "status": "MISSING: only merged-in-design crops exist"
+  },
+  {
+   "id": "teacher",
+   "file": "libs/teacher-mascot-letters",
+   "status": "ORIGINAL library teacher (licence: not cleared for commercial use)"
+  },
+  {
+   "id": "picture_bank",
+   "file": "data/bank_words.json + data/wheel/items.json",
+   "status": "existing; wheel_* generated=true pictures unreviewed"
+  }
+ ]
+}

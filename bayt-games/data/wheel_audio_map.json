@@ -1,0 +1,1639 @@
+{
+ "ألف": [
+  "assets/audio/letters/letter_01_alef.mp3"
+ ],
+ "باء": [
+  "assets/audio/letters/letter_02_ba.mp3"
+ ],
+ "تاء": [
+  "assets/audio/letters/letter_03_ta.mp3"
+ ],
+ "ثاء": [
+  "assets/audio/letters/letter_04_tha.mp3"
+ ],
+ "جيم": [
+  "assets/audio/letters/letter_05_jeem.mp3"
+ ],
+ "حاء": [
+  "assets/audio/letters/letter_06_haa.mp3"
+ ],
+ "خاء": [
+  "assets/audio/letters/letter_07_khaa.mp3"
+ ],
+ "دال": [
+  "assets/audio/letters/letter_08_dal.mp3"
+ ],
+ "ذال": [
+  "assets/audio/letters/letter_09_thal.mp3"
+ ],
+ "راء": [
+  "assets/audio/letters/letter_10_raa.mp3"
+ ],
+ "زاي": [
+  "assets/audio/letters/letter_11_zay.mp3"
+ ],
+ "سين": [
+  "assets/audio/letters/letter_12_seen.mp3"
+ ],
+ "شين": [
+  "assets/audio/letters/letter_13_sheen.mp3"
+ ],
+ "صاد": [
+  "assets/audio/letters/letter_14_sad.mp3"
+ ],
+ "ضاد": [
+  "assets/audio/letters/letter_15_dad.mp3"
+ ],
+ "طاء": [
+  "assets/audio/letters/letter_16_taa.mp3"
+ ],
+ "ظاء": [
+  "assets/audio/letters/letter_17_zaa.mp3"
+ ],
+ "عين": [
+  "assets/audio/letters/letter_18_ain.mp3",
+  "assets/audio/words/word_18_03.mp3",
+  "assets/audio/letters/letter_18_ain.mp3"
+ ],
+ "غين": [
+  "assets/audio/letters/letter_19_ghain.mp3"
+ ],
+ "فاء": [
+  "assets/audio/letters/letter_20_faa.mp3"
+ ],
+ "قاف": [
+  "assets/audio/letters/letter_21_qaf.mp3"
+ ],
+ "كاف": [
+  "assets/audio/letters/letter_22_kaf.mp3"
+ ],
+ "لام": [
+  "assets/audio/letters/letter_23_lam.mp3"
+ ],
+ "ميم": [
+  "assets/audio/letters/letter_24_meem.mp3"
+ ],
+ "نون": [
+  "assets/audio/letters/letter_25_noon.mp3"
+ ],
+ "هاء": [
+  "assets/audio/letters/letter_26_ha.mp3"
+ ],
+ "واو": [
+  "assets/audio/letters/letter_27_waw.mp3"
+ ],
+ "ياء": [
+  "assets/audio/letters/letter_28_yaa.mp3"
+ ],
+ "أخطبوط": [
+  "assets/audio/words/word_01_06.mp3",
+  "assets/audio/words/word_01_06.mp3"
+ ],
+ "أذن": [
+  "assets/audio/words/word_01_05.mp3",
+  "assets/audio/words/word_01_05.mp3"
+ ],
+ "أرض": [
+  "assets/audio/words/extra_ard.mp3",
+  "assets/audio/words/extra_ard.mp3"
+ ],
+ "أرنب": [
+  "assets/audio/words/word_01_02.mp3",
+  "assets/audio/words/word_01_02.mp3"
+ ],
+ "أسد": [
+  "assets/audio/words/word_01_03.mp3",
+  "assets/audio/words/word_01_03.mp3"
+ ],
+ "خطأ": [
+  "assets/audio/words/extra_051.mp3"
+ ],
+ "رأس": [
+  "assets/audio/words/word_10_03.mp3"
+ ],
+ "غسالة": [
+  "assets/audio/words/extra_ghassala.mp3",
+  "assets/audio/words/extra_ghassala.mp3"
+ ],
+ "فأر": [
+  "assets/audio/words/word_20_06.mp3",
+  "assets/audio/words/word_20_06.mp3"
+ ],
+ "فأس": [
+  "assets/audio/words/extra_113.mp3",
+  "assets/audio/words/extra_113.mp3"
+ ],
+ "فانوس": [
+  "assets/audio/words/extra_fanus.mp3",
+  "assets/audio/words/extra_fanus.mp3"
+ ],
+ "يقرأ": [
+  "assets/audio/words/extra_186.mp3"
+ ],
+ "بطة": [
+  "assets/audio/words/word_02_03.mp3",
+  "assets/audio/words/word_02_03.mp3"
+ ],
+ "بطيخ": [
+  "assets/audio/words/word_02_07.mp3",
+  "assets/audio/words/word_02_07.mp3"
+ ],
+ "ثعبان": [
+  "assets/audio/words/word_04_03.mp3",
+  "assets/audio/words/word_04_03.mp3"
+ ],
+ "ثعلب": [
+  "assets/audio/words/word_04_01.mp3",
+  "assets/audio/words/word_04_01.mp3"
+ ],
+ "جبل": [
+  "assets/audio/words/word_05_05.mp3",
+  "assets/audio/words/word_05_05.mp3"
+ ],
+ "جبن": [
+  "assets/audio/words/extra_037.mp3",
+  "assets/audio/words/extra_037.mp3"
+ ],
+ "حبل": [
+  "assets/audio/words/extra_043.mp3",
+  "assets/audio/words/extra_043.mp3"
+ ],
+ "دب": [
+  "assets/audio/words/word_08_02.mp3",
+  "assets/audio/words/word_08_02.mp3"
+ ],
+ "عنب": [
+  "assets/audio/words/word_18_04.mp3",
+  "assets/audio/words/word_18_04.mp3"
+ ],
+ "كتاب": [
+  "assets/audio/words/word_22_07.mp3",
+  "assets/audio/words/word_22_07.mp3"
+ ],
+ "كلب": [
+  "assets/audio/words/word_22_03.mp3",
+  "assets/audio/words/word_22_03.mp3"
+ ],
+ "مربع": [
+  "assets/audio/words/extra_139.mp3",
+  "assets/audio/words/extra_139.mp3"
+ ],
+ "مضرب": [
+  "assets/audio/words/extra_147.mp3"
+ ],
+ "تفاحة": [
+  "assets/audio/words/extra_192.mp3",
+  "assets/audio/words/extra_192.mp3"
+ ],
+ "تمساح": [
+  "assets/audio/words/word_03_05.mp3",
+  "assets/audio/words/word_03_05.mp3"
+ ],
+ "توت": [
+  "assets/audio/words/word_03_06.mp3",
+  "assets/audio/words/word_03_06.mp3"
+ ],
+ "بنت": [
+  "assets/audio/words/word_02_02.mp3",
+  "assets/audio/words/word_02_02.mp3"
+ ],
+ "بيت": [
+  "assets/audio/words/word_02_01.mp3",
+  "assets/audio/words/word_02_01.mp3"
+ ],
+ "حوت": [
+  "assets/audio/words/word_06_04.mp3",
+  "assets/audio/words/word_06_04.mp3"
+ ],
+ "زيتون": [
+  "assets/audio/words/word_11_05.mp3",
+  "assets/audio/words/word_11_05.mp3"
+ ],
+ "فستان": [
+  "assets/audio/words/word_20_02.mp3",
+  "assets/audio/words/word_20_02.mp3"
+ ],
+ "هاتف": [
+  "assets/audio/words/word_26_04.mp3",
+  "assets/audio/words/word_26_04.mp3"
+ ],
+ "ثلج": [
+  "assets/audio/words/word_04_05.mp3",
+  "assets/audio/words/word_04_05.mp3"
+ ],
+ "ثوب": [
+  "assets/audio/words/extra_035.mp3",
+  "assets/audio/words/extra_035.mp3"
+ ],
+ "ثور": [
+  "assets/audio/words/extra_036.mp3",
+  "assets/audio/words/extra_036.mp3"
+ ],
+ "جراثيم": [
+  "assets/audio/words/extra_038.mp3"
+ ],
+ "كمثرى": [
+  "assets/audio/words/extra_123.mp3",
+  "assets/audio/words/extra_123.mp3"
+ ],
+ "مثلث": [
+  "assets/audio/words/extra_132.mp3",
+  "assets/audio/words/extra_132.mp3"
+ ],
+ "محراث": [
+  "assets/audio/words/extra_134.mp3"
+ ],
+ "جزر": [
+  "assets/audio/words/word_05_04.mp3",
+  "assets/audio/words/word_05_04.mp3"
+ ],
+ "جزرة": [
+  "assets/audio/words/extra_193.mp3"
+ ],
+ "جمل": [
+  "assets/audio/words/word_05_06.mp3",
+  "assets/audio/words/word_05_06.mp3"
+ ],
+ "تاج": [
+  "assets/audio/words/word_03_02.mp3",
+  "assets/audio/words/word_03_02.mp3"
+ ],
+ "دجاجة": [
+  "assets/audio/words/word_08_01.mp3",
+  "assets/audio/words/word_08_01.mp3"
+ ],
+ "شجرة": [
+  "assets/audio/words/word_13_03.mp3",
+  "assets/audio/words/word_13_03.mp3"
+ ],
+ "نجم": [
+  "assets/audio/words/extra_166.mp3"
+ ],
+ "حصان": [
+  "assets/audio/words/word_06_01.mp3",
+  "assets/audio/words/word_06_01.mp3"
+ ],
+ "حلوى": [
+  "assets/audio/words/extra_199.mp3",
+  "assets/audio/words/extra_199.mp3"
+ ],
+ "حمار": [
+  "assets/audio/words/extra_047.mp3",
+  "assets/audio/words/extra_047.mp3"
+ ],
+ "حوض": [
+  "assets/audio/words/extra_hawd.mp3",
+  "assets/audio/words/extra_hawd.mp3"
+ ],
+ "بحر": [
+  "assets/audio/words/extra_010.mp3",
+  "assets/audio/words/extra_010.mp3"
+ ],
+ "سلحفاة": [
+  "assets/audio/words/extra_073.mp3",
+  "assets/audio/words/extra_073.mp3"
+ ],
+ "لحم": [
+  "assets/audio/words/word_23_03.mp3",
+  "assets/audio/words/word_23_03.mp3"
+ ],
+ "مفتاح": [
+  "assets/audio/words/word_24_05.mp3",
+  "assets/audio/words/word_24_05.mp3"
+ ],
+ "ملح": [
+  "assets/audio/words/extra_155.mp3",
+  "assets/audio/words/extra_155.mp3"
+ ],
+ "نحلة": [
+  "assets/audio/words/extra_168.mp3",
+  "assets/audio/words/extra_168.mp3"
+ ],
+ "خاتم": [
+  "assets/audio/words/extra_200.mp3",
+  "assets/audio/words/extra_200.mp3"
+ ],
+ "خبز": [
+  "assets/audio/words/word_07_05.mp3",
+  "assets/audio/words/word_07_05.mp3"
+ ],
+ "خروف": [
+  "assets/audio/words/word_07_06.mp3",
+  "assets/audio/words/word_07_06.mp3"
+ ],
+ "صاروخ": [
+  "assets/audio/words/word_14_04.mp3",
+  "assets/audio/words/word_14_04.mp3"
+ ],
+ "صخرة": [
+  "assets/audio/words/extra_086.mp3",
+  "assets/audio/words/extra_086.mp3"
+ ],
+ "نخلة": [
+  "assets/audio/words/word_25_06.mp3",
+  "assets/audio/words/word_25_06.mp3"
+ ],
+ "ديك": [
+  "assets/audio/words/word_08_03.mp3",
+  "assets/audio/words/word_08_03.mp3"
+ ],
+ "صندوق": [
+  "assets/audio/words/word_14_01.mp3",
+  "assets/audio/words/word_14_01.mp3"
+ ],
+ "ضفدع": [
+  "assets/audio/words/word_15_02.mp3",
+  "assets/audio/words/word_15_02.mp3"
+ ],
+ "قرد": [
+  "assets/audio/words/word_21_03.mp3",
+  "assets/audio/words/word_21_03.mp3"
+ ],
+ "مسجد": [
+  "assets/audio/words/word_24_03.mp3",
+  "assets/audio/words/word_24_03.mp3"
+ ],
+ "هدهد": [
+  "assets/audio/words/extra_hudhud.mp3",
+  "assets/audio/words/extra_hudhud.mp3"
+ ],
+ "وردة": [
+  "assets/audio/words/word_27_02.mp3",
+  "assets/audio/words/word_27_02.mp3"
+ ],
+ "يد": [
+  "assets/audio/words/word_28_03.mp3",
+  "assets/audio/words/word_28_03.mp3"
+ ],
+ "ذئب": [
+  "assets/audio/words/word_09_05.mp3",
+  "assets/audio/words/word_09_05.mp3"
+ ],
+ "ذرة": [
+  "assets/audio/words/extra_058.mp3",
+  "assets/audio/words/extra_058.mp3"
+ ],
+ "ذهب": [
+  "assets/audio/words/word_09_02.mp3"
+ ],
+ "أستاذ": [
+  "assets/audio/words/extra_003.mp3"
+ ],
+ "جرذ": [
+  "assets/audio/words/extra_039.mp3",
+  "assets/audio/words/extra_039.mp3"
+ ],
+ "حذاء": [
+  "assets/audio/words/word_06_03.mp3",
+  "assets/audio/words/word_06_03.mp3"
+ ],
+ "قنفذ": [
+  "assets/audio/words/extra_121.mp3",
+  "assets/audio/words/extra_121.mp3"
+ ],
+ "رمان": [
+  "assets/audio/words/extra_065.mp3",
+  "assets/audio/words/extra_065.mp3"
+ ],
+ "ريشة": [
+  "assets/audio/words/word_10_02.mp3",
+  "assets/audio/words/word_10_02.mp3"
+ ],
+ "سيارة": [
+  "assets/audio/words/word_12_02.mp3",
+  "assets/audio/words/word_12_02.mp3"
+ ],
+ "صقر": [
+  "assets/audio/words/word_14_03.mp3",
+  "assets/audio/words/word_14_03.mp3"
+ ],
+ "طائرة": [
+  "assets/audio/words/word_16_04.mp3",
+  "assets/audio/words/word_16_04.mp3"
+ ],
+ "عصفور": [
+  "assets/audio/words/extra_usfur.mp3",
+  "assets/audio/words/extra_usfur.mp3"
+ ],
+ "فراشة": [
+  "assets/audio/words/word_20_01.mp3",
+  "assets/audio/words/word_20_01.mp3"
+ ],
+ "قطار": [
+  "assets/audio/words/extra_119.mp3",
+  "assets/audio/words/extra_119.mp3"
+ ],
+ "نمر": [
+  "assets/audio/words/word_25_04.mp3",
+  "assets/audio/words/word_25_04.mp3"
+ ],
+ "زرافة": [
+  "assets/audio/words/word_11_03.mp3",
+  "assets/audio/words/word_11_03.mp3"
+ ],
+ "زهرة": [
+  "assets/audio/words/word_11_01.mp3",
+  "assets/audio/words/word_11_01.mp3"
+ ],
+ "تلفاز": [
+  "assets/audio/words/extra_030.mp3",
+  "assets/audio/words/extra_030.mp3"
+ ],
+ "حلزون": [
+  "assets/audio/words/extra_046.mp3",
+  "assets/audio/words/extra_046.mp3"
+ ],
+ "غزال": [
+  "assets/audio/words/extra_110.mp3",
+  "assets/audio/words/extra_110.mp3"
+ ],
+ "ماعز": [
+  "assets/audio/words/extra_131.mp3",
+  "assets/audio/words/extra_131.mp3"
+ ],
+ "موز": [
+  "assets/audio/words/word_24_06.mp3",
+  "assets/audio/words/word_24_06.mp3"
+ ],
+ "موزة": [
+  "assets/audio/words/extra_mawza.mp3"
+ ],
+ "وزة": [
+  "assets/audio/words/extra_181.mp3",
+  "assets/audio/words/extra_181.mp3"
+ ],
+ "ساعة": [
+  "assets/audio/words/word_12_04.mp3",
+  "assets/audio/words/word_12_04.mp3"
+ ],
+ "سمكة": [
+  "assets/audio/words/word_12_03.mp3",
+  "assets/audio/words/word_12_03.mp3"
+ ],
+ "أناناس": [
+  "assets/audio/words/word_01_01.mp3",
+  "assets/audio/words/word_01_01.mp3"
+ ],
+ "خس": [
+  "assets/audio/words/word_07_03.mp3",
+  "assets/audio/words/word_07_03.mp3"
+ ],
+ "شمس": [
+  "assets/audio/words/word_13_01.mp3",
+  "assets/audio/words/word_13_01.mp3"
+ ],
+ "طاووس": [
+  "assets/audio/words/word_16_05.mp3",
+  "assets/audio/words/word_16_05.mp3"
+ ],
+ "كرسي": [
+  "assets/audio/words/word_22_04.mp3",
+  "assets/audio/words/word_22_04.mp3"
+ ],
+ "شاحنة": [
+  "assets/audio/words/extra_076.mp3",
+  "assets/audio/words/extra_076.mp3"
+ ],
+ "شمعة": [
+  "assets/audio/words/word_13_04.mp3",
+  "assets/audio/words/word_13_04.mp3"
+ ],
+ "خشب": [
+  "assets/audio/words/extra_050.mp3"
+ ],
+ "خفاش": [
+  "assets/audio/words/extra_052.mp3",
+  "assets/audio/words/extra_052.mp3"
+ ],
+ "ريش": [
+  "assets/audio/words/extra_067.mp3"
+ ],
+ "مشط": [
+  "assets/audio/words/extra_145.mp3",
+  "assets/audio/words/extra_145.mp3"
+ ],
+ "مشمش": [
+  "assets/audio/words/extra_146.mp3",
+  "assets/audio/words/extra_146.mp3"
+ ],
+ "صوص": [
+  "assets/audio/words/extra_210.mp3",
+  "assets/audio/words/extra_210.mp3"
+ ],
+ "بصل": [
+  "assets/audio/words/extra_017.mp3",
+  "assets/audio/words/extra_017.mp3"
+ ],
+ "غواصة": [
+  "assets/audio/words/extra_111.mp3",
+  "assets/audio/words/extra_111.mp3"
+ ],
+ "قميص": [
+  "assets/audio/words/word_21_01.mp3",
+  "assets/audio/words/word_21_01.mp3"
+ ],
+ "مقص": [
+  "assets/audio/words/word_24_04.mp3",
+  "assets/audio/words/word_24_04.mp3"
+ ],
+ "ضابط": [
+  "assets/audio/words/word_15_03.mp3",
+  "assets/audio/words/word_15_03.mp3"
+ ],
+ "ضبع": [
+  "assets/audio/words/extra_092.mp3",
+  "assets/audio/words/extra_092.mp3"
+ ],
+ "بعوضة": [
+  "assets/audio/words/extra_020.mp3",
+  "assets/audio/words/extra_020.mp3"
+ ],
+ "بيض": [
+  "assets/audio/words/extra_028.mp3",
+  "assets/audio/words/extra_028.mp3"
+ ],
+ "خضار": [
+  "assets/audio/words/extra_201.mp3"
+ ],
+ "مريض": [
+  "assets/audio/words/extra_141.mp3"
+ ],
+ "ضرس": [
+  "assets/audio/words/word_15_01.mp3",
+  "assets/audio/words/word_15_01.mp3"
+ ],
+ "طبل": [
+  "assets/audio/words/extra_096.mp3"
+ ],
+ "طماطم": [
+  "assets/audio/words/extra_098.mp3",
+  "assets/audio/words/extra_098.mp3"
+ ],
+ "بط": [
+  "assets/audio/words/extra_191.mp3"
+ ],
+ "شرطي": [
+  "assets/audio/words/extra_079.mp3",
+  "assets/audio/words/extra_079.mp3"
+ ],
+ "ظبي": [
+  "assets/audio/words/extra_101.mp3",
+  "assets/audio/words/extra_101.mp3"
+ ],
+ "ظرف": [
+  "assets/audio/words/word_17_01.mp3",
+  "assets/audio/words/word_17_01.mp3"
+ ],
+ "ظل": [
+  "assets/audio/words/word_17_03.mp3",
+  "assets/audio/words/word_17_03.mp3"
+ ],
+ "ظلام": [
+  "assets/audio/words/extra_103.mp3"
+ ],
+ "استيقظ": [
+  "assets/audio/words/extra_006.mp3"
+ ],
+ "محظوظ": [
+  "assets/audio/words/extra_135.mp3"
+ ],
+ "مظلة": [
+  "assets/audio/words/extra_149.mp3",
+  "assets/audio/words/extra_149.mp3"
+ ],
+ "ظربان": [
+  "assets/audio/words/extra_102.mp3",
+  "assets/audio/words/extra_102.mp3"
+ ],
+ "ظفر": [
+  "assets/audio/words/word_17_02.mp3"
+ ],
+ "علم": [
+  "assets/audio/words/word_18_01.mp3",
+  "assets/audio/words/word_18_01.mp3"
+ ],
+ "رضيع": [
+  "assets/audio/words/extra_062.mp3",
+  "assets/audio/words/extra_062.mp3"
+ ],
+ "غراب": [
+  "assets/audio/words/word_19_03.mp3",
+  "assets/audio/words/word_19_03.mp3"
+ ],
+ "غوريلا": [
+  "assets/audio/words/word_19_04.mp3",
+  "assets/audio/words/word_19_04.mp3"
+ ],
+ "غيمة": [
+  "assets/audio/words/extra_112.mp3",
+  "assets/audio/words/extra_112.mp3"
+ ],
+ "ببغاء": [
+  "assets/audio/words/extra_008.mp3",
+  "assets/audio/words/extra_008.mp3"
+ ],
+ "مسمار": [
+  "assets/audio/wheel/ww_nail.mp3",
+  "assets/audio/wheel/ww_nail.mp3"
+ ],
+ "دماغ": [
+  "assets/audio/words/extra_054.mp3"
+ ],
+ "صمغ": [
+  "assets/audio/words/extra_089.mp3",
+  "assets/audio/words/extra_089.mp3"
+ ],
+ "مغرفة": [
+  "assets/audio/words/extra_151.mp3",
+  "assets/audio/words/extra_151.mp3"
+ ],
+ "فراولة": [
+  "assets/audio/words/word_20_04.mp3",
+  "assets/audio/words/word_20_04.mp3"
+ ],
+ "فيل": [
+  "assets/audio/words/word_20_05.mp3",
+  "assets/audio/words/word_20_05.mp3"
+ ],
+ "سيف": [
+  "assets/audio/words/extra_075.mp3",
+  "assets/audio/words/extra_075.mp3"
+ ],
+ "قلم": [
+  "assets/audio/words/word_21_02.mp3",
+  "assets/audio/words/word_21_02.mp3"
+ ],
+ "قمر": [
+  "assets/audio/words/extra_120.mp3",
+  "assets/audio/words/extra_120.mp3"
+ ],
+ "برتقال": [
+  "assets/audio/words/word_02_05.mp3",
+  "assets/audio/words/word_02_05.mp3"
+ ],
+ "برق": [
+  "assets/audio/words/extra_015.mp3"
+ ],
+ "بطريق": [
+  "assets/audio/words/extra_018.mp3",
+  "assets/audio/words/extra_018.mp3"
+ ],
+ "بقرة": [
+  "assets/audio/words/word_02_06.mp3",
+  "assets/audio/words/word_02_06.mp3"
+ ],
+ "رقبة": [
+  "assets/audio/words/extra_063.mp3"
+ ],
+ "ساق": [
+  "assets/audio/words/extra_069.mp3"
+ ],
+ "كرة": [
+  "assets/audio/words/word_22_01.mp3",
+  "assets/audio/words/word_22_01.mp3"
+ ],
+ "كرز": [
+  "assets/audio/words/word_22_06.mp3",
+  "assets/audio/words/word_22_06.mp3"
+ ],
+ "أسماك": [
+  "assets/audio/words/extra_004.mp3"
+ ],
+ "بركان": [
+  "assets/audio/words/extra_016.mp3"
+ ],
+ "راكون": [
+  "assets/audio/words/extra_059.mp3",
+  "assets/audio/words/extra_059.mp3"
+ ],
+ "شوك": [
+  "assets/audio/words/extra_082.mp3"
+ ],
+ "ملك": [
+  "assets/audio/words/extra_157.mp3",
+  "assets/audio/words/extra_157.mp3"
+ ],
+ "ليمون": [
+  "assets/audio/words/word_23_01.mp3",
+  "assets/audio/words/word_23_01.mp3"
+ ],
+ "دلفين": [
+  "assets/audio/words/word_08_04.mp3",
+  "assets/audio/words/word_08_04.mp3"
+ ],
+ "سلم": [
+  "assets/audio/words/extra_206.mp3",
+  "assets/audio/words/extra_206.mp3"
+ ],
+ "نملة": [
+  "assets/audio/words/extra_176.mp3",
+  "assets/audio/words/extra_176.mp3"
+ ],
+ "بومة": [
+  "assets/audio/words/extra_027.mp3",
+  "assets/audio/words/extra_027.mp3"
+ ],
+ "ثوم": [
+  "assets/audio/words/word_04_02.mp3",
+  "assets/audio/words/word_04_02.mp3"
+ ],
+ "نجوم": [
+  "assets/audio/words/extra_167.mp3"
+ ],
+ "نمل": [
+  "assets/audio/words/extra_175.mp3"
+ ],
+ "هرم": [
+  "assets/audio/words/word_26_05.mp3",
+  "assets/audio/words/word_26_05.mp3"
+ ],
+ "نجمة": [
+  "assets/audio/words/word_25_03.mp3",
+  "assets/audio/words/word_25_03.mp3"
+ ],
+ "سكين": [
+  "assets/audio/words/extra_072.mp3",
+  "assets/audio/words/extra_072.mp3"
+ ],
+ "هدية": [
+  "assets/audio/words/word_26_03.mp3",
+  "assets/audio/words/word_26_03.mp3"
+ ],
+ "هرة": [
+  "assets/audio/words/extra_179.mp3",
+  "assets/audio/words/extra_179.mp3"
+ ],
+ "هلال": [
+  "assets/audio/words/word_26_01.mp3",
+  "assets/audio/words/word_26_01.mp3"
+ ],
+ "سهم": [
+  "assets/audio/words/extra_074.mp3"
+ ],
+ "فواكه": [
+  "assets/audio/words/extra_116.mp3"
+ ],
+ "كهف": [
+  "assets/audio/words/extra_125.mp3",
+  "assets/audio/words/extra_125.mp3"
+ ],
+ "مهرج": [
+  "assets/audio/words/extra_160.mp3",
+  "assets/audio/words/extra_160.mp3"
+ ],
+ "مياه": [
+  "assets/audio/words/extra_161.mp3",
+  "assets/audio/words/extra_161.mp3"
+ ],
+ "نهر": [
+  "assets/audio/words/extra_177.mp3",
+  "assets/audio/words/extra_177.mp3"
+ ],
+ "ولد": [
+  "assets/audio/words/word_27_03.mp3",
+  "assets/audio/words/word_27_03.mp3"
+ ],
+ "جرو": [
+  "assets/audio/words/extra_040.mp3",
+  "assets/audio/words/extra_040.mp3"
+ ],
+ "خوخ": [
+  "assets/audio/words/word_07_04.mp3",
+  "assets/audio/words/word_07_04.mp3"
+ ],
+ "دلو": [
+  "assets/audio/words/extra_053.mp3",
+  "assets/audio/words/extra_053.mp3"
+ ],
+ "يويو": [
+  "assets/audio/words/word_28_05.mp3",
+  "assets/audio/words/word_28_05.mp3"
+ ],
+ "يمين": [
+  "assets/audio/words/extra_187.mp3"
+ ],
+ "شاي": [
+  "assets/audio/words/extra_077.mp3",
+  "assets/audio/words/extra_077.mp3"
+ ],
+ "تجميع أجزاء الحرف": [
+  "assets/audio/ui/assemble_title.mp3"
+ ],
+ "اسمع اسم الحرف، ثم اسحب القطعتين الصحيحتين وقرّبهما ليكوّنا الحرف": [
+  "assets/audio/ui/assemble_prompt.mp3"
+ ],
+ "أعد السماع": [
+  "assets/audio/ui/hear_again.mp3"
+ ],
+ "أحسنت!": [
+  "assets/audio/ui/praise_ahsant.mp3"
+ ],
+ "أطلق الحروف الطائرة": [
+  "assets/audio/ui/shoot_title.mp3"
+ ],
+ "استمع جيدًا: المس الحرف الذي سمعته": [
+  "assets/audio/ui/shoot_prompt.mp3"
+ ],
+ "المس حرف «{letter}» ليسقط": [
+  "assets/audio/ui/shoot_touch_letter.mp3"
+ ],
+ "ركّاب الطائرة": [
+  "assets/audio/ui/passengers_title.mp3"
+ ],
+ "اصعد إلى الطائرة كل ما يبدأ بحرف «{letter}»": [
+  "assets/audio/ui/passengers_prompt.mp3"
+ ],
+ "انطلقت الطائرة!": [
+  "assets/audio/ui/passengers_done.mp3"
+ ],
+ "الكتابة على الرمل": [
+  "assets/audio/ui/sand_title.mp3"
+ ],
+ "شاهد وتتبّع بخطوط عريضة": [
+  "assets/audio/ui/sand_l1.mp3"
+ ],
+ "تتبّع بدليل خفيف": [
+  "assets/audio/ui/sand_l2.mp3"
+ ],
+ "اكتب من ذاكرتك": [
+  "assets/audio/ui/sand_l3.mp3"
+ ],
+ "شاهد": [
+  "assets/audio/ui/sand_watch.mp3"
+ ],
+ "تتبّع": [
+  "assets/audio/ui/sand_trace.mp3"
+ ],
+ "اكتب": [
+  "assets/audio/ui/sand_write.mp3"
+ ],
+ "امسح": [
+  "assets/audio/ui/sand_erase.mp3"
+ ],
+ "أنهيت": [
+  "assets/audio/ui/sand_done.mp3"
+ ],
+ "صحيح (تقييم المعلم)": [
+  "assets/audio/ui/sand_teacher_ok.mp3"
+ ],
+ "حاول مرة أخرى": [
+  "assets/audio/ui/try_again.mp3",
+  "assets/audio/ui/try_again.mp3"
+ ],
+ "ممتاز!": [
+  "assets/audio/ui/sand_praise.mp3"
+ ],
+ "شاهد الحرف يُكتب في الرمل": [
+  "assets/audio/ui/sand_watch_prompt.mp3"
+ ],
+ "تتبّع النقاط بإصبعك": [
+  "assets/audio/ui/sand_trace_prompt.mp3"
+ ],
+ "اكتب الحرف بنفسك": [
+  "assets/audio/ui/sand_write_prompt.mp3"
+ ],
+ "لوّن الحرف داخل الكلمة": [
+  "assets/audio/ui/colour_title.mp3"
+ ],
+ "لوّن حرف «{letter}» فقط": [
+  "assets/audio/ui/colour_prompt.mp3"
+ ],
+ "اقطع حرف «{letter}» بإصبعك": [
+  "assets/audio/ui/ninja_prompt.mp3"
+ ],
+ "الحرف الناقص": [
+  "assets/audio/ui/missing_title.mp3"
+ ],
+ "أرني النموذج": [
+  "assets/audio/ui/show_model.mp3"
+ ],
+ "انظر إلى الكلمة جيدًا": [
+  "assets/audio/ui/missing_look.mp3"
+ ],
+ "أي حرف ناقص؟ اسحب الشكل الصحيح إلى مكانه": [
+  "assets/audio/ui/missing_prompt.mp3"
+ ],
+ "أحسنت! الحرف اتصل بالكلمة": [
+  "assets/audio/ui/missing_joined.mp3"
+ ],
+ "مرة أخرى": [
+  "assets/audio/ui/again.mp3"
+ ],
+ "انتهت الجولات": [
+  "assets/audio/ui/missing_end.mp3"
+ ],
+ "منفصل": [
+  "assets/audio/ui/form_isolated.mp3"
+ ],
+ "أول الكلمة": [
+  "assets/audio/ui/form_first.mp3"
+ ],
+ "أول": [
+  "assets/audio/ui/form_first_short.mp3"
+ ],
+ "وسط الكلمة": [
+  "assets/audio/ui/form_middle.mp3"
+ ],
+ "وسط": [
+  "assets/audio/ui/form_middle_short.mp3"
+ ],
+ "آخر": [
+  "assets/audio/ui/form_last_short.mp3"
+ ],
+ "متصل بما قبله": [
+  "assets/audio/ui/form_joined_prev.mp3"
+ ],
+ "ابنِ الحرف من الأشكال": [
+  "assets/audio/ui/shapes_title.mp3"
+ ],
+ "املأ الحرف: ضع كل شكل في مكانه المناسب": [
+  "assets/audio/ui/shapes_prompt.mp3"
+ ],
+ "ذاكرة أشكال الحرف": [
+  "assets/audio/ui/formsmem_title.mp3"
+ ],
+ "تأمّل: كل شكل في كلمته": [
+  "assets/audio/ui/formsmem_look.mp3"
+ ],
+ "ضع كل شكل في مكانه من الكلمة": [
+  "assets/audio/ui/formsmem_prompt.mp3"
+ ],
+ "أحسنت! أكملت كل المستويات": [
+  "assets/audio/ui/formsmem_done.mp3"
+ ],
+ "المس أي صورة لتتعرف على كلمتها": [
+  "assets/audio/wheel/w_discover.mp3"
+ ],
+ "اختر الصور التي تبدأ بحرف": [
+  "assets/audio/wheel/w_disc_prefix.mp3"
+ ],
+ "لا يوجد سؤال مناسب، أدر العجلة": [
+  "assets/audio/wheel/w_no_question.mp3"
+ ],
+ "أدر العجلة": [
+  "assets/audio/wheel/w_spin.mp3"
+ ],
+ "الاكتشاف": [
+  "assets/audio/wheel/w_mode_discover.mp3"
+ ],
+ "التمييز": [
+  "assets/audio/wheel/w_mode_discriminate.mp3"
+ ],
+ "الفهم اللغوي": [
+  "assets/audio/wheel/w_mode_understand.mp3"
+ ],
+ "أهلا بك في عجلة الحروف": [
+  "assets/audio/wheel/w_welcome.mp3"
+ ],
+ "أحسنت! أدر العجلة لجولة جديدة": [
+  "assets/audio/wheel/w_done_new_round.mp3"
+ ],
+ "وجدت كل الصور": [
+  "assets/audio/wheel/w_found_all.mp3"
+ ],
+ "أجبت إجابات صحيحة": [
+  "assets/audio/wheel/w_answered_right.mp3"
+ ],
+ "ممتاز": [
+  "assets/audio/ui/sand_praise.mp3"
+ ],
+ "رائع": [
+  "assets/audio/wheel/w_wonderful.mp3"
+ ],
+ "استمر": [
+  "assets/audio/wheel/w_keep_going.mp3"
+ ],
+ "ما زالت هناك صور أخرى": [
+  "assets/audio/wheel/w_more_pictures.mp3"
+ ],
+ "ليست هذه، جرب صورة أخرى": [
+  "assets/audio/wheel/w_not_this.mp3"
+ ],
+ "اسمع مرة أخرى": [
+  "assets/audio/wheel/w_listen_again.mp3"
+ ],
+ "انظر هنا": [
+  "assets/audio/wheel/w_look_here.mp3"
+ ],
+ "أي صورة لحيوان؟": [
+  "assets/audio/wheel/wq_animal.mp3"
+ ],
+ "أي صورة لطائر؟": [
+  "assets/audio/wheel/wq_bird.mp3"
+ ],
+ "أي صورة لفاكهة؟": [
+  "assets/audio/wheel/wq_fruit.mp3"
+ ],
+ "أي صورة لخضار؟": [
+  "assets/audio/wheel/wq_veg.mp3"
+ ],
+ "أي صورة لوسيلة نقل؟": [
+  "assets/audio/wheel/wq_vehicle.mp3"
+ ],
+ "أي صورة لقطعة أثاث؟": [
+  "assets/audio/wheel/wq_furniture.mp3"
+ ],
+ "أي حيوان يعطينا الحليب؟": [
+  "assets/audio/wheel/wq_milk.mp3"
+ ],
+ "أين نسكن؟": [
+  "assets/audio/wheel/wq_home.mp3"
+ ],
+ "بماذا نسافر في الجو؟": [
+  "assets/audio/wheel/wq_air.mp3"
+ ],
+ "أي طائر يقلّد الكلام؟": [
+  "assets/audio/wheel/wq_talk.mp3"
+ ],
+ "ماذا نلبس؟": [
+  "assets/audio/wheel/wq_wear.mp3"
+ ],
+ "بماذا نكتب؟": [
+  "assets/audio/wheel/wq_write.mp3"
+ ],
+ "أي شيء يعطي ضوءًا؟": [
+  "assets/audio/wheel/wq_light.mp3"
+ ],
+ "بماذا نقص الورق؟": [
+  "assets/audio/wheel/wq_cut.mp3"
+ ],
+ "ماذا نشرب؟": [
+  "assets/audio/wheel/wq_drink.mp3"
+ ],
+ "بماذا نفتح القفل؟": [
+  "assets/audio/wheel/wq_key.mp3"
+ ],
+ "ماذا ننظر إليه لنعرف الوقت؟": [
+  "assets/audio/wheel/wq_time.mp3"
+ ],
+ "أين نصلّي في الجمعة؟": [
+  "assets/audio/wheel/wq_pray.mp3"
+ ],
+ "بماذا نلعب؟": [
+  "assets/audio/wheel/wq_play.mp3"
+ ],
+ "أي حيوان له سنام؟": [
+  "assets/audio/wheel/wq_hump.mp3"
+ ],
+ "من أين نعبر النهر؟": [
+  "assets/audio/wheel/wq_river.mp3"
+ ],
+ "من يعالج المرضى؟": [
+  "assets/audio/wheel/wq_doctor.mp3"
+ ],
+ "أين تسير السيارات؟": [
+  "assets/audio/wheel/wq_road.mp3"
+ ],
+ "ماذا نضرب عليه لنسمع إيقاعًا؟": [
+  "assets/audio/wheel/wq_drumbeat.mp3"
+ ],
+ "بماذا نتذوق الطعام؟": [
+  "assets/audio/wheel/wq_taste.mp3"
+ ],
+ "أي صورة لزهرة؟": [
+  "assets/audio/wheel/wq_flower.mp3"
+ ],
+ "بماذا نمسك الأشياء؟": [
+  "assets/audio/wheel/wq_hold.mp3"
+ ],
+ "على ماذا نجلس؟": [
+  "assets/audio/wheel/wq_sit.mp3"
+ ],
+ "أين نحفظ الطعام ليبقى باردًا؟": [
+  "assets/audio/wheel/wq_cold.mp3"
+ ],
+ "بماذا نرى؟": [
+  "assets/audio/wheel/wq_see.mp3"
+ ],
+ "بماذا نشمّ الروائح؟": [
+  "assets/audio/wheel/wq_smell.mp3"
+ ],
+ "بماذا نسمع الأصوات؟": [
+  "assets/audio/wheel/wq_hear.mp3"
+ ],
+ "على ماذا ننام؟": [
+  "assets/audio/wheel/wq_sleep.mp3"
+ ],
+ "بماذا نغسل الملابس؟": [
+  "assets/audio/wheel/wq_wash.mp3"
+ ],
+ "بماذا نغسل أيدينا؟": [
+  "assets/audio/wheel/wq_hands.mp3"
+ ],
+ "أي حشرة تصنع العسل؟": [
+  "assets/audio/wheel/wq_honey.mp3"
+ ],
+ "بماذا نمضغ الطعام؟": [
+  "assets/audio/wheel/wq_chew.mp3"
+ ],
+ "ماذا نلبس عندما يكون الجو باردًا؟": [
+  "assets/audio/wheel/wq_cold_wear.mp3"
+ ],
+ "أي شيء في السماء يعطينا المطر؟": [
+  "assets/audio/wheel/wq_rain.mp3"
+ ],
+ "بماذا نتصل بالناس؟": [
+  "assets/audio/wheel/wq_phone.mp3"
+ ],
+ "على ماذا نشاهد الرسوم المتحركة؟": [
+  "assets/audio/wheel/wq_tv.mp3"
+ ],
+ "أي حيوان يعيش في الماء؟": [
+  "assets/audio/wheel/wq_water.mp3"
+ ],
+ "بماذا نصعد إلى مكان مرتفع؟": [
+  "assets/audio/wheel/wq_climb.mp3"
+ ],
+ "أي صورة لحشرة؟": [
+  "assets/audio/wheel/wq_insect.mp3"
+ ],
+ "بماذا نطبخ الطعام؟": [
+  "assets/audio/wheel/wq_cook.mp3"
+ ],
+ "بماذا نلتقط الصور؟": [
+  "assets/audio/wheel/wq_photo.mp3"
+ ],
+ "بماذا نتأرجح في الحديقة؟": [
+  "assets/audio/wheel/wq_swing.mp3"
+ ],
+ "من أين يخرج الماء في البيت؟": [
+  "assets/audio/wheel/wq_tapwater.mp3"
+ ],
+ "بماذا نأكل الطعام؟": [
+  "assets/audio/wheel/wq_eatfork.mp3"
+ ],
+ "ماذا نستخدم لنعرف الطريق؟": [
+  "assets/audio/wheel/wq_map.mp3"
+ ],
+ "أين تعيش النحل؟": [
+  "assets/audio/wheel/wq_hive.mp3"
+ ],
+ "ماذا ندفع به عند الشراء؟": [
+  "assets/audio/wheel/wq_money.mp3"
+ ],
+ "ماذا نلبس لحماية الرأس عند ركوب الدراجة؟": [
+  "assets/audio/wheel/wq_head.mp3"
+ ],
+ "بماذا ننظر إلى النجوم؟": [
+  "assets/audio/wheel/wq_stars.mp3"
+ ],
+ "أي طائر كبير لا يطير ويركض بسرعة؟": [
+  "assets/audio/wheel/wq_ostrich.mp3"
+ ],
+ "أي طائر يطير عاليًا ويصطاد؟": [
+  "assets/audio/wheel/wq_eaglehunt.mp3"
+ ],
+ "بماذا نغلق القميص؟": [
+  "assets/audio/wheel/wq_button.mp3"
+ ],
+ "ماذا نضع فيه الرسالة؟": [
+  "assets/audio/wheel/wq_post.mp3"
+ ],
+ "ماذا يظهر على الأرض عندما نقف في الشمس؟": [
+  "assets/audio/wheel/wq_shadow.mp3"
+ ],
+ "أي جزء من الجسم يكون خلف الصدر؟": [
+  "assets/audio/wheel/wq_back.mp3"
+ ],
+ "أي حيوان يعوي؟": [
+  "assets/audio/wheel/wq_howl.mp3"
+ ],
+ "أي جزء من الجسم نرفع به الأشياء الثقيلة؟": [
+  "assets/audio/wheel/wq_armq.mp3"
+ ],
+ "أي جزء من الوجه يكون تحت الفم؟": [
+  "assets/audio/wheel/wq_chinq.mp3"
+ ],
+ "جرس": [
+  "assets/audio/wheel/ww_bell.mp3"
+ ],
+ "جسر": [
+  "assets/audio/wheel/ww_bridge.mp3"
+ ],
+ "جوز": [
+  "assets/audio/wheel/ww_walnut.mp3"
+ ],
+ "خيار": [
+  "assets/audio/wheel/ww_cucumber.mp3"
+ ],
+ "خزانة": [
+  "assets/audio/wheel/ww_wardrobe.mp3"
+ ],
+ "خيمة": [
+  "assets/audio/wheel/ww_tent.mp3"
+ ],
+ "دراجة": [
+  "assets/audio/wheel/ww_bicycle.mp3"
+ ],
+ "دفتر": [
+  "assets/audio/wheel/ww_notebook.mp3"
+ ],
+ "دبوس": [
+  "assets/audio/wheel/ww_pushpin.mp3"
+ ],
+ "طبلة": [
+  "assets/audio/wheel/ww_drum.mp3"
+ ],
+ "طريق": [
+  "assets/audio/wheel/ww_road.mp3"
+ ],
+ "طبق": [
+  "assets/audio/wheel/ww_plate.mp3"
+ ],
+ "طبيب": [
+  "assets/audio/wheel/ww_doctor.mp3"
+ ],
+ "طاولة": [
+  "assets/audio/wheel/ww_table.mp3"
+ ],
+ "قفل": [
+  "assets/audio/wheel/ww_padlock.mp3"
+ ],
+ "قارب": [
+  "assets/audio/wheel/ww_rowboat.mp3"
+ ],
+ "كوب": [
+  "assets/audio/wheel/ww_mug.mp3"
+ ],
+ "كيك": [
+  "assets/audio/wheel/ww_cake.mp3"
+ ],
+ "لمبة": [
+  "assets/audio/wheel/ww_lightbulb.mp3"
+ ],
+ "لعبة": [
+  "assets/audio/wheel/ww_teddy.mp3"
+ ],
+ "لسان": [
+  "assets/audio/wheel/ww_tongue.mp3"
+ ],
+ "لقلق": [
+  "assets/audio/wheel/ww_stork.mp3"
+ ],
+ "ليل": [
+  "assets/audio/wheel/ww_night.mp3"
+ ],
+ "لبن": [
+  "assets/audio/wheel/ww_milk.mp3"
+ ],
+ "يقطين": [
+  "assets/audio/wheel/ww_pumpkin.mp3"
+ ],
+ "يخت": [
+  "assets/audio/wheel/ww_yacht.mp3"
+ ],
+ "ياسمين": [
+  "assets/audio/wheel/ww_jasmine.mp3"
+ ],
+ "يرقة": [
+  "assets/audio/wheel/ww_caterpillar.mp3"
+ ],
+ "ينبوع": [
+  "assets/audio/wheel/ww_spring.mp3"
+ ],
+ "أنف": [
+  "assets/audio/wheel/ww_nose.mp3"
+ ],
+ "أريكة": [
+  "assets/audio/wheel/ww_sofa.mp3"
+ ],
+ "إبرة": [
+  "assets/audio/wheel/ww_needle.mp3"
+ ],
+ "تين": [
+  "assets/audio/wheel/ww_fig.mp3"
+ ],
+ "تمر": [
+  "assets/audio/wheel/ww_dates.mp3"
+ ],
+ "تلميذ": [
+  "assets/audio/wheel/ww_student.mp3"
+ ],
+ "ثلاجة": [
+  "assets/audio/wheel/ww_fridge.mp3"
+ ],
+ "ثريا": [
+  "assets/audio/wheel/ww_chandelier.mp3"
+ ],
+ "حمامة": [
+  "assets/audio/wheel/ww_dove.mp3"
+ ],
+ "راديو": [
+  "assets/audio/wheel/ww_radio.mp3"
+ ],
+ "رمل": [
+  "assets/audio/wheel/ww_sand.mp3"
+ ],
+ "رجل": [
+  "assets/audio/wheel/ww_man.mp3"
+ ],
+ "رز": [
+  "assets/audio/wheel/ww_rice.mp3"
+ ],
+ "زجاجة": [
+  "assets/audio/wheel/ww_bottle.mp3"
+ ],
+ "زرار": [
+  "assets/audio/wheel/ww_button.mp3"
+ ],
+ "زبدة": [
+  "assets/audio/wheel/ww_butter.mp3"
+ ],
+ "زبيب": [
+  "assets/audio/wheel/ww_raisins.mp3"
+ ],
+ "زيت": [
+  "assets/audio/wheel/ww_oil.mp3"
+ ],
+ "سرير": [
+  "assets/audio/wheel/ww_bed.mp3"
+ ],
+ "شباك": [
+  "assets/audio/wheel/ww_window.mp3"
+ ],
+ "شمام": [
+  "assets/audio/wheel/ww_melon.mp3"
+ ],
+ "صبار": [
+  "assets/audio/wheel/ww_cactus.mp3"
+ ],
+ "صابون": [
+  "assets/audio/wheel/ww_soap.mp3"
+ ],
+ "صياد": [
+  "assets/audio/wheel/ww_fisherman.mp3"
+ ],
+ "ضب": [
+  "assets/audio/wheel/ww_lizard.mp3"
+ ],
+ "ظهر": [
+  "assets/audio/wheel/ww_back.mp3"
+ ],
+ "عسل": [
+  "assets/audio/wheel/ww_honey.mp3"
+ ],
+ "عقرب": [
+  "assets/audio/wheel/ww_scorpion.mp3"
+ ],
+ "عربة": [
+  "assets/audio/wheel/ww_cart.mp3"
+ ],
+ "علبة": [
+  "assets/audio/wheel/ww_tincan.mp3"
+ ],
+ "عنكبوت": [
+  "assets/audio/wheel/ww_spider.mp3"
+ ],
+ "غابة": [
+  "assets/audio/wheel/ww_forest.mp3"
+ ],
+ "غلاية": [
+  "assets/audio/wheel/ww_kettle.mp3"
+ ],
+ "فلفل": [
+  "assets/audio/wheel/ww_pepper.mp3"
+ ],
+ "نظارة": [
+  "assets/audio/wheel/ww_glasses.mp3"
+ ],
+ "نار": [
+  "assets/audio/wheel/ww_fire.mp3"
+ ],
+ "هليكوبتر": [
+  "assets/audio/wheel/ww_helicopter.mp3"
+ ],
+ "وسادة": [
+  "assets/audio/wheel/ww_pillow.mp3"
+ ],
+ "واحة": [
+  "assets/audio/wheel/ww_oasis.mp3"
+ ],
+ "ورق": [
+  "assets/audio/wheel/ww_paper.mp3"
+ ],
+ "وعاء": [
+  "assets/audio/wheel/ww_bowl.mp3"
+ ],
+ "وشاح": [
+  "assets/audio/wheel/ww_scarf.mp3"
+ ],
+ "يعسوب": [
+  "assets/audio/wheel/ww_dragonfly.mp3"
+ ],
+ "أرجوحة": [
+  "assets/audio/wheel/ww_swing.mp3"
+ ],
+ "إبريق": [
+  "assets/audio/wheel/ww_jug.mp3"
+ ],
+ "ألماس": [
+  "assets/audio/wheel/ww_diamond.mp3"
+ ],
+ "تاكسي": [
+  "assets/audio/wheel/ww_taxi.mp3"
+ ],
+ "تنورة": [
+  "assets/audio/wheel/ww_skirt.mp3"
+ ],
+ "تلسكوب": [
+  "assets/audio/wheel/ww_telescope.mp3"
+ ],
+ "جيتار": [
+  "assets/audio/wheel/ww_guitar.mp3"
+ ],
+ "جاموس": [
+  "assets/audio/wheel/ww_buffalo.mp3"
+ ],
+ "جاكيت": [
+  "assets/audio/wheel/ww_jacket.mp3"
+ ],
+ "جرة": [
+  "assets/audio/wheel/ww_jar.mp3"
+ ],
+ "حقيبة": [
+  "assets/audio/wheel/ww_bag.mp3"
+ ],
+ "حديقة": [
+  "assets/audio/wheel/ww_garden.mp3"
+ ],
+ "حاسوب": [
+  "assets/audio/wheel/ww_laptop.mp3"
+ ],
+ "خريطة": [
+  "assets/audio/wheel/ww_map.mp3"
+ ],
+ "خوذة": [
+  "assets/audio/wheel/ww_helmet.mp3"
+ ],
+ "خلية": [
+  "assets/audio/wheel/ww_beehive.mp3"
+ ],
+ "دمية": [
+  "assets/audio/wheel/ww_doll.mp3"
+ ],
+ "درج": [
+  "assets/audio/wheel/ww_stairs.mp3"
+ ],
+ "دودة": [
+  "assets/audio/wheel/ww_worm.mp3"
+ ],
+ "دائرة": [
+  "assets/audio/wheel/ww_circle.mp3"
+ ],
+ "ذبابة": [
+  "assets/audio/wheel/ww_fly.mp3"
+ ],
+ "ذراع": [
+  "assets/audio/wheel/ww_arm.mp3"
+ ],
+ "ذيل": [
+  "assets/audio/wheel/ww_tail.mp3"
+ ],
+ "ذقن": [
+  "assets/audio/wheel/ww_chin.mp3"
+ ],
+ "روبوت": [
+  "assets/audio/wheel/ww_robot.mp3"
+ ],
+ "رسام": [
+  "assets/audio/wheel/ww_painter.mp3"
+ ],
+ "راعي": [
+  "assets/audio/wheel/ww_shepherd.mp3"
+ ],
+ "زبادي": [
+  "assets/audio/wheel/ww_yogurt.mp3"
+ ],
+ "زهرية": [
+  "assets/audio/wheel/ww_vase.mp3"
+ ],
+ "زنجبيل": [
+  "assets/audio/wheel/ww_ginger.mp3"
+ ],
+ "سلة": [
+  "assets/audio/wheel/ww_basket.mp3"
+ ],
+ "سنجاب": [
+  "assets/audio/wheel/ww_squirrel.mp3"
+ ],
+ "سبورة": [
+  "assets/audio/wheel/ww_blackboard.mp3"
+ ],
+ "سلطة": [
+  "assets/audio/wheel/ww_salad.mp3"
+ ],
+ "شوكة": [
+  "assets/audio/wheel/ww_fork.mp3"
+ ],
+ "شاطئ": [
+  "assets/audio/wheel/ww_beach.mp3"
+ ],
+ "شوكولاتة": [
+  "assets/audio/wheel/ww_chocolate.mp3"
+ ],
+ "صنبور": [
+  "assets/audio/wheel/ww_tap.mp3"
+ ],
+ "صورة": [
+  "assets/audio/wheel/ww_frame.mp3"
+ ],
+ "صدفة": [
+  "assets/audio/wheel/ww_shell.mp3"
+ ],
+ "ضفيرة": [
+  "assets/audio/wheel/ww_braid.mp3"
+ ],
+ "طفل": [
+  "assets/audio/wheel/ww_child.mp3"
+ ],
+ "طابعة": [
+  "assets/audio/wheel/ww_printer.mp3"
+ ],
+ "طاحونة": [
+  "assets/audio/wheel/ww_windmill.mp3"
+ ],
+ "طرد": [
+  "assets/audio/wheel/ww_parcel.mp3"
+ ],
+ "عش": [
+  "assets/audio/wheel/ww_nest.mp3"
+ ],
+ "عجلة": [
+  "assets/audio/wheel/ww_wheel.mp3"
+ ],
+ "عصير": [
+  "assets/audio/wheel/ww_juice.mp3"
+ ],
+ "عملة": [
+  "assets/audio/wheel/ww_coin.mp3"
+ ],
+ "غصن": [
+  "assets/audio/wheel/ww_branch.mp3"
+ ],
+ "غواص": [
+  "assets/audio/wheel/ww_diver.mp3"
+ ],
+ "فنجان": [
+  "assets/audio/wheel/ww_cup.mp3"
+ ],
+ "فطر": [
+  "assets/audio/wheel/ww_mushroom.mp3"
+ ],
+ "فرشاة": [
+  "assets/audio/wheel/ww_toothbrush.mp3"
+ ],
+ "فرن": [
+  "assets/audio/wheel/ww_oven.mp3"
+ ],
+ "قدر": [
+  "assets/audio/wheel/ww_pot.mp3"
+ ],
+ "قبعة": [
+  "assets/audio/wheel/ww_hat.mp3"
+ ],
+ "قلعة": [
+  "assets/audio/wheel/ww_castle.mp3"
+ ],
+ "قفص": [
+  "assets/audio/wheel/ww_cage.mp3"
+ ],
+ "كاميرا": [
+  "assets/audio/wheel/ww_camera.mp3"
+ ],
+ "كوكب": [
+  "assets/audio/wheel/ww_planet.mp3"
+ ],
+ "كنز": [
+  "assets/audio/wheel/ww_treasure.mp3"
+ ],
+ "لؤلؤ": [
+  "assets/audio/wheel/ww_pearl.mp3"
+ ],
+ "لوز": [
+  "assets/audio/wheel/ww_almond.mp3"
+ ],
+ "نعامة": [
+  "assets/audio/wheel/ww_ostrich.mp3"
+ ],
+ "نسر": [
+  "assets/audio/wheel/ww_eagle.mp3"
+ ],
+ "نعل": [
+  "assets/audio/wheel/ww_sandal.mp3"
+ ],
+ "نافورة": [
+  "assets/audio/wheel/ww_fountain.mp3"
+ ],
+ "همبرغر": [
+  "assets/audio/wheel/ww_burger.mp3"
+ ],
+ "وعل": [
+  "assets/audio/wheel/ww_ibex.mp3"
+ ],
+ "وسام": [
+  "assets/audio/wheel/ww_medal.mp3"
+ ],
+ "هذه هي الصورة": [
+  "assets/audio/wheel/w_this_is_it.mp3"
+ ]
+}

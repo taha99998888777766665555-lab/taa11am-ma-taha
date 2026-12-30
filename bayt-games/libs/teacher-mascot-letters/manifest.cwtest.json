@@ -1,0 +1,2345 @@
+{
+ "id": "teacher-mascot-letters",
+ "version": 1,
+ "frameScale": 0.5208333333333334,
+ "standHeight": 747,
+ "frames": {
+  "book": {
+   "file": "assets/frames/book.webp",
+   "w": 333,
+   "h": 768,
+   "ax": 135.6,
+   "ay": 768.2,
+   "alpha": true,
+   "headScale": 1.0137
+  },
+  "bow": {
+   "file": "assets/frames/bow.webp",
+   "w": 223,
+   "h": 695,
+   "ax": 116.6,
+   "ay": 694.7,
+   "alpha": true,
+   "headScale": 0.9645
+  },
+  "bye": {
+   "file": "assets/frames/bye.webp",
+   "w": 323,
+   "h": 760,
+   "ax": 175.9,
+   "ay": 759.7,
+   "alpha": true,
+   "headScale": 1.0067
+  },
+  "calm": {
+   "file": "assets/frames/calm.webp",
+   "w": 453,
+   "h": 751,
+   "ax": 220.8,
+   "ay": 751.5,
+   "alpha": true,
+   "headScale": 0.9964
+  },
+  "cheer": {
+   "file": "assets/frames/cheer.webp",
+   "w": 487,
+   "h": 731,
+   "ax": 249.4,
+   "ay": 730.9,
+   "alpha": true,
+   "headScale": 0.9938
+  },
+  "clap": {
+   "file": "assets/frames/clap.webp",
+   "w": 270,
+   "h": 726,
+   "ax": 128.6,
+   "ay": 726,
+   "alpha": true,
+   "headScale": 0.9548
+  },
+  "explain": {
+   "file": "assets/frames/explain.webp",
+   "w": 355,
+   "h": 751,
+   "ax": 222.7,
+   "ay": 750.9,
+   "alpha": true,
+   "headScale": 1.0082
+  },
+  "fists": {
+   "file": "assets/frames/fists.webp",
+   "w": 351,
+   "h": 726,
+   "ax": 191.2,
+   "ay": 726,
+   "alpha": true,
+   "headScale": 0.9606
+  },
+  "idle": {
+   "file": "assets/frames/idle.webp",
+   "w": 269,
+   "h": 747,
+   "ax": 141,
+   "ay": 747.4,
+   "alpha": true,
+   "headScale": 1
+  },
+  "jump": {
+   "file": "assets/frames/jump.webp",
+   "w": 487,
+   "h": 674,
+   "ax": 265.1,
+   "ay": 736.9,
+   "alpha": true,
+   "headScale": 1.0006
+  },
+  "listen": {
+   "file": "assets/frames/listen.webp",
+   "w": 295,
+   "h": 737,
+   "ax": 144.8,
+   "ay": 736.7,
+   "alpha": true,
+   "headScale": 0.9688
+  },
+  "pickup": {
+   "file": "assets/frames/pickup.webp",
+   "w": 368,
+   "h": 569,
+   "ax": 189.4,
+   "ay": 569.3,
+   "alpha": true,
+   "headScale": 1
+  },
+  "pointDown": {
+   "file": "assets/frames/pointDown.webp",
+   "w": 324,
+   "h": 761,
+   "ax": 179.3,
+   "ay": 760.9,
+   "alpha": true,
+   "headScale": 1
+  },
+  "pointL": {
+   "file": "assets/frames/pointL.webp",
+   "w": 420,
+   "h": 738,
+   "ax": 277.3,
+   "ay": 737.5,
+   "alpha": true,
+   "headScale": 1
+  },
+  "pointR": {
+   "file": "assets/frames/pointR.webp",
+   "w": 384,
+   "h": 722,
+   "ax": 144.2,
+   "ay": 722,
+   "alpha": true,
+   "headScale": 0.9488
+  },
+  "pointUp": {
+   "file": "assets/frames/pointUp.webp",
+   "w": 354,
+   "h": 756,
+   "ax": 149,
+   "ay": 756.1,
+   "alpha": true,
+   "headScale": 1.011
+  },
+  "t135": {
+   "file": "assets/frames/t135.webp",
+   "w": 281,
+   "h": 754,
+   "ax": 165.4,
+   "ay": 753.6,
+   "alpha": true,
+   "headScale": 1
+  },
+  "t180": {
+   "file": "assets/frames/t180.webp",
+   "w": 281,
+   "h": 758,
+   "ax": 142.3,
+   "ay": 758.3,
+   "alpha": true,
+   "headScale": 1
+  },
+  "t225": {
+   "file": "assets/frames/t225.webp",
+   "w": 277,
+   "h": 750,
+   "ax": 165.2,
+   "ay": 750,
+   "alpha": true,
+   "headScale": 1
+  },
+  "t270": {
+   "file": "assets/frames/t270.webp",
+   "w": 204,
+   "h": 752,
+   "ax": 77.9,
+   "ay": 752.1,
+   "alpha": true,
+   "headScale": 1
+  },
+  "t315": {
+   "file": "assets/frames/t315.webp",
+   "w": 265,
+   "h": 764,
+   "ax": 122.5,
+   "ay": 763.5,
+   "alpha": true,
+   "headScale": 1
+  },
+  "t45": {
+   "file": "assets/frames/t45.webp",
+   "w": 278,
+   "h": 764,
+   "ax": 138.5,
+   "ay": 764.1,
+   "alpha": true,
+   "headScale": 1
+  },
+  "t90": {
+   "file": "assets/frames/t90.webp",
+   "w": 213,
+   "h": 754,
+   "ax": 133.2,
+   "ay": 753.6,
+   "alpha": true,
+   "headScale": 1
+  },
+  "think": {
+   "file": "assets/frames/think.webp",
+   "w": 261,
+   "h": 754,
+   "ax": 131.5,
+   "ay": 754.5,
+   "alpha": true,
+   "headScale": 0.9956
+  },
+  "thumb": {
+   "file": "assets/frames/thumb.webp",
+   "w": 292,
+   "h": 740,
+   "ax": 153.2,
+   "ay": 739.6,
+   "alpha": true,
+   "headScale": 0.9726
+  },
+  "wave": {
+   "file": "assets/frames/wave.webp",
+   "w": 330,
+   "h": 770,
+   "ax": 189.7,
+   "ay": 770,
+   "alpha": true,
+   "headScale": 1.0259
+  },
+  "welcome": {
+   "file": "assets/frames/welcome.webp",
+   "w": 512,
+   "h": 757,
+   "ax": 258.5,
+   "ay": 756.9,
+   "alpha": true,
+   "headScale": 0.9967
+  },
+  "wl1": {
+   "file": "assets/frames/wl1.webp",
+   "w": 389,
+   "h": 735,
+   "ax": 199.4,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "wl2": {
+   "file": "assets/frames/wl2.webp",
+   "w": 354,
+   "h": 735,
+   "ax": 150.8,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "wl3": {
+   "file": "assets/frames/wl3.webp",
+   "w": 251,
+   "h": 740,
+   "ax": 131.7,
+   "ay": 740.1,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "wl4": {
+   "file": "assets/frames/wl4.webp",
+   "w": 306,
+   "h": 735,
+   "ax": 155.9,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "wl5": {
+   "file": "assets/frames/wl5.webp",
+   "w": 409,
+   "h": 736,
+   "ax": 216,
+   "ay": 736.3,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "wl6": {
+   "file": "assets/frames/wl6.webp",
+   "w": 350,
+   "h": 735,
+   "ax": 148.3,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "wl7": {
+   "file": "assets/frames/wl7.webp",
+   "w": 249,
+   "h": 738,
+   "ax": 135.5,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "wl8": {
+   "file": "assets/frames/wl8.webp",
+   "w": 275,
+   "h": 735,
+   "ax": 138.1,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "wr1": {
+   "file": "assets/frames/wr1.webp",
+   "w": 373,
+   "h": 734,
+   "ax": 176.4,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "wr2": {
+   "file": "assets/frames/wr2.webp",
+   "w": 327,
+   "h": 734,
+   "ax": 116.3,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "wr3": {
+   "file": "assets/frames/wr3.webp",
+   "w": 243,
+   "h": 734,
+   "ax": 148.3,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "wr4": {
+   "file": "assets/frames/wr4.webp",
+   "w": 376,
+   "h": 734,
+   "ax": 209.6,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "wr5": {
+   "file": "assets/frames/wr5.webp",
+   "w": 368,
+   "h": 734,
+   "ax": 147,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "wr6": {
+   "file": "assets/frames/wr6.webp",
+   "w": 336,
+   "h": 734,
+   "ax": 166.2,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "wr7": {
+   "file": "assets/frames/wr7.webp",
+   "w": 249,
+   "h": 735,
+   "ax": 152.1,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "wr8": {
+   "file": "assets/frames/wr8.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "b1_reach": {
+   "file": "assets/batch01/b1_reach.webp",
+   "w": 400,
+   "h": 736,
+   "ax": 133.3,
+   "ay": 736.5,
+   "alpha": true,
+   "headScale": 0.9446,
+   "batch01": true
+  },
+  "b1_grip": {
+   "file": "assets/batch01/b1_grip.webp",
+   "w": 403,
+   "h": 734,
+   "ax": 132.6,
+   "ay": 734.3,
+   "alpha": true,
+   "headScale": 0.9412,
+   "batch01": true
+  },
+  "b1_pull": {
+   "file": "assets/batch01/b1_pull.webp",
+   "w": 299,
+   "h": 733,
+   "ax": 135.6,
+   "ay": 733.2,
+   "alpha": true,
+   "headScale": 0.9397,
+   "batch01": true
+  },
+  "b1_carry_idle": {
+   "file": "assets/batch01/b1_carry_idle.webp",
+   "w": 284,
+   "h": 736,
+   "ax": 133.6,
+   "ay": 735.6,
+   "alpha": true,
+   "headScale": 0.9518,
+   "batch01": true
+  },
+  "b1_bag_open_front": {
+   "file": "assets/batch01/b1_bag_open_front.webp",
+   "w": 316,
+   "h": 740,
+   "ax": 146.0,
+   "ay": 739.8,
+   "alpha": true,
+   "headScale": 0.9783,
+   "batch01": true
+  },
+  "b1_bag_open_back": {
+   "file": "assets/batch01/b1_bag_open_back.webp",
+   "w": 316,
+   "h": 740,
+   "ax": 146.0,
+   "ay": 739.8,
+   "alpha": true,
+   "headScale": 0.9783,
+   "batch01": true
+  },
+  "b1_bag_open": {
+   "file": "assets/batch01/b1_bag_open.webp",
+   "w": 316,
+   "h": 740,
+   "ax": 146.0,
+   "ay": 739.8,
+   "alpha": true,
+   "headScale": 0.9783,
+   "batch01": true
+  },
+  "b1_bag_close": {
+   "file": "assets/batch01/b1_bag_close.webp",
+   "w": 317,
+   "h": 747,
+   "ax": 153.6,
+   "ay": 746.9,
+   "alpha": true,
+   "headScale": 0.989,
+   "batch01": true
+  },
+  "b1_bag_on_back": {
+   "file": "assets/batch01/b1_bag_on_back.webp",
+   "w": 282,
+   "h": 746,
+   "ax": 156.7,
+   "ay": 746.4,
+   "alpha": true,
+   "headScale": 0.9755,
+   "batch01": true
+  },
+  "b1_reach_low": {
+   "file": "assets/batch01/b1_reach_low.webp",
+   "w": 422,
+   "h": 693,
+   "ax": 103.8,
+   "ay": 693.2,
+   "alpha": true,
+   "headScale": 0.968,
+   "batch01": true
+  },
+  "b1_pickup": {
+   "file": "assets/batch01/b1_pickup.webp",
+   "w": 432,
+   "h": 503,
+   "ax": 141.5,
+   "ay": 502.7,
+   "alpha": true,
+   "headScale": 0.968,
+   "batch01": true
+  },
+  "b1_rise": {
+   "file": "assets/batch01/b1_rise.webp",
+   "w": 340,
+   "h": 712,
+   "ax": 115.9,
+   "ay": 712.4,
+   "alpha": true,
+   "headScale": 0.968,
+   "batch01": true
+  },
+  "cwr1": {
+   "file": "assets/cw_test/cwr1.webp",
+   "w": 373,
+   "h": 734,
+   "ax": 176.4,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wr1": {
+   "file": "assets/cw_test/cwf_wr1.webp",
+   "w": 373,
+   "h": 734,
+   "ax": 176.4,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwr2": {
+   "file": "assets/cw_test/cwr2.webp",
+   "w": 327,
+   "h": 734,
+   "ax": 116.3,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wr2": {
+   "file": "assets/cw_test/cwf_wr2.webp",
+   "w": 327,
+   "h": 734,
+   "ax": 116.3,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwr3": {
+   "file": "assets/cw_test/cwr3.webp",
+   "w": 243,
+   "h": 734,
+   "ax": 148.3,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wr3": {
+   "file": "assets/cw_test/cwf_wr3.webp",
+   "w": 243,
+   "h": 734,
+   "ax": 148.3,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwr4": {
+   "file": "assets/cw_test/cwr4.webp",
+   "w": 376,
+   "h": 734,
+   "ax": 209.6,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wr4": {
+   "file": "assets/cw_test/cwf_wr4.webp",
+   "w": 376,
+   "h": 734,
+   "ax": 209.6,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwr5": {
+   "file": "assets/cw_test/cwr5.webp",
+   "w": 368,
+   "h": 734,
+   "ax": 147,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wr5": {
+   "file": "assets/cw_test/cwf_wr5.webp",
+   "w": 368,
+   "h": 734,
+   "ax": 147,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwr6": {
+   "file": "assets/cw_test/cwr6.webp",
+   "w": 336,
+   "h": 734,
+   "ax": 166.2,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wr6": {
+   "file": "assets/cw_test/cwf_wr6.webp",
+   "w": 336,
+   "h": 734,
+   "ax": 166.2,
+   "ay": 733.7,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwr7": {
+   "file": "assets/cw_test/cwr7.webp",
+   "w": 249,
+   "h": 735,
+   "ax": 152.1,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wr7": {
+   "file": "assets/cw_test/cwf_wr7.webp",
+   "w": 249,
+   "h": 735,
+   "ax": 152.1,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwr8": {
+   "file": "assets/cw_test/cwr8.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wr8": {
+   "file": "assets/cw_test/cwf_wr8.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwl1": {
+   "file": "assets/cw_test/cwl1.webp",
+   "w": 389,
+   "h": 735,
+   "ax": 199.4,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wl1": {
+   "file": "assets/cw_test/cwf_wl1.webp",
+   "w": 389,
+   "h": 735,
+   "ax": 199.4,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwl2": {
+   "file": "assets/cw_test/cwl2.webp",
+   "w": 354,
+   "h": 735,
+   "ax": 150.8,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wl2": {
+   "file": "assets/cw_test/cwf_wl2.webp",
+   "w": 354,
+   "h": 735,
+   "ax": 150.8,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwl3": {
+   "file": "assets/cw_test/cwl3.webp",
+   "w": 251,
+   "h": 740,
+   "ax": 131.7,
+   "ay": 740.1,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wl3": {
+   "file": "assets/cw_test/cwf_wl3.webp",
+   "w": 251,
+   "h": 740,
+   "ax": 131.7,
+   "ay": 740.1,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwl4": {
+   "file": "assets/cw_test/cwl4.webp",
+   "w": 306,
+   "h": 735,
+   "ax": 155.9,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wl4": {
+   "file": "assets/cw_test/cwf_wl4.webp",
+   "w": 306,
+   "h": 735,
+   "ax": 155.9,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwl5": {
+   "file": "assets/cw_test/cwl5.webp",
+   "w": 409,
+   "h": 736,
+   "ax": 216,
+   "ay": 736.3,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wl5": {
+   "file": "assets/cw_test/cwf_wl5.webp",
+   "w": 409,
+   "h": 736,
+   "ax": 216,
+   "ay": 736.3,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwl6": {
+   "file": "assets/cw_test/cwl6.webp",
+   "w": 350,
+   "h": 735,
+   "ax": 148.3,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wl6": {
+   "file": "assets/cw_test/cwf_wl6.webp",
+   "w": 350,
+   "h": 735,
+   "ax": 148.3,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwl7": {
+   "file": "assets/cw_test/cwl7.webp",
+   "w": 249,
+   "h": 738,
+   "ax": 135.5,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wl7": {
+   "file": "assets/cw_test/cwf_wl7.webp",
+   "w": 249,
+   "h": 738,
+   "ax": 135.5,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwl8": {
+   "file": "assets/cw_test/cwl8.webp",
+   "w": 275,
+   "h": 735,
+   "ax": 138.1,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwf_wl8": {
+   "file": "assets/cw_test/cwf_wl8.webp",
+   "w": 275,
+   "h": 735,
+   "ax": 138.1,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwsettle1": {
+   "file": "assets/cw_test/cwsettle1.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwfs1": {
+   "file": "assets/cw_test/cwfs1.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwsettle2": {
+   "file": "assets/cw_test/cwsettle2.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwfs2": {
+   "file": "assets/cw_test/cwfs2.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwsettle3": {
+   "file": "assets/cw_test/cwsettle3.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwfs3": {
+   "file": "assets/cw_test/cwfs3.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwsettle4": {
+   "file": "assets/cw_test/cwsettle4.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwfs4": {
+   "file": "assets/cw_test/cwfs4.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwsettle5": {
+   "file": "assets/cw_test/cwsettle5.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwfs5": {
+   "file": "assets/cw_test/cwfs5.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwsettle6": {
+   "file": "assets/cw_test/cwsettle6.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwfs6": {
+   "file": "assets/cw_test/cwfs6.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwsettle7": {
+   "file": "assets/cw_test/cwsettle7.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwfs7": {
+   "file": "assets/cw_test/cwfs7.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwstand": {
+   "file": "assets/cw_test/cwstand2.webp",
+   "w": 297,
+   "h": 735,
+   "ax": 150.5,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwfs_stand": {
+   "file": "assets/cw_test/cwstand2_front.webp",
+   "w": 297,
+   "h": 735,
+   "ax": 150.5,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwlstand": {
+   "file": "assets/cw_test/cwlstand2.webp",
+   "w": 274,
+   "h": 735,
+   "ax": 143.0,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwlstand_front": {
+   "file": "assets/cw_test/cwlstand2_front.webp",
+   "w": 274,
+   "h": 735,
+   "ax": 143.0,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwlstop1": {
+   "file": "assets/cw_test/cwlstop1.webp",
+   "w": 345,
+   "h": 735,
+   "ax": 144.0,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwlstop1_front": {
+   "file": "assets/cw_test/cwlstop1_front.webp",
+   "w": 345,
+   "h": 735,
+   "ax": 144.0,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwlstop2": {
+   "file": "assets/cw_test/cwlstop2.webp",
+   "w": 271,
+   "h": 735,
+   "ax": 136.3,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwlstop2_front": {
+   "file": "assets/cw_test/cwlstop2_front.webp",
+   "w": 271,
+   "h": 735,
+   "ax": 136.3,
+   "ay": 735,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwtrans1": {
+   "file": "assets/cw_test/cwtrans1.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwtrans2": {
+   "file": "assets/cw_test/cwtrans2.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwtrans3": {
+   "file": "assets/cw_test/cwtrans3.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwtrans4": {
+   "file": "assets/cw_test/cwtrans4.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "cwtrans5": {
+   "file": "assets/cw_test/cwtrans5.webp",
+   "w": 394,
+   "h": 738,
+   "ax": 208.4,
+   "ay": 737.6,
+   "alpha": true,
+   "headScale": 2.4543
+  },
+  "t45_carry": {
+   "file": "assets/cw_test/t45_carry.webp",
+   "w": 278,
+   "h": 764,
+   "ax": 138.5,
+   "ay": 764.1,
+   "alpha": true,
+   "headScale": 1
+  },
+  "t315_carry": {
+   "file": "assets/cw_test/t315_carry.webp",
+   "w": 265,
+   "h": 764,
+   "ax": 122.5,
+   "ay": 763.5,
+   "alpha": true,
+   "headScale": 1
+  },
+  "b1_bag_open_g2": {
+   "file": "assets/cw_test/b1_bag_open_g2.webp",
+   "w": 316,
+   "h": 740,
+   "ax": 149.1,
+   "ay": 739.8,
+   "alpha": true,
+   "bagsetB": true
+  },
+  "b1_bag_open_g2_back": {
+   "file": "assets/cw_test/b1_bag_open_g2_back.webp",
+   "w": 316,
+   "h": 740,
+   "ax": 149.1,
+   "ay": 739.8,
+   "alpha": true,
+   "bagsetB": true
+  },
+  "b1_bag_open_g2_front": {
+   "file": "assets/cw_test/b1_bag_open_g2_front.webp",
+   "w": 316,
+   "h": 740,
+   "ax": 149.1,
+   "ay": 739.8,
+   "alpha": true,
+   "bagsetB": true
+  },
+  "b1_bag_close_gen1": {
+   "file": "assets/cw_test/b1_bag_close_gen1.webp",
+   "w": 316,
+   "h": 740,
+   "ax": 145.7,
+   "ay": 739.8,
+   "alpha": true,
+   "bagsetB": true
+  }
+ },
+ "alpha": true,
+ "face": {
+  "expressions": {
+   "happy": "assets/face/face_happy.webp",
+   "surprise": "assets/face/face_surprise.webp",
+   "focus": "assets/face/face_focus.webp",
+   "encourage": "assets/face/face_encourage.webp",
+   "calm": "assets/face/face_calm.webp",
+   "lookl": "assets/face/eyes_lookl.webp",
+   "lookr": "assets/face/eyes_lookr.webp",
+   "looku": "assets/face/eyes_looku.webp",
+   "lookd": "assets/face/eyes_lookd.webp"
+  },
+  "blink": "assets/face/eyes_blink.webp",
+  "mouths": {
+   "a": "assets/face/mouth_a.webp",
+   "e": "assets/face/mouth_e.webp",
+   "o": "assets/face/mouth_o.webp",
+   "u": "assets/face/mouth_u.webp",
+   "fv": "assets/face/mouth_fv.webp",
+   "mb": "assets/face/mouth_mb.webp"
+  },
+  "anchors": {
+   "book": {
+    "face": {
+     "x": 59.2,
+     "y": 52.9,
+     "w": 134
+    },
+    "eyes": {
+     "x": 65,
+     "y": 61.7,
+     "w": 125.3
+    },
+    "mouth": {
+     "x": 97,
+     "y": 116.4,
+     "w": 78.1
+    }
+   },
+   "bye": {
+    "face": {
+     "x": 103.6,
+     "y": 46.5,
+     "w": 122.4
+    },
+    "eyes": {
+     "x": 108.9,
+     "y": 54.4,
+     "w": 114.4
+    },
+    "mouth": {
+     "x": 138.2,
+     "y": 104.5,
+     "w": 71.3
+    }
+   },
+   "cheer": {
+    "face": {
+     "x": 169.6,
+     "y": 44.5,
+     "w": 128.9
+    },
+    "eyes": {
+     "x": 175.2,
+     "y": 52.9,
+     "w": 120.5
+    },
+    "mouth": {
+     "x": 206,
+     "y": 105.6,
+     "w": 75.1
+    }
+   },
+   "clap": {
+    "face": {
+     "x": 33.6,
+     "y": 46.6,
+     "w": 128
+    },
+    "eyes": {
+     "x": 39.2,
+     "y": 55,
+     "w": 119.7
+    },
+    "mouth": {
+     "x": 69.8,
+     "y": 107.3,
+     "w": 74.6
+    }
+   },
+   "explain": {
+    "face": {
+     "x": 138.3,
+     "y": 46,
+     "w": 127.6
+    },
+    "eyes": {
+     "x": 143.8,
+     "y": 54.3,
+     "w": 119.3
+    },
+    "mouth": {
+     "x": 174.4,
+     "y": 106.5,
+     "w": 74.3
+    }
+   },
+   "fists": {
+    "face": {
+     "x": 96.5,
+     "y": 46.1,
+     "w": 123.4
+    },
+    "eyes": {
+     "x": 101.9,
+     "y": 54.1,
+     "w": 115.3
+    },
+    "mouth": {
+     "x": 131.4,
+     "y": 104.6,
+     "w": 71.9
+    }
+   },
+   "idle": {
+    "face": {
+     "x": 66.7,
+     "y": 51,
+     "w": 119.8
+    },
+    "eyes": {
+     "x": 71.9,
+     "y": 58.9,
+     "w": 112
+    },
+    "mouth": {
+     "x": 100.5,
+     "y": 107.8,
+     "w": 69.8
+    }
+   },
+   "jump": {
+    "face": {
+     "x": 164.9,
+     "y": 59.3,
+     "w": 131
+    },
+    "eyes": {
+     "x": 170.6,
+     "y": 67.9,
+     "w": 122.5
+    },
+    "mouth": {
+     "x": 201.9,
+     "y": 121.4,
+     "w": 76.3
+    }
+   },
+   "pointR": {
+    "face": {
+     "x": 43.6,
+     "y": 45.6,
+     "w": 129
+    },
+    "eyes": {
+     "x": 49.2,
+     "y": 54,
+     "w": 120.5
+    },
+    "mouth": {
+     "x": 80,
+     "y": 106.8,
+     "w": 75.1
+    }
+   },
+   "pointUp": {
+    "face": {
+     "x": 37.3,
+     "y": 41.5,
+     "w": 130.5
+    },
+    "eyes": {
+     "x": 42.9,
+     "y": 50,
+     "w": 122
+    },
+    "mouth": {
+     "x": 74.2,
+     "y": 103.3,
+     "w": 76
+    }
+   },
+   "think": {
+    "face": {
+     "x": 21.6,
+     "y": 45.4,
+     "w": 129.1
+    },
+    "eyes": {
+     "x": 27.2,
+     "y": 53.8,
+     "w": 120.7
+    },
+    "mouth": {
+     "x": 58.1,
+     "y": 106.6,
+     "w": 75.2
+    }
+   },
+   "thumb": {
+    "face": {
+     "x": 61.7,
+     "y": 48,
+     "w": 125.5
+    },
+    "eyes": {
+     "x": 67.1,
+     "y": 56.2,
+     "w": 117.4
+    },
+    "mouth": {
+     "x": 97.2,
+     "y": 107.5,
+     "w": 73.1
+    }
+   },
+   "wave": {
+    "face": {
+     "x": 136.5,
+     "y": 50.1,
+     "w": 116.4
+    },
+    "eyes": {
+     "x": 141.5,
+     "y": 57.7,
+     "w": 108.8
+    },
+    "mouth": {
+     "x": 169.4,
+     "y": 105.2,
+     "w": 67.8
+    }
+   },
+   "welcome": {
+    "face": {
+     "x": 173.4,
+     "y": 48.5,
+     "w": 127.4
+    },
+    "eyes": {
+     "x": 179,
+     "y": 56.8,
+     "w": 119.1
+    },
+    "mouth": {
+     "x": 209.4,
+     "y": 108.9,
+     "w": 74.2
+    }
+   }
+  },
+  "aliases": {
+   "joy": "happy",
+   "think": "focus",
+   "thinking": "focus",
+   "wrong": "calm",
+   "retry": "calm",
+   "encourage": "encourage",
+   "listen": "lookr",
+   "wow": "surprise",
+   "neutral": null
+  }
+ },
+ "sideFrames": [],
+ "poses": {
+  "idle": {
+   "frame": "idle"
+  },
+  "wave": {
+   "frame": "wave"
+  },
+  "thumb": {
+   "frame": "thumb"
+  },
+  "clap": {
+   "frame": "clap"
+  },
+  "think": {
+   "frame": "think"
+  },
+  "book": {
+   "frame": "book"
+  },
+  "cheer": {
+   "frame": "cheer"
+  },
+  "jump": {
+   "frame": "jump"
+  },
+  "explain": {
+   "frame": "explain"
+  },
+  "listen": {
+   "frame": "listen"
+  },
+  "calm": {
+   "frame": "calm"
+  },
+  "bye": {
+   "frame": "bye"
+  },
+  "pointRight": {
+   "frame": "pointR"
+  },
+  "pointLeft": {
+   "frame": "pointL"
+  },
+  "pointUp": {
+   "frame": "pointUp"
+  },
+  "pointDown": {
+   "frame": "pointDown"
+  },
+  "t45": {
+   "frame": "t45"
+  },
+  "t90": {
+   "frame": "t90"
+  },
+  "t135": {
+   "frame": "t135"
+  },
+  "t180": {
+   "frame": "t180"
+  },
+  "t225": {
+   "frame": "t225"
+  },
+  "t270": {
+   "frame": "t270"
+  },
+  "t315": {
+   "frame": "t315"
+  },
+  "bow": {
+   "frame": "bow"
+  },
+  "welcome": {
+   "frame": "welcome"
+  },
+  "pickup": {
+   "frame": "pickup"
+  },
+  "fists": {
+   "frame": "fists"
+  },
+  "cwstand": {
+   "frame": "cwstand"
+  },
+  "cwstandL": {
+   "frame": "cwlstand"
+  }
+ },
+ "clips": {
+  "walk": {
+   "loop": true,
+   "frames": [
+    "wr1",
+    "wr2",
+    "wr3",
+    "wr4",
+    "wr5",
+    "wr6",
+    "wr7",
+    "wr8"
+   ],
+   "fps": 6,
+   "bob": 4,
+   "facing": "right",
+   "stride": 1.4
+  },
+  "wave": {
+   "frames": [
+    "idle",
+    "wave",
+    "idle",
+    "wave",
+    "idle"
+   ],
+   "fps": 4
+  },
+  "welcome": {
+   "frames": [
+    "idle",
+    "welcome",
+    "welcome",
+    "welcome",
+    "idle"
+   ],
+   "fps": 3
+  },
+  "clap": {
+   "frames": [
+    "idle",
+    "clap",
+    "idle",
+    "clap",
+    "idle",
+    "clap",
+    "idle"
+   ],
+   "fps": 6
+  },
+  "celebrate": {
+   "frames": [
+    "idle",
+    "cheer",
+    "jump",
+    "cheer",
+    "jump",
+    "cheer",
+    "idle"
+   ],
+   "fps": 5
+  },
+  "thumbsUp": {
+   "frames": [
+    "idle",
+    "thumb",
+    "thumb",
+    "idle"
+   ],
+   "fps": 4
+  },
+  "think": {
+   "frames": [
+    "idle",
+    "think",
+    "think",
+    "think",
+    "idle"
+   ],
+   "fps": 2
+  },
+  "read": {
+   "frames": [
+    "idle",
+    "book",
+    "book",
+    "book",
+    "idle"
+   ],
+   "fps": 2
+  },
+  "explain": {
+   "frames": [
+    "explain",
+    "idle",
+    "explain",
+    "idle"
+   ],
+   "fps": 2.5
+  },
+  "bye": {
+   "frames": [
+    "idle",
+    "bye",
+    "idle",
+    "bye",
+    "idle"
+   ],
+   "fps": 4
+  },
+  "retry": {
+   "frames": [
+    "idle",
+    "calm",
+    "calm",
+    "idle"
+   ],
+   "fps": 2.5
+  },
+  "walkL": {
+   "loop": true,
+   "frames": [
+    "wl1",
+    "wl2",
+    "wl3",
+    "wl4",
+    "wl5",
+    "wl6",
+    "wl7",
+    "wl8"
+   ],
+   "fps": 6,
+   "bob": 4,
+   "facing": "left",
+   "stride": 1.2
+  },
+  "bow": {
+   "frames": [
+    "idle",
+    "bow",
+    "bow",
+    "bow",
+    "idle"
+   ],
+   "fps": 3
+  },
+  "pickup": {
+   "frames": [
+    "idle",
+    "pickup",
+    "pickup",
+    "idle"
+   ],
+   "fps": 3
+  },
+  "cheerFists": {
+   "frames": [
+    "idle",
+    "fists",
+    "fists",
+    "jump",
+    "fists",
+    "idle"
+   ],
+   "fps": 4
+  },
+  "cwstop": {
+   "frames": [
+    "cwsettle1",
+    "cwsettle2",
+    "cwsettle3",
+    "cwsettle4",
+    "cwsettle5",
+    "cwsettle6",
+    "cwsettle7"
+   ],
+   "fps": 14,
+   "bob": 0,
+   "facing": "right",
+   "loop": false
+  },
+  "cwstopL": {
+   "frames": [
+    "cwlstop1"
+   ],
+   "fps": 6,
+   "bob": 0,
+   "facing": "left",
+   "loop": false
+  }
+ },
+ "angles": {
+  "0": "idle",
+  "45": "t45",
+  "90": "t90",
+  "135": "t135",
+  "180": "t180",
+  "225": "t225",
+  "270": "t270",
+  "315": "t315"
+ },
+ "tips": {
+  "note": "approximate fingertip per pointing frame (alpha extremes), frame px relative to the feet anchor; not hand-placed",
+  "frames": {
+   "pointR": {
+    "x": 238.8,
+    "y": -544.0
+   },
+   "pointL": {
+    "x": -277.3,
+    "y": -578.5
+   },
+   "pointUp": {
+    "x": 197.0,
+    "y": -716.1
+   },
+   "pointDown": {
+    "x": -168.3,
+    "y": -397.9
+   }
+  }
+ },
+ "b1": {
+  "anchors": {
+   "b1_reach": {
+    "hand": {
+     "x": 235.8,
+     "y": -517.6
+    }
+   },
+   "b1_grip": {
+    "hand": {
+     "x": 252.5,
+     "y": -510.1
+    }
+   },
+   "b1_pull": {
+    "hand": {
+     "x": 146.1,
+     "y": -504.4
+    }
+   },
+   "b1_carry_idle": {
+    "hold": {
+     "x": -8.5,
+     "y": -468.9
+    }
+   },
+   "b1_bag_open": {
+    "mouth": {
+     "x": 79.6,
+     "y": -495.3
+    },
+    "rim": {
+     "x": 79.3,
+     "y": -544.7
+    }
+   },
+   "b1_bag_close": {
+    "mouth": {
+     "x": 76.1,
+     "y": -519.7
+    }
+   },
+   "b1_reach_low": {
+    "hand": {
+     "x": 300.4,
+     "y": -289.3
+    }
+   },
+   "b1_pickup": {
+    "hand": {
+     "x": 273.3,
+     "y": -43.6
+    }
+   },
+   "b1_rise": {
+    "hold": {
+     "x": 54.0,
+     "y": -428.8
+    }
+   }
+  },
+  "lining_px": 28822,
+  "note": "Batch 01 trial frames (3/4 view facing the viewer's right, NOT mirrored). anchors: frame px relative to the feet anchor, placed by eye from the frames, approximate. Trouser colour matched to the original idle.",
+  "motions": {
+   "openFurniture": {
+    "reach": "b1_reach",
+    "grip": "b1_grip",
+    "pull": "b1_pull",
+    "reachMs": 300,
+    "gripMs": 200,
+    "pullMs": 800,
+    "releaseMs": 250
+   },
+   "pickUp": {
+    "bend": "b1_reach_low",
+    "grab": "b1_pickup",
+    "rise": "b1_rise",
+    "carry": "b1_carry_idle",
+    "bendMs": 350,
+    "grabMs": 450,
+    "riseMs": 400
+   },
+   "stash": {
+    "open": "b1_bag_open",
+    "close": "b1_bag_close",
+    "back": "b1_bag_on_back",
+    "openMs": 400,
+    "putMs": 550,
+    "closeMs": 300,
+    "backMs": 350
+   }
+  }
+ },
+ "cw": {
+  "note": "hold = point between the hands (px relative to the feet anchor), span = hand span px; default offsets from the batch01 carry pose, measured per original walk frame. No front layers until the carry-walk frames exist.",
+  "frames": {
+   "wr1": {
+    "hold": {
+     "x": 101.3,
+     "y": -466.9
+    },
+    "span": 154
+   },
+   "wr2": {
+    "hold": {
+     "x": 127.0,
+     "y": -466.3
+    },
+    "span": 154
+   },
+   "wr3": {
+    "hold": {
+     "x": 94.6,
+     "y": -466.3
+    },
+    "span": 154
+   },
+   "wr4": {
+    "hold": {
+     "x": 106.5,
+     "y": -466.9
+    },
+    "span": 154
+   },
+   "wr5": {
+    "hold": {
+     "x": 115.9,
+     "y": -466.9
+    },
+    "span": 154
+   },
+   "wr6": {
+    "hold": {
+     "x": 84.6,
+     "y": -466.9
+    },
+    "span": 154
+   },
+   "wr7": {
+    "hold": {
+     "x": 91.4,
+     "y": -467.8
+    },
+    "span": 154
+   },
+   "wr8": {
+    "hold": {
+     "x": 100.8,
+     "y": -469.3
+    },
+    "span": 155
+   },
+   "wl1": {
+    "hold": {
+     "x": -106.7,
+     "y": -467.8
+    },
+    "span": 154
+   },
+   "wl2": {
+    "hold": {
+     "x": -105.0,
+     "y": -467.8
+    },
+    "span": 154
+   },
+   "wl3": {
+    "hold": {
+     "x": -142.8,
+     "y": -471.1
+    },
+    "span": 155
+   },
+   "wl4": {
+    "hold": {
+     "x": -109.0,
+     "y": -467.8
+    },
+    "span": 154
+   },
+   "wl5": {
+    "hold": {
+     "x": -102.2,
+     "y": -468.1
+    },
+    "span": 154
+   },
+   "wl6": {
+    "hold": {
+     "x": -106.7,
+     "y": -467.8
+    },
+    "span": 154
+   },
+   "wl7": {
+    "hold": {
+     "x": -142.8,
+     "y": -469.7
+    },
+    "span": 155
+   },
+   "wl8": {
+    "hold": {
+     "x": -105.3,
+     "y": -467.8
+    },
+    "span": 154
+   },
+   "cwr1": {
+    "hold": {
+     "x": 40.9,
+     "y": -467.3
+    },
+    "span": 120.0,
+    "measured": "re-anchored 2026-12-03 onto the carrying fist in the cwf_wr front layer (skin-cluster centroid; evidence fixtures_20261203/walk_proof3.png). Previous holds floated 50-90px off the hand; cwr3/7 arm is canvas-clipped, fist target avoids interpolation. EXPERIMENTAL until owner video review.",
+    "front": "cwf_wr1"
+   },
+   "cwr2": {
+    "hold": {
+     "x": 64.0,
+     "y": -463.6
+    },
+    "span": 120.0,
+    "measured": "re-anchored 2026-12-03 onto the carrying fist in the cwf_wr front layer (skin-cluster centroid; evidence fixtures_20261203/walk_proof3.png). Previous holds floated 50-90px off the hand; cwr3/7 arm is canvas-clipped, fist target avoids interpolation. EXPERIMENTAL until owner video review.",
+    "front": "cwf_wr2"
+   },
+   "cwr3": {
+    "hold": {
+     "x": 32.2,
+     "y": -467.4
+    },
+    "span": 120.0,
+    "measured": "re-anchored 2026-12-03 onto the carrying fist in the cwf_wr front layer (skin-cluster centroid; evidence fixtures_20261203/walk_proof3.png). Previous holds floated 50-90px off the hand; cwr3/7 arm is canvas-clipped, fist target avoids interpolation. EXPERIMENTAL until owner video review.",
+    "front": "cwf_wr3"
+   },
+   "cwr4": {
+    "hold": {
+     "x": 43.8,
+     "y": -461.1
+    },
+    "span": 120.0,
+    "measured": "re-anchored 2026-12-03 onto the carrying fist in the cwf_wr front layer (skin-cluster centroid; evidence fixtures_20261203/walk_proof3.png). Previous holds floated 50-90px off the hand; cwr3/7 arm is canvas-clipped, fist target avoids interpolation. EXPERIMENTAL until owner video review.",
+    "front": "cwf_wr4"
+   },
+   "cwr5": {
+    "hold": {
+     "x": 52.5,
+     "y": -466.2
+    },
+    "span": 120.0,
+    "measured": "re-anchored 2026-12-03 onto the carrying fist in the cwf_wr front layer (skin-cluster centroid; evidence fixtures_20261203/walk_proof3.png). Previous holds floated 50-90px off the hand; cwr3/7 arm is canvas-clipped, fist target avoids interpolation. EXPERIMENTAL until owner video review.",
+    "front": "cwf_wr5"
+   },
+   "cwr6": {
+    "hold": {
+     "x": 21.9,
+     "y": -467.3
+    },
+    "span": 120.0,
+    "measured": "re-anchored 2026-12-03 onto the carrying fist in the cwf_wr front layer (skin-cluster centroid; evidence fixtures_20261203/walk_proof3.png). Previous holds floated 50-90px off the hand; cwr3/7 arm is canvas-clipped, fist target avoids interpolation. EXPERIMENTAL until owner video review.",
+    "front": "cwf_wr6"
+   },
+   "cwr7": {
+    "hold": {
+     "x": 28.1,
+     "y": -468.8
+    },
+    "span": 120.0,
+    "measured": "re-anchored 2026-12-03 onto the carrying fist in the cwf_wr front layer (skin-cluster centroid; evidence fixtures_20261203/walk_proof3.png). Previous holds floated 50-90px off the hand; cwr3/7 arm is canvas-clipped, fist target avoids interpolation. EXPERIMENTAL until owner video review.",
+    "front": "cwf_wr7"
+   },
+   "cwr8": {
+    "hold": {
+     "x": 40.0,
+     "y": -464.9
+    },
+    "span": 120.0,
+    "measured": "re-anchored 2026-12-03 onto the carrying fist in the cwf_wr front layer (skin-cluster centroid; evidence fixtures_20261203/walk_proof3.png). Previous holds floated 50-90px off the hand; cwr3/7 arm is canvas-clipped, fist target avoids interpolation. EXPERIMENTAL until owner video review.",
+    "front": "cwf_wr8"
+   },
+   "cwl1": {
+    "hold": {
+     "x": -123.8,
+     "y": -420.2
+    },
+    "span": 100.0,
+    "measured": "hold OVERRIDE from holds.json (canvas [115.1, 316.3]); front layer: supplied",
+    "front": "cwf_wl1"
+   },
+   "cwl2": {
+    "hold": {
+     "x": -120.0,
+     "y": -418.9
+    },
+    "span": 100.0,
+    "measured": "hold OVERRIDE from holds.json (canvas [96.1, 317.3]); front layer: supplied",
+    "front": "cwf_wl2"
+   },
+   "cwl3": {
+    "hold": {
+     "x": -159.9,
+     "y": -421.9
+    },
+    "span": 100.0,
+    "measured": "hold OVERRIDE from holds.json (canvas [90.0, 314.0]); front layer: supplied",
+    "front": "cwf_wl3"
+   },
+   "cwl4": {
+    "hold": {
+     "x": -125.4,
+     "y": -412.1
+    },
+    "span": 100.0,
+    "measured": "hold OVERRIDE from holds.json (canvas [118.8, 319.6]); front layer: supplied",
+    "front": "cwf_wl4"
+   },
+   "cwl5": {
+    "hold": {
+     "x": -120.0,
+     "y": -421.1
+    },
+    "span": 100.0,
+    "measured": "hold OVERRIDE from holds.json (canvas [120.1, 315.7]); front layer: supplied",
+    "front": "cwf_wl5"
+   },
+   "cwl6": {
+    "hold": {
+     "x": -121.7,
+     "y": -419.3
+    },
+    "span": 100.0,
+    "measured": "hold OVERRIDE from holds.json (canvas [93.8, 317.0]); front layer: supplied",
+    "front": "cwf_wl6"
+   },
+   "cwl7": {
+    "hold": {
+     "x": -158.6,
+     "y": -420.4
+    },
+    "span": 100.0,
+    "measured": "hold OVERRIDE from holds.json (canvas [93.9, 316.0]); front layer: supplied",
+    "front": "cwf_wl7"
+   },
+   "cwl8": {
+    "hold": {
+     "x": -121.6,
+     "y": -418.4
+    },
+    "span": 100.0,
+    "measured": "hold OVERRIDE from holds.json (canvas [116.9, 315.7]); front layer: supplied",
+    "front": "cwf_wl8"
+   },
+   "cwsettle1": {
+    "hold": {
+     "x": 167.8,
+     "y": -468.2
+    },
+    "span": 120,
+    "measured": "palm-anchored 2026-12-03 (owner directive 15:24, option 1): hold on the extended carrying palm art, replacing interpolated between-hands points; pen per-frame extras predate this and await the approved recalibration pass",
+    "front": "cwfs1",
+    "items": {
+     "pen": [
+      1,
+      -3
+     ]
+    }
+   },
+   "cwsettle2": {
+    "hold": {
+     "x": 167.7,
+     "y": -468.0
+    },
+    "span": 120,
+    "measured": "palm-anchored 2026-12-03 (owner directive 15:24, option 1): hold on the extended carrying palm art, replacing interpolated between-hands points; pen per-frame extras predate this and await the approved recalibration pass",
+    "front": "cwfs2",
+    "items": {
+     "pen": [
+      2,
+      -7
+     ]
+    }
+   },
+   "cwsettle3": {
+    "hold": {
+     "x": 167.8,
+     "y": -467.2
+    },
+    "span": 120,
+    "measured": "palm-anchored 2026-12-03 (owner directive 15:24, option 1): hold on the extended carrying palm art, replacing interpolated between-hands points; pen per-frame extras predate this and await the approved recalibration pass",
+    "front": "cwfs3",
+    "items": {
+     "pen": [
+      3,
+      -10
+     ]
+    }
+   },
+   "cwsettle4": {
+    "hold": {
+     "x": 167.9,
+     "y": -466.4
+    },
+    "span": 120,
+    "measured": "palm-anchored 2026-12-03 (owner directive 15:24, option 1): hold on the extended carrying palm art, replacing interpolated between-hands points; pen per-frame extras predate this and await the approved recalibration pass",
+    "front": "cwfs4",
+    "items": {
+     "pen": [
+      4,
+      -14
+     ]
+    }
+   },
+   "cwsettle5": {
+    "hold": {
+     "x": 167.9,
+     "y": -464.5
+    },
+    "span": 120,
+    "measured": "palm-anchored 2026-12-03 (owner directive 15:24, option 1): hold on the extended carrying palm art, replacing interpolated between-hands points; pen per-frame extras predate this and await the approved recalibration pass",
+    "front": "cwfs5",
+    "items": {
+     "pen": [
+      5,
+      -17
+     ]
+    }
+   },
+   "cwsettle6": {
+    "hold": {
+     "x": 167.7,
+     "y": -463.3
+    },
+    "span": 120,
+    "measured": "palm-anchored 2026-12-03 (owner directive 15:24, option 1): hold on the extended carrying palm art, replacing interpolated between-hands points; pen per-frame extras predate this and await the approved recalibration pass",
+    "front": "cwfs6",
+    "items": {
+     "pen": [
+      6,
+      -21
+     ]
+    }
+   },
+   "cwsettle7": {
+    "hold": {
+     "x": 167.5,
+     "y": -461.0
+    },
+    "span": 120,
+    "measured": "palm-anchored 2026-12-03 (owner directive 15:24, option 1): hold on the extended carrying palm art, replacing interpolated between-hands points; pen per-frame extras predate this and await the approved recalibration pass",
+    "front": "cwfs7",
+    "items": {
+     "pen": [
+      7,
+      -24
+     ]
+    }
+   },
+   "cwstand": {
+    "hold": {
+     "x": 96.6,
+     "y": -465.8
+    },
+    "span": 120,
+    "measured": "v2 2026-12-03: planted-feet stand (owner 12:44) + plain black pack unify; palms centre on frame canvas",
+    "front": "cwfs_stand",
+    "items": {
+     "pen": [
+      7,
+      -24
+     ]
+    }
+   },
+   "cwlstand": {
+    "hold": {
+     "x": -87.7,
+     "y": -395.0
+    },
+    "span": 100,
+    "measured": "v2 2026-12-03: planted-feet stand (owner 12:44) + plain black pack unify; palms centre on frame canvas",
+    "front": "cwlstand_front"
+   },
+   "cwlstop1": {
+    "hold": {
+     "x": -87.2,
+     "y": -418.6
+    },
+    "span": 100,
+    "measured": "v2 2026-12-03: planted-feet stand (owner 12:44) + plain black pack unify; palms centre on frame canvas",
+    "front": "cwlstop1_front"
+   },
+   "cwlstop2": {
+    "hold": {
+     "x": -81.6,
+     "y": -393.7
+    },
+    "span": 100,
+    "measured": "P2-L generated stand/stop chain 2026-12-03 (owner refs + image.edit smart); palms centre on frame canvas",
+    "front": "cwlstop2_front"
+   },
+   "cwtrans1": {
+    "hold": {
+     "x": 162.0,
+     "y": -461.3
+    },
+    "span": 120.0,
+    "measured": "NOT VISUALLY APPROVED (owner 19:10 directive item 4: fist and palm overlap and two watches appear during the blend). Frames stay registered and on disk, removed from clips.cwstop; do not re-add to a clip without explicit owner approval.",
+    "front": "cwfs7"
+   },
+   "cwtrans2": {
+    "hold": {
+     "x": 148.4,
+     "y": -462.0
+    },
+    "span": 120.0,
+    "measured": "NOT VISUALLY APPROVED (owner 19:10 directive item 4: fist and palm overlap and two watches appear during the blend). Frames stay registered and on disk, removed from clips.cwstop; do not re-add to a clip without explicit owner approval.",
+    "front": "cwfs7"
+   },
+   "cwtrans3": {
+    "hold": {
+     "x": 130.6,
+     "y": -463.0
+    },
+    "span": 120.0,
+    "measured": "NOT VISUALLY APPROVED (owner 19:10 directive item 4: fist and palm overlap and two watches appear during the blend). Frames stay registered and on disk, removed from clips.cwstop; do not re-add to a clip without explicit owner approval.",
+    "front": "cwfs7"
+   },
+   "cwtrans4": {
+    "hold": {
+     "x": 112.8,
+     "y": -464.0
+    },
+    "span": 120.0,
+    "measured": "NOT VISUALLY APPROVED (owner 19:10 directive item 4: fist and palm overlap and two watches appear during the blend). Frames stay registered and on disk, removed from clips.cwstop; do not re-add to a clip without explicit owner approval.",
+    "front": "cwfs7"
+   },
+   "cwtrans5": {
+    "hold": {
+     "x": 99.2,
+     "y": -464.7
+    },
+    "span": 120.0,
+    "measured": "NOT VISUALLY APPROVED (owner 19:10 directive item 4: fist and palm overlap and two watches appear during the blend). Frames stay registered and on disk, removed from clips.cwstop; do not re-add to a clip without explicit owner approval.",
+    "front": "cwfs7"
+   },
+   "t45_carry": {
+    "hold": {
+     "x": -37.4,
+     "y": -400.9
+    },
+    "span": 120.0,
+    "measured": "palm pasted from composited cwstand art at belt; hold = cwstand palm centre mapped through the paste offset. CONDITIONAL, awaiting owner visual verdict (turn_carry_review.png) | REJECTED (owner 19:10 directive item 1: pants reconstruction defects). Kept for reference; cosmetic fill attempts stopped (item 2). Do not use."
+   },
+   "t315_carry": {
+    "hold": {
+     "x": -23.4,
+     "y": -400.3
+    },
+    "span": 120.0,
+    "measured": "same as t45_carry | REJECTED (owner 19:10 directive item 1: pants reconstruction defects). Kept for reference; cosmetic fill attempts stopped (item 2). Do not use."
+   }
+  },
+  "clips": {
+   "walk": {
+    "loop": true,
+    "frames": [
+     "cwr1",
+     "cwr2",
+     "cwr3",
+     "cwr4",
+     "cwr5",
+     "cwr6",
+     "cwr7",
+     "cwr8"
+    ],
+    "fps": 6,
+    "bob": 4,
+    "facing": "right",
+    "stride": 1.4
+   },
+   "walkL": {
+    "loop": true,
+    "frames": [
+     "cwl1",
+     "cwl2",
+     "cwl3",
+     "cwl4",
+     "cwl5",
+     "cwl6",
+     "cwl7",
+     "cwl8"
+    ],
+    "fps": 6,
+    "bob": 4,
+    "facing": "left",
+    "stride": 1.2
+   }
+  },
+  "itemGrips": {
+   "_note": "RECOMMENDATION ONLY, chosen 2026-12-03 from a 3-candidate browser sweep on the full walk cycle (evidence fixtures_20261203/mont_*.png): single fixed offset cannot be both glued on arm-swing walk frames and exposed on the stand front layer; these are the compromise. EXPERIMENTAL until owner video review. Engine applies via carry() dx/dy; rotation needs an inner-div CSS rotate as in tests/slot_cw_items_20261203.js. Pen R on cwstand is still mostly hidden behind the strap fist - needs a per-frame offset or engine support to do better.",
+   "book": {
+    "left": [
+     -10,
+     -8,
+     -25
+    ],
+    "right": [
+     10,
+     -8,
+     25
+    ],
+    "_ref": "owner gemini_book_pose.png: vertical against the forearm"
+   },
+   "box": {
+    "left": [
+     0,
+     0,
+     0
+    ],
+    "right": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ball": {
+    "left": [
+     -10,
+     -8,
+     0
+    ],
+    "right": [
+     10,
+     -8,
+     0
+    ]
+   },
+   "pen": {
+    "left": [
+     -8,
+     -17,
+     45
+    ],
+    "right": [
+     7,
+     -4,
+     -15
+    ],
+    "_standNote": "cwstand per-frame extra (7,-24) -> total (14,-28), verified on the palm in composite; settle ramp glides from the walk grip to the stand value (~2.4px screen/frame). ROOT CAUSE parked: cwsettle1-7 holds are interpolated and sit BETWEEN fist and extended forearm (front-layer grip is at the chest, art hand at ~(350,297), hold at ~(314-328,272)); re-measuring settle holds onto the carrying hand is the real fix for the 15.9px right settle drift - proposed follow-up."
+   }
+  },
+  "turnCarry": {
+   "mode": "chest",
+   "frames": {
+    "45": "t45_carry",
+    "315": "t315_carry"
+   },
+   "note": "SETTLED (owner 19:10 directive item 1): adopt 'chest' mode with natural body occlusion during the t45/t315 turn transient; palm composites rejected. Keep mode='chest'; the 'palm' path and its frames stay for reference only."
+  }
+ }
+}

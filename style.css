@@ -12508,6 +12508,12 @@ body.stu-open { overflow: hidden; }
 .stu-row-info { flex: 1; text-align: right; display: flex; flex-direction: column; min-width: 0; }
 .stu-row-info b { font-size: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .stu-row-info small { color: #607d8b; font-size: 14px; }
+.stu-protection-badge {
+    align-self: flex-start; padding: 1px 8px; margin-block-start: 3px;
+    border-radius: 1em; background: #fff0d7; color: #673b00;
+    font-size: 14px; font-weight: 700;
+}
+.stu-protection-badge[data-protection="read"] { background: #e9eef7; color: #243952; }
 .stu-mini {
     min-width: 52px; min-height: 52px; padding: 4px 10px; font-size: 16px; font-weight: 700; font-family: inherit;
     border: 2px solid #b0bec5; border-radius: 14px; background: #fff; cursor: pointer; color: #37474f;

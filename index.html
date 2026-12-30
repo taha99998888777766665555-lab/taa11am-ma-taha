@@ -11,6 +11,7 @@
 >
 
 <title>تعلم مع أ/طه محمد</title>
+<link rel="stylesheet" href="bayt-section-trial.css">
 
 <link
     rel="manifest"
@@ -1478,9 +1479,9 @@ body:not([data-ui="v2"]):not(.ta-inner) .hm-title.hp-sign {
     <h3 class="hp-ribbon"><svg width="34" height="34" aria-hidden="true" focusable="false"><use href="#hp-i-ribbon-books"/></svg><span>أقسام التعلم</span></h3>
 
     <div class="hp-minis" role="group" aria-label="أقسام التعلم">
-            <button class="hm-tile hp-mini hp-mini--letters" type="button" data-hp-key="letters" onclick="showScreen('letters')">
+            <button class="hm-tile hp-mini hp-mini--letters" type="button" data-hp-key="letters" onclick="showScreen('baytGamesSection')">
                 <svg class="hp-mini__ic" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#hp-i-letters"/></svg>
-                <span class="hp-mini__title hm-tile__title">الحروف</span>
+                <span class="hp-mini__title hm-tile__title">بيت الحروف</span>
                 <span class="hp-go" aria-hidden="true"><svg width="20" height="20" focusable="false"><use href="#hp-chev"/></svg></span>
             </button>
             <button class="hm-tile hp-mini hp-mini--words" type="button" data-hp-key="words" onclick="showScreen('words')">
@@ -2922,6 +2923,12 @@ body:not([data-ui="v2"]):not(.ta-inner) .hm-title.hp-sign {
 
 
         <div class="games-grid">
+            <button class="game-launch-card" type="button" id="baytGamesEntry" onclick="showScreen('baytGamesSection')">
+                <div class="game-card-icon" aria-hidden="true">أ ب ت</div>
+                <h3>بيت الحروف</h3>
+                <p>الألعاب الاثنتا عشرة وعالم الاستكشاف</p>
+                <span>افتح بيت الحروف</span>
+            </button>
 
 
             <!-- =====================================
@@ -5569,6 +5576,13 @@ body:not([data-ui="v2"]):not(.ta-inner) .hm-title.hp-sign {
     <!-- 📊 محتوى اللوحة (يظهر بعد فتح القفل) -->
     <div id="teacherContent" class="teacher-content" style="display:none;">
 
+        <section aria-labelledby="baytTeacherSharedArchiveTitle">
+            <h3 id="baytTeacherSharedArchiveTitle">الأرشيف التاريخي المشترك لبيت الحروف</h3>
+            <p>سجل قديم غير منسوب لأي طالب. ينزّل الملف نسخة للقراءة دون تغيير السجل الأصلي أو نتائج الطلاب.</p>
+            <button type="button" class="secondary" id="baytTeacherSharedArchiveDownload">تنزيل الأرشيف التاريخي المشترك (JSON)</button>
+            <p id="baytTeacherSharedArchiveStatus" role="status"></p>
+        </section>
+
         <div id="teacherStudentIdentity" class="teacher-student-identity">
             <span id="teacherStudentAvatar" class="teacher-student-avatar">🦁</span>
             <span id="teacherStudentName" class="teacher-student-name">--</span>
@@ -5964,6 +5978,14 @@ body:not([data-ui="v2"]):not(.ta-inner) .hm-title.hp-sign {
      تشغيل JavaScript
 ========================================== -->
 
+<section id="baytGamesSection" class="screen" aria-label="بيت الحروف">
+    <div class="bayt-trial-nav">
+      <button type="button" class="secondary" id="baytGamesBack" onclick="showScreen('games')" aria-label="رجوع إلى الألعاب التعليمية">رجوع إلى الألعاب التعليمية</button>
+      <span>بيت الحروف</span>
+    </div>
+    <div id="baytGamesMount"></div>
+</section>
+
 </main>
 
 <script src="script.js"></script>
@@ -5982,6 +6004,7 @@ body:not([data-ui="v2"]):not(.ta-inner) .hm-title.hp-sign {
 <script src="submarine.js"></script>
 <script src="pwa-install.js"></script>
 <script src="ui2.js"></script>
+<script src="bayt-section-trial.js"></script>
 
 </body>
 
