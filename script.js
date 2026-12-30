@@ -2464,6 +2464,8 @@ function newAddition(silent) {
     const message =
         $("addMessage");
 
+    additionQuestionAt = Date.now();
+
     if (question) {
         question.textContent =
             `${arabicNumber(currentAddA)} + ${arabicNumber(currentAddB)} = ؟`;
@@ -2497,6 +2499,40 @@ function newAddition(silent) {
     }
 }
 
+/* =========================================================
+   ➗🧮 فصل الخطأ الحركي عن التعليمي في الجمع والطرح
+   الحركي: إدخال فارغ/غير رقمي، أو إجابة تُرسل قبل قراءة السؤال.
+   التعليمي: إجابة خاطئة بعد زمن قراءة معقول.
+   العدّان منفصلان ويُسجَّلان في StudentData كحدث answer_error.
+   لا خصم نجوم ولا عقوبة في أي منهما.
+   ========================================================= */
+const AddSubErrors = (function () {
+    const KEY = "taha_addsub_errors_v1";
+    function read() {
+        try { return JSON.parse(localStorage.getItem(KEY) || "{}"); }
+        catch (_) { return {}; }
+    }
+    function bump(op, kind) {
+        const d = read();
+        d[op] = d[op] || { educational: 0, motor: 0 };
+        d[op][kind] = (d[op][kind] || 0) + 1;
+        try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (_) { /* لا شيء */ }
+        try {
+            if (typeof StudentData !== "undefined" && StudentData.logEvent) {
+                StudentData.logEvent({ type: "answer_error", subject: "math", skill: op, correct: false, errorKind: kind });
+            }
+        } catch (_) { /* لا شيء */ }
+        return d[op];
+    }
+    return { bump: bump, read: read };
+})();
+
+/* أقل زمن يُعدّ قراءةً للسؤال قبل الإجابة (مللي ثانية) */
+const ADDSUB_READ_MS = 600;
+
+let additionQuestionAt = 0;
+let subtractionQuestionAt = 0;
+
 function checkAddition() {
 
     /*
@@ -2512,6 +2548,16 @@ function checkAddition() {
     const message =
         $("addMessage");
 
+    /* حقل فارغ = خطأ إدخالي حركي، برسالة مختلفة عن الخطأ الحسابي */
+    if (!(answerEl && String(answerEl.value || "").trim())) {
+        AddSubErrors.bump("addition", "motor");
+        if (message) {
+            message.textContent = "✏️ اكتب الإجابة أولًا";
+            message.className = "message wrong";
+        }
+        return;
+    }
+
     const answer =
         parseNumber(
             answerEl ? answerEl.value : ""
@@ -2521,6 +2567,9 @@ function checkAddition() {
         currentAddA + currentAddB;
 
     if (!Number.isFinite(answer)) {
+
+        /* إدخال غير صالح = حركي/إدخالي، لا تعليمي */
+        AddSubErrors.bump("addition", "motor");
 
         if (message) {
             message.textContent =
@@ -2569,20 +2618,27 @@ function checkAddition() {
 
     } else {
 
+        const tooFast = (Date.now() - additionQuestionAt) < ADDSUB_READ_MS;
+        const kind = tooFast ? "motor" : "educational";
+        AddSubErrors.bump("addition", kind);
+
         if (message) {
-            message.textContent =
-                "😊 حاول مرة أخرى";
+            message.textContent = tooFast
+                ? "✋ خذ وقتك: اقرأ السؤال ثم أجب"
+                : "😊 حاول مرة أخرى";
 
             message.className =
                 "message wrong";
         }
 
-        speakEducational(
-            "حاول مرة أخرى",
-            {
-                rate: 0.8
-            }
-        );
+        if (!tooFast) {
+            speakEducational(
+                "حاول مرة أخرى",
+                {
+                    rate: 0.8
+                }
+            );
+        }
     }
 }
 
@@ -2621,6 +2677,8 @@ function newSubtraction(silent) {
 
     const message =
         $("subMessage");
+
+    subtractionQuestionAt = Date.now();
 
     if (question) {
         question.textContent =
@@ -2669,6 +2727,16 @@ function checkSubtraction() {
     const message =
         $("subMessage");
 
+    /* حقل فارغ = خطأ إدخالي حركي، برسالة مختلفة عن الخطأ الحسابي */
+    if (!(answerEl && String(answerEl.value || "").trim())) {
+        AddSubErrors.bump("subtraction", "motor");
+        if (message) {
+            message.textContent = "✏️ اكتب الإجابة أولًا";
+            message.className = "message wrong";
+        }
+        return;
+    }
+
     const answer =
         parseNumber(
             answerEl ? answerEl.value : ""
@@ -2678,6 +2746,9 @@ function checkSubtraction() {
         currentSubA - currentSubB;
 
     if (!Number.isFinite(answer)) {
+
+        /* إدخال غير صالح = حركي/إدخالي، لا تعليمي */
+        AddSubErrors.bump("subtraction", "motor");
 
         if (message) {
             message.textContent =
@@ -2728,20 +2799,27 @@ function checkSubtraction() {
 
     } else {
 
+        const tooFast = (Date.now() - subtractionQuestionAt) < ADDSUB_READ_MS;
+        const kind = tooFast ? "motor" : "educational";
+        AddSubErrors.bump("subtraction", kind);
+
         if (message) {
-            message.textContent =
-                "😊 حاول مرة أخرى";
+            message.textContent = tooFast
+                ? "✋ خذ وقتك: اقرأ السؤال ثم أجب"
+                : "😊 حاول مرة أخرى";
 
             message.className =
                 "message wrong";
         }
 
-        speakEducational(
-            "حاول مرة أخرى",
-            {
-                rate: 0.8
-            }
-        );
+        if (!tooFast) {
+            speakEducational(
+                "حاول مرة أخرى",
+                {
+                    rate: 0.8
+                }
+            );
+        }
     }
 }
 
