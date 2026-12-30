@@ -166,9 +166,81 @@
         };
     }
 
+    /* ---------- الاحتفاظ والتعميم (dev/mastery-v1 §17) ----------
+       يعمل على أحداث سجل المحاولات (eventlog-idb) قراءةً فقط.
+       كل حدث: { ts, skill, act, ok, assist[], indep, nr }.
+       - الاحتفاظ: هل بلغ المعيار في جلسة، ثم بلغه مرة أخرى بعد مدة ≥ retentionDays؟
+       - التعميم: هل ظهر نفس الأداء المستقل في نشاط آخر (act مختلف) بعد بلوغ المعيار؟
+       يعيد null لكل حقل لا تتوفر له بيانات كافية، ولا يخمّن. */
+    function retentionGeneralization(events, opts) {
+        opts = opts || {};
+        var c = criteriaFor(opts.store || { attempts: [], criteria: opts.criteria || {} }, opts.criteria || {});
+        var days = Math.max(0, Number(opts.retentionDays == null ? 14 : opts.retentionDays));
+        var list = (events || []).filter(function (e) { return e && e.skill != null; }).slice();
+        list.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+
+        var bySkill = {};
+        list.forEach(function (e) {
+            var k = String(e.skill);
+            (bySkill[k] = bySkill[k] || []).push(e);
+        });
+
+        var out = {};
+        Object.keys(bySkill).forEach(function (skill) {
+            var evs = bySkill[skill];
+            var store = { attempts: [], criteria: opts.criteria || {} };
+            evs.forEach(function (e) {
+                log(store, {
+                    id: e.id || 'e', skill: skill, session: e.session != null ? e.session : (e.ts || 0),
+                    t: e.ts || 0, ok: !!e.ok, nr: !!e.nr,
+                    assist: e.assist, indep: e.indep
+                });
+            });
+            var res = evaluate(store, {}, opts.criteria || {});
+            if (!res.sessions.length) { out[skill] = { retention: null, generalization: null }; return; }
+
+            /* الجلسة التي بلغ فيها المعيار (أول جلسة تُكمل التتابع) */
+            var meetIdx = -1, run = 0;
+            for (var i = 0; i < res.sessions.length; i++) {
+                if (res.sessions[i].meets) { run++; if (run >= res.criteria.sessions) { meetIdx = i; break; } }
+                else run = 0;
+            }
+            if (meetIdx < 0) { out[skill] = { retention: null, generalization: null }; return; }
+            var meetSession = res.sessions[meetIdx].session;
+            var meetAt = null;
+            evs.forEach(function (e) { if (String(e.session != null ? e.session : (e.ts || 0)) === String(meetSession)) meetAt = Math.max(meetAt || 0, e.ts || 0); });
+            if (!meetAt) { out[skill] = { retention: null, generalization: null }; return; }
+
+            /* الاحتفاظ: جلسة لاحقة بعد المدة، بالمعيار نفسه */
+            var laterSessions = res.sessions.slice(meetIdx + 1).filter(function (s) {
+                var firstTs = null;
+                evs.forEach(function (e) { if (String(e.session != null ? e.session : (e.ts || 0)) === String(s.session)) { if (firstTs === null || (e.ts || 0) < firstTs) firstTs = e.ts || 0; } });
+                s._firstTs = firstTs;
+                return firstTs != null && (firstTs - meetAt) >= days * 86400000;
+            });
+            var retention = laterSessions.length ? !!laterSessions.some(function (s) { return s.meets; }) : null;
+
+            /* التعميم: نفس الأداء المستقل في نشاط مختلف بعد البلوغ */
+            var actsAtMeet = {};
+            evs.forEach(function (e) { if ((e.ts || 0) <= meetAt && e.act != null) actsAtMeet[String(e.act)] = 1; });
+            var laterActs = {};
+            evs.forEach(function (e) {
+                if ((e.ts || 0) > meetAt && e.act != null && !actsAtMeet[String(e.act)] && e.ok && !e.nr
+                    && (e.assist || ['ind']).length === 1 && (e.assist || ['ind'])[0] === 'ind' && (e.indep | 0) === 0) {
+                    laterActs[String(e.act)] = 1;
+                }
+            });
+            var generalization = Object.keys(laterActs).length ? true : (laterActs === null ? null : false);
+
+            out[skill] = { retention: retention, generalization: generalization };
+        });
+        return out;
+    }
+
     var api = {
         ASSIST: ASSIST, LABELS: LABELS, DEFAULT_CRITERIA: DEFAULT_CRITERIA,
         makeStore: makeStore, log: log, evaluate: evaluate, compare: compare,
+        retentionGeneralization: retentionGeneralization,
         criteriaFor: criteriaFor, isIndependent: isIndependent, normAssist: normAssist
     };
 

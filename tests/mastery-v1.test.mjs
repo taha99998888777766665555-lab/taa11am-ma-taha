@@ -95,5 +95,70 @@ console.log('mastery-v1 — unit tests');
     ok('ويُعلن التغيّر', c.changed === true);
 }
 
+
+/* 9. الاحتفاظ والتعميم من أحداث السجل (قراءة فقط) */
+{
+    const DAY = 86400000;
+    const t0 = 1000000;
+    const mk = (ts, ok, act, extra) => Object.assign({ ts, skill: '1', act, ok, assist: ['ind'], indep: 0, session: 'g' + Math.floor((ts - t0) / DAY) }, extra || {});
+    const crit = { pct: 80, sessions: 2, minAttempts: 2 };
+
+    ok('بلا أحداث ⇒ لا حكم', JSON.stringify(M.retentionGeneralization([], { criteria: crit })) === '{}');
+
+    /* بلوغ ثم جلسة بعد ٢٠ يومًا تحقق المعيار */
+    let evs = [
+        mk(t0, true, 'read'), mk(t0 + 1000, true, 'read'),
+        mk(t0 + DAY, true, 'read'), mk(t0 + DAY + 1000, true, 'read'),
+        mk(t0 + 20 * DAY, true, 'read'), mk(t0 + 20 * DAY + 1000, true, 'read'),
+    ];
+    let r = M.retentionGeneralization(evs, { criteria: crit, retentionDays: 14 });
+    ok('احتفاظ محقق بعد المدة', r['1'].retention === true, r['1']);
+
+    /* جلسة لاحقة بعد المدة لكنها لا تحقق المعيار */
+    evs = [
+        mk(t0, true, 'read'), mk(t0 + 1000, true, 'read'),
+        mk(t0 + DAY, true, 'read'), mk(t0 + DAY + 1000, true, 'read'),
+        mk(t0 + 20 * DAY, false, 'read'), mk(t0 + 20 * DAY + 1000, false, 'read'),
+    ];
+    r = M.retentionGeneralization(evs, { criteria: crit, retentionDays: 14 });
+    ok('احتفاظ غير محقق', r['1'].retention === false, r['1']);
+
+    /* لا جلسة بعد المدة ⇒ لا حكم */
+    evs = [
+        mk(t0, true, 'read'), mk(t0 + 1000, true, 'read'),
+        mk(t0 + DAY, true, 'read'), mk(t0 + DAY + 1000, true, 'read'),
+        mk(t0 + 2 * DAY, true, 'read'), mk(t0 + 2 * DAY + 1000, true, 'read'),
+    ];
+    r = M.retentionGeneralization(evs, { criteria: crit, retentionDays: 14 });
+    ok('لا بيانات كافية للاحتفاظ ⇒ null', r['1'].retention === null, r['1']);
+
+    /* التعميم: نجاح مستقل في نشاط جديد بعد البلوغ */
+    evs = [
+        mk(t0, true, 'read'), mk(t0 + 1000, true, 'read'),
+        mk(t0 + DAY, true, 'read'), mk(t0 + DAY + 1000, true, 'read'),
+        mk(t0 + 2 * DAY, true, 'choose'),
+    ];
+    r = M.retentionGeneralization(evs, { criteria: crit });
+    ok('تعميم محقق في نشاط آخر', r['1'].generalization === true, r['1']);
+
+    /* نفس النشاط فقط ⇒ لا تعميم */
+    evs = [
+        mk(t0, true, 'read'), mk(t0 + 1000, true, 'read'),
+        mk(t0 + DAY, true, 'read'), mk(t0 + DAY + 1000, true, 'read'),
+        mk(t0 + 2 * DAY, true, 'read'),
+    ];
+    r = M.retentionGeneralization(evs, { criteria: crit });
+    ok('بلا نشاط مختلف ⇒ تعميم غير محقق', r['1'].generalization === false, r['1']);
+
+    /* التعميم بمساعدة لا يُحتسب */
+    evs = [
+        mk(t0, true, 'read'), mk(t0 + 1000, true, 'read'),
+        mk(t0 + DAY, true, 'read'), mk(t0 + DAY + 1000, true, 'read'),
+        mk(t0 + 2 * DAY, true, 'build', { assist: ['partial'], indep: 2 }),
+    ];
+    r = M.retentionGeneralization(evs, { criteria: crit });
+    ok('نجاح بمساعدة في نشاط جديد لا يُعد تعميمًا', r['1'].generalization === false, r['1']);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

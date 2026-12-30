@@ -1740,6 +1740,61 @@ function finishQ(){
   if(c.type!=='read'&&c.type!=='write'){ if(c.wrong>0) rec(c.id,'miss'); rec(c.id,kind); if(kind==='ind')A.ind++; else A.asst++; if(c.fa==='ok') A.first=(A.first||0)+1; A.hls=A.hls||[0,0,0,0]; A.hls[hl]++; }
 }
 function advance(){ A.q++; nextQ(); }
+/* dev/mastery-v1 §17: قارئ سجل المحاولات — قراءة فقط، ولا ينشئ قاعدة إن لم تكن موجودة.
+   يعتمد على مخطط dev/eventlog-idb: قاعدة taha_eventlog، مخزن events،
+   السجلات {id, seq, ts, studentId, origin, payload}، والبيانات في payload. */
+window.bkEventLogRead=function(studentId, limit){
+  return new Promise(function(resolve){
+    try{
+      if(typeof indexedDB==='undefined'){ return resolve({ok:false,reason:'no-indexeddb',events:[]}); }
+      var open=function(){
+        var req=indexedDB.open('taha_eventlog');
+        req.onerror=function(){ resolve({ok:false,reason:'open-failed',events:[]}); };
+        req.onsuccess=function(){
+          var db=req.result;
+          if(!db.objectStoreNames.contains('events')){ db.close(); return resolve({ok:false,reason:'no-store',events:[]}); }
+          var out=[];
+          try{
+            var tx=db.transaction('events','readonly');
+            var cur=tx.objectStore('events').openCursor();
+            cur.onerror=function(){ db.close(); resolve({ok:false,reason:'cursor-failed',events:[]}); };
+            cur.onsuccess=function(e){
+              var c=e.target.result;
+              if(c){ var v=c.value; if(!studentId || v.studentId===studentId){ out.push(v); } c.continue(); return; }
+              db.close();
+              out.sort(function(a,b){ return (a.ts||0)-(b.ts||0) || ((a.seq||0)-(b.seq||0)); });
+              resolve({ok:true,reason:'',events: typeof limit==='number'? out.slice(-limit): out});
+            };
+          }catch(err){ try{ db.close(); }catch(e2){} resolve({ok:false,reason:'tx-failed',events:[]}); }
+        };
+      };
+      if(indexedDB.databases){
+        indexedDB.databases().then(function(list){
+          var has=(list||[]).some(function(d){ return d && d.name==='taha_eventlog'; });
+          if(!has) return resolve({ok:false,reason:'absent',events:[]});
+          open();
+        }).catch(function(){ open(); });
+      } else { open(); }
+    }catch(e){ resolve({ok:false,reason:String(e),events:[]}); }
+  });
+};
+/* تحويل سجل المخزن إلى أحداث يفهمها محرك الإتقان */
+function bkEventsForMastery(records){
+  return (records||[]).map(function(r){
+    var p=r.payload||{};
+    var num=function(v){ if(typeof v==='number') return v; var n=Date.parse(v); return isNaN(n)?0:n; };
+    return {
+      ts: num(r.ts) || num(p.ts) || 0,
+      skill: (p.skill!=null?p.skill:(p.step!=null?p.step:null)),
+      act: (p.act!=null?p.act:(p.type!=null?p.type:null)),
+      session: (p.session!=null?p.session:(num(r.ts)||num(p.ts)||0)),
+      ok: (p.ok===true||p.correct===true),
+      nr: p.nr===true,
+      assist: p.assist || (p.hl? ['partial'] : ['ind']),
+      indep: (p.indep!=null?p.indep:(p.hl||0))
+    };
+  });
+}
 /* dev/mastery-v1: الافتراضي العام مشترك بين الطلاب، والتخصيص داخل ملف كل طالب */
 window.bkMasteryDefault=function(){ try{ var raw=localStorage.getItem('wsb_mastery_default'); if(raw){ var o=JSON.parse(raw); if(o&&typeof o==='object') return o; } }catch(e){} return {pct:80,sessions:3,minAttempts:5,acceptedHelp:['ind'],independent:true}; };
 window.bkMasteryDefaultSet=function(cfg){ try{ localStorage.setItem('wsb_mastery_default', JSON.stringify(cfg)); }catch(e){} return cfg; };
@@ -1753,6 +1808,20 @@ function masteryBlock(){
   function persist(){ if(useOverride){ save(); } else if(window.bkMasteryDefaultSet){ window.bkMasteryDefaultSet(DEF); } else { save(); } }
   function effective(){ return Object.assign({}, window.bkMasteryDefault?window.bkMasteryDefault():cfg, DB.masteryOverride||{}); }
   box.appendChild(el('div','micro','الإتقان والمساعدة — المعيار قابل للتعديل لكل مهارة'));
+  /* dev/mastery-v1 §17: اختيار الطالب من داخل اللوحة */
+  var pr=el('label','mrow'); pr.appendChild(el('span',null,'الطالب'));
+  var sel=document.createElement('select');
+  sel.id='masteryStudent';
+  sel.style.cssText='padding:.25rem .4rem;border:1px solid rgba(0,0,0,.2);border-radius:8px;font:inherit;max-width:60%';
+  (PROF.list||[]).forEach(function(x){
+    var o=document.createElement('option'); o.value=x.id; o.textContent=x.name+(x.id===PROF.cur?' (الحالي)':''); if(x.id===PROF.cur) o.selected=true; sel.appendChild(o);
+  });
+  sel.addEventListener('change',function(){
+    try{ switchProf(sel.value); }catch(e){ return; }
+    try{ if(typeof go==='function' && R && R.step && R.act){ go('act',R.step,R.act); return; } }catch(e){}
+    try{ location.reload(); }catch(e){}
+  });
+  pr.appendChild(sel); box.appendChild(pr);
   var sw=el('label','mchk'); var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=useOverride;
   cb.addEventListener('change',function(){ DB.masteryOverride=cb.checked?(DB.masteryOverride||Object.assign({},DEF)):null; save(); rebuild(); });
   sw.appendChild(cb); sw.appendChild(el('span',null,'تخصيص لهذا الطالب (وإلا فالتعديل على الافتراضي العام)'));
@@ -1791,16 +1860,37 @@ function masteryBlock(){
     STEPS.forEach(function(st){
       var r=window.MasteryV1.evaluate(DB.masteryStore,{skill:String(st.n)},effective());
       if(!r.sessions.length) return;
-      rows.push({t:st.title+' · '+st.trackTitle,r:r});
+      rows.push({t:st.title+' · '+st.trackTitle,skill:String(st.n),r:r});
     });
     if(!rows.length){ out.appendChild(el('div','micro','لا محاولات مسجّلة بعد في هذه الجلسة.')); return; }
     var t=el('table','mtab');
-    t.innerHTML='<tr><th>الخطوة</th><th>الحالة</th><th>تتابع</th><th>آخر جلسة ٪</th></tr>'+
+    t.innerHTML='<tr><th>الخطوة</th><th>الحالة</th><th>تتابع</th><th>آخر جلسة ٪</th><th>احتفاظ</th><th>تعميم</th></tr>'+
       rows.slice(0,12).map(function(x){
         var last=x.r.sessions[x.r.sessions.length-1];
-        return '<tr><td>'+x.t+'</td><td>'+x.r.label+'</td><td>'+ar(x.r.streak)+'</td><td>'+ar(last.pct)+'٪</td></tr>';
+        return '<tr><td>'+x.t+'</td><td>'+x.r.label+'</td><td>'+ar(x.r.streak)+'</td><td>'+ar(last.pct)+'٪</td><td class="rg" data-skill="'+x.skill+'">…</td><td class="rg2" data-skill="'+x.skill+'">…</td></tr>';
       }).join('');
     out.appendChild(t);
+    /* dev/mastery-v1 §17: الاحتفاظ والتعميم من سجل المحاولات (قراءة فقط) */
+    (function(){
+      if(!window.bkEventLogRead || !window.MasteryV1 || !window.MasteryV1.retentionGeneralization) return;
+      window.bkEventLogRead(PROF.cur).then(function(res){
+        var cells=t.querySelectorAll('td.rg, td.rg2');
+        if(!res.ok){
+          var msg=(res.reason==='absent'||res.reason==='no-store')?'غير متاح':'خطأ قراءة';
+          [].forEach.call(cells,function(c){ c.textContent=msg; c.title='يعتمد على مخزن dev/eventlog-idb (taha_eventlog)'; });
+          out.appendChild(el('div','micro','الاحتفاظ والتعميم يحتاجان سجل المحاولات (dev/eventlog-idb). لم أجد المخزن في هذا المتصفح، فلا حكم — لا صفر ولا نفي.'));
+          return;
+        }
+        var evs=bkEventsForMastery(res.events);
+        var rg=window.MasteryV1.retentionGeneralization(evs,{criteria:effective(),retentionDays:14});
+        var fmt=function(v){ return v===null?'لا بيانات':(v?'محقق':'غير محقق'); };
+        [].forEach.call(cells,function(c){
+          var s=rg[c.getAttribute('data-skill')]||{retention:null,generalization:null};
+          c.textContent = c.classList.contains('rg2')? fmt(s.generalization) : fmt(s.retention);
+        });
+        out.appendChild(el('div','micro','الاحتفاظ: بلوغ المعيار ثم بلوغه بعد ١٤ يومًا على الأقل. التعميم: نجاح مستقل في نشاط مختلف بعد البلوغ. المصدر: سجل المحاولات (قراءة فقط).'));
+      }).catch(function(){});
+    })();
     out.appendChild(el('div','micro','«إتقان مستقل» = بلا مساعدة. «تحقق بمساعدة» = بلغ العتبة بمساعدة مقبولة، ولا يُعد إتقانًا مستقلًا.'));
   }
   refresh();
