@@ -1,0 +1,124 @@
+{
+ "checks": [
+  {
+   "check": "phone-landscape: app and submarine API ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "phone-landscape: submarine screen opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "phone-landscape: round starts with the expected school",
+   "ok": true,
+   "detail": "{'count': 9, 'minEdgeGap': -59}"
+  },
+  {
+   "check": "phone-landscape: every fish is swimming",
+   "ok": true,
+   "detail": "{'min': 19, 'max': 25}"
+  },
+  {
+   "check": "phone-landscape: fish separate instead of overlapping",
+   "ok": false,
+   "detail": "{'minEdgeGap': -59}"
+  },
+  {
+   "check": "phone-landscape: water feel - accelerates then glides",
+   "ok": false,
+   "detail": "{'vx': 0, 'glide': 0}"
+  },
+  {
+   "check": "phone-landscape: real drag of a fish into the hatch counts it",
+   "ok": false,
+   "detail": "{'count': 0}"
+  },
+  {
+   "check": "phone-landscape: difficulty pace rises with progress",
+   "ok": true,
+   "detail": "[0.92, 1.1]"
+  },
+  {
+   "check": "tablet: app and submarine API ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "tablet: submarine screen opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "tablet: round starts with the expected school",
+   "ok": true,
+   "detail": "{'count': 9, 'minEdgeGap': -9}"
+  },
+  {
+   "check": "tablet: every fish is swimming",
+   "ok": true,
+   "detail": "{'min': 13, 'max': 83}"
+  },
+  {
+   "check": "tablet: fish separate instead of overlapping",
+   "ok": true,
+   "detail": "{'minEdgeGap': 2}"
+  },
+  {
+   "check": "tablet: water feel - accelerates then glides",
+   "ok": true,
+   "detail": "{'vx': 189.9, 'glide': 28.8}"
+  },
+  {
+   "check": "tablet: real drag of a fish into the hatch counts it",
+   "ok": true,
+   "detail": "{'count': 1}"
+  },
+  {
+   "check": "tablet: difficulty pace rises with progress",
+   "ok": true,
+   "detail": "[0.92, 1.1]"
+  },
+  {
+   "check": "board: app and submarine API ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "board: submarine screen opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "board: round starts with the expected school",
+   "ok": true,
+   "detail": "{'count': 9, 'minEdgeGap': -43}"
+  },
+  {
+   "check": "board: every fish is swimming",
+   "ok": true,
+   "detail": "{'min': 20, 'max': 72}"
+  },
+  {
+   "check": "board: fish separate instead of overlapping",
+   "ok": true,
+   "detail": "{'minEdgeGap': -16}"
+  },
+  {
+   "check": "board: water feel - accelerates then glides",
+   "ok": true,
+   "detail": "{'vx': 179.5, 'glide': 36.9}"
+  },
+  {
+   "check": "board: real drag of a fish into the hatch counts it",
+   "ok": true,
+   "detail": "{'count': 1}"
+  },
+  {
+   "check": "board: difficulty pace rises with progress",
+   "ok": true,
+   "detail": "[0.92, 1.1]"
+  }
+ ]
+}

@@ -38,6 +38,13 @@
     ];
     /* عدد الأسماك الإضافية فوق العدد المطلوب (الهدف ٧ ← ١٢ سمكة) */
     var EXTRA = { 1: 2, 2: 3, 3: 3, 4: 4, 5: 4, 6: 5, 7: 5, 8: 5, 9: 5, 10: 4 };
+    /* فيزياء الماء: تسارع أقوى من التباطؤ، فينزلق الطفل بعد ترك الدفع كما في الماء، بلا تغيير في التحكم */
+    var WATER = { accel: 5.4, coast: 1.7, vmax: 250, vmaxY: 0.8 };
+    /* تدرّج داخل الجولة: الأسماك تصير أسرع قليلًا كلما اقترب الطفل من الهدف (0.92 ← 1.10) */
+    function pace() {
+        var p = G.target > 1 ? clamp(G.count / (G.target - 1), 0, 1) : 1;
+        return 0.92 + 0.18 * p;
+    }
     var PROGRESS_KEY = "taha_submarine_progress_v1";
 
     /* ---------------- الحالة ---------------- */
@@ -884,10 +891,10 @@
             if (G.keys.l) ix -= 1; if (G.keys.r) ix += 1; if (G.keys.u) iy -= 1; if (G.keys.d) iy += 1;
             var m = hyp(ix, iy); if (m > 1) { ix /= m; iy /= m; }
         }
-        var maxV = 250 * Math.min(1.25, Math.max(0.7, G.F)) * 1.0;
-        var ax = 1 - Math.exp(-dt * (ix || iy ? 4.2 : 3.0));
+        var maxV = WATER.vmax * Math.min(1.25, Math.max(0.7, G.F)) * 1.0;
+        var ax = 1 - Math.exp(-dt * (ix || iy ? WATER.accel : WATER.coast));
         s.vx += (ix * maxV - s.vx) * ax;
-        s.vy += (iy * maxV * 0.8 - s.vy) * ax;
+        s.vy += (iy * maxV * WATER.vmaxY - s.vy) * ax;
         s.x += s.vx * dt; s.y += s.vy * dt;
         var B = subBounds();
         if (s.x < B.x0) { s.x = B.x0; if (s.vx < 0) s.vx *= 0.2; }
@@ -989,7 +996,7 @@
             f.wt -= dt;
             var dx = f.wx - f.x, dy = f.wy - f.y, dist = hyp(dx, dy);
             if (f.wt <= 0 || dist < 24 * F) pickWaypoint(f);
-            var speed = f.sp0 * F * (f.kind === "shark" ? 1.2 : 1) * (f.state === "return" ? 1.3 : 1);
+            var speed = f.sp0 * F * pace() * (f.kind === "shark" ? 1.2 : 1) * (f.state === "return" ? 1.3 : 1);
             var wob = Math.sin(f.ph * 0.5 + f.id) * 0.25;
             var dxn = dx / (dist || 1), dyn = dy / (dist || 1);
             var dvx = dxn * speed, dvy = (dyn + wob * 0.4) * speed * 0.75;
@@ -1008,6 +1015,18 @@
                 f.vx += nx / nl * push * dt * 3; f.vy += ny / nl * push * dt * 3;
                 if (ev < 0.95) { f.x += nx / nl * 140 * dt; f.y += ny / nl * 140 * dt; }
             }
+            /* تباعد لطيف بين الأسماك (لا تتراكب) ومحاذاة خفيفة مع أبناء النوع نفسه */
+            var sepX = 0, sepY = 0, aliX = 0, aliY = 0, nAli = 0, q, o, ddx, ddy, dd, minD;
+            for (q = 0; q < list.length; q++) {
+                o = list[q];
+                if (o === f || o.state === "collected" || o.state === "entering") continue;
+                ddx = f.x - o.x; ddy = f.y - o.y; dd = hyp(ddx, ddy);
+                minD = (len + o.sp.len * o.k * F) * 0.55;
+                if (dd > 0.001 && dd < minD) { sepX += ddx / dd * (minD - dd) / minD; sepY += ddy / dd * (minD - dd) / minD; }
+                if (o.sp.key === f.sp.key && dd < len * 2.2) { aliX += o.vx - f.vx; aliY += o.vy - f.vy; nAli++; }
+            }
+            if (sepX || sepY) { f.vx += sepX * 130 * F * dt * 4; f.vy += sepY * 130 * F * dt * 4; }
+            if (nAli) { f.vx += aliX / nAli * 0.02; f.vy += aliY / nAli * 0.02; }
             for (var j = 0; j < list.length; j++) {
                 var o = list[j];
                 if (o === f || o.state === "collected" || o.state === "entering") continue;
@@ -1569,6 +1588,21 @@
     /* واجهة للاختبار الآلي فقط */
     window.__subGame = {
         G: G, SPECIES: SPECIES, audioLog: audioLog, startRound: startRound, hatchWorld: hatchWorld, setMode: setMode,
-        fishList: fishList, flipSub: flipSub, showMenu: showMenu
+        fishList: fishList, flipSub: flipSub, showMenu: showMenu,
+        /* قياسات للاختبار الآلي فقط */
+        pace: pace, WATER: WATER,
+        fishStats: function () {
+            var L = fishList(), out = [], i, j, best = 1e9, d;
+            for (i = 0; i < L.length; i++) {
+                if (L[i].state === "collected") continue;
+                out.push({ id: L[i].id, sp: L[i].sp.key, vx: Math.round(L[i].vx), vy: Math.round(L[i].vy), speed: Math.round(hyp(L[i].vx, L[i].vy)) });
+                for (j = i + 1; j < L.length; j++) {
+                    if (L[j].state === "collected") continue;
+                    d = hyp(L[i].x - L[j].x, L[i].y - L[j].y) - (L[i].sp.len * L[i].k + L[j].sp.len * L[j].k) * G.F * 0.5;
+                    if (d < best) best = d;
+                }
+            }
+            return { count: out.length, fish: out, minEdgeGap: Math.round(best) };
+        }
     };
 })();
