@@ -11943,11 +11943,40 @@ function rrCorrect(run, round, el) {
     rrSay(phrase, function () { rrLater(function () { rrNextRound(run); }, RR.motion ? 700 : 450); }, 4000);
 }
 
+/* نص تصحيحي لجولة سباق القراءة — يسمّي الإصلاح بلا عقوبة */
+function rrFixText(round, el) {
+    let training = true;
+    try {
+        if (typeof Settings !== "undefined" && Settings.get().correction === "assessment") training = false;
+    } catch (_) { training = true; }
+    let chosen = "";
+    try {
+        const i = Number(el && el.dataset ? el.dataset.i : -1);
+        if (round.options && i >= 0) chosen = round.options[i] || "";
+    } catch (_) { chosen = ""; }
+
+    if (round.kind === "see") {
+        return training
+            ? "✏️ المطلوب أعلى الشاشة: «" + round.correctShape + "» — قارن شكله بلافتك «" + chosen + "»"
+            : "✏️ قارن شكل اللافتة بالمطلوب أعلى الشاشة ثم اختر";
+    }
+    if (round.kind === "word") {
+        return training
+            ? "✏️ الكلمة «" + round.word + "» وفيها حرف «" + round.letter + "» في الموضع المطلوب"
+            : "✏️ استمع للكلمة مرة أخرى وركّز على موضع الحرف الناقص";
+    }
+    return training
+        ? "✏️ المطلوب حرف «" + round.letter + "» — استمع ثم اختر شكله"
+        : "✏️ استمع مرة أخرى وقارن النقاط قبل الاختيار";
+}
+
 function rrWrong(run, round, el) {
     round.wrong++;
     el.classList.remove("sel");
     el.classList.add("wrong", "dim");
-    $("rrMsg").textContent = "😊 حاول مرة أخرى";
+    /* تغذية راجعة تصحيحية بدل «حاول مرة أخرى»: تسمّي الإصلاح
+       وتتبع سياسة التصحيح (تدريب يُظهر، تقييم لا يكشف) */
+    $("rrMsg").textContent = rrFixText(round, el) || "😊 حاول مرة أخرى";
     const remaining = rrSignEls().filter(x => !x.classList.contains("dim"));
     /* التلميح المتدرّج: بعد أول خطأ تخفّت الخاطئة وتُعاد الكلمة/الصوت (للمستويين ١ و٢)،
        وبعد الثاني (أو حين تبقى لافتة واحدة) تُضاء الصحيحة */
