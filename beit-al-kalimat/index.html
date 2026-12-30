@@ -1219,6 +1219,7 @@ var IMG_DATA={"IMG-W-01": "data:image/webp;base64,UklGRnbdAQBXRUJQVlA4WAoAAAAQAA
 
 </script>
 <script src="audio/audio-map.js"></script>
+<script src="mastery-v1.js"></script>
 <script>
 /* ===================================================================
    قسم الكلمات — الدفعة ١
@@ -1387,6 +1388,9 @@ setTimeout(function(){ try{ var seen={}; Object.keys(AUDIO).forEach(function(k){
 var LISTEN_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg>';
 function mkListen(id,bid){ if(!AUDIO[id]) return null; var b=el('button','btn btn-primary'); b.id=bid; b.setAttribute('aria-label','استمع إلى نطق الحرف'); b.style.cssText='padding:.55rem 1.2rem;font-size:.95rem;display:inline-flex;align-items:center;gap:.4rem'; b.innerHTML=LISTEN_SVG+'<span>استمع</span>'; b.addEventListener('click',function(){ playSeq([id], b); }); return b; }
 
+/* dev/mastery-v1: واجهة صريحة لتسجيل المساعدة بأنواعها المتعددة من الواجهة */
+window.bkLogAttempt=function(rec){ try{ if(!window.MasteryV1) return null; if(!DB.masteryStore) DB.masteryStore=window.MasteryV1.makeStore(); if(!DB.sid) DB.sid='s'+Date.now(); var r=rec||{}; r.session=r.session||DB.sid; r.t=r.t||Date.now(); return window.MasteryV1.log(DB.masteryStore,r); }catch(e){ return null; } };
+window.bkMastery=function(opts){ try{ if(!window.MasteryV1||!DB.masteryStore) return null; return window.MasteryV1.evaluate(DB.masteryStore,{},opts||{}); }catch(e){ return null; } };
 /* ---------- أدوات ---------- */
 var U = 16;
 function px(n){ return Math.round(n*U); }
@@ -1453,7 +1457,7 @@ function load(){
 }
 function save(){ try{ localStorage.setItem(keyOf(PROF.cur),JSON.stringify(DB)); }catch(e){ MEM=true; } }
 function it(id){ return DB.items[id]||(DB.items[id]={i:0,a:0,m:0,s:0,l:''}); }
-function recDetail(id,fa,hl){ var o=it(id); o.f=fa; o.hl=Math.max(0,Math.min(4, (hl|0))); /* dev/mastery-v0: مستوى التلميح ٠-٤ في كل حدث */ (o.hist=o.hist||[]).push((fa==='ok'?'1':'0')+hl); if(o.hist.length>6) o.hist.shift(); save(); }
+function recDetail(id,fa,hl){ var o=it(id); o.f=fa; o.hl=Math.max(0,Math.min(4, (hl|0))); /* dev/mastery-v1: كل حدث يُسجَّل بأبعاده الأربعة في محرك الإتقان */ try{ if(window.MasteryV1){ if(!DB.masteryStore) DB.masteryStore=window.MasteryV1.makeStore(); if(!DB.sid) DB.sid='s'+Date.now(); window.MasteryV1.log(DB.masteryStore,{id:id,skill:(typeof R!=='undefined'&&R.step?String(R.step):null),session:DB.sid,t:Date.now(),ok:(fa==='ok'),nr:false,assist:((o.hl|0)>0?['partial']:['ind']),indep:(o.hl|0)}); } }catch(e){} /* dev/mastery-v0: مستوى التلميح ٠-٤ في كل حدث */ (o.hist=o.hist||[]).push((fa==='ok'?'1':'0')+hl); if(o.hist.length>6) o.hist.shift(); save(); }
 function rec(id,kind){ var o=it(id);
   /* dev/mastery-v0: الإتقان لا يُحتسب إلا باستقلالية تامة (مستوى تلميح ٠) */
   if(kind==='ind' && (o.hl|0)>0){ kind='asst'; }

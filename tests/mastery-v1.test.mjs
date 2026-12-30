@@ -1,0 +1,99 @@
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const M = require('../beit-al-kalimat/mastery-v1.js');
+
+let pass = 0, fail = 0;
+function ok(name, cond, extra) {
+    if (cond) { pass++; console.log('  ✓', name); }
+    else { fail++; console.log('  ✗', name, extra === undefined ? '' : JSON.stringify(extra)); }
+}
+function store(criteria) { const s = M.makeStore(); if (criteria) s.criteria = criteria; return s; }
+
+console.log('mastery-v1 — unit tests');
+
+/* 1. أربعة أبعاد منفصلة في كل محاولة */
+{
+    const s = store();
+    const a = M.log(s, { id: 'S1-0', skill: '1', session: 'g1', ok: true, assist: ['verbal', 'gesture'], indep: 2 });
+    ok('محاولة تحمل أبعادها الأربعة', a.ok === true && a.nr === false && a.assist.length === 2 && a.indep === 2, a);
+    ok('أكثر من نوع مساعدة في المحاولة الواحدة يُقبل', a.assist.join(',') === 'verbal,gesture');
+    ok('أنواع غير معروفة تُهمل', M.log(s, { id: 'x', assist: ['nonsense'] }).assist.join(',') === 'ind');
+}
+
+/* 2. صحة الإجابة مستقلة عن المساعدة */
+{
+    const s = store();
+    M.log(s, { id: 'a', session: 'g1', ok: true, assist: ['partial'], indep: 1 });
+    const r = M.evaluate(s, {}, { minAttempts: 1, sessions: 1, pct: 100 });
+    ok('إجابة صحيحة بمساعدة لا تُعد إتقانًا مستقلًا', r.verdict === 'none', r.verdict);
+    ok('لكنها تبلغ العتبة بمساعدة', r.assistedQualifies === true);
+    ok('التسمية تميّز الحالة', r.label === 'يبلغ العتبة بمساعدة فقط', r.label);
+}
+
+/* 3. عدم الاستجابة لا يُحسب صحيحًا ولا خاطئًا */
+{
+    const s = store();
+    M.log(s, { id: 'a', session: 'g1', ok: false, nr: true });
+    M.log(s, { id: 'a', session: 'g1', ok: true, assist: ['ind'], indep: 0 });
+    const r = M.evaluate(s, {}, { minAttempts: 1, sessions: 1, pct: 100 });
+    ok('عدم الاستجابة مستبعد من النسبة', r.sessions[0].scored === 1 && r.sessions[0].pct === 100, r.sessions[0]);
+    ok('والمحاولة المستقلة تُحقق الجلسة', r.verdict === 'independent');
+}
+
+/* 4. المعيار المرن: ٨٠٪ على ٣ جلسات متتالية */
+{
+    const s = store();
+    const push = (session, okCount, total) => {
+        for (let i = 0; i < total; i++) M.log(s, { id: 'a', session, ok: i < okCount, assist: ['ind'], indep: 0 });
+    };
+    push('g1', 4, 5); push('g2', 4, 5); push('g3', 4, 5);
+    const r = M.evaluate(s, {});
+    ok('٣ جلسات ٨٠٪ ⇒ إتقان مستقل', r.verdict === 'independent' && r.streak === 3, r.streak);
+    push('g4', 3, 5); /* ٦٠٪ تكسر التتابع */
+    const r2 = M.evaluate(s, {});
+    ok('جلسة دون العتبة تكسر التتابع', r2.streak === 0 && r2.verdict === 'none', r2.streak);
+}
+
+/* 5. العتبة والجلسات والمحاولات قابلة للتعديل */
+{
+    const s = store({ pct: 60, sessions: 2, minAttempts: 3 });
+    for (let i = 0; i < 5; i++) M.log(s, { id: 'a', session: 'g1', ok: i < 3, assist: ['ind'], indep: 0 });
+    for (let i = 0; i < 5; i++) M.log(s, { id: 'a', session: 'g2', ok: i < 3, assist: ['ind'], indep: 0 });
+    const r = M.evaluate(s, {});
+    ok('معيار معدّل ٦٠٪/جلستان يُحقق الإتقان', r.verdict === 'independent', r);
+}
+
+/* 6. المساعدات المقبولة داخل المعيار */
+{
+    const s = store({ acceptedHelp: ['ind', 'verbal'], independent: false, sessions: 2, pct: 80, minAttempts: 5 });
+    for (let i = 0; i < 5; i++) M.log(s, { id: 'a', session: 'g1', ok: true, assist: [i === 0 ? 'verbal' : 'ind'], indep: i === 0 ? 1 : 0 });
+    for (let i = 0; i < 5; i++) M.log(s, { id: 'a', session: 'g2', ok: true, assist: ['ind'], indep: 0 });
+    const r = M.evaluate(s, {});
+    ok('مساعدة لفظية مقبولة تُحتسب داخل المعيار المعدّل', r.verdict === 'assisted', r.verdict);
+}
+
+/* 7. الفصل بين مهارتين */
+{
+    const s = store();
+    for (let i = 0; i < 5; i++) M.log(s, { id: 'a', skill: '1', session: 'g1', ok: true, assist: ['ind'], indep: 0 });
+    for (let i = 0; i < 5; i++) M.log(s, { id: 'b', skill: '2', session: 'g1', ok: false, assist: ['full'], indep: 4 });
+    const r1 = M.evaluate(s, { skill: '1' }, { sessions: 1, minAttempts: 5, pct: 80 });
+    const r2 = M.evaluate(s, { skill: '2' }, { sessions: 1, minAttempts: 5, pct: 80 });
+    ok('المهارة ١ متقنة والمهارة ٢ لا', r1.verdict === 'independent' && r2.verdict === 'none');
+}
+
+/* 8. قبل/بعد: القاعدة القديمة مقابل المرن */
+{
+    const s = store();
+    /* طالب نجح مرتين مستقلًا ثم انهارت نسبته في الجلسات الأخيرة */
+    M.log(s, { id: 'a', session: 'g1', ok: true, assist: ['ind'], indep: 0 });
+    M.log(s, { id: 'a', session: 'g1', ok: true, assist: ['ind'], indep: 0 });
+    for (let i = 0; i < 5; i++) M.log(s, { id: 'a', session: 'g2', ok: false, assist: ['full'], indep: 4 });
+    const c = M.compare(s, {}, { sessions: 3, minAttempts: 1, pct: 80 });
+    ok('القاعدة القديمة تمنح الإتقان', c.old.mastery === true, c.old);
+    ok('المرن لا يمنحه', c.next.verdict === 'none', c.next);
+    ok('ويُعلن التغيّر', c.changed === true);
+}
+
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
