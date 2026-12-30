@@ -1740,16 +1740,28 @@ function finishQ(){
   if(c.type!=='read'&&c.type!=='write'){ if(c.wrong>0) rec(c.id,'miss'); rec(c.id,kind); if(kind==='ind')A.ind++; else A.asst++; if(c.fa==='ok') A.first=(A.first||0)+1; A.hls=A.hls||[0,0,0,0]; A.hls[hl]++; }
 }
 function advance(){ A.q++; nextQ(); }
+/* dev/mastery-v1: الافتراضي العام مشترك بين الطلاب، والتخصيص داخل ملف كل طالب */
+window.bkMasteryDefault=function(){ try{ var raw=localStorage.getItem('wsb_mastery_default'); if(raw){ var o=JSON.parse(raw); if(o&&typeof o==='object') return o; } }catch(e){} return {pct:80,sessions:3,minAttempts:5,acceptedHelp:['ind'],independent:true}; };
+window.bkMasteryDefaultSet=function(cfg){ try{ localStorage.setItem('wsb_mastery_default', JSON.stringify(cfg)); }catch(e){} return cfg; };
 /* dev/mastery-v1 §10: إعدادات الإتقان والمساعدة داخل لوحة المعلم نفسها (لا لوحة بديلة) */
 function masteryBlock(){
   var box=el('div','mblock'); box.id='masteryBlock';
-  var cfg=DB.masteryCfg||(DB.masteryCfg={pct:80,sessions:3,minAttempts:5,acceptedHelp:['ind'],independent:true});
+  var DEF=window.bkMasteryDefault?window.bkMasteryDefault():{pct:80,sessions:3,minAttempts:5,acceptedHelp:['ind'],independent:true};
+  var useOverride=!!(DB.masteryOverride);
+  var cfg=Object.assign({}, DEF, DB.masteryOverride||{}); /* القيم المعروضة = الفعّالة */
+  function target(){ return useOverride ? (DB.masteryOverride||(DB.masteryOverride={})) : DEF; }
+  function persist(){ if(useOverride){ save(); } else if(window.bkMasteryDefaultSet){ window.bkMasteryDefaultSet(DEF); } else { save(); } }
+  function effective(){ return Object.assign({}, window.bkMasteryDefault?window.bkMasteryDefault():cfg, DB.masteryOverride||{}); }
   box.appendChild(el('div','micro','الإتقان والمساعدة — المعيار قابل للتعديل لكل مهارة'));
+  var sw=el('label','mchk'); var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=useOverride;
+  cb.addEventListener('change',function(){ DB.masteryOverride=cb.checked?(DB.masteryOverride||Object.assign({},DEF)):null; save(); rebuild(); });
+  sw.appendChild(cb); sw.appendChild(el('span',null,'تخصيص لهذا الطالب (وإلا فالتعديل على الافتراضي العام)'));
+  box.appendChild(sw);
   function numRow(label,key,min,max){
     var r=el('label','mrow'); r.appendChild(el('span',null,label));
     var i=document.createElement('input'); i.type='number'; i.min=min; i.max=max; i.value=cfg[key];
     i.style.cssText='width:5.5rem;padding:.25rem .4rem;border:1px solid rgba(0,0,0,.2);border-radius:8px;font:inherit';
-    i.addEventListener('change',function(){ cfg[key]=Math.max(min,Math.min(max,parseInt(i.value,10)||min)); i.value=cfg[key]; save(); refresh(); });
+    i.addEventListener('change',function(){ var t=target(); t[key]=Math.max(min,Math.min(max,parseInt(i.value,10)||min)); i.value=t[key]; persist(); refresh(); });
     r.appendChild(i); box.appendChild(r);
   }
   numRow('نسبة الإتقان ٪','pct',0,100);
@@ -1762,10 +1774,11 @@ function masteryBlock(){
     var l=el('label','mchk'); var cb=document.createElement('input'); cb.type='checkbox';
     cb.checked=(cfg.acceptedHelp||['ind']).indexOf(t)>=0;
     cb.addEventListener('change',function(){
-      var set=(cfg.acceptedHelp||['ind']).slice(), k=set.indexOf(t);
+      var tg=target();
+      var set=(tg.acceptedHelp||['ind']).slice(), k=set.indexOf(t);
       if(cb.checked){ if(k<0) set.push(t); } else if(k>=0){ set.splice(k,1); }
       if(!set.length) set=['ind'];
-      cfg.acceptedHelp=set; save(); refresh();
+      tg.acceptedHelp=set; persist(); refresh();
     });
     l.appendChild(cb); l.appendChild(el('span',null,labels[t]||t)); wr.appendChild(l);
   });
@@ -1776,7 +1789,7 @@ function masteryBlock(){
     if(!window.MasteryV1 || !DB.masteryStore){ out.appendChild(el('div','micro','لا محاولات مسجّلة بعد في هذه الجلسة.')); return; }
     var rows=[];
     STEPS.forEach(function(st){
-      var r=window.MasteryV1.evaluate(DB.masteryStore,{skill:String(st.n)},cfg);
+      var r=window.MasteryV1.evaluate(DB.masteryStore,{skill:String(st.n)},effective());
       if(!r.sessions.length) return;
       rows.push({t:st.title+' · '+st.trackTitle,r:r});
     });
@@ -1791,6 +1804,8 @@ function masteryBlock(){
     out.appendChild(el('div','micro','«إتقان مستقل» = بلا مساعدة. «تحقق بمساعدة» = بلغ العتبة بمساعدة مقبولة، ولا يُعد إتقانًا مستقلًا.'));
   }
   refresh();
+  box.rebuild=rebuild;
+  function rebuild(){ try{ var nb=masteryBlock(); if(box.parentNode){ box.parentNode.replaceChild(nb,box); } }catch(e){} }
   return box;
 }
 
