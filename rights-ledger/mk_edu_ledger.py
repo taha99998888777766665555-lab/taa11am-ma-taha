@@ -87,13 +87,33 @@ for i, (path, sha, size, dur, sr, ch, br) in enumerate(probe, 1):
                                  if not twin else row['approval_state'])
     out.append(row)
 
+# --- إعادة تصنيف الـ٣٥ كلمة في final/words إلى المكتبة (ب) — قرار المالك (§2ز، ليلة ٣٠-٣١ ديسمبر)
+# السند: قرار المالك بالإلحاق + علامات مكتوبة في ملفات المشروع. لا يوجد صف اعتماد سابق لهذه الملفات
+# في أي سجل (فُحصت ٤٢٧ ملف سجل بالبصمة والاسم: صفر مطابقة).
+link = {r['path']: r for r in csv.DictReader(open(BASE + '/Bayt_FinalWords_35_Linkage_2z.csv', encoding='utf-8-sig'))}
+reclass = 0
+for row in out:
+    lr = link.get(row['path'])
+    if not lr:
+        continue
+    reclass += 1
+    row['library_class'] = 'ب — شخصية معتمدة'
+    row['source'] = ('قرار المالك: الإلحاق بالمكتبة (ب) (§2ز) — الكلمة «%s» (الدرس %s)، ربطها في %s؛ %s'
+                     % (lr['word'], lr['lesson'], lr['data_ref'], lr['prior_marker']))
+    row['tool'] = 'تسجيل المالك'
+    row['licence'] = 'صوت المالك'
+    row['approval_state'] = ('اعتماد مكتوب في بيانات المشروع + قرار المالك — لا استماع منّي ولا «معتمد نهائيًا» وفق §4'
+                             if lr['lesson'] == '٣' else
+                             'قرار المالك فقط (لا علامة اعتماد لكل ملف؛ AUDIO_CHECKED=false) — لا استماع منّي')
+print('reclassified final/words to (ب):', reclass)
+
 with open(BASE + '/AUDIO_RIGHTS_LEDGER_BAYT_EDU.csv', 'w', encoding='utf-8-sig', newline='') as f:
-    w = csv.DictWriter(f, fieldnames=FIELDS)
+    w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator='\n')
     w.writeheader(); w.writerows(out)
 
 full = led_rows + out
 with open(BASE + '/AUDIO_RIGHTS_LEDGER_BAYT_FULL_1542.csv', 'w', encoding='utf-8-sig', newline='') as f:
-    w = csv.DictWriter(f, fieldnames=FIELDS)
+    w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator='\n')
     w.writeheader(); w.writerows(full)
 
 print('edu rows', len(out), 'full rows', len(full))
