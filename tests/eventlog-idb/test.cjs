@@ -1,18 +1,19 @@
-/* اختبار تحويل taha_event_log إلى IndexedDB — بيانات اصطناعية فقط.
-   يُشغَّل: node tests/eventlog-idb/test.cjs
-   لا يلمس localStorage ولا IndexedDB حقيقيين: كل التخزين في الذاكرة. */
+/* اختبار مخزن سجل المحاولات — بيانات اصطناعية فقط، تخزين وهمي في الذاكرة.
+   التشغيل: node tests/eventlog-idb/test.cjs
+   لا يلمس localStorage ولا IndexedDB حقيقيين. */
 const assert = require("assert");
+const fs = require("fs");
 const path = require("path");
-const { createStore, constants } = require(path.join(__dirname, "..", "..", "eventlog-idb.js"));
+const mod = require(path.join(__dirname, "..", "..", "eventlog-idb.js"));
+const { createStore, constants } = mod;
+const TahaExport = mod;
 
 function makeMemoryAdapters(initial) {
     const legacyArr = (initial || []).slice();
     const metaMap = new Map();
-    const rows = new Map();     /* id -> record */
+    const rows = new Map();
     let seqCounter = 0;
-
-    return {
-        state: { legacyArr, metaMap, rows, get seqCounter() { return seqCounter; } },
+    const ad = {
         legacy: {
             read: () => legacyArr.slice(),
             write: (list) => { legacyArr.length = 0; list.forEach(x => legacyArr.push(x)); }
@@ -24,7 +25,7 @@ function makeMemoryAdapters(initial) {
         idb: {
             putMany: (records) => {
                 records.forEach(r => rows.set(r.id, r));
-                seqCounter = Math.max(seqCounter, records.length ? Math.max.apply(null, records.map(r => r.seq || 0)) + 1 : seqCounter);
+                if (records.length) seqCounter = Math.max(seqCounter, Math.max.apply(null, records.map(r => r.seq || 0)) + 1);
                 return Promise.resolve();
             },
             getAll: () => Promise.resolve(Array.from(rows.values())),
@@ -33,17 +34,21 @@ function makeMemoryAdapters(initial) {
                 const sorted = Array.from(rows.values()).sort((a, b) => (a.seq || 0) - (b.seq || 0));
                 sorted.slice(0, n).forEach(r => rows.delete(r.id));
                 return Promise.resolve(Math.min(n, sorted.length));
-            }
+            },
+            clear: () => { rows.clear(); return Promise.resolve(); }
         }
     };
+    ad.state = { legacyArr, metaMap, rows };
+    return ad;
 }
 
-function synth(n, prefix) {
+function synth(n, studentId, offset) {
     const out = [];
+    const base = Date.UTC(2026, 0, 1) + (offset || 0);
     for (let i = 0; i < n; i++) {
         out.push({
-            ts: new Date(Date.UTC(2026, 0, 1, 0, 0, 0) + i * 60000).toISOString(),
-            studentId: "stu_synthetic_" + (prefix || "a"),
+            ts: new Date(base + i * 60000).toISOString(),
+            studentId: studentId || "stu_synthetic_a",
             type: i % 3 === 0 ? "activity_complete" : "answer",
             subject: "letters",
             activity: "listen#" + (i % 25),
@@ -55,32 +60,24 @@ function synth(n, prefix) {
 
 const results = [];
 function record(name, fn) {
-    return Promise.resolve().then(fn).then(() => {
-        results.push({ name, ok: true });
-    }).catch(err => {
-        results.push({ name, ok: false, err: err.message });
-    });
+    return Promise.resolve().then(fn).then(() => results.push({ name, ok: true }))
+        .catch(err => results.push({ name, ok: false, err: err.message }));
 }
 
 async function main() {
-    /* 1) أحجام متعددة: لا فقد، ولا تغيير في المحتوى أو الترتيب */
+    /* ---------- التحويل ---------- */
     for (const n of [0, 1, 499, 500, 501, 2000]) {
         await record("convert n=" + n + " keeps every event", async () => {
             const ad = makeMemoryAdapters(synth(n));
             const store = createStore(ad);
             const res = await store.migrateOnce();
-            assert.strictEqual(res.ok, true);
             assert.strictEqual(res.converted, n);
-            assert.strictEqual(await ad.idb.count(), n, "count in store must equal source length");
-            const rows = await ad.idb.getAll();
-            const bySeq = rows.slice().sort((a, b) => a.seq - b.seq);
-            for (let i = 0; i < n; i++) {
-                assert.deepStrictEqual(bySeq[i].payload, ad.state.legacyArr[i], "payload mismatch at " + i);
-            }
+            assert.strictEqual(await ad.idb.count(), n);
+            const bySeq = (await ad.idb.getAll()).sort((a, b) => a.seq - b.seq);
+            for (let i = 0; i < n; i++) assert.deepStrictEqual(bySeq[i].payload, ad.state.legacyArr[i], "payload mismatch at " + i);
         });
     }
 
-    /* 2) تشغيل التحويل مرتين لا يضاعف */
     await record("migration is idempotent (run twice)", async () => {
         const ad = makeMemoryAdapters(synth(500));
         const store = createStore(ad);
@@ -90,121 +87,190 @@ async function main() {
         assert.strictEqual(await ad.idb.count(), 500);
     });
 
-    /* 3) العلامة تُكتب بعد نجاح التحقق فقط */
     await record("marker written with maxIndex", async () => {
         const ad = makeMemoryAdapters(synth(10));
-        const store = createStore(ad);
-        await store.migrateOnce();
+        await createStore(ad).migrateOnce();
         const marker = JSON.parse(ad.meta.get(constants.MARK_KEY));
         assert.strictEqual(marker.done, true);
-        assert.strictEqual(marker.count, 10);
         assert.strictEqual(marker.maxIndex, 9);
     });
 
-    /* 4) ذيل جديد بعد الترحيل يُستورد مرة واحدة فقط */
     await record("legacy tail after migration imported once", async () => {
         const ad = makeMemoryAdapters(synth(500));
         const store = createStore(ad);
         await store.migrateOnce();
-        const extra = synth(3, "b");
-        ad.state.legacyArr.push(...extra);
+        ad.state.legacyArr.push(...synth(3, "stu_synthetic_a", 999 * 60000));
         const r1 = await store.syncLegacyTail();
         assert.strictEqual(r1.imported, 3);
-        assert.strictEqual(await ad.idb.count(), 503);
         const r2 = await store.syncLegacyTail();
         assert.strictEqual(r2.imported, 0);
         assert.strictEqual(await ad.idb.count(), 503);
     });
 
-    /* 5) المرآة المتزامنة = آخر ٥٠٠ (سلوك الواجهة الحالية بلا تغيير) */
-    await record("hydrate fills sync mirror with last 500", async () => {
-        const ad = makeMemoryAdapters(synth(800));
-        const store = createStore(ad);
-        await store.migrateOnce();
-        const n = await store.hydrate();
-        assert.strictEqual(n, 500);
-        const s = store.sync();
-        assert.strictEqual(s.length, 500);
-        assert.strictEqual(s[s.length - 1].ts, ad.state.legacyArr[799].ts);
-    });
-
-    /* 6) الفشل: إذا لم يكتمل الإدراج لا تُكتب العلامة */
     await record("failed conversion leaves no marker", async () => {
         const ad = makeMemoryAdapters(synth(20));
-        ad.idb.putMany = () => Promise.resolve();          /* لا يخزّن شيئًا */
-        const store = createStore(ad);
+        ad.idb.putMany = () => Promise.resolve();
         let threw = false;
-        try { await store.migrateOnce(); } catch (e) { threw = true; }
+        try { await createStore(ad).migrateOnce(); } catch (e) { threw = true; }
         assert.strictEqual(threw, true);
         assert.strictEqual(ad.meta.get(constants.MARK_KEY), null);
     });
 
-    /* 7) append: الحدث يصل للمفتاح القديم فورًا حتى لو فشل IndexedDB */
-    await record("append keeps event in legacy key when IDB fails", async () => {
-        const ad = makeMemoryAdapters(synth(5));
-        const store = createStore(ad);
-        await store.migrateOnce();
-        await store.hydrate();
-        ad.idb.putMany = () => Promise.reject(new Error("quota"));
-        store.append({ type: "answer", correct: true });
-        assert.strictEqual(ad.state.legacyArr.length, 6);
-        assert.strictEqual(store.sync().length, 6);
-    });
-
-    /* 8) الاحتفاظ في IndexedDB يتجاوز سقف ٥٠٠ القديم */
-    await record("store retains more than the old 500 cap", async () => {
-        const ad = makeMemoryAdapters(synth(1200));
-        const store = createStore(ad);
-        await store.migrateOnce();
-        assert.strictEqual(await ad.idb.count(), 1200);
-    });
-
-    /* 9) التقليم يحذف الأقدم فقط عند تجاوز سقف المخزن */
-    await record("trim keeps newest STORE_MAX events", async () => {
-        const ad = makeMemoryAdapters(synth(constants.STORE_MAX + 100));
-        const store = createStore(ad);
-        await store.migrateOnce();
-        const before = await ad.idb.count();
-        assert.strictEqual(before, constants.STORE_MAX + 100);
-        await ad.idb.deleteOldest(before - constants.STORE_MAX);
-        assert.strictEqual(await ad.idb.count(), constants.STORE_MAX);
-        const rows = await ad.idb.getAll();
-        const minSeq = Math.min.apply(null, rows.map(r => r.seq));
-        assert.strictEqual(minSeq, 100, "oldest 100 must be the ones removed");
-    });
-
-    /* 10) لا مساس بالمفتاح القديم: التحويل لا يكتب عليه */
     await record("migration does not rewrite the legacy key", async () => {
         const src = synth(500);
         const ad = makeMemoryAdapters(src);
         let writes = 0;
         const realWrite = ad.legacy.write;
         ad.legacy.write = (l) => { writes++; realWrite(l); };
-        const store = createStore(ad);
-        await store.migrateOnce();
-        assert.strictEqual(writes, 0, "legacy key must not be written during conversion");
+        await createStore(ad).migrateOnce();
+        assert.strictEqual(writes, 0);
         assert.deepStrictEqual(ad.state.legacyArr, src);
     });
 
-    /* 11) التوصيل: الوسم في index.html قبل script.js */
+    /* ---------- نافذة القراءة المتزامنة ---------- */
+    await record("hydrate fills sync mirror with last 500", async () => {
+        const ad = makeMemoryAdapters(synth(800));
+        const store = createStore(ad);
+        await store.migrateOnce();
+        const n = await store.hydrate();
+        assert.strictEqual(n, 500);
+        assert.strictEqual(store.sync().length, 500);
+        assert.strictEqual(store.sync()[499].ts, ad.state.legacyArr[799].ts);
+    });
+
+    /* ---------- الحفظ والاستعادة ---------- */
+    await record("backup export then import into a fresh store restores everything", async () => {
+        const src = synth(1200);
+        const adA = makeMemoryAdapters(src);
+        const storeA = createStore(adA);
+        await storeA.migrateOnce();
+        const backup = await storeA.exportBackup();
+        assert.strictEqual(backup.schema, constants.BACKUP_SCHEMA);
+        assert.strictEqual(backup.count, 1200);
+        assert.strictEqual(backup.records.length, 1200);
+
+        const adB = makeMemoryAdapters([]);
+        const storeB = createStore(adB);
+        const r1 = await storeB.importBackup(backup);
+        assert.strictEqual(r1.imported, 1200);
+        assert.strictEqual(await adB.idb.count(), 1200);
+        const r2 = await storeB.importBackup(backup);
+        assert.strictEqual(r2.imported, 0);
+        assert.strictEqual(r2.alreadyPresent, 1200);
+        assert.strictEqual(await adB.idb.count(), 1200, "restore twice must not duplicate");
+        const rows = (await adB.idb.getAll()).sort((a, b) => a.seq - b.seq);
+        assert.deepStrictEqual(rows[0].payload, backup.records[0].payload);
+        assert.deepStrictEqual(rows[1199].payload, backup.records[1199].payload);
+    });
+
+    await record("backup file text is produced without touching the store", async () => {
+        const ad = makeMemoryAdapters(synth(40));
+        const store = createStore(ad);
+        await store.migrateOnce();
+        const file = await TahaExport.exportToFile(store, "unit");
+        const parsed = JSON.parse(file.text);
+        assert.ok(file.name.startsWith("unit-"));
+        assert.strictEqual(parsed.count, 40);
+        assert.strictEqual(await ad.idb.count(), 40, "export must not change the store");
+    });
+
+    await record("import rejects a foreign file", async () => {
+        const store = createStore(makeMemoryAdapters([]));
+        let threw = false;
+        try { await store.importBackup({ hello: "world" }); } catch (e) { threw = true; }
+        assert.strictEqual(threw, true);
+    });
+
+    /* ---------- عدم الاقتطاع التلقائي ---------- */
+    await record("no automatic truncation: 12000 events all retained", async () => {
+        const ad = makeMemoryAdapters(synth(12000));
+        const store = createStore(ad);
+        await store.migrateOnce();
+        assert.strictEqual(await ad.idb.count(), 12000);
+        for (let i = 0; i < 300; i++) store.append({ type: "answer", studentId: "stu_synthetic_a", correct: true });
+        await new Promise(r => setTimeout(r, 10));
+        assert.strictEqual(await ad.idb.count(), 12300, "append must never drop old events");
+    });
+
+    /* ---------- آلاف المحاولات + الأداء ---------- */
+    await record("thousands of attempts: 5000 appended, timed", async () => {
+        const ad = makeMemoryAdapters([]);
+        const store = createStore(ad);
+        const t0 = Date.now();
+        for (let i = 0; i < 5000; i++) store.append({ type: "answer", studentId: "stu_synthetic_a", correct: i % 2 === 0, i });
+        const appendMs = Date.now() - t0;
+        await new Promise(r => setTimeout(r, 50));
+        const stored = await ad.idb.count();
+        assert.strictEqual(stored, 5000);
+        assert.strictEqual(ad.state.legacyArr.length, 500, "legacy mirror stays at its 500 cap");
+        console.log("  [perf] 5000 appends (memory adapter): " + appendMs + " ms, avg " + (appendMs / 5000).toFixed(3) + " ms/event");
+    });
+
+    /* ---------- استقلال بيانات الطلاب ---------- */
+    await record("student data stays separate", async () => {
+        const ad = makeMemoryAdapters(synth(300, "stu_a").concat(synth(200, "stu_b", 10 * 86400000)));
+        const store = createStore(ad);
+        await store.migrateOnce();
+        const a = await store.eventsFor("stu_a");
+        const b = await store.eventsFor("stu_b");
+        const missing = await store.eventsFor("stu_nobody");
+        assert.strictEqual(a.length, 300);
+        assert.strictEqual(b.length, 200);
+        assert.strictEqual(missing.length, 0);
+        assert.ok(a.every(e => e.studentId === "stu_a"));
+        assert.ok(b.every(e => e.studentId === "stu_b"));
+    });
+
+    /* ---------- سلامة البيانات عند إعادة الفتح ---------- */
+    await record("reopening the store keeps data intact", async () => {
+        const ad = makeMemoryAdapters(synth(700));
+        const first = createStore(ad);
+        await first.migrateOnce();
+        await first.hydrate();
+        const before = (await ad.idb.getAll()).sort((x, y) => x.seq - y.seq).map(r => r.payload);
+
+        const second = createStore(ad);           /* نفس التخزين، مخزن جديد = إعادة فتح */
+        const n = await second.hydrate();
+        const after = (await ad.idb.getAll()).sort((x, y) => x.seq - y.seq).map(r => r.payload);
+        assert.strictEqual(n, 500);
+        assert.deepStrictEqual(after, before, "content must survive a reopen");
+        const check = await second.integrityCheck();
+        assert.strictEqual(check.duplicateIds, 0);
+        assert.strictEqual(check.badRecords, 0);
+        assert.strictEqual(check.total, 700);
+    });
+
+    /* ---------- العمل دون إنترنت / IndexedDB محجوب ---------- */
+    await record("with IndexedDB unavailable the app still saves to the legacy key", async () => {
+        const ad = makeMemoryAdapters(synth(5));
+        ad.idb.putMany = () => Promise.reject(new Error("blocked"));
+        ad.idb.getAll = () => Promise.reject(new Error("blocked"));
+        ad.idb.count = () => Promise.reject(new Error("blocked"));
+        const store = createStore(ad);
+        const n = await store.hydrate();
+        assert.strictEqual(n, 5, "mirror falls back to the legacy array");
+        store.append({ type: "answer", studentId: "stu_x", correct: true });
+        assert.strictEqual(ad.state.legacyArr.length, 6);
+        assert.strictEqual(store.sync().length, 6);
+        assert.strictEqual(store.stats().mode, "legacy");
+    });
+
+    /* ---------- التوصيل ---------- */
     await record("index.html loads eventlog-idb.js before script.js", async () => {
-        const fs = require("fs");
         const html = fs.readFileSync(path.join(__dirname, "..", "..", "index.html"), "utf8");
         const iStore = html.indexOf('src="eventlog-idb.js"');
         const iApp = html.indexOf('src="script.js"');
         assert.ok(iStore > -1, "eventlog-idb.js tag missing");
-        assert.ok(iApp > iStore, "eventlog-idb.js must load before script.js");
+        assert.ok(iApp > iStore, "must load before script.js");
     });
 
-    /* 12) التوصيل: التفويض المحروس داخل StudentData */
     await record("StudentData delegates to the store behind a guard", async () => {
-        const fs = require("fs");
         const src = fs.readFileSync(path.join(__dirname, "..", "..", "script.js"), "utf8");
         assert.ok(src.indexOf("return eventStore.sync();") > -1, "loadEventLog delegation missing");
         assert.ok(src.indexOf("eventStore.append(") > -1, "logEvent delegation missing");
         assert.ok(src.indexOf('typeof TahaEventStore === "undefined"') > -1, "boot guard missing");
-        assert.ok(src.indexOf('const EVENT_LOG_MAX_ENTRIES = 500;') > -1, "legacy cap must stay");
-        assert.ok(src.indexOf('localStorage.setItem(EVENT_LOG_KEY') > -1, "legacy write path must stay");
+        assert.ok(src.indexOf("const EVENT_LOG_MAX_ENTRIES = 500;") > -1, "legacy cap must stay");
+        assert.ok(src.indexOf("localStorage.setItem(EVENT_LOG_KEY") > -1, "legacy write path must stay");
     });
 
     const failed = results.filter(r => !r.ok);

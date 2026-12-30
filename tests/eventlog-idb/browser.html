@@ -2,11 +2,10 @@
 <html lang="ar" dir="rtl">
 <meta charset="utf-8">
 <title>فحص ترحيل سجل المحاولات — IndexedDB حقيقي</title>
-<style>body{font-family:system-ui,sans-serif;padding:20px;line-height:1.7}code{background:#eee;padding:1px 4px}.ok{color:#0a0}.bad{color:#b00}</style>
-<h1>فحص ترحيل <code>taha_event_log</code> على IndexedDB حقيقي</h1>
-<p>يفتح قاعدة معزولة <code>taha_eventlog_test</code> ومفتاحًا معزولًا <code>taha_event_log_test</code>.
-لا يلمس بيانات الطالب الحقيقية (<code>taha_event_log</code>) ولا قاعدة التطبيق.</p>
-<p>شغّله من خادم ساكن محلي، لا بفتح الملف مباشرة.</p>
+<style>body{font-family:system-ui,sans-serif;padding:20px;line-height:1.7}code{background:#eee;padding:1px 4px}pre{background:#f6f6f6;padding:12px;white-space:pre-wrap}</style>
+<h1>فحص مخزن سجل المحاولات على IndexedDB حقيقي</h1>
+<p>قاعدة معزولة <code>taha_eventlog_test</code> ومفتاح معزول <code>taha_event_log_test</code>.
+لا يلمس بيانات الطالب الحقيقية. شغّله من خادم ساكن: <code>node tests/eventlog-idb/run-browser.mjs</code></p>
 <pre id="out">…</pre>
 <script src="../../eventlog-idb.js"></script>
 <script>
@@ -18,71 +17,116 @@
         lines.push((ok ? "PASS" : "FAIL") + "  " + name + (extra ? "  -> " + extra : ""));
         out.textContent = lines.join("\n");
     }
-    function synth(n) {
-        var a = [];
+    function synth(n, studentId, offset) {
+        var a = [], base = Date.UTC(2026, 0, 1) + (offset || 0);
         for (var i = 0; i < n; i++) {
-            a.push({ ts: new Date(Date.UTC(2026, 0, 1) + i * 60000).toISOString(), studentId: "stu_synthetic", type: "answer", correct: i % 2 === 0 });
+            a.push({ ts: new Date(base + i * 60000).toISOString(), studentId: studentId || "stu_a", type: i % 3 ? "answer" : "activity_complete", correct: i % 2 === 0, i: i });
         }
         return a;
     }
-    function fresh() {
-        return TahaEventStore.createStore(TahaEventStore.realAdapters({
-            dbName: "taha_eventlog_test",
-            legacyKey: "taha_event_log_test",
-            markKey: "taha_eventlog_migrated_test"
-        }));
-    }
+    var OPTS = { dbName: "taha_eventlog_test", legacyKey: "taha_event_log_test", markKey: "taha_eventlog_migrated_test" };
+    var AD = TahaEventStore.realAdapters(OPTS);
+    function fresh(ad) { return TahaEventStore.createStore(ad || AD); }
     function reset() {
-        localStorage.removeItem("taha_event_log_test");
-        localStorage.removeItem("taha_eventlog_migrated_test");
+        localStorage.removeItem(OPTS.legacyKey);
+        localStorage.removeItem(OPTS.markKey);
         return new Promise(function (res) {
-            var r = indexedDB.deleteDatabase("taha_eventlog_test");
+            var r = indexedDB.deleteDatabase(OPTS.dbName);
             r.onsuccess = r.onerror = r.onblocked = function () { res(); };
         });
     }
+    function ms(t) { return Math.round(t) + " ms"; }
 
     (async function () {
         await reset();
 
-        /* 1) تحويل ٦٠٠ حدث: كلها تبقى، لا فقد */
+        /* 1) التحويل: ٦٠٠ حدث، لا فقد، محتوى مطابق */
         var src = synth(600);
-        localStorage.setItem("taha_event_log_test", JSON.stringify(src));
+        localStorage.setItem(OPTS.legacyKey, JSON.stringify(src));
         var store = fresh();
+        var t0 = performance.now();
         var r1 = await store.migrateOnce();
-        var ad = TahaEventStore.realAdapters({ dbName: "taha_eventlog_test", legacyKey: "taha_event_log_test", markKey: "taha_eventlog_migrated_test" });
-        var rows = await ad.idb.getAll();
-        log(r1.ok && rows.length === 600, "convert 600 events keeps all", "stored=" + rows.length);
-
+        var convertMs = performance.now() - t0;
+        var rows = await AD.idb.getAll();
+        log(r1.ok && rows.length === 600, "convert 600 events keeps all", "stored=" + rows.length + " in " + ms(convertMs));
         var bySeq = rows.slice().sort(function (a, b) { return a.seq - b.seq; });
         var same = true;
         for (var i = 0; i < src.length; i++) { if (JSON.stringify(bySeq[i].payload) !== JSON.stringify(src[i])) { same = false; break; } }
         log(same, "payloads identical field by field");
 
-        /* 2) تشغيل التحويل مرة ثانية لا يضاعف */
+        /* 2) تشغيل التحويل ثانية */
         var r2 = await store.migrateOnce();
-        var rows2 = await ad.idb.getAll();
-        log(r2.skipped === true && rows2.length === 600, "second run is a no-op", "stored=" + rows2.length);
+        log(r2.skipped === true && (await AD.idb.count()) === 600, "second run is a no-op");
 
         /* 3) المفتاح القديم لم يُكتب عليه */
-        var legacyNow = JSON.parse(localStorage.getItem("taha_event_log_test"));
-        log(JSON.stringify(legacyNow) === JSON.stringify(src), "legacy key untouched");
+        log(JSON.stringify(JSON.parse(localStorage.getItem(OPTS.legacyKey))) === JSON.stringify(src), "legacy key untouched by conversion");
 
         /* 4) المرآة المتزامنة = آخر ٥٠٠ */
         var n = await store.hydrate();
         log(n === 500 && store.sync().length === 500, "sync mirror window is 500", "n=" + n);
 
-        /* 5) إضافة حدث بعد الترحيل */
-        store.append({ type: "answer", correct: true, studentId: "stu_synthetic" });
-        var legacyAfter = JSON.parse(localStorage.getItem("taha_event_log_test"));
-        log(legacyAfter.length === 500 && store.sync().length === 500, "append keeps the old key at its cap", "legacy=" + legacyAfter.length);
+        /* 5) الإضافة: المفتاح القديم يبقى عند سقفه، والمخزن ينمو */
+        store.append({ type: "answer", studentId: "stu_a", correct: true });
+        await new Promise(function (r) { setTimeout(r, 50); });
+        var legacyAfter = JSON.parse(localStorage.getItem(OPTS.legacyKey));
+        log(legacyAfter.length === 500 && (await AD.idb.count()) === 601, "append grows the store, legacy stays at 500",
+            "legacy=" + legacyAfter.length + " store=" + (await AD.idb.count()));
 
-        /* 6) ذيل جديد يُستورد مرة واحدة */
-        var extra = synth(3).map(function (e) { e.studentId = "stu_tail"; return e; });
-        var merged = JSON.parse(localStorage.getItem("taha_event_log_test")).concat(extra);
-        localStorage.setItem("taha_event_log_test", JSON.stringify(merged));
-        var t1 = await store.syncLegacyTail();
-        var t2 = await store.syncLegacyTail();
-        log(t1.imported >= 0 && t2.imported === 0, "legacy tail imported once", "first=" + t1.imported + " second=" + t2.imported);
+        /* 6) آلاف المحاولات + الأداء */
+        var t1 = performance.now();
+        for (var k = 0; k < 3000; k++) store.append({ type: "answer", studentId: "stu_a", correct: k % 2 === 0, k: k });
+        var appendMs = performance.now() - t1;
+        await new Promise(function (r) { setTimeout(r, 400); });
+        var afterAppends = await AD.idb.count();
+        log(afterAppends === 3601, "3000 appends all stored (no automatic truncation)", "store=" + afterAppends + " in " + ms(appendMs) + " (" + (appendMs / 3000).toFixed(2) + " ms/event)");
+
+        /* 7) استقلال بيانات الطلاب */
+        var ad = AD;
+        await ad.idb.putMany(synth(50, "stu_b", 30 * 86400000).map(function (e, idx) {
+            return { id: "b-" + idx, seq: 9000 + idx, ts: e.ts, studentId: e.studentId, origin: "test", payload: e };
+        }));
+        var aRows = await store.eventsFor("stu_a");
+        var bRows = await store.eventsFor("stu_b");
+        log(bRows.length === 50 && aRows.every(function (e) { return e.studentId === "stu_a"; }) && bRows.every(function (e) { return e.studentId === "stu_b"; }),
+            "student data stays separate", "a=" + aRows.length + " b=" + bRows.length);
+
+        /* 8) الحفظ والاستعادة */
+        var backup = await store.exportBackup();
+        log(backup.count === 3651 && backup.records.length === 3651, "backup export holds every record", "count=" + backup.count);
+        await ad.idb.close();
+        await reset();                                     /* فقد كامل للتخزين */
+        var AD2 = TahaEventStore.realAdapters(OPTS);
+        var store2 = fresh(AD2);
+        var imp = await store2.importBackup(backup);
+        var imp2 = await store2.importBackup(backup);
+        var restored = await AD2.idb.count();
+        log(imp.imported === 3651 && imp2.imported === 0 && restored === 3651,
+            "restore brings everything back, twice is harmless", "restored=" + restored + " second=" + imp2.imported);
+
+        /* 9) سلامة البيانات عند إعادة الفتح */
+        var check = await store2.integrityCheck();
+        await AD2.idb.close();
+        var AD3 = TahaEventStore.realAdapters(OPTS);
+        var reopened = fresh(AD3);
+        await reopened.hydrate();
+        var check2 = await reopened.integrityCheck();
+        log(check2.duplicateIds === 0 && check2.badRecords === 0 && check2.total === 3651,
+            "reopen keeps data intact", "total=" + check2.total + " dupes=" + check2.duplicateIds);
+
+        /* 10) العمل دون IndexedDB (محاكاة حجب/فقد) */
+        await AD3.idb.close();
+        var realIDB = window.indexedDB;
+        window.indexedDB = undefined;
+        var offlineStore = TahaEventStore.createStore(TahaEventStore.realAdapters({ dbName: "taha_eventlog_offline", legacyKey: "taha_event_log_offline", markKey: "taha_eventlog_offline_mark" }));
+        localStorage.setItem("taha_event_log_offline", JSON.stringify(synth(3, "stu_off")));
+        await offlineStore.hydrate();
+        offlineStore.append({ type: "answer", studentId: "stu_off", correct: true });
+        var offLegacy = JSON.parse(localStorage.getItem("taha_event_log_offline"));
+        log(offLegacy.length === 4 && offlineStore.sync().length === 4 && offlineStore.stats().mode === "legacy",
+            "with IndexedDB unavailable the event still saves (legacy path)", "legacy=" + offLegacy.length);
+        window.indexedDB = realIDB;
+        localStorage.removeItem("taha_event_log_offline");
+        localStorage.removeItem("taha_eventlog_offline_mark");
 
         lines.push(failed ? ("FAILED: " + failed) : "ALL PASS");
         out.textContent = lines.join("\n");

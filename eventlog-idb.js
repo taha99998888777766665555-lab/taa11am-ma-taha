@@ -1,14 +1,20 @@
 /* =========================================================================
-   eventlog-idb.js — مخزن سجل المحاولات على IndexedDB
-   نمط سجل المكافآت (taha_ltr3_rewards): مفتاح جديد، بذر مرة واحدة من
-   البيانات القديمة، استحقاق/إدراج لا يتكرر بمعرّف ثابت، والمفتاح القديم
-   taha_event_log لا يُعدّل ولا يُحذف ولا يُصفَّر.
+   eventlog-idb.js — مخزن سجل المحاولات (IndexedDB)
+   بنية نظيفة بنمط سجل المكافآت (taha_ltr3_rewards): مفتاح جديد، بذر مرة
+   واحدة من المفتاح القديم، معرّف ثابت لكل حدث يمنع الازدواج، والمفتاح
+   القديم taha_event_log لا يُعدّل ولا يُحذف ولا يُمسح.
 
-   الغرض: السقف ٥٠٠ في localStorage يُسقط الأقدم. هنا يُحفظ حتى ٥٠٠٠ حدث،
-   ويبقى ما تقرأه الواجهة الحالية كما هو (آخر ٥٠٠) بلا تغيير سلوك.
+   المبادئ:
+   1) لا اقتطاع تلقائي: المخزن يحتفظ بكل الأحداث. النسخة الاحتياطية هي
+      شبكة الأمان (exportBackup/importBackup)، لا الحذف.
+   2) لا فقد عند الفشل: كل حدث يُكتب في المفتاح القديم فورًا (المسار
+      المتزامن) ثم في IndexedDB؛ فشل IndexedDB لا يُفقد الحدث.
+   3) استقلال الطلاب: كل حدث يحمل studentId، وeventsFor(studentId) تفصلهم.
+   4) الواجهة الحالية لا تتغير: sync() ترجع آخر ٥٠٠ حدث بنفس شكل المصفوفة
+      القديمة، فتعمل لوحة المعلم وgetProfile كما هي.
 
-   هذا الملف لا يفعل شيئًا وحده: يُنشأ المخزن عبر TahaEventStore.createStore
-   بأدوات تخزين قابلة للحقن، حتى يُختبر في Node بأدوات وهمية.
+   يُنشأ المخزن عبر TahaEventStore.createStore(adapters) بأدوات قابلة للحقن،
+   حتى يُختبر في Node بأدوات وهمية وفي المتصفح بـIndexedDB حقيقي.
    ========================================================================= */
 (function (root, factory) {
     if (typeof module === "object" && module.exports) { module.exports = factory(); }
@@ -19,10 +25,11 @@
 
     var LEGACY_KEY = "taha_event_log";
     var MARK_KEY = "taha_eventlog_migrated_v1";
-    var STORE_MAX = 5000;     /* سقف الاحتفاظ في IndexedDB */
-    var READ_WINDOW = 500;    /* ما تقرأه الواجهة الحالية (بلا تغيير سلوك) */
+    var READ_WINDOW = 500;              /* نافذة القراءة المتزامنة (سلوك الواجهة الحالي) */
     var ORIGIN_LEGACY = "localstorage-v1";
     var ORIGIN_LIVE = "live";
+    var BACKUP_SCHEMA = "taha_eventlog_backup";
+    var BACKUP_VERSION = 1;
 
     /* ---------- أدوات مساعدة ---------- */
 
@@ -35,26 +42,28 @@
         return ("00000000" + h.toString(16)).slice(-8);
     }
 
+    function safeStringify(v) {
+        try { return JSON.stringify(v); } catch (e) { return String(v); }
+    }
+
     /* معرّف ثابت للحدث القديم: الموضع + بصمة المحتوى.
-       الموضع يضمن الترتيب، والبصمة تكشف تغيّر المحتوى في نفس الموضع. */
+       الموضع يحفظ الترتيب، والبصمة تكشف تغيّر المحتوى في نفس الموضع. */
     function legacyId(entry, index) {
-        var payload = "";
-        try { payload = JSON.stringify(entry); } catch (e) { payload = String(entry); }
-        return "ls1-" + index + "-" + fnv1a(String(entry && entry.ts) + "|" + payload);
+        return "ls1-" + index + "-" + fnv1a(String(entry && entry.ts) + "|" + safeStringify(entry));
     }
 
     function toRecord(entry, index, origin) {
+        var id = origin === ORIGIN_LEGACY
+            ? legacyId(entry, index)
+            : origin + "-" + index + "-" + fnv1a(String(entry && entry.ts) + "|" + safeStringify(entry));
         return {
-            id: origin === ORIGIN_LEGACY ? legacyId(entry, index) : origin + "-" + index + "-" + fnv1a(String(entry && entry.ts) + "|" + safeStringify(entry)),
+            id: id,
             seq: index,
             ts: (entry && entry.ts) || null,
+            studentId: (entry && entry.studentId) || null,
             origin: origin,
             payload: entry
         };
-    }
-
-    function safeStringify(v) {
-        try { return JSON.stringify(v); } catch (e) { return String(v); }
     }
 
     function sortRecords(records) {
@@ -71,20 +80,23 @@
     function createStore(adapters) {
         var legacy = adapters.legacy;   /* { read():array, write(array):void } */
         var meta = adapters.meta;       /* { get(k), set(k,v) } */
-        var idb = adapters.idb;         /* { putMany(recs), getAll(), count(), deleteOldest(n) } */
+        var idb = adapters.idb;         /* { putMany, getAll, count, deleteOldest, clear } */
         var now = adapters.now || function () { return new Date().toISOString(); };
         var markKey = adapters.markKey || MARK_KEY;
 
-        var mirror = [];        /* ما تقرأه loadEventLog() */
+        var mirror = [];                /* ما تقرأه loadEventLog() */
         var hydrated = false;
-        var mode = "legacy";    /* legacy | idb */
+        var mode = "legacy";            /* legacy | idb */
+        var seqCursor = 0;
 
         function readMarker() {
             try { return JSON.parse(meta.get(markKey) || "null"); } catch (e) { return null; }
         }
 
-        /* تحويل مرة واحدة: يقرأ المصفوفة القديمة ويكتب كل حدث في IndexedDB
-           بمعرّف ثابت. الإدراج بـput ⇒ تشغيله مرتين لا يضاعف شيئًا. */
+        function nextSeq() { return ++seqCursor; }
+
+        /* الترحيل الأول: يقرأ المفتاح القديم ويكتب كل حدث بمعرّف ثابت.
+           الإدراج بـput ⇒ تشغيله مرتين لا يضاعف. */
         function migrateOnce() {
             var marker = readMarker();
             if (marker && marker.done) { return Promise.resolve({ ok: true, skipped: true, marker: marker }); }
@@ -96,14 +108,15 @@
                 if (total < records.length) {
                     throw new Error("conversion incomplete: stored " + total + " of " + records.length);
                 }
-                var newMarker = { done: true, at: now(), count: records.length, maxIndex: records.length - 1, storeMax: STORE_MAX };
+                var newMarker = { done: true, at: now(), count: records.length, maxIndex: records.length - 1 };
                 meta.set(markKey, JSON.stringify(newMarker));
+                seqCursor = Math.max(seqCursor, records.length);
                 return { ok: true, skipped: false, converted: records.length, marker: newMarker };
             });
         }
 
-        /* استيراد ذيل جديد أُضيف إلى المفتاح القديم بعد الترحيل
-           (مثلاً نسخة قديمة من التطبيق كتبت أحداثًا بعد التحديث). */
+        /* استيراد ذيل أُضيف إلى المفتاح القديم بعد الترحيل (نسخة قديمة من
+           التطبيق كتبت أحداثًا بعد التحديث). */
         function syncLegacyTail() {
             var marker = readMarker();
             if (!marker || !marker.done) { return migrateOnce(); }
@@ -122,8 +135,7 @@
             });
         }
 
-        /* ملء المرآة المتزامنة من IndexedDB (عند الإقلاع). حتى تنتهي،
-           المرآة = المفتاح القديم، فتعمل لوحة المعلم فورًا كما اليوم. */
+        /* ملء المرآة المتزامنة. حتى تنتهي، المرآة = المفتاح القديم. */
         function hydrate() {
             mirror = (legacy.read() || []).slice(-READ_WINDOW);
             return idb.getAll().then(function (records) {
@@ -131,6 +143,7 @@
                 if (sorted.length) {
                     mirror = sorted.slice(-READ_WINDOW).map(function (r) { return r.payload; });
                     mode = "idb";
+                    seqCursor = Math.max(seqCursor, sorted[sorted.length - 1].seq || 0);
                 }
                 hydrated = true;
                 return mirror.length;
@@ -141,31 +154,98 @@
             });
         }
 
-        /* إضافة حدث: المرآة والمفتاح القديم فورًا (متزامن، لا يكسر شيئًا)،
-           ثم IndexedDB في الخلفية. فشل IndexedDB لا يُفقد الحدث لأنه في
-           المفتاح القديم. */
+        /* إضافة حدث: المفتاح القديم والمرآة فورًا (متزامن)، ثم IndexedDB
+           في الخلفية. لا اقتطاع في المخزن: كل الأحداث تبقى. */
         function append(entry) {
             var full = Object.assign({}, entry);
             if (!full.ts) { full.ts = now(); }
             mirror.push(full);
             if (mirror.length > READ_WINDOW) { mirror.splice(0, mirror.length - READ_WINDOW); }
+
             var legacyList = legacy.read() || [];
             legacyList.push(full);
             if (legacyList.length > READ_WINDOW) { legacyList.splice(0, legacyList.length - READ_WINDOW); }
             legacy.write(legacyList);
-            var seq = legacyList.length - 1;
-            idb.putMany([toRecord(full, seq, ORIGIN_LIVE)]).then(function () {
-                return idb.count();
-            }).then(function (total) {
-                if (total > STORE_MAX) { return idb.deleteOldest(total - STORE_MAX); }
-            }).catch(function () { /* يبقى الحدث في المفتاح القديم */ });
+
+            idb.putMany([toRecord(full, nextSeq(), ORIGIN_LIVE)]).catch(function () {
+                /* يبقى الحدث في المفتاح القديم؛ لا يُفقد */
+            });
             return full;
         }
 
         function sync() { return mirror.slice(); }
 
+        /* أحداث طالب واحد (استقلال البيانات). ترتيب زمني تصاعدي. */
+        function eventsFor(studentId, limit) {
+            return idb.getAll().then(function (records) {
+                var mine = (records || []).filter(function (r) { return r.studentId === studentId; });
+                var sorted = sortRecords(mine).map(function (r) { return r.payload; });
+                return typeof limit === "number" ? sorted.slice(-limit) : sorted;
+            });
+        }
+
+        /* نسخة احتياطية بسيطة: كل شيء في كائن JSON واحد. لا تمسح شيئًا. */
+        function exportBackup() {
+            return idb.getAll().then(function (records) {
+                var sorted = sortRecords(records || []);
+                return {
+                    schema: BACKUP_SCHEMA,
+                    version: BACKUP_VERSION,
+                    exportedAt: now(),
+                    count: sorted.length,
+                    marker: readMarker(),
+                    records: sorted
+                };
+            });
+        }
+
+        /* استعادة: إدراج بـput ⇒ إعادة الاستيراد مرتين لا تضاعف.
+           لا يمسح أحداثًا موجودة غير موجودة في الملف. */
+        function importBackup(backup) {
+            if (!backup || backup.schema !== BACKUP_SCHEMA || !Array.isArray(backup.records)) {
+                return Promise.reject(new Error("not a taha_eventlog_backup file"));
+            }
+            var incoming = backup.records;
+            return idb.getAll().then(function (existing) {
+                var have = {};
+                (existing || []).forEach(function (r) { have[r.id] = true; });
+                var fresh = incoming.filter(function (r) { return !have[r.id]; });
+                return idb.putMany(fresh).then(function () {
+                    return idb.count();
+                }).then(function (total) {
+                    return { imported: fresh.length, alreadyPresent: incoming.length - fresh.length, total: total };
+                });
+            });
+        }
+
+        /* فحص سلامة: تكرار المعرّفات، ترتيب المعرّفات، توزيع الطلاب. */
+        function integrityCheck() {
+            return idb.getAll().then(function (records) {
+                var rows = records || [];
+                var ids = {}, dupes = 0, badIds = 0;
+                rows.forEach(function (r) {
+                    if (!r || !r.id) { badIds++; return; }
+                    if (ids[r.id]) { dupes++; } else { ids[r.id] = true; }
+                    if (!r.payload) { badIds++; }
+                });
+                var byStudent = {};
+                rows.forEach(function (r) {
+                    var k = r.studentId || "(none)";
+                    byStudent[k] = (byStudent[k] || 0) + 1;
+                });
+                return {
+                    total: rows.length,
+                    uniqueIds: Object.keys(ids).length,
+                    duplicateIds: dupes,
+                    badRecords: badIds,
+                    byStudent: byStudent,
+                    marker: readMarker()
+                };
+            });
+        }
+
         function stats() {
-            return { hydrated: hydrated, mode: mode, mirror: mirror.length, readWindow: READ_WINDOW, storeMax: STORE_MAX, marker: readMarker(), markKey: markKey };
+            return { hydrated: hydrated, mode: mode, mirror: mirror.length, readWindow: READ_WINDOW, marker: readMarker(), markKey: markKey };
         }
 
         return {
@@ -174,8 +254,12 @@
             hydrate: hydrate,
             append: append,
             sync: sync,
+            eventsFor: eventsFor,
+            exportBackup: exportBackup,
+            importBackup: importBackup,
+            integrityCheck: integrityCheck,
             stats: stats,
-            constants: { LEGACY_KEY: LEGACY_KEY, MARK_KEY: MARK_KEY, STORE_MAX: STORE_MAX, READ_WINDOW: READ_WINDOW }
+            constants: { LEGACY_KEY: LEGACY_KEY, MARK_KEY: MARK_KEY, READ_WINDOW: READ_WINDOW, BACKUP_SCHEMA: BACKUP_SCHEMA, BACKUP_VERSION: BACKUP_VERSION }
         };
     }
 
@@ -200,6 +284,7 @@
                         var os = db.createObjectStore(STORE, { keyPath: "id" });
                         os.createIndex("by_ts", "ts", { unique: false });
                         os.createIndex("by_seq", "seq", { unique: false });
+                        os.createIndex("by_student", "studentId", { unique: false });
                     }
                 };
                 req.onsuccess = function () { resolve(req.result); };
@@ -222,6 +307,7 @@
                         records.forEach(function (r) { os.put(r); });
                         os.transaction.oncomplete = function () { resolve(); };
                         os.transaction.onerror = function () { reject(os.transaction.error); };
+                        os.transaction.onabort = function () { reject(os.transaction.error); };
                     });
                 });
             },
@@ -259,6 +345,15 @@
                         req.onerror = function () { reject(req.error); };
                     });
                 });
+            },
+            clear: function () {
+                return tx("readwrite").then(function (os) {
+                    return new Promise(function (resolve, reject) {
+                        var req = os.clear();
+                        req.onsuccess = function () { resolve(); };
+                        req.onerror = function () { reject(req.error); };
+                    });
+                });
             }
         };
 
@@ -276,8 +371,36 @@
             set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ممتلئ */ } }
         };
 
+        idb.close = function () {
+            var p = dbPromise;
+            dbPromise = null;
+            return p ? p.then(function (db) { db.close(); }) : Promise.resolve();
+        };
+
         return { legacy: legacy, meta: meta, idb: idb, markKey: markKey, legacyKey: legacyKey };
     }
 
-    return { createStore: createStore, realAdapters: realAdapters, constants: { LEGACY_KEY: LEGACY_KEY, MARK_KEY: MARK_KEY, STORE_MAX: STORE_MAX, READ_WINDOW: READ_WINDOW } };
+    /* نسخة احتياطية إلى ملف: في المتصفح تُنزَّل كملف JSON، وفي Node تُعاد
+       كـ{name, text}. لا تحذف شيئًا ولا تغيّر أي مفتاح. */
+    function exportToFile(store, filenamePrefix) {
+        return store.exportBackup().then(function (backup) {
+            var text = JSON.stringify(backup, null, 1);
+            var stamp = String(backup.exportedAt || "").replace(/[:.]/g, "-");
+            var name = (filenamePrefix || "taha-eventlog-backup") + "-" + stamp + ".json";
+            if (typeof document === "undefined" || typeof Blob === "undefined") { return { name: name, text: text }; }
+            var blob = new Blob([text], { type: "application/json" });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url; a.download = name; a.click();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            return { name: name, text: text };
+        });
+    }
+
+    return {
+        createStore: createStore,
+        realAdapters: realAdapters,
+        exportToFile: exportToFile,
+        constants: { LEGACY_KEY: LEGACY_KEY, MARK_KEY: MARK_KEY, READ_WINDOW: READ_WINDOW, BACKUP_SCHEMA: BACKUP_SCHEMA, BACKUP_VERSION: BACKUP_VERSION }
+    };
 });
