@@ -2,11 +2,22 @@
 export function createReadingDrive({onPhase,onCount,onCollect}) {
  let round=-1,phase='pending',saved=null,stars=[],origin=0,previous=null,total=0,bursts=[];
  const LENGTH=8400,PLAYER=1100,LANES=[-2/3,0,2/3];
+ /* تدرّج تصميم المرحلة: البوابة الأولى نجمة في المنتصف ونجمتان قريبتان بمهلة واسعة،
+    ثم تضيق المهلة وتكثر النجوم ويلزم تغيير مسار حقيقي. الفاصل بين النجوم يبقى كافيًا لتغيير المسار. */
+ const PLANS=[
+  {count:3,tol:.36,offsets:[2600,4700,6800],lanes:[0,1,-1]},
+  {count:3,tol:.32,offsets:[2200,4500,6800],lanes:[0,1,-1]},
+  {count:4,tol:.30,offsets:[1800,3600,5400,7200],lanes:[0,1,-1,1]},
+  {count:4,tol:.27,offsets:[1700,3400,5100,6900],lanes:[1,-1,1,-1]},
+  {count:5,tol:.24,offsets:[1500,3000,4500,6000,7500],lanes:[0,1,-1,1,-1]}
+ ];
+ const planFor=r=>PLANS[Math.min(PLANS.length-1,Math.max(0,r|0))];
  function before(s,dt){
   const front=s.pos+PLAYER;
   if(s.gate&&!s.gate.resolved&&s.gate.r!==round){
    round=s.gate.r;origin=front;saved=s.gate;saved.z+=LENGTH;saved.hitZ+=LENGTH;
-   stars=[2200,4500,6800].map((z,i)=>({z:origin+z,x:LANES[(i+round)%3],taken:false,passed:false}));
+   const plan=planFor(round);
+   stars=plan.offsets.map((z,i)=>({z:origin+z,x:LANES[((plan.lanes[i]%3)+3)%3],taken:false,passed:false}));
    s.gate=null;s.spawnRound=-1;s.mode='step';s.chosen=false;s.steered=false;
    phase='stars';previous={z:front,x:s.playerX};onPhase('stars',round);
   }
@@ -16,7 +27,7 @@ export function createReadingDrive({onPhase,onCount,onCollect}) {
     if(!star.passed&&prev.z<=star.z&&front>=star.z){
      const t=front>prev.z?(star.z-prev.z)/(front-prev.z):1;
      const x=prev.x+(s.playerX-prev.x)*t;star.passed=true;
-     if(Math.abs(x-star.x)<=.30){star.taken=true;total++;onCount(total);onCollect();bursts.push({t:0,x:star.x});}
+     if(Math.abs(x-star.x)<=planFor(round).tol){star.taken=true;total++;onCount(total);onCollect();bursts.push({t:0,x:star.x});}
     }
    }
    previous={z:front,x:s.playerX};
@@ -39,7 +50,7 @@ export function createReadingDrive({onPhase,onCount,onCollect}) {
  function paintCarEffect(ctx,cx,cy,w){
   for(const b of bursts){const u=b.t/.45;ctx.save();ctx.globalAlpha=1-u;drawGoldStar(ctx,cx+(b.x*.18)*w,cy-w*(.6+u*.7),w*(.13+u*.04));ctx.restore();}
  }
- return {before,paint,paintCarEffect,get phase(){return phase},get total(){return total}};
+ return {before,paint,paintCarEffect,plan:()=>planFor(round),get phase(){return phase},get total(){return total},get stars(){return stars}};
 }
 export function drawGoldStar(ctx,x,y,r){
  ctx.save();ctx.translate(x,y);ctx.lineJoin='round';

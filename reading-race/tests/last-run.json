@@ -1,0 +1,44 @@
+{
+ "checks": [
+  {
+   "check": "round 0: three stars with a wide tolerance",
+   "ok": true,
+   "detail": "[object Object]"
+  },
+  {
+   "check": "round 4: five stars with a tighter tolerance",
+   "ok": true,
+   "detail": "[object Object]"
+  },
+  {
+   "check": "star count grows with the round",
+   "ok": true,
+   "detail": "[object Object]"
+  },
+  {
+   "check": "a perfect line collects every star in round 0",
+   "ok": true,
+   "detail": "3/3"
+  },
+  {
+   "check": "a perfect line collects every star in round 4",
+   "ok": true,
+   "detail": "5/5"
+  },
+  {
+   "check": "staying in the middle misses the side stars",
+   "ok": true,
+   "detail": "2/5"
+  },
+  {
+   "check": "stars keep a workable gap for a lane change",
+   "ok": true,
+   "detail": "[object Object]"
+  },
+  {
+   "check": "plan is deterministic for the same round",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
