@@ -2518,6 +2518,20 @@ function listenHas(text) {
     } catch (_) { return false; }
 }
 
+/* =========================================================
+   🧭 سياسة التصحيح (قرار المالك §2و)
+   فصل تام بين أربعة أشياء: الهدوء الحسي (calm) يقلّل المؤثرات فقط،
+   وسياسة التصحيح (تدريب/تقييم) تحدّد هل يُكشف الصواب، والمساعدات
+   والتقييم مساراهما المستقلان. الهدوء لا يعطّل التصحيح أبدًا.
+   ========================================================= */
+function correctionMode() {
+    try {
+        return (typeof Settings !== "undefined" && Settings.get().correction === "assessment")
+            ? "assessment" : "training";
+    } catch (_) { return "training"; }
+}
+function isTrainingMode() { return correctionMode() === "training"; }
+
 function gateListenButton(btn, text) {
     if (!btn) return null;
     const ok = listenHas(text);
@@ -2580,6 +2594,9 @@ const Corrective = (function () {
         const ca = base(a), cb = base(b);
         const da = DOTS[ca], db = DOTS[cb];
         if (!da || !db || ca === cb) return "";
+        if (da === db) {
+            return "✏️ حرفان مختلفان: «" + ca + "» و«" + cb + "» — النقاط متشابهة (" + da + ")، فالفرق في شكل الحرف نفسه";
+        }
         return "✏️ الفرق: «" + ca + "» " + da + "، و«" + cb + "» " + db;
     }
     function known(ch) { return !!DOTS[base(ch)]; }
@@ -2661,7 +2678,9 @@ function checkAddition() {
 
         if (message) {
             message.textContent =
-                Corrective.add(currentAddA, currentAddB) || "😊 حاول مرة أخرى";
+                (isTrainingMode()
+                    ? (Corrective.add(currentAddA, currentAddB) || "😊 حاول مرة أخرى")
+                    : "✏️ أعد العدّ: ابدأ من " + Corrective.n(currentAddA) + " وعدّ " + Corrective.n(currentAddB) + " خطوات");
 
             message.className =
                 "message wrong";
@@ -2820,7 +2839,9 @@ function checkSubtraction() {
 
         if (message) {
             message.textContent =
-                Corrective.sub(currentSubA, currentSubB) || "😊 حاول مرة أخرى";
+                (isTrainingMode()
+                    ? (Corrective.sub(currentSubA, currentSubB) || "😊 حاول مرة أخرى")
+                    : "✏️ أعد العدّ: خذ " + Corrective.n(currentSubB) + " من " + Corrective.n(currentSubA) + " واحدة واحدة");
 
             message.className =
                 "message wrong";
@@ -13544,7 +13565,9 @@ function handleMatchingWrong(
     try {
         const _pair = (state.pairs || []).find(p => p.id === sourceId);
         if (_pair) {
-            _mFix = "✏️ «" + (_pair.source || "") + "» يقترن بـ«" + (_pair.target || "") + "»";
+            _mFix = isTrainingMode()
+                ? "✏️ «" + (_pair.source || "") + "» يقترن بـ«" + (_pair.target || "") + "»"
+                : "✏️ ليسا زوجين — ابحث عن العدد المطابق";
         }
     } catch (_e) { _mFix = ""; }
 
@@ -14406,7 +14429,9 @@ function handleMlgWrong(btnA, btnB) {
     const _cB = (mlgGame.cards || []).find(c => c && btnB && c.cardId === btnB.dataset.cardId);
     let _mlgFix = "";
     if (_cA && _cB && _cA.letter && _cB.letter && _cA.letter !== _cB.letter) {
-        _mlgFix = Corrective.letters(_cA.letter, _cB.letter);
+        _mlgFix = isTrainingMode()
+            ? Corrective.letters(_cA.letter, _cB.letter)
+            : "✏️ البطاقتان لحرفين مختلفين — راجع النقاط أولًا";
     } else if (_cA && _cB && _cA.letter && _cB.letter) {
         _mlgFix = "✏️ البطاقتان لنفس الحرف «" + Corrective.base(_cA.letter) + "» — ابحث عن شكله الآخر لا عن حرف آخر";
     }
@@ -14916,7 +14941,9 @@ function handleNQWrong(btnA, btnB) {
     const _nB = (nqGame.cards || []).find(c => c && btnB && c.cardId === btnB.dataset.cardId);
     let _nqFix = "";
     if (_nA && _nB && typeof _nA.number === "number" && typeof _nB.number === "number") {
-        _nqFix = "✏️ الرقم " + Corrective.n(_nA.number) + " والكمية " + Corrective.n(_nB.number) + " — عُدّ المربعات الملوّنة واحدة واحدة";
+        _nqFix = isTrainingMode()
+            ? "✏️ الرقم " + Corrective.n(_nA.number) + " والكمية " + Corrective.n(_nB.number) + " — عُدّ المربعات الملوّنة واحدة واحدة"
+            : "✏️ عُدّ المربعات الملوّنة واحدة واحدة ثم أعد الاختيار";
     }
     showNQMessage(_nqFix || "😊 حاول مرة أخرى");
 
@@ -15540,7 +15567,9 @@ function handleOLWrong(btnA, btnB) {
     if (_oA && _oB && _oA.pair && _oB.pair) {
         const _pic = _oA.type === "picture" ? _oA : (_oB.type === "picture" ? _oB : null);
         const _ltr = _oA.type === "letter" ? _oA : (_oB.type === "letter" ? _oB : null);
-        if (_pic && _ltr) _olFix = "✏️ «" + _pic.pair.word + "» تبدأ بحرف «" + _ltr.pair.letter + "»";
+        if (_pic && _ltr) _olFix = isTrainingMode()
+            ? "✏️ «" + _pic.pair.word + "» تبدأ بحرف «" + _ltr.pair.letter + "»"
+            : "✏️ راجع الحرف الأول من الكلمة ثم اختر حرفه";
         else _olFix = "✏️ اختر بطاقة حرف وبطاقة صورة معًا";
     }
     showOLMessage(_olFix || "😊 حاول مرة أخرى");
@@ -16430,7 +16459,9 @@ function handlePWWrong(first, second) {
     /* عيب ١: أول خطأ يسمّي الصواب — الصورة تحمل كلمتها */
     const _pwPic = (first && first.kind === "picture") ? first : (second && second.kind === "picture" ? second : null);
     const _pwFix = (_pwPic && _pwPic.pair && _pwPic.pair.word)
-        ? "✏️ هذه الصورة هي «" + _pwPic.pair.word + "» — ابحث عن بطاقتها"
+        ? (isTrainingMode()
+            ? "✏️ هذه الصورة هي «" + _pwPic.pair.word + "» — ابحث عن بطاقتها"
+            : "✏️ راجع معنى الكلمة ثم ابحث عن صورتها")
         : "";
 
     clearPWHints();
@@ -19746,13 +19777,16 @@ function ajRenderChoice(stage, spec, api) {
                     b.classList.add("aj-opt-wrong");
                     api.later(() => b.classList.remove("aj-opt-wrong"), 650);
 
-                    /* عيب ١: أول خطأ يسمّي الصواب بدل «حاول مرة أخرى» */
+                    /* عيب ١: أول خطأ يسمّي الإصلاح. المحتوى يتبع سياسة التصحيح،
+                       والهدوء الحسي لا يمنع التصحيح (قرار المالك §2و). */
                     const rightNow = buttons.find(x => x.opt.correct);
-                    const fixNow = (rightNow && (Corrective.choose(rightNow.opt.aria || rightNow.opt.text) || "😊 حاول مرة أخرى")) || "😊 حاول مرة أخرى";
+                    const fixNow = isTrainingMode()
+                        ? ((rightNow && (Corrective.choose(rightNow.opt.aria || rightNow.opt.text) || "😊 حاول مرة أخرى")) || "😊 حاول مرة أخرى")
+                        : "✏️ راجع الخيارات: استبعد ما لا يناسب السؤال ثم أعد المحاولة";
 
-                    if (spec.calm) {
-                        /* هادئ: لا عقوبة ولا كشف تلقائي للإجابة؛ تلميح نصي فقط */
-                        api.say(wrongRun >= 2 ? (g.hint || spec.hintText || "💡 تلميح: خذ وقتك وحاول مرة أخرى") : fixNow);
+                    if (spec.calm && !isTrainingMode()) {
+                        /* هادئ + تقييم: بلا إبراز وبلا كشف */
+                        api.say(wrongRun >= 2 ? "💡 خذ وقتك، وأعد المحاولة بهدوء" : fixNow);
                     } else if (wrongRun >= 2) {
                         if (rightNow) rightNow.btn.classList.add("aj-hint");
                         api.say("💡 تلميح: انظر إلى الإطار الأصفر");
@@ -22288,7 +22322,10 @@ const Settings = (function () {
         sound: true,
         haptic: true,
         dark: false,
-        calm: false
+        calm: false,
+        /* سياسة التصحيح: "training" يُظهر الصواب، "assessment" لا يكشف.
+           منفصلة تمامًا عن الهدوء الحسي (calm) وعن المساعدات والتدريب. */
+        correction: "training"
     };
 
     function loadFromStorage() {
@@ -26177,7 +26214,10 @@ function finishAdditionChoiceTask(isCorrect, button) {
         if (button) button.classList.add("wrong");
 
         if (messageEl) {
-            messageEl.textContent = task ? (Corrective.add(task.a, task.b) || "😊 حاول مرة أخرى") : "😊 حاول مرة أخرى";
+            messageEl.textContent = !task ? "😊 حاول مرة أخرى"
+                : (isTrainingMode()
+                    ? (Corrective.add(task.a, task.b) || "😊 حاول مرة أخرى")
+                    : "✏️ أعد العدّ خطوة خطوة ثم اختر من جديد");
             messageEl.className = "message wrong";
         }
 
@@ -28377,7 +28417,10 @@ function finishSubtractionChoiceTask(isCorrect, button) {
         if (button) button.classList.add("wrong");
 
         if (messageEl) {
-            messageEl.textContent = task ? (Corrective.sub(task.a, task.b) || "😊 حاول مرة أخرى") : "😊 حاول مرة أخرى";
+            messageEl.textContent = !task ? "😊 حاول مرة أخرى"
+                : (isTrainingMode()
+                    ? (Corrective.sub(task.a, task.b) || "😊 حاول مرة أخرى")
+                    : "✏️ أعد العدّ خطوة خطوة ثم اختر من جديد");
             messageEl.className = "message wrong";
         }
 
@@ -29490,7 +29533,10 @@ function finishWordsChoiceTask(isCorrect, button) {
         if (button) button.classList.add("wrong");
 
         if (messageEl) {
-            messageEl.textContent = task ? (Corrective.choose(task.word || task.value) || "😊 حاول مرة أخرى") : "😊 حاول مرة أخرى";
+            messageEl.textContent = !task ? "😊 حاول مرة أخرى"
+                : (isTrainingMode()
+                    ? (Corrective.choose(task.word || task.value) || "😊 حاول مرة أخرى")
+                    : "✏️ استمع مرة أخرى ثم اختر ما سمعته");
             messageEl.className = "message wrong";
         }
 
