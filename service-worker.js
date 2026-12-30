@@ -70,17 +70,7 @@ const APP_SHELL = [
     "./icons/icon-192.png",
     "./icons/icon-512.png",
     "./icons/icon-maskable-512.png",
-    "./icons/apple-touch-icon.png",
-    "./bayt-games/index.html",
-    "./bayt-games/hub.js",
-    "./bayt-games/hub.css",
-    "./bayt-games/assets/data/letters.json",
-    "./bayt-games/assets/data/letter_art.json",
-    "./bayt-games/assets/data/pending_audio.json",
-    "./bayt-games/assets/data/ui_audio_present.json",
-    "./bayt-section-trial.js",
-    "./bayt-section-trial.css",
-    "./knight-app.js",
+    "./icons/apple-touch-icon.png"
 ];
 
 /* رسومات قسم الحروف (SVG محلية) — تُخزَّن بأفضل جهد ومنفصلة عن الهيكل:
@@ -383,14 +373,6 @@ function ensureLessonAudio() {
    📦 التثبيت: تخزين ملفات التطبيق الأساسية
 ========================================================= */
 
-/* تسامح التثبيت: فشل ملف واحد لا يفشل العامل كله ولا يمنع تنشيطه.
-   لا يستخدم Promise.allSettled (غير متاح في المتصفحات الأقدم من Chrome 76). */
-function settleEach(list, fn) {
-    return Promise.all(list.map(function (item) {
-        return Promise.resolve().then(function () { return fn(item); }).catch(function () { return null; });
-    }));
-}
-
 self.addEventListener("install", event => {
 
     /* cache: "reload" يتجاوز كاش المتصفح (HTTP) فلا تُخزَّن نسخة قديمة من
@@ -399,20 +381,25 @@ self.addEventListener("install", event => {
         caches
             .open(CACHE_NAME)
             .then(cache =>
-                settleEach(APP_SHELL, url =>
-                    fetch(new Request(url, { cache: "reload" })).then(response => {
-                        if (response && response.ok) return cache.put(url, response);
-                        return null;
-                    })
+                Promise.all(
+                    APP_SHELL.map(url =>
+                        fetch(new Request(url, { cache: "reload" })).then(response => {
+                            if (!response || !response.ok) {
+                                throw new Error("bad response for " + url);
+                            }
+                            return cache.put(url, response);
+                        })
+                    )
                 ).then(() =>
-                    settleEach(LETTER_ART.concat(CREDIT_FILES), url =>
-                        fetch(url).then(response =>
-                            response && response.ok ? cache.put(url, response) : null
+                    Promise.allSettled(
+                        LETTER_ART.concat(CREDIT_FILES).map(url =>
+                            fetch(url).then(response =>
+                                response && response.ok ? cache.put(url, response) : null
+                            )
                         )
-                    ).then(() => precacheLessonAudio(cache).catch(() => {}))
+                    )
                 )
             )
-            .catch(() => {})
     );
 
     self.skipWaiting();
@@ -421,22 +408,6 @@ self.addEventListener("install", event => {
 /* =========================================================
    🧹 التفعيل: حذف النسخ القديمة من الكاش
 ========================================================= */
-
-/* إكمال أي ثغرة في ملفات القشرة: التثبيت المتسامح قد يتخطى ملفًا فشل لحظيًا
-   (مثل لحظة تبشير النشر). نعيد المحاولة عند التفعيل وعند أول زيارة متصلة. */
-function fillShellGaps() {
-    return caches.open(CACHE_NAME).then(function (cache) {
-        return settleEach(APP_SHELL, function (url) {
-            return cache.match(url).then(function (hit) {
-                if (hit) return null;
-                return fetch(new Request(url, { cache: "reload" })).then(function (response) {
-                    if (response && response.ok) return cache.put(url, response);
-                    return null;
-                });
-            });
-        });
-    }).catch(function () {});
-}
 
 self.addEventListener("activate", event => {
 
@@ -452,12 +423,16 @@ self.addEventListener("activate", event => {
             )
     );
 
-    /* إكمال أي صوت ناقص إن فشل جزء من التحميل المسبق وقت التثبيت */
-    event.waitUntil(ensureLessonAudio().catch(() => {}));
+    /* v79: السيطرة على الصفحات المفتوحة ثم إعادة تحميلها مرة واحدة، فتظهر النسخة الجديدة في الفتحة نفسها
+       (الصفحة القديمة كانت تُخدَم من كاش الإصدار السابق). لا مساس بـ localStorage أو IndexedDB.
+       خارج waitUntil عمدًا: طلب التنقل ينتظر انتهاء التفعيل، فلو انتظره التفعيل لتعطّل الاثنان. */
+    self.clients.claim()
+        .then(() => self.clients.matchAll({ type: "window" }))
+        .then(list => Promise.all(list.map(c => c.navigate(c.url).catch(() => null))))
+        .catch(() => {});
 
-    event.waitUntil(fillShellGaps());
-
-    self.clients.claim();
+    /* أصوات الدرس: لا تُؤخر التفعيل (كانت تحجز طلبات الصفحة دقائق). تكملها رسالة ENSURE_LESSON_AUDIO
+       التي ترسلها الصفحة عند التحميل، وطلب أي صوت ناقص. */
 });
 
 /* =========================================================
@@ -647,6 +622,24 @@ async function bkResponse(request) {
     }
 }
 
+async function navigateResponse(request) {
+    const network = fetch(request.url, { cache: "no-cache", credentials: "same-origin" }).then(r => {
+        if (r && r.status === 200 && r.type === "basic" && !r.redirected) {
+            const clone = r.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(request, clone)).catch(() => {});
+        }
+        return r;
+    });
+    network.catch(() => {});
+    const timeout = new Promise(resolve => setTimeout(() => resolve(null), 4000));
+    let response = null;
+    try { response = await Promise.race([network, timeout]); } catch (e) { response = null; }
+    if (response && response.ok) return response;
+    const cached = (await caches.match(request).catch(() => null)) || (await caches.match("./index.html").catch(() => null));
+    if (cached) return cached;
+    try { return await network; } catch (e) { return Response.error(); }
+}
+
 /* الصفحة تطلب فحص أصوات الدرس وإكمال الناقص (يعمل فقط عند وجود اتصال) */
 self.addEventListener("message", event => {
     if (!event.data || event.data.type !== "ENSURE_LESSON_AUDIO") return;
@@ -690,20 +683,9 @@ self.addEventListener("fetch", event => {
         return;
     }
 
-    /* التنقل: الشبكة أولًا ثم الكاش — حتى لا يرى جهاز يحمل كاشًا قديمًا صفحة قديمة بعد أي نشر.
-       عند انقطاع الشبكة نرجع للكاش، فيبقى العمل دون اتصال كما هو. */
-    if (request.mode === "navigate" && request.destination !== "iframe") {
-        event.respondWith(
-            fetch(new Request(request.url, { cache: "reload" }))
-                .then(response => {
-                    if (response && response.status === 200) {
-                        const clone = response.clone();
-                        caches.open(CACHE_NAME).then(c => c.put(request, clone)).catch(() => {});
-                    }
-                    return response;
-                })
-                .catch(() => caches.match(request).then(hit => hit || caches.match("./index.html")))
-        );
+    /* v79: التنقل (الصفحة الرئيسية وصفحات بيت الحروف) من الشبكة أولًا بمهلة قصيرة، ثم الكاش دون اتصال */
+    if (request.mode === "navigate") {
+        event.respondWith(navigateResponse(request));
         return;
     }
 
