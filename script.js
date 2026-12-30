@@ -2504,6 +2504,35 @@ function newAddition(silent) {
    بلا عقوبة وبلا خصم. النصوص المحسوبة هنا لا تُنطق (لا ملف صوتي
    لها في الخريطة) — النطق يبقى كما هو، والعرض البصري هو الذي يصحّح.
    ========================================================= */
+/* =========================================================
+   🎧 بوابة الاستماع (عيب ٦ من المراجعة التربوية)
+   قاعدة: لا يظهر زر استماع إلا إذا كان لنصّه ملف مطابق في خريطة
+   الأصوات (EduAudio). الزر بلا ملف يُخفى بدل أن يبقى صامتًا.
+   ========================================================= */
+function listenHas(text) {
+    try {
+        if (typeof EduAudio === "undefined") return false;
+        if (typeof EduAudio.has === "function" && EduAudio.has(text)) return true;
+        if (typeof EduAudio.resolve === "function" && EduAudio.resolve(text)) return true;
+        return false;
+    } catch (_) { return false; }
+}
+
+function gateListenButton(btn, text) {
+    if (!btn) return null;
+    const ok = listenHas(text);
+    btn.style.display = ok ? "" : "none";
+    btn.hidden = !ok;
+    if (ok) {
+        btn.removeAttribute("aria-hidden");
+        btn.removeAttribute("data-no-audio");
+    } else {
+        btn.setAttribute("aria-hidden", "true");
+        btn.setAttribute("data-no-audio", "1");
+    }
+    return btn;
+}
+
 const Corrective = (function () {
     const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
     function n(x) {
@@ -6784,6 +6813,15 @@ function popRound() {
     pop.target = target;
     const values = popChoices(target);
     pop.cur = { target, values, tried: {} };
+
+    /* عيب ٦: أزرار الاستماع هنا تظهر فقط إذا كان للهدف ملف في الخريطة */
+    try {
+        const _popKeyText = popKey(pop.kind, target);
+        document.querySelectorAll(".pop-speaker, .pop-ctl").forEach(b => {
+            if (b.classList.contains("pop-hintbtn") || b.classList.contains("pop-done-again") || b.classList.contains("pop-done-levels")) return;
+            gateListenButton(b, _popKeyText);
+        });
+    } catch (_e) {}
     popUpdateHud();
     popMsg("");
     const g = pQ(".pop-target-glyph");
@@ -11952,6 +11990,7 @@ function rrNextRound(run) {
     run.cur = round;
     rrRenderHeader(run);
     rrRenderTarget(round, $("rrTarget"), true);
+    gateListenButton($("rrListen"), (round.kind === "word" && round.word) ? round.word : letterWithFatha(round.letter));
     rrRenderSigns(round);
     $("rrMsg").textContent = "";
     rrSelect(run, Math.min(1, round.options.length - 1), false);
@@ -31161,6 +31200,7 @@ function activitySoundToLetter(stage, letterChar, difficulty) {
         finishLtrChoiceTask
     );
 
+    gateListenButton(stage.querySelector("#ltrReplaySoundBtn"), letterWithFatha(letterChar));
     stage.querySelector("#ltrReplaySoundBtn").onclick = () => speakCurrentLetter();
 
     speakEducational(letterWithFatha(letterChar), { rate: 0.75 });
@@ -31188,6 +31228,7 @@ function activityLetterRecognition(stage, letterChar, difficulty) {
         btn.type = "button";
         btn.className = "ltr-choice-btn";
         btn.innerHTML = "🔊";
+        gateListenButton(btn, letterWithFatha(c));
         btn.dataset.correct = c === letterChar ? "1" : "0";
         btn.onclick = () => {
             if (btn.disabled) return;
@@ -31809,6 +31850,7 @@ function activityAuditoryMatch(stage, letterChar, difficulty) {
         btn.className = "ltr-audio-choice-btn";
         btn.style.background = colors[i % colors.length];
         btn.innerHTML = "🔊";
+        gateListenButton(btn, letterWithFatha(opt.letter));
         btn.dataset.correct = opt.correct ? "1" : "0";
         btn.onclick = () => {
             if (btn.disabled) return;
@@ -31819,6 +31861,7 @@ function activityAuditoryMatch(stage, letterChar, difficulty) {
         row.appendChild(btn);
     });
 
+    gateListenButton(stage.querySelector("#ltrAudioReplay"), letterWithFatha(letterChar));
     stage.querySelector("#ltrAudioReplay").onclick = () =>
         speakEducational(letterWithFatha(letterChar), { rate: 0.75 });
 
@@ -31909,6 +31952,7 @@ function activityAuditoryFindTarget(stage, letterChar) {
         btn.className = "ltr-audio-choice-btn";
         btn.style.background = colors[i % colors.length];
         btn.innerHTML = "🔊";
+        gateListenButton(btn, letterWithFatha(letter));
         btn.dataset.correct = letter === letterChar ? "1" : "0";
         btn.onclick = () => {
             if (btn.disabled) return;
