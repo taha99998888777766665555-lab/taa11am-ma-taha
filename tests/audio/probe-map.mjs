@@ -27,7 +27,7 @@ const expr = `(()=>{
      missing:(s.ids||[]).filter(k=>!A[k])}));
   const used = new Set(); S.forEach(s=>(s.ids||[]).forEach(k=>used.add(k)));
   const unusedKeys = keys.filter(k=>!used.has(k));
-  const texts = S.map(s=>({n:s.n, track:s.track, sample:(s.items||[]).slice(0,3)}));
+  const texts = S.map(s=>({n:s.n, track:s.track, items:(s.items||[])}));
   return JSON.stringify({steps:steps.length, totalItems:steps.reduce((a,b)=>a+b.items,0),
     missingTotal:steps.reduce((a,b)=>a+b.missing.length,0), steps, unusedKeys:unusedKeys.slice(0,20), unusedCount:unusedKeys.length, texts});
 })()`;

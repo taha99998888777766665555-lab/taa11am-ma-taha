@@ -1,0 +1,34 @@
+{
+ "online": {
+  "reg": "controlled",
+  "cacheNames": [
+   "taha-app-v79",
+   "taha-bk-v6"
+  ],
+  "audioCached": 84
+ },
+ "offline": {
+  "ready": "complete",
+  "hasApp": true,
+  "clicks": [
+   {
+    "id": "1-1",
+    "state": "playing",
+    "ready": 4,
+    "dur": 0.88
+   },
+   {
+    "id": "7-2",
+    "state": "playing",
+    "ready": 4,
+    "dur": 0.58
+   },
+   {
+    "id": "13-22",
+    "state": "playing",
+    "ready": 4,
+    "dur": 0.61
+   }
+  ]
+ }
+}
