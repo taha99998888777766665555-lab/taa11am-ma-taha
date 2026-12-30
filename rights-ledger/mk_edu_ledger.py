@@ -111,14 +111,10 @@ with open(BASE + '/AUDIO_RIGHTS_LEDGER_BAYT_EDU.csv', 'w', encoding='utf-8-sig',
     w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator='\n')
     w.writeheader(); w.writerows(out)
 
-full = led_rows + out
-with open(BASE + '/AUDIO_RIGHTS_LEDGER_BAYT_FULL_1542.csv', 'w', encoding='utf-8-sig', newline='') as f:
-    w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator='\n')
-    w.writeheader(); w.writerows(full)
+# السجل الموحّد يُبنى بـmk_register_1598.py (769 + 773 + 56 من beit-al-kalimat)
 
-print('edu rows', len(out), 'full rows', len(full))
+print('edu rows', len(out))
 print('classes edu', collections.Counter(r['library_class'] for r in out))
-print('classes full', collections.Counter(r['library_class'] for r in full))
 print('rates edu', collections.Counter(r['sample_rate'] for r in out))
 print('approval edu', collections.Counter(r['approval_state'] for r in out))
 print('in_payload edu', collections.Counter(r['in_payload'] for r in out))
