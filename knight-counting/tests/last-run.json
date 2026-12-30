@@ -1,0 +1,94 @@
+{
+ "checks": [
+  {
+   "check": "phone: page and test API ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "phone: initial state",
+   "ok": true,
+   "detail": "{'NT': 11, 'lap': 1, 'speedNow': 1, 'camDist': 15.679689121641982, 'camFov': 61.025355532036514, 'sp': 0.5042259220060851}"
+  },
+  {
+   "check": "phone: camera pulls back and widens with speed",
+   "ok": true,
+   "detail": "{'sp': 0.994, 'camDist': 19.02, 'camFov': 63.92, 'before': {'camDist': 15.68, 'camFov': 61.03}}"
+  },
+  {
+   "check": "phone: star spacing present",
+   "ok": true,
+   "detail": "{'min': 75.2, 'all': [75.2, 75.2, 75.2, 75.2, 103.9, 75.2, 75.2, 75.2, 75.2, 75.2]}"
+  },
+  {
+   "check": "phone: ramp curve 1.00/1.06/1.25 capped",
+   "ok": true,
+   "detail": "[1, 1.06, 1.25, 1.25]"
+  },
+  {
+   "check": "phone: lap 3 covers more ground than lap 1",
+   "ok": true,
+   "detail": "{'lap1': 7.72, 'lap3': 8.64, 'ratio': 1.12}"
+  },
+  {
+   "check": "tablet: page and test API ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "tablet: initial state",
+   "ok": true,
+   "detail": "{'NT': 11, 'lap': 1, 'speedNow': 1, 'camDist': 12.773352233770822, 'camFov': 52.72805527490536, 'sp': 0.4546758791508935}"
+  },
+  {
+   "check": "tablet: camera pulls back and widens with speed",
+   "ok": true,
+   "detail": "{'sp': 0.993, 'camDist': 15.86, 'camFov': 55.93, 'before': {'camDist': 12.77, 'camFov': 52.73}}"
+  },
+  {
+   "check": "tablet: star spacing present",
+   "ok": true,
+   "detail": "{'min': 75.2, 'all': [75.2, 75.2, 75.2, 75.2, 103.9, 75.2, 75.2, 75.2, 75.2, 75.2]}"
+  },
+  {
+   "check": "tablet: ramp curve 1.00/1.06/1.25 capped",
+   "ok": true,
+   "detail": "[1, 1.06, 1.25, 1.25]"
+  },
+  {
+   "check": "tablet: lap 3 covers more ground than lap 1",
+   "ok": true,
+   "detail": "{'lap1': 7.72, 'lap3': 8.64, 'ratio': 1.12}"
+  },
+  {
+   "check": "board: page and test API ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "board: initial state",
+   "ok": true,
+   "detail": "{'NT': 11, 'lap': 1, 'speedNow': 1, 'camDist': 12.750288766032698, 'camFov': 52.68239039440898, 'sp': 0.4470650657348303}"
+  },
+  {
+   "check": "board: camera pulls back and widens with speed",
+   "ok": true,
+   "detail": "{'sp': 0.993, 'camDist': 15.85, 'camFov': 55.92, 'before': {'camDist': 12.75, 'camFov': 52.68}}"
+  },
+  {
+   "check": "board: star spacing present",
+   "ok": true,
+   "detail": "{'min': 75.2, 'all': [75.2, 75.2, 75.2, 75.2, 103.9, 75.2, 75.2, 75.2, 75.2, 75.2]}"
+  },
+  {
+   "check": "board: ramp curve 1.00/1.06/1.25 capped",
+   "ok": true,
+   "detail": "[1, 1.06, 1.25, 1.25]"
+  },
+  {
+   "check": "board: lap 3 covers more ground than lap 1",
+   "ok": true,
+   "detail": "{'lap1': 7.72, 'lap3': 8.64, 'ratio': 1.12}"
+  }
+ ]
+}

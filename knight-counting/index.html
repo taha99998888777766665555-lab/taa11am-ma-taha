@@ -475,7 +475,10 @@ function putStar(st,s_,off){if(HASB&&Math.abs(s_-SB)<7*U)off=Math.sign(off||1)*M
 /* first lap: first star in the middle (shows the idea), the rest alternate left/right near the road edges so a little steering is needed */
 function layoutAll(){const ss=distribute(stars.length,0.045,0.90);stars.forEach((st,i)=>putStar(st,ss[i],i===0?0:(i%2?-1:1)*0.58*U));}
 /* extra laps: only the stars still missing, spread over the whole road again, slightly closer to the middle (easier) */
-function layoutRemaining(list){const r=list.length;const first=14*U;const spc=Math.min(9*U,(L*0.93-first-(HASB?2*BRZ:0))/Math.max(1,r-1));let cur=first;list.forEach((st,i)=>{if(HASB&&cur>SB-BRZ&&cur<SB+BRZ)cur=SB+BRZ;putStar(st,cur,(i%2?-1:1)*0.5*U);cur+=spc;});}
+function layoutRemaining(list){const r=list.length;const first=14*U;
+ /* لا يقلّ الفاصل بين نجمتين عن 0.9 ثانية سير بالسرعة الحالية، وإلا تزاحمت العناصر على الشاشة. */
+ const minGap=GROUND_SPEED*speedNow()*0.9;
+ const spc=Math.max(minGap,Math.min(9*U,(L*0.93-first-(HASB?2*BRZ:0))/Math.max(1,r-1)));let cur=first;list.forEach((st,i)=>{if(HASB&&cur>SB-BRZ&&cur<SB+BRZ)cur=SB+BRZ;putStar(st,cur,(i%2?-1:1)*0.5*U);cur+=spc;});}
 /* ---------- rider hook (empty, ready for the approved knight) ---------- */
 const RIDER_SLOT=new THREE.Group();RIDER_SLOT.name='RIDER_SLOT';rideBone.add(RIDER_SLOT);   // attach the knight to this group later
 /* ---------- knight rider (approved cartoon knight, blue/gold, no sword) ---------- */
@@ -487,7 +490,10 @@ const RF=await (await fetch('ride_frames.json')).json();const qa=new THREE.Quate
 function ridePose(t){const tt=((t%RF.duration)+RF.duration)%RF.duration;const f=tt/RF.duration*RF.n;const i=Math.floor(f)%RF.n,j=(i+1)%RF.n,u=f-Math.floor(f);const A=RF.frames[i],B=RF.frames[j];
  KG.position.set(A.p[0]+(B.p[0]-A.p[0])*u,A.p[1]+(B.p[1]-A.p[1])*u,A.p[2]+(B.p[2]-A.p[2])*u);qa.fromArray(A.q);qb.fromArray(B.q);KG.quaternion.copy(qa).slerp(qb,u);KG.scale.setScalar(A.s+(B.s-A.s)*u);kmix.setTime(tt);}
 /* ---------- motion ---------- */
-let sPos=U*2,speedMul=1,playing=true,camMode='chase';const camPos=V(0,0,0),camLook=V(0,0,0);let animT=0;
+let sPos=U*2,speedMul=1,playing=true,camMode='chase';
+/* تدرج الصعوبة: كل دورة أسرع 6% حتى سقف 25%، فيصير التقدم تحديًا لا تكرارًا. */
+const LAP_RAMP=0.06,LAP_CAP=1.25;
+function speedNow(){return speedMul*Math.min(LAP_CAP,1+LAP_RAMP*(lap-1));}const camPos=V(0,0,0),camLook=V(0,0,0);let animT=0;
 const cl01=x=>Math.min(1,Math.max(0,x));
 function pathAt(s){s=Math.min(Math.max(s,0),L);const f=s/ds,i=Math.min(NS-1,Math.floor(f)),u=f-i,A_=PT[i],B_=PT[i+1];return{p:V(A_.x+(B_.x-A_.x)*u,0,A_.z+(B_.z-A_.z)*u),t:V(TAN[i].x*(1-u)+TAN[i+1].x*u,0,TAN[i].z*(1-u)+TAN[i+1].z*u).normalize()};}
 function yawBasis(s,pa){const dy=roadH(Math.min(L,s+3*ds))-roadH(Math.max(0,s-3*ds)),dl=6*ds;
@@ -519,12 +525,20 @@ function jumpPose(){const w=jumpW();if(w<=0)return;
  HB.forEach((b,i)=>{b.position.set(jP[i*3]+(b.position.x-jP[i*3])*w,jP[i*3+1]+(b.position.y-jP[i*3+1])*w,jP[i*3+2]+(b.position.z-jP[i*3+2])*w);jqa.set(jQ[i*4],jQ[i*4+1],jQ[i*4+2],jQ[i*4+3]).slerp(b.quaternion,w);b.quaternion.copy(jqa);});
  const e=KG.scale.x;KG.position.lerpVectors(jkp,KG.position,w);KG.quaternion.copy(jkq).slerp(KG.quaternion,w);KG.scale.setScalar(ks+(e-ks)*w);
  kmix.setTime(ph(animT)*DUR/LP);}
+/* كاميرا واعية للسرعة: تبتعد قليلًا وتفتح زاوية الرؤية كلما زادت سرعة الجري، وتنظر أبعد أمام الفارس،
+   فلا يصل العنصر التالي إلى حافة الشاشة قبل أن يراه الطفل. أثناء القفز يُخفَّض تثبيت الارتفاع لمنع اهتزاز الصورة. */
+function camSpeed01(){const s=Math.min(1,Math.max(0,sp));return s;}
+function applyFov(base){const want=base+6*camSpeed01();if(Math.abs(cam.fov-want)>0.05){cam.fov=want;cam.updateProjectionMatrix();}}
 function updateCam(dt,snap){const pa=pathAt(sPos),p=pa.p,t=pa.t;const y=roadH(sPos);const lx=-t.z*lat,lz=t.x*lat;
  const port=innerWidth<innerHeight,CD=+(qs.get('cd')||(port?2.5:2.0)),CH=+(qs.get('ch')||(port?1.6:1.5)),CA=+(qs.get('ca')||(port?2.4:2.4)),CL=+(qs.get('cl')||(port?0.55:0.6));
- const want=V(p.x+lx*0.6-t.x*U*CD,y+U*CH,p.z+lz*0.6-t.z*U*CD),look=V(p.x+lx*0.85+t.x*U*CA,y+U*CL,p.z+lz*0.85+t.z*U*CA);
+ const sv=camSpeed01();
+ const CDn=CD*(0.94+0.20*sv), CAn=CA*(0.85+0.45*sv), CHn=CH*(1-0.04*sv);
+ const want=V(p.x+lx*0.6-t.x*U*CDn,y+U*CHn,p.z+lz*0.6-t.z*U*CDn),look=V(p.x+lx*0.85+t.x*U*CAn,y+U*CL,p.z+lz*0.85+t.z*U*CAn);
  // keep camera above terrain
  want.y=Math.max(want.y,groundY(want.x,want.z)+U*0.5);
- if(snap){camPos.copy(want);camLook.copy(look);}else{const k=1-Math.exp(-dt*3.2);camPos.lerp(want,k);camLook.lerp(look,1-Math.exp(-dt*5));}
+ if(snap){camPos.copy(want);camLook.copy(look);}else{const k=1-Math.exp(-dt*3.2);camPos.lerp(want,k);camLook.lerp(look,1-Math.exp(-dt*5));
+  if(JT>=0){camPos.y+= (want.y-camPos.y)*0.5;}}   /* أثناء القفز: نصف التثبيت العمودي فقط */
+ applyFov(port?58:50);
  cam.position.copy(camPos);cam.lookAt(camLook);}
 function sideCam(dt,snap){const pa=pathAt(sPos),p=pa.p,t=pa.t,y=roadH(sPos);const want=V(p.x-t.z*U*3.4-t.x*U*0.3,y+U*0.9,p.z+t.x*U*3.4-t.z*U*0.3);if(snap)camPos.copy(want);else camPos.lerp(want,1-Math.exp(-dt*4));cam.position.copy(camPos);cam.lookAt(p.x+t.x*U*0.1,y+U*0.7,p.z+t.z*U*0.1);}
 /* ---------- v2 light natural details: clouds, far hills, drifting pollen ---------- */
@@ -605,13 +619,13 @@ function applyPose(a){const p=ph(a);const kt=p*DUR/LP;
  kmix.setTime(kt);}
 let STAND=0;{let best=1e9;for(let k=0;k<96;k++){const t=k*DUR/96;if(t<WB||t>=LP)continue;let tot=0;trk.forEach((tr,i)=>{tot+=tr[k][2]-Math.min(...tr.map(q=>q[2]));});if(tot<best){best=tot;STAND=t;}}}
 const GAIT=+(qs.get('gait')||1);   // 1 = the clip's own pace, locked to road speed (kept as a tuning knob: ?gait=)
-function animRate(){const base=GAIT*speedMul*sp;if(gstate==='win'||gstate==='lap'){const p0=((animT%LP)+LP)%LP;let d=STAND-p0;if(d<0)d+=LP;if(d<LP*0.02&&sp<0.15)return 0;if(sp<0.25)return Math.max(base,GAIT*speedMul*0.6*Math.min(1,d/(LP*0.25)+0.2));}return base;}
+function animRate(){const base=GAIT*speedNow()*sp;if(gstate==='win'||gstate==='lap'){const p0=((animT%LP)+LP)%LP;let d=STAND-p0;if(d<0)d+=LP;if(d<LP*0.02&&sp<0.15)return 0;if(sp<0.25)return Math.max(base,GAIT*speedMul*0.6*Math.min(1,d/(LP*0.25)+0.2));}return base;}
 function gameStep(dt){gT+=dt;const run=gstate==='run';
  const cmd=run?((inp.R?1:0)-(inp.L?1:0)):0;steer+=(cmd-steer)*(1-Math.exp(-dt*6));
  const LM=limAt(sPos);let tg=steer*VL;const edge=0.18*U;if(tg>0)tg*=cl01((LM-lat)/edge);else if(tg<0)tg*=cl01((lat+LM)/edge);
  latV+=(tg-latV)*(1-Math.exp(-dt*5));lat+=latV*dt;if(lat>LM){lat=LM;if(latV>0)latV=0;}if(lat<-LM){lat=-LM;if(latV<0)latV=0;}
  if(slowT>0)slowT-=dt;const tsp=gstate==='ready'?0:(run?(slowT>0?0.55:1):0);const kk=tsp<sp?4:2.2;sp+=(tsp-sp)*(1-Math.exp(-dt*kk));if(tsp===0&&sp<0.004)sp=0;
- if(gstate!=='ready'){sPos+=GROUND_SPEED*speedMul*sp*dt;animT+=dt*animRate();}
+ if(gstate!=='ready'){sPos+=GROUND_SPEED*speedNow()*sp*dt;animT+=dt*animRate();}
  if(run){for(let k=0;k<stars.length;k++){const st=stars[k];if(!st.done&&hit(st)){collect(st,k);break;}}
   if(gstate==='run'){const ms=stars.filter(q=>!q.done).reduce((m,q)=>Math.max(m,q.s),0);if(sPos>Math.min(L-U*6,ms+U*8))startLap();}}
  /* end of the road with stars still missing: never a "finish" — a soft fade, back to the start, and only the missing stars are laid out again */
@@ -676,7 +690,7 @@ window.api={setS:s=>{sPos=s;animT=s/GROUND_SPEED;frame(0);updateCam(0,true);},se
    out.push({t:+t.toFixed(3),hipsMinusSaddle:d.toArray().map(x=>+x.toFixed(4)),handsMidToRein:+a.clone().add(b).multiplyScalar(0.5).distanceTo(rx).toFixed(3),reinAnchor:rx.toArray().map(x=>+x.toFixed(2))});}
   const dx=out.map(o=>o.hipsMinusSaddle),mn=[0,1,2].map(i=>Math.min(...dx.map(a=>a[i]))),mx=[0,1,2].map(i=>Math.max(...dx.map(a=>a[i])));const hr2=out.map(o=>o.handsMidToRein);
   return{hipsOffsetRange:mn.map((x,i)=>+(mx[i]-x).toFixed(4)),handsToReinMin:Math.min(...hr2),handsToReinMax:Math.max(...hr2),samples:out.length}},
- loopInfo:()=>LOOPINFO,v3:{jump:()=>jump(),jumpState:()=>({JT,u:jU(),h:jumpH(),hU:jumpH()/U,w:jumpW(),pitch:jumpPitch(),PFLY}),state:()=>({env:ENV,item:level.item,levelId:level.id,NT,lap,paused,speedMul,collected,slowT,counted:[...counted],sPos,lat,latV,steer,sp,gstate,LIM,LIMB,limNow:limAt(sPos),U,HALF,L,SB,stars:stars.map(q=>({s:q.s,off:q.off,done:q.done}))}),press:(k,v)=>{inp[k]=v;},collectStar:k=>collect(stars[k],k),startLevel,SPEEDS,remaining:()=>remainingList().length,toast:()=>({show:$('toast').classList.contains('show'),tx:$('toast').textContent}),hint:()=>({L:bL.classList.contains('hint'),R:bR.classList.contains('hint')}),bufInfo:()=>Object.fromEntries(Object.entries(bufs).map(([f,b])=>{const d=b.getChannelData(0);let pk=0,ss=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>pk)pk=v;ss+=d[i]*d[i];}return[f,{dur:+b.duration.toFixed(3),peak:+pk.toFixed(3),rms:+Math.sqrt(ss/d.length).toFixed(4),sr:b.sampleRate}]})),audioLog:aLog,sayLog,audioState:()=>({ctx:AC&&AC.state,loaded:Object.keys(bufs).length,missing:Object.keys(missing),queue:Qu.length,muted}),audioInit:audio,cnt:()=>cn.textContent,popText:()=>popEl.textContent,cardText:()=>({show:card.classList.contains('show'),tx:card.querySelector('.tx').textContent,sub:csub.textContent,btn:againBtn.style.display}),set:(s_,l_)=>{sPos=s_;lat=l_;latV=0;steer=0;},reset:resetGame,step:(dt)=>{frame(dt);},cardShown:()=>card.classList.contains('show'),hit:(st)=>hit(st),pathAt,place,HIT:[HIT_A,HIT_B],tick:(n,dt)=>{for(let i=0;i<n;i++){gameStep(dt);}}},
+ loopInfo:()=>LOOPINFO,v3:{jump:()=>jump(),jumpState:()=>({JT,u:jU(),h:jumpH(),hU:jumpH()/U,w:jumpW(),pitch:jumpPitch(),PFLY}),state:()=>({env:ENV,item:level.item,levelId:level.id,NT,lap,paused,speedMul,speedNow:speedNow(),camDist:cam.position.distanceTo(rig.position),camFov:cam.fov,collected,slowT,counted:[...counted],sPos,lat,latV,steer,sp,gstate,LIM,LIMB,limNow:limAt(sPos),U,HALF,L,SB,stars:stars.map(q=>({s:q.s,off:q.off,done:q.done}))}),press:(k,v)=>{inp[k]=v;},collectStar:k=>collect(stars[k],k),startLevel,SPEEDS,remaining:()=>remainingList().length,toast:()=>({show:$('toast').classList.contains('show'),tx:$('toast').textContent}),hint:()=>({L:bL.classList.contains('hint'),R:bR.classList.contains('hint')}),bufInfo:()=>Object.fromEntries(Object.entries(bufs).map(([f,b])=>{const d=b.getChannelData(0);let pk=0,ss=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>pk)pk=v;ss+=d[i]*d[i];}return[f,{dur:+b.duration.toFixed(3),peak:+pk.toFixed(3),rms:+Math.sqrt(ss/d.length).toFixed(4),sr:b.sampleRate}]})),audioLog:aLog,sayLog,audioState:()=>({ctx:AC&&AC.state,loaded:Object.keys(bufs).length,missing:Object.keys(missing),queue:Qu.length,muted}),audioInit:audio,cnt:()=>cn.textContent,popText:()=>popEl.textContent,cardText:()=>({show:card.classList.contains('show'),tx:card.querySelector('.tx').textContent,sub:csub.textContent,btn:againBtn.style.display}),set:(s_,l_)=>{sPos=s_;lat=l_;latV=0;steer=0;},reset:resetGame,step:(dt)=>{frame(dt);},cardShown:()=>card.classList.contains('show'),hit:(st)=>hit(st),pathAt,place,HIT:[HIT_A,HIT_B],tick:(n,dt)=>{for(let i=0;i<n;i++){gameStep(dt);}},/* خطّافا اختبار فقط: منحنى الصعوبة وقيمة الدورة، ليقيس الفحص أثر التدرج دون لعب دورة كاملة */rampAt:n=>Math.min(LAP_CAP,1+LAP_RAMP*(n-1)),lapSet:n=>{lap=n;}},
  render:()=>R.render(S,cam),camera:cam,HM,KM,THREE,S,rig,horse,RIDER_SLOT,rideBone,mixer,KG,knight};
 window.READY=1;
 if(qs.get('bench')){const o=document.createElement('div');o.style.cssText='position:fixed;left:8px;top:48px;background:#000c;color:#0f0;padding:8px 10px;font:13px monospace;z-index:9;direction:ltr;white-space:pre';document.body.appendChild(o);
