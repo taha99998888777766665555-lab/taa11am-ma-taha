@@ -12256,6 +12256,11 @@ body.dark-mode .zoo-scenery::before { opacity: 0.6; }
 .pop-arena.pop-n5, .pop-arena.pop-n6 { --pb: clamp(100px, 27vw, 168px); }
 .pop-arena .pop-balloon:nth-child(even) { margin-top: 26px; }
 .pop-arena.pop-win { animation: popWinGlow 1.2s ease-out; }
+/* حلقة إرشاد عند لمسة على فراغ الساحة (خطأ حركي، بلا عقوبة) */
+.pop-arena { position: relative; }
+.pop-aim { position: absolute; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.85); box-shadow: 0 0 0 6px rgba(255,255,255,0.25); pointer-events: none; animation: popAim 0.45s ease-out forwards; }
+@keyframes popAim { from { opacity: 0.95; scale: 0.6; } to { opacity: 0; scale: 1.5; } }
+body.calm-mode .pop-aim { display: none; }
 
 /* المطلوب */
 .pop-target { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 8px 12px; border-radius: 28px; background: rgba(255,255,255,0.6); box-shadow: 0 4px 14px rgba(0,0,0,0.1); }

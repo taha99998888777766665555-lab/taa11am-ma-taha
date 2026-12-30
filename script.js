@@ -6616,6 +6616,7 @@ function popStartLevel(kind, level) {
     pop.level = level;
     pop.round = 0;
     pop.mistakes = 0;
+    pop.motorMisses = 0;   /* لمسات لم تصب بالونة: خطأ حركي لا تعليمي */
     pop.used = [];
     const sec = document.getElementById(POP_KINDS[kind].screen);
     if (!sec || !sec.classList.contains("active")) showScreen(POP_KINDS[kind].screen);
@@ -6738,6 +6739,27 @@ function popRound() {
     if (!arena) return;
     arena.innerHTML = "";
     arena.className = "pop-arena pop-n" + values.length;
+
+    /* فصل الخطأ الحركي عن التعليمي: لمسة على فراغ الساحة ليست خطأً
+       تعليميًا؛ تُسجَّل وحدها ويُرشَد الطفل إلى البالونة نفسها */
+    if (!arena.dataset.motorBound) {
+        arena.dataset.motorBound = "1";
+        arena.addEventListener("pointerdown", (ev) => {
+            if (!pop.active || pop.solved) return;
+            if (ev.target.closest && ev.target.closest(".pop-balloon")) return;
+            pop.motorMisses = (pop.motorMisses || 0) + 1;
+            popMsg("المس البالونة نفسها 👆");
+            if (!pCalm()) {
+                const ring = pEl("span", "pop-aim");
+                ring.setAttribute("aria-hidden", "true");
+                const r = arena.getBoundingClientRect();
+                ring.style.left = (ev.clientX - r.left) + "px";
+                ring.style.top = (ev.clientY - r.top) + "px";
+                arena.appendChild(ring);
+                setTimeout(() => ring.remove(), 450);
+            }
+        });
+    }
     values.forEach((v, i) => {
         const b = popMakeBalloon(popDisplay(v), POP_COLORS[(i + Math.floor(Math.random() * 3)) % POP_COLORS.length], i);
         b.dataset.v = String(v);
@@ -6804,6 +6826,27 @@ function popWrong(b, v, key) {
     const tkey = popKey(pop.kind, c.target);
     popSay([key], () => { if (pop.active && !pop.solved && pop.cur === c) popSay([tkey]); });
     popApplyHint(pop.hint);
+
+    /* تعلّم بلا أخطاء: تضييق المجال بعد محاولتين على بطونات مختلفة،
+       بلا عقوبة وبلا كشف مباشر — يبقى هدفان على الأقل */
+    if (Object.keys(c.tried).length >= 2) popNarrowField();
+}
+
+/* إزالة بالونة خاطئة واحدة (بهدوء) لتقليل عدد المشتتات */
+function popNarrowField() {
+    const arena = pQ(".pop-arena");
+    if (!arena || !pop.cur || pop.solved) return;
+    const balloons = Array.from(arena.querySelectorAll(".pop-balloon"));
+    const wrongs = balloons.filter(x =>
+        String(x.dataset.v) !== String(pop.cur.target) &&
+        !x.classList.contains("leaving") &&
+        !x.classList.contains("popping")
+    );
+    if (balloons.length <= 2 || !wrongs.length) return;
+    const victim = wrongs[wrongs.length - 1];
+    victim.classList.add("leaving");
+    setTimeout(() => { if (victim && victim.parentNode) victim.remove(); }, 620);
+    popMsg("قرّبنا الاختيارات… ركّز على الصوت 👂");
 }
 
 function popClearHints() {
@@ -6907,11 +6950,11 @@ function popFinishLevel() {
     const prev = p[kind].done[pop.level];
     const first = !prev;
     p[kind].done[pop.level] = { n: (prev ? prev.n : 0) + 1, best: prev ? Math.min(prev.best, pop.mistakes) : pop.mistakes };
-    p[kind].last = { level: pop.level, mistakes: pop.mistakes };
+    p[kind].last = { level: pop.level, mistakes: pop.mistakes, motorMisses: pop.motorMisses || 0 };
     popSave(p);
     try {
         if (typeof StudentData !== "undefined" && StudentData.logEvent) {
-            StudentData.logEvent({ type: "activity_complete", subject: "games", skill: kind === "letters" ? "pop_letters" : "pop_numbers", activity: "level_" + pop.level, correct: null });
+            StudentData.logEvent({ type: "activity_complete", subject: "games", skill: kind === "letters" ? "pop_letters" : "pop_numbers", activity: "level_" + pop.level, correct: null, mistakes: pop.mistakes, motorMisses: pop.motorMisses || 0 });
         }
     } catch (e) { /* لا شيء */ }
     const dlg = pQ(".pop-dialog");
