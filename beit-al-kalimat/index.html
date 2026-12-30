@@ -194,7 +194,13 @@ textarea.io{width:100%;min-height:5rem;border:1.5px solid var(--sand);border-rad
  .islots .slot{--ssize:5.5rem;width:6.5rem;height:5.2rem;} .islots .slot.wide{width:8rem;height:5.4rem;} .itile{min-height:4.2rem;min-width:5.5rem;padding:.2rem 1rem;}
  .iopt{min-height:9rem;} .wopts .opt{min-height:5rem;}
 }
-.ibox.rwide{aspect-ratio:1200/431;display:grid;} .ibox.rwide.scene{max-width:min(100%,34rem,calc(var(--avail)*.95)) !important;} @media (min-width:1000px) and (min-height:700px){.ibox.rwide.scene{max-width:min(100%,56rem,calc(var(--avail)*1.5)) !important;}}</style>
+.ibox.rwide{aspect-ratio:1200/431;display:grid;} .ibox.rwide.scene{max-width:min(100%,34rem,calc(var(--avail)*.95)) !important;} @media (min-width:1000px) and (min-height:700px){.ibox.rwide.scene{max-width:min(100%,56rem,calc(var(--avail)*1.5)) !important;}}.mblock{margin-top:.7rem;padding-top:.6rem;border-top:1px dashed rgba(0,0,0,.18);display:grid;gap:.4rem}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.9rem}
+.mwrap{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center}
+.mchk{display:inline-flex;align-items:center;gap:.3rem;font-size:.85rem}
+.mtab{width:100%;border-collapse:collapse;font-size:.8rem}
+.mtab th,.mtab td{border-bottom:1px solid rgba(0,0,0,.08);padding:.25rem .3rem;text-align:start}
+</style>
 </head>
 <body>
 <div id="stage">
@@ -1734,6 +1740,60 @@ function finishQ(){
   if(c.type!=='read'&&c.type!=='write'){ if(c.wrong>0) rec(c.id,'miss'); rec(c.id,kind); if(kind==='ind')A.ind++; else A.asst++; if(c.fa==='ok') A.first=(A.first||0)+1; A.hls=A.hls||[0,0,0,0]; A.hls[hl]++; }
 }
 function advance(){ A.q++; nextQ(); }
+/* dev/mastery-v1 §10: إعدادات الإتقان والمساعدة داخل لوحة المعلم نفسها (لا لوحة بديلة) */
+function masteryBlock(){
+  var box=el('div','mblock'); box.id='masteryBlock';
+  var cfg=DB.masteryCfg||(DB.masteryCfg={pct:80,sessions:3,minAttempts:5,acceptedHelp:['ind'],independent:true});
+  box.appendChild(el('div','micro','الإتقان والمساعدة — المعيار قابل للتعديل لكل مهارة'));
+  function numRow(label,key,min,max){
+    var r=el('label','mrow'); r.appendChild(el('span',null,label));
+    var i=document.createElement('input'); i.type='number'; i.min=min; i.max=max; i.value=cfg[key];
+    i.style.cssText='width:5.5rem;padding:.25rem .4rem;border:1px solid rgba(0,0,0,.2);border-radius:8px;font:inherit';
+    i.addEventListener('change',function(){ cfg[key]=Math.max(min,Math.min(max,parseInt(i.value,10)||min)); i.value=cfg[key]; save(); refresh(); });
+    r.appendChild(i); box.appendChild(r);
+  }
+  numRow('نسبة الإتقان ٪','pct',0,100);
+  numRow('جلسات متتالية','sessions',1,20);
+  numRow('أقل محاولات في الجلسة','minAttempts',1,50);
+  var types=(window.MasteryV1?window.MasteryV1.ASSIST:['ind']);
+  var labels=(window.MasteryV1?window.MasteryV1.LABELS:{ind:'مستقل'});
+  var wr=el('div','mwrap'); wr.appendChild(el('div','micro','أنواع المساعدة المقبولة في المعيار (لا ترتيب إلزامي)'));
+  types.forEach(function(t){
+    var l=el('label','mchk'); var cb=document.createElement('input'); cb.type='checkbox';
+    cb.checked=(cfg.acceptedHelp||['ind']).indexOf(t)>=0;
+    cb.addEventListener('change',function(){
+      var set=(cfg.acceptedHelp||['ind']).slice(), k=set.indexOf(t);
+      if(cb.checked){ if(k<0) set.push(t); } else if(k>=0){ set.splice(k,1); }
+      if(!set.length) set=['ind'];
+      cfg.acceptedHelp=set; save(); refresh();
+    });
+    l.appendChild(cb); l.appendChild(el('span',null,labels[t]||t)); wr.appendChild(l);
+  });
+  box.appendChild(wr);
+  var out=el('div','mtable'); box.appendChild(out);
+  function refresh(){
+    out.innerHTML='';
+    if(!window.MasteryV1 || !DB.masteryStore){ out.appendChild(el('div','micro','لا محاولات مسجّلة بعد في هذه الجلسة.')); return; }
+    var rows=[];
+    STEPS.forEach(function(st){
+      var r=window.MasteryV1.evaluate(DB.masteryStore,{skill:String(st.n)},cfg);
+      if(!r.sessions.length) return;
+      rows.push({t:st.title+' · '+st.trackTitle,r:r});
+    });
+    if(!rows.length){ out.appendChild(el('div','micro','لا محاولات مسجّلة بعد في هذه الجلسة.')); return; }
+    var t=el('table','mtab');
+    t.innerHTML='<tr><th>الخطوة</th><th>الحالة</th><th>تتابع</th><th>آخر جلسة ٪</th></tr>'+
+      rows.slice(0,12).map(function(x){
+        var last=x.r.sessions[x.r.sessions.length-1];
+        return '<tr><td>'+x.t+'</td><td>'+x.r.label+'</td><td>'+ar(x.r.streak)+'</td><td>'+ar(last.pct)+'٪</td></tr>';
+      }).join('');
+    out.appendChild(t);
+    out.appendChild(el('div','micro','«إتقان مستقل» = بلا مساعدة. «تحقق بمساعدة» = بلغ العتبة بمساعدة مقبولة، ولا يُعد إتقانًا مستقلًا.'));
+  }
+  refresh();
+  return box;
+}
+
 function teacherPanel(lines){
   var p=el('div','tpanel teacher-only'); var h='<h5>لوحة المعلم</h5>';
   h+='<div>'+A.s.trackTitle+' · '+A.s.title+' · '+ACT_NAME[A.cur.type]+' · العنصر «'+itemWord(A.s,A.cur.id)+'»</div>'+lines.map(function(l){return '<div>'+l+'</div>';}).join('');
@@ -1742,7 +1802,9 @@ function teacherPanel(lines){
   var TY={letter:'حرف بحركته',pair:'مقطع تدريبي من حرفين: وحدة نطق قد لا تكون كلمة ذات معنى؛ يختلف عن الكلمة',syllable:'مقطع تدريبي: وحدة نطق قد لا تكون كلمة ذات معنى (الغرض تدريب الحرف مع الحركة)؛ يختلف عن الكلمة التي لها معنى',word:'كلمة لها معنى',sentence:'جملة'}; var ty=itemType(A.s,A.cur.id); if(TY[ty]) h+='<div><b>نوع العنصر:</b> '+TY[ty]+'</div>';
   var io=DB.items[A.cur.id]; if(io&&io.f) h+='<div><b>آخر محاولة أولى لهذا العنصر:</b> '+({ok:'صحيحة بلا مساعدة',hint:'صحيحة بعد تلميح',no:'خاطئة'})[io.f]+' · مستوى المساعدة '+ar(io.hl)+' (٠ بلا، ١ تلميح، ٢ محاولة خاطئة، ٣ أكثر)</div>';
   h+=AUDIO[A.cur.id]?'<div>صوت هذا العنصر: '+((window.BK_AUDIO_STATUS&&window.BK_AUDIO_STATUS[A.s.track]==='provisional')?'تسجيل معتمد سمعيًا مؤقتًا بانتظار مراجعة المعلم':'تسجيل معتمد')+' (زر الاستماع يشغّله).</div>':'<div>لا صوت في هذه الدفعة: التسجيلات المعتمدة تُربط لاحقًا ولا يتوقف نشاط عند غيابها.</div>';
-  p.innerHTML=h; return p;
+  p.innerHTML=h;
+  try{ p.appendChild(masteryBlock()); }catch(e){}
+  return p;
 }
 function wsize(base){ return px(base); }
 
