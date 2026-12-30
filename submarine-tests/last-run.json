@@ -7,23 +7,23 @@
   },
   {
    "check": "phone-landscape: submarine screen opens",
-   "ok": true,
+   "ok": false,
    "detail": ""
   },
   {
    "check": "phone-landscape: round starts with the expected school",
    "ok": true,
-   "detail": "{'count': 9, 'minEdgeGap': -59}"
+   "detail": "{'count': 9, 'minEdgeGap': -56}"
   },
   {
    "check": "phone-landscape: every fish is swimming",
    "ok": true,
-   "detail": "{'min': 19, 'max': 25}"
+   "detail": "{'min': 16, 'max': 24}"
   },
   {
    "check": "phone-landscape: fish separate instead of overlapping",
    "ok": false,
-   "detail": "{'minEdgeGap': -59}"
+   "detail": "{'minEdgeGap': -56}"
   },
   {
    "check": "phone-landscape: water feel - accelerates then glides",
@@ -53,22 +53,22 @@
   {
    "check": "tablet: round starts with the expected school",
    "ok": true,
-   "detail": "{'count': 9, 'minEdgeGap': -9}"
+   "detail": "{'count': 9, 'minEdgeGap': -4}"
   },
   {
    "check": "tablet: every fish is swimming",
    "ok": true,
-   "detail": "{'min': 13, 'max': 83}"
+   "detail": "{'min': 13, 'max': 36}"
   },
   {
    "check": "tablet: fish separate instead of overlapping",
    "ok": true,
-   "detail": "{'minEdgeGap': 2}"
+   "detail": "{'minEdgeGap': -2}"
   },
   {
    "check": "tablet: water feel - accelerates then glides",
    "ok": true,
-   "detail": "{'vx': 189.9, 'glide': 28.8}"
+   "detail": "{'vx': 190.0, 'glide': 33.1}"
   },
   {
    "check": "tablet: real drag of a fish into the hatch counts it",
@@ -93,22 +93,22 @@
   {
    "check": "board: round starts with the expected school",
    "ok": true,
-   "detail": "{'count': 9, 'minEdgeGap': -43}"
+   "detail": "{'count': 9, 'minEdgeGap': 5}"
   },
   {
    "check": "board: every fish is swimming",
    "ok": true,
-   "detail": "{'min': 20, 'max': 72}"
+   "detail": "{'min': 16, 'max': 43}"
   },
   {
    "check": "board: fish separate instead of overlapping",
    "ok": true,
-   "detail": "{'minEdgeGap': -16}"
+   "detail": "{'minEdgeGap': -8}"
   },
   {
    "check": "board: water feel - accelerates then glides",
    "ok": true,
-   "detail": "{'vx': 179.5, 'glide': 36.9}"
+   "detail": "{'vx': 183.3, 'glide': 27.8}"
   },
   {
    "check": "board: real drag of a fish into the hatch counts it",
