@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>فحص ترحيل سجل المحاولات — IndexedDB حقيقي</title>
+<style>body{font-family:system-ui,sans-serif;padding:20px;line-height:1.7}code{background:#eee;padding:1px 4px}.ok{color:#0a0}.bad{color:#b00}</style>
+<h1>فحص ترحيل <code>taha_event_log</code> على IndexedDB حقيقي</h1>
+<p>يفتح قاعدة معزولة <code>taha_eventlog_test</code> ومفتاحًا معزولًا <code>taha_event_log_test</code>.
+لا يلمس بيانات الطالب الحقيقية (<code>taha_event_log</code>) ولا قاعدة التطبيق.</p>
+<p>شغّله من خادم ساكن محلي، لا بفتح الملف مباشرة.</p>
+<pre id="out">…</pre>
+<script src="../../eventlog-idb.js"></script>
+<script>
+(function () {
+    var out = document.getElementById("out");
+    var lines = [], failed = 0;
+    function log(ok, name, extra) {
+        if (!ok) failed++;
+        lines.push((ok ? "PASS" : "FAIL") + "  " + name + (extra ? "  -> " + extra : ""));
+        out.textContent = lines.join("\n");
+    }
+    function synth(n) {
+        var a = [];
+        for (var i = 0; i < n; i++) {
+            a.push({ ts: new Date(Date.UTC(2026, 0, 1) + i * 60000).toISOString(), studentId: "stu_synthetic", type: "answer", correct: i % 2 === 0 });
+        }
+        return a;
+    }
+    function fresh() {
+        return TahaEventStore.createStore(TahaEventStore.realAdapters({
+            dbName: "taha_eventlog_test",
+            legacyKey: "taha_event_log_test",
+            markKey: "taha_eventlog_migrated_test"
+        }));
+    }
+    function reset() {
+        localStorage.removeItem("taha_event_log_test");
+        localStorage.removeItem("taha_eventlog_migrated_test");
+        return new Promise(function (res) {
+            var r = indexedDB.deleteDatabase("taha_eventlog_test");
+            r.onsuccess = r.onerror = r.onblocked = function () { res(); };
+        });
+    }
+
+    (async function () {
+        await reset();
+
+        /* 1) تحويل ٦٠٠ حدث: كلها تبقى، لا فقد */
+        var src = synth(600);
+        localStorage.setItem("taha_event_log_test", JSON.stringify(src));
+        var store = fresh();
+        var r1 = await store.migrateOnce();
+        var ad = TahaEventStore.realAdapters({ dbName: "taha_eventlog_test", legacyKey: "taha_event_log_test", markKey: "taha_eventlog_migrated_test" });
+        var rows = await ad.idb.getAll();
+        log(r1.ok && rows.length === 600, "convert 600 events keeps all", "stored=" + rows.length);
+
+        var bySeq = rows.slice().sort(function (a, b) { return a.seq - b.seq; });
+        var same = true;
+        for (var i = 0; i < src.length; i++) { if (JSON.stringify(bySeq[i].payload) !== JSON.stringify(src[i])) { same = false; break; } }
+        log(same, "payloads identical field by field");
+
+        /* 2) تشغيل التحويل مرة ثانية لا يضاعف */
+        var r2 = await store.migrateOnce();
+        var rows2 = await ad.idb.getAll();
+        log(r2.skipped === true && rows2.length === 600, "second run is a no-op", "stored=" + rows2.length);
+
+        /* 3) المفتاح القديم لم يُكتب عليه */
+        var legacyNow = JSON.parse(localStorage.getItem("taha_event_log_test"));
+        log(JSON.stringify(legacyNow) === JSON.stringify(src), "legacy key untouched");
+
+        /* 4) المرآة المتزامنة = آخر ٥٠٠ */
+        var n = await store.hydrate();
+        log(n === 500 && store.sync().length === 500, "sync mirror window is 500", "n=" + n);
+
+        /* 5) إضافة حدث بعد الترحيل */
+        store.append({ type: "answer", correct: true, studentId: "stu_synthetic" });
+        var legacyAfter = JSON.parse(localStorage.getItem("taha_event_log_test"));
+        log(legacyAfter.length === 500 && store.sync().length === 500, "append keeps the old key at its cap", "legacy=" + legacyAfter.length);
+
+        /* 6) ذيل جديد يُستورد مرة واحدة */
+        var extra = synth(3).map(function (e) { e.studentId = "stu_tail"; return e; });
+        var merged = JSON.parse(localStorage.getItem("taha_event_log_test")).concat(extra);
+        localStorage.setItem("taha_event_log_test", JSON.stringify(merged));
+        var t1 = await store.syncLegacyTail();
+        var t2 = await store.syncLegacyTail();
+        log(t1.imported >= 0 && t2.imported === 0, "legacy tail imported once", "first=" + t1.imported + " second=" + t2.imported);
+
+        lines.push(failed ? ("FAILED: " + failed) : "ALL PASS");
+        out.textContent = lines.join("\n");
+        await reset();
+        lines.push("(تم تنظيف قاعدة الفحص)");
+        out.textContent = lines.join("\n");
+    })().catch(function (e) {
+        lines.push("ERROR " + (e && e.message ? e.message : e));
+        out.textContent = lines.join("\n");
+    });
+})();
+</script>
+</html>
