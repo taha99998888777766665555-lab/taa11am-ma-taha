@@ -1,0 +1,4 @@
+Neighbour frames for right stop/start bridges (shirt worker, 2026-12-04, provisional).
+Walk carry right body: cwr1..cwr8 ; front layers: cwf_wr1..cwf_wr8. Stand carry: cwstand, cwstand2 (+cwstand2_front), cwfs_stand, cwfs1..7 (front stop layers). Left stop for reference: cwlstop1/2 (+_front).
+Which walk frame is first/last in a cycle: read engine/mascot.js and manifest.cwtest.json (cw.* arrays), I have not re-verified it for this README.
+Alpha matte in crop mode: model output on flat grey (200,200,200); alpha = 0 where (max-min of RGB)<10 and 170<max<225, else 255; then gaussian blur sigma 0.8 on alpha; paste only inside a feathered rect (sigma 2.5-3). Register the model output to the input first (cv2.findTransformECC, MOTION_AFFINE, on the 3x grey crop). Pixel diff outside the rect must be 0.

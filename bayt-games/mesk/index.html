@@ -1,0 +1,640 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script data-audio-range-safe="1">/* HTTP range-safe playback. Local file playback keeps the native Audio implementation.
+   No media is fetched until play(). Concurrent consumers of the same path share the
+   full-byte fetch. Each active element owns its Blob URL until pause, end or failure. */
+(function () {
+  if (window.__audioRangeSafe || !/^https?:$/.test(location.protocol) || !window.fetch || !window.URL || !URL.createObjectURL || !URL.revokeObjectURL || !window.Audio || !window.AbortController) return;
+  var Native = window.Audio, pending = new Map(), active = new Set(), suspended = false;
+  var stats = window.__audioRangeSafe = { on: true, fetched: 0, failed: 0, played: 0, bytes: 0, pending: 0, liveUrls: 0 };
+  var media = HTMLMediaElement.prototype;
+  var time = Object.getOwnPropertyDescriptor(media, 'currentTime');
+  function abortError() { return new DOMException('The play() request was interrupted.', 'AbortError'); }
+  function unlink(p) {
+    if (pending.get(p.abs) === p) { pending.delete(p.abs); stats.pending = pending.size; }
+  }
+  function acquire(abs) {
+    var p = pending.get(abs);
+    if (!p) {
+      p = { abs: abs, controller: new AbortController(), users: 0, done: false };
+      pending.set(abs, p); stats.pending = pending.size;
+      p.promise = fetch(abs, { signal: p.controller.signal }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.arrayBuffer();
+      }).then(function (bytes) {
+        if (p.controller.signal.aborted) throw abortError();
+        stats.fetched++; stats.bytes += bytes.byteLength;
+        return new Blob([bytes], { type: /\.mp3(\?|#|$)/i.test(abs) ? 'audio/mpeg' : /\.ogg(\?|#|$)/i.test(abs) ? 'audio/ogg' : /\.wav(\?|#|$)/i.test(abs) ? 'audio/wav' : 'application/octet-stream' });
+      }).then(function (blob) { p.done = true; unlink(p); return blob; }, function (e) {
+        p.done = true; unlink(p); if (!p.controller.signal.aborted) stats.failed++; throw e;
+      });
+    }
+    p.users++;
+    return p;
+  }
+  function leave(s) {
+    var p = s.fetch;
+    if (!p) return;
+    s.fetch = null;
+    if (!--p.users && !p.done) { unlink(p); p.controller.abort(); }
+  }
+  function release(a, st, s, reason, rewind) {
+    if (st.session !== s) return;
+    st.session = null; active.delete(st);
+    st.position = rewind ? 0 : s.attached ? time.get.call(a) : st.position;
+    leave(s);
+    if (s.reject) { var reject = s.reject; s.reject = s.resolve = null; reject(reason || abortError()); }
+    if (s.attached) { a.removeAttribute('src'); media.load.call(a); }
+    if (s.url) { URL.revokeObjectURL(s.url); s.url = null; stats.liveUrls--; }
+  }
+  function attach(a, st, s, blob) {
+    if (st.session !== s) return;
+    leave(s);
+    if (blob) {
+      try { s.url = URL.createObjectURL(blob); stats.liveUrls++; }
+      catch (_) { /* retain the original URL fallback */ }
+    }
+    s.attached = true;
+    a.src = s.url || st.abs;
+    if (st.position) time.set.call(a, st.position);
+    media.play.call(a).then(function (v) {
+      if (st.session !== s) return;
+      stats.played++;
+      if (s.resolve) { var resolve = s.resolve; s.reject = s.resolve = null; resolve(v); }
+    }).catch(function (e) { release(a, st, s, e, false); });
+  }
+  function SafeAudio(src) {
+    if (arguments.length === 0 || src == null || src === '' || !time || !time.get || !time.set) return arguments.length ? new Native(src) : new Native();
+    var abs = new URL(String(src), document.baseURI);
+    if (!/^https?:$/.test(abs.protocol)) return new Native(src);
+    var a = new Native(), st = { abs: abs.href, position: 0, session: null, audio: a };
+    Object.defineProperty(a, 'currentTime', {
+      configurable: true,
+      get: function () { return st.session && st.session.attached ? time.get.call(a) : st.position; },
+      set: function (value) { var n = Number(value); if (!Number.isFinite(n)) throw new TypeError('currentTime must be finite'); if (st.session && st.session.attached) time.set.call(a, n); else st.position = n; }
+    });
+    a.play = function () {
+      if (suspended) return Promise.reject(abortError());
+      if (st.session && !a.ended) return st.session.promise;
+      if (st.session) release(a, st, st.session, null, true);
+      var s = st.session = { attached: false, url: null };
+      active.add(st);
+      s.promise = new Promise(function (resolve, reject) { s.resolve = resolve; s.reject = reject; });
+      s.fetch = acquire(st.abs);
+      s.fetch.promise.then(function (blob) { attach(a, st, s, blob); }, function () { attach(a, st, s, null); }).catch(function (e) { release(a, st, s, e, false); });
+      return s.promise;
+    };
+    a.pause = function () {
+      media.pause.call(a);
+      if (st.session) release(a, st, st.session, null, false);
+    };
+    a.addEventListener('ended', function () {
+      var s = st.session;
+      if (s && a.ended) Promise.resolve().then(function () { release(a, st, s, null, true); });
+    });
+    a.addEventListener('error', function () {
+      var s = st.session;
+      if (s && a.error) Promise.resolve().then(function () { release(a, st, s, new DOMException('Media could not play.', 'NotSupportedError'), false); });
+    });
+    return a;
+  }
+  window.addEventListener('pagehide', function () { suspended = true; active.forEach(function (st) { st.audio.pause(); st.position = 0; }); });
+  window.addEventListener('pageshow', function () { suspended = false; });
+  SafeAudio.prototype = Native.prototype;
+  window.Audio = SafeAudio;
+})();
+</script><meta charset="utf-8"><title>TEMP Mesk rooms preview (real engine, provisional placement)</title>
+<style>html,body{margin:0;background:#222;color:#fff;font:13px monospace}#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#cfd8e3}#wl{position:absolute;left:0;top:0;width:1672px;height:941px}
+.r{position:absolute;box-sizing:border-box;border:2px solid #345;font:11px sans-serif;color:#012;overflow:hidden}.walk{background:#e8e0c8;border:0}.blk{background:rgba(200,0,0,.25);border:1px dashed #a00}.f{background:rgba(70,120,200,.45)}.f.open{background:rgba(70,200,120,.55)}.it{background:#ffd24a;border-color:#a60}.hid{display:none}.dr{background:rgba(160,90,30,.5)}
+#hud{padding:4px 8px;direction:ltr}#note{position:absolute;right:6px;top:4px;background:#c00;color:#fff;padding:2px 6px;z-index:99;font-family:sans-serif}
+#mesk-tools{position:fixed;inset:auto 0 0;z-index:110;background:#222;color:#fff;padding:.45rem max(.5rem,env(safe-area-inset-right)) max(.45rem,env(safe-area-inset-bottom));font:600 clamp(14px,2.5vw,20px)/1.35 system-ui,sans-serif;text-align:center}
+#mesk-actions{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center}
+#mesk-tools button{min-height:44px;padding:.25rem .7rem;border:2px solid #e9def5;border-radius:.55rem;background:#584176;color:#fff;font:inherit;touch-action:manipulation}
+#mesk-tools button[aria-pressed=true]{color:#252036;background:#f5d576;border-color:#f5d576}
+#mesk-tools button:disabled{opacity:.55}#mesk-tools button:focus-visible{outline:3px solid #f5d576;outline-offset:2px}
+#mesk-tools > [data-role="hands-swap"]{position:static!important;inset:auto!important;transform:none!important;margin:.25rem auto;width:auto;max-width:36rem!important;box-sizing:border-box}
+#mesk-tools > [data-role="hands-swap"]:not([hidden]) ~ #mesk-actions{display:none}
+#mesk-msg,#mesk-save{margin:.1rem 0}#mesk-save{font-size:.8em;color:#ffdd8c}
+</style></head><body>
+<div id="hud"></div><div id="ctl" style="padding:4px 8px;direction:ltr"></div><div id="stage"><div id="note">TEMP trial package art, provisional layout</div><div id="wl"></div></div>
+<section id="mesk-tools" aria-label="أدوات الغرفة" hidden>
+  <div id="mesk-actions">
+    <button type="button" id="mesk-place" aria-pressed="false">ضع الغرض هنا</button>
+    <button type="button" id="mesk-stash">ضع في الحقيبة</button>
+    <button type="button" id="mesk-take">أخرج من الحقيبة</button>
+  </div>
+  <p id="mesk-msg" role="status">المس غرضًا لالتقاطه.</p>
+  <p id="mesk-save" role="status" hidden></p>
+</section>
+<script src="engine.bundle.js"></script>
+<script>/* v6.2 is the default room (owner 57767365/57779582). TEMP labels and debug tools show only with ?debug=1. ?layout=v1|v3i still overrides. */(function(){var u=new URL(location.href),ch=false;if(!u.searchParams.has("layout")){u.searchParams.set("layout","v6");ch=true}if(ch)history.replaceState(null,"",u.toString());if(u.searchParams.get("debug")!=="1"){document.title="\u063a\u0631\u0641\u0629 \u0645\u0633\u0643";var st=document.createElement("style");st.textContent="#hud,#ctl,#note{display:none!important}";document.head.appendChild(st);window.__studentView=true}})();</script>
+<script>(function () {
+  var u = new URL(location.href), q = u.searchParams, changed = false;
+  if (!q.has('teacher')) {
+    var saved;
+    try { saved = localStorage.getItem('wheel.teacher'); } catch (_) {}
+    if (saved === 'suit') { q.set('teacher', 'suit'); changed = true; }
+  }
+  if (q.get('teacher') === 'suit' && !q.has('suitadapter')) {
+    q.set('suitadapter', '1'); changed = true;
+  }
+  /* owner 14 Dec (section 8): the child entry uses the suit's front climb frames (sc_p*, restored wiring); ?suitclimb=0 turns them off, ?suitclimb=2 is the back-view trial */
+  if (q.get('teacher') === 'suit' && !q.has('suitclimb')) {
+    q.set('suitclimb', '1'); changed = true;
+  }
+  if (changed) history.replaceState(history.state, '', u.toString());
+})();</script>
+<script type="module">
+import { createMascot } from '../libs/teacher-mascot-letters/engine/mascot.js';
+import { createHandsSwap } from '../libs/bayt-shared/harness/hands_swap.mjs';
+const E = window.BaytEngine, J = (u) => fetch(u).then((r) => r.json()); const q = new URLSearchParams(location.search);
+const [scene, settings, manifest] = await Promise.all([J(q.get('layout') === 'v3i' ? '../libs/bayt-shared/data/scene_mesk_v3i_TEMP.json' : q.get('layout') === 'v6' ? '../libs/bayt-shared/data/scene_mesk_v6_TEMP.json' : q.get('layout') === 'v1' ? '../libs/bayt-shared/data/scene_mesk_TEMP.json' : /^v3[ABCSK]?$/.test(q.get('layout') || '') ? '../libs/bayt-shared/data/scene_mesk_' + q.get('layout') + '_TEMP.json' : '../libs/bayt-shared/data/scene_mesk_v2_TEMP.json'), J('../libs/bayt-shared/data/engine_settings_TEMP.json'), J('../libs/bayt-shared/data/assets_manifest_TEMP.json')]);
+const stage = document.getElementById('stage'), wl = document.getElementById('wl'), hud = document.getElementById('hud');
+const roomTools = document.getElementById('mesk-tools'); let fitRoom;
+const FULL = q.get('cam') !== 'follow'; if (FULL) { settings.camera.view = [1672, 941]; stage.style.width = '1672px'; stage.style.height = '941px'; const fit = () => { const rsv = window.__studentView ? roomTools.offsetHeight : 70; /* the 70 px strip is for the debug HUD, hidden in student view */ const k = Math.min(innerWidth / 1672, (innerHeight - rsv) / 941); window.__fit = k; stage.style.transformOrigin = '0 0'; stage.style.transform = 'scale(' + k + ')'; stage.style.marginBottom = (941 * k - 941) + 'px'; stage.style.left = '0px'; const want = Math.max(0, (innerWidth - 1672 * k) / 2); stage.style.left = (want - stage.getBoundingClientRect().left) + 'px'; /* #stage is position:relative; measured, so the rtl page's over-wide-block alignment is cancelled */ if (window.__studentView) { document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden'; } /* uniform scale only, centred, no stretch; taps use getBoundingClientRect and __fit */ }; fitRoom = fit; fit(); addEventListener('resize', fit); }
+const H = +q.get('th') || settings.teacherHeight || 260;
+// Teacher switch (internal, for comparison only): ?teacher=shirt (default, libs/teacher-mascot-letters) or ?teacher=suit (libs/teacher-mascot-formal). Both are driven by the same engine.
+const shirtT = async () => { const mm = await createMascot(wl, { base: '../libs/teacher-mascot-letters/', height: H, x: 0, y: 0, manualClock: true }); try { const b1m = await fetch('../libs/teacher-mascot-letters/manifest.batch01.json').then((r) => r.json()); if (b1m && b1m.frames) { ['b1_reach', 'b1_reach_low'].forEach((n) => { if (b1m.frames[n]) mm.man.frames[n] = b1m.frames[n]; }); const im = new Image(); im.src = '../libs/teacher-mascot-letters/' + b1m.frames.b1_reach.file; } } catch (e) { window.__reachPoseErr = 'b1 register: ' + String(e); } /* register the existing batch01 reach frames into the runtime manifest (same frameScale/standHeight as manifest.json; batch01 assets, no generation) */ /* in #wl: one stacking context with furniture/items (owner 2026-12-03 contract) */ return { kind: 'shirt', lib: 'teacher-mascot-letters', m: mm, el: mm.root, setHeight: (h) => mm.setHeight(h), setPos: (x, y) => mm.setPosition(x, y), face: (f) => (f === 'left' || f === 'right') && mm.setFacing(f), walk: (f, k) => { try { mm._showFrame((f === 'left' ? 'wl' : 'wr') + k, 0); } catch (e) {} }, idle: () => mm.setPose('idle', 0), adv: (dt) => mm.advance(dt, dt), play: (c) => mm.man.clips[c] && mm.play(c), frames: 8 }; };
+const SUITLIB = q.get('suitadapter') ? '../libs/teacher-mascot-formal-adapter' : '../libs/teacher-mascot-formal';
+const loadJS = (src) => new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+/* HARNESS-ONLY TRIAL (bag lead 2026-12-04, enabled only with ?suitbag=1): while the world cue putBag or takeBag runs, the suit shows its back-view put-in frame bk_bag_putin_v3 (provisional art, rights unverified, from the suit worker's branch). The frame is registered into the mascot lib by hand, as the suit worker's own harness does (mm.lib.frames / mm.lib.imgs, mm.cur.frame). Hold time = settings.durations.putBag (TEST VALUE). The engine owns ownership; this is display only and the 'cancel' cue (T.idle) drops it. */
+const SB = { k: 'bk_bag_putin_v3', img: null, hold: 0 };
+const suitBagStart = (mm, cue) => { if (!SB.img) { SB.img = new Image(); SB.img.src = '../libs/bayt-shared/assets_trial/suit_climb_20261204/' + SB.k + '.webp'; } mm.lib.frames[SB.k] = { footY: 1691, bbox: [0, 0, 1280, 1691], tip: null, mode: 'head', faceOverlay: false, trial: true }; mm.lib.imgs[SB.k] = SB.img; SB.hold = (settings.durations.putBag || 0.7); (window.__adCueLog = window.__adCueLog || []).push([cue, 'suit bag frame (harness trial, test hold)']); };
+const suitBagTick = (mm, dt) => { if (SB.hold <= 0) return; SB.hold -= dt; if (SB.hold <= 0) { SB.hold = 0; mm.cur.frame = 'idle'; mm.cur.prev = null; mm.cur.fadeT = 1; mm.draw(); return; } mm.cur.frame = SB.k; mm.cur.prev = null; mm.cur.fadeT = 1; mm.draw(); };
+window.__suitBagState = () => ({ hold: SB.hold, frame: SB.k });
+const suitT = async () => { if (!window.TeacherMascot) await loadJS(SUITLIB + '/engine/mascot.js'); if (q.get('suitadapter') && !window.TeacherSceneAdapter) await loadJS(SUITLIB + '/engine/scene-adapter.js'); const host = document.createElement('div'); host.style.cssText = 'position:absolute;left:0;top:0;width:1672px;height:1011px;pointer-events:none'; wl.appendChild(host); /* in #wl, same reason */
+  const mm = await window.TeacherMascot.create({ container: host, basePath: SUITLIB, quality: 'hd', height: H, x: 0, y: 0 }); if (q.get('suitclimb') && q.get('suitclimb') !== '0') { try { const cd = await (await fetch('../libs/bayt-shared/data/suit_climb_frames_TRIAL.json')).json(); window.__suitClimb = cd; await Promise.all(Object.keys(cd.frames).map((k) => new Promise((res, rej) => { const im = new Image(); im.onload = () => { mm.lib.frames[k] = { footY: 1691, bbox: [0, 0, 1280, 1691], tip: null, mode: 'head', faceOverlay: false, trial: true }; mm.lib.imgs[k] = im; res(); }; im.onerror = () => rej(new Error('climb frame ' + k)); im.src = '../libs/bayt-shared/assets_trial/suit_climb_20261204/' + k + '.webp'; }))); window.__suitClimbReady = true; } catch (e) { window.__suitClimbErr = String(e); } } mm.stop && mm.stop(); const ad = q.get('suitadapter') ? window.TeacherSceneAdapter.attach(mm, { onItemPlace: (e) => { (window.__adEvents = window.__adEvents || []).push(['place', e.id, Math.round(e.x), Math.round(e.y)]); }, onItemPick: (e) => { (window.__adEvents = window.__adEvents || []).push(['pick', e.id]); } }) : null; window.__ad = ad; return { kind: 'suit', lib: q.get('suitadapter') ? 'teacher-mascot-formal-adapter@efd1b53' : 'teacher-mascot-formal', m: mm, el: host, setHeight: (h) => mm.setScale(h), setPos: (x, y) => mm.setPosition(x, y), face: (f) => { mm.flip = false; }, walk: (f, k) => { mm.stop(); mm.flip = false; mm.cur.frame = (f === 'left' ? 'wcycL' : 'wcyc') + (1 + ((k - 1) % 8)); }, idle: () => { if (ad && ad.run) { (window.__adCueLog = window.__adCueLog || []).push(['idle', 'kept running motion ' + ad.run.name]); return; } /* the walk-stop idle and the pickup cue can land in the same tick: the stop must not cut the pick-up/put-down motion that just started (a cancel stops the adapter first, so it still goes idle) */ SB.hold = 0; mm.stop(); mm.cur.frame = 'idle'; }, adv: (dt) => { if (ad) ad.step(dt); else { mm.update(0); mm.draw(); } suitBagTick(mm, dt); }, play: (n) => { if (q.get('suitbag') && (n === 'putBag' || n === 'takeBag')) { suitBagStart(mm, n); return; } if (ad && (n === 'pickup' || n === 'bend')) { const el0 = window.__w && __w.snapshot().elevation; if (el0 && (el0.phase !== 'idle' || el0.z > 0)) { (window.__adCueLog = window.__adCueLog || []).push([n, 'skipped: floor-pickup pose forbidden at elevation; no high-reach grip art (reported gap)']); return; } } if (ad && window.__skipPlay) { (window.__adCueLog = window.__adCueLog || []).push([n, 'skipped (pickup cue, bend already started the motion)']); return; } if (ad) (window.__adCueLog = window.__adCueLog || []).push([n, ad.playCue(n) ? 'started' : 'none']); /* suit adapter b5fa231: engine clip names go through ad.playCue; ownership stays the engine's */ }, frames: 8 }; };
+let T = null, switching = null;
+/* teacher switch (night 17 Dec): one build at a time, the newest request wins, and the old teacher leaves only once the new one exists (no gap, no orphan body from overlapping calls) */ let tWant = null, tChain = Promise.resolve(); const setTeacher = (kind) => { tWant = kind; return (tChain = tChain.then(() => setTeacher1(kind)).catch((e) => { if (!T) throw e; console.warn('teacher switch failed', e); return T.kind; })); }; const setTeacher1 = async (kind) => { if (kind !== tWant) return T ? T.kind : null; const nt = kind === 'suit' ? await suitT() : await shirtT(); if (kind !== tWant) { nt.el && nt.el.remove(); nt.m.destroy && nt.m.destroy(); return T ? T.kind : null; } if (T) { T.el && T.el.remove(); T.m.destroy && T.m.destroy(); } T = nt; T.el.style.zIndex = 50; T.el.style.pointerEvents = 'none'; last = null; window.__T = T.kind; window.__lib = T.lib; if (window.__ad && T.kind === 'suit') window.__ad.cueMap.putDown = 'put_down_book'; /* SUIT ADAPTER (TEMP): the motion is longer than the engine default, so the engine waits for it (bend 3.74 s = pick_up_book, putDown 2.1 s = put_down_book); shirt keeps the defaults */ settings.durations.bendHold = (window.__ad && T.kind === 'suit') ? 3.74 : undefined; settings.durations.putDownHold = (window.__ad && T.kind === 'suit') ? 2.1 : undefined; settings.durations.bend = (window.__ad && T.kind === 'suit') ? 0.97 : (settings.durations.__bend0 = settings.durations.__bend0 || settings.durations.bend); settings.durations.putDown = (window.__ad && T.kind === 'suit') ? 1.13 : undefined; if (!(window.__ad && T.kind === 'suit') && settings.durations.__bend0) settings.durations.bend = settings.durations.__bend0; if (window.__w) window.__w.setTeacherKind(T.kind); if (window.__registerGrip) window.__registerGrip(T); return T.kind; };
+/* GRIP CLASSES (owner directive 14 Dec, sections 4-5): the book motion (pick up, open, read) is kept as it is and is used for books only; every other item uses a general motion whose frames show no book.
+   Frames: existing frames only. shirt 'pickup' and suit 'pickup_book_3' had a baked floor book: copies with the book pixels masked out (libs/bayt-shared/assets_trial/grip_nobook_20261214, nothing generated); suit bend frames 1_nb/2_nb are the suit's own no-book frames.
+   Hand points for the suit general frames are measured from the frames (watch-hand skin cluster), so the held item follows the hand while he bends and rises. */
+const GRIP = await fetch('../libs/bayt-shared/data/grip_classes_TEMP.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const gripMotion = (id) => { if (!GRIP) return id === 'bk1' ? 'book' : 'item'; const c = GRIP.items[id] || GRIP.default; const m = (GRIP.classes[c] || {}).motion || 'item'; /* BOOK IDENTITY (Instinct MESK_BOOK_CUE_SHIRT_BK1_ONLY-v2, ported onto the grip table): the book motion frames have the blue book painted in; only items whose own pixels ARE that book may use them. Other book-class items (h1, g1, notebook h2) keep their class for future grip art but use the general no-book motion. */ return m === 'book' && !(GRIP.bookMotionIds || ['bk1']).includes(id) ? 'item' : m; };
+window.__gripMotion = gripMotion; window.__gripLog = [];
+const NB = '../libs/bayt-shared/assets_trial/grip_nobook_20261214/';
+window.__suitCarryExtra = { pickup_book_1_nb: { hand: [360, 990] }, pickup_book_2_nb: { hand: [530, 1230] }, pickup_item_3: { hand: [640, 1560] } };
+const registerGrip = (t) => { if (!t) return; try {
+  if (t.kind === 'shirt') { const man = t.m.man; if (man.frames.pickup && !man.frames.pickupNoBook) { man.frames.pickupNoBook = Object.assign({}, man.frames.pickup, { file: '../bayt-shared/assets_trial/grip_nobook_20261214/shirt_pickup_nobook.webp' }); man.clips.pickupItem = { frames: ['idle', 'pickupNoBook', 'pickupNoBook', 'idle'], fps: 3 }; const im = new Image(); im.src = NB + 'shirt_pickup_nobook.webp'; } }
+  else { const L = t.m.lib; if (L && L.frames && L.frames.pickup_book_3 && !L.frames.pickup_item_3) { L.frames.pickup_item_3 = Object.assign({}, L.frames.pickup_book_3, { note: 'pickup_book_3 with the book masked out (grip_nobook_20261214)' }); const im = new Image(); im.src = NB + 'suit_pickup_item_3.webp'; L.imgs.pickup_item_3 = im;
+    L.motions.pick_up_item = { desc: 'general pick-up (no book): bend, grip at the floor, rise', flip: false, steps: [{ f: 'idle', ms: 350, fade: 0 }, { f: 'pickup_book_1_nb', ms: 300, fade: 0 }, { f: 'pickup_book_2_nb', ms: 320, fade: 0 }, { f: 'pickup_item_3', ms: 560, fade: 0 }, { f: 'pickup_book_2_nb', ms: 320, fade: 0 }, { f: 'pickup_book_1_nb', ms: 280, fade: 0 }, { f: 'idle', ms: 250, fade: 0 }] };
+    L.motions.put_down_item = { desc: 'general put-down (no book)', flip: false, steps: [{ f: 'pickup_book_1_nb', ms: 300, fade: 0 }, { f: 'pickup_book_2_nb', ms: 400, fade: 0 }, { f: 'pickup_item_3', ms: 680, fade: 0 }, { f: 'pickup_book_2_nb', ms: 300, fade: 0 }, { f: 'pickup_book_1_nb', ms: 250, fade: 0 }, { f: 'idle', ms: 200, fade: 0 }] }; } }
+} catch (e) { window.__gripErr = String(e); } };
+window.__registerGrip = registerGrip; window.__setTeacher = setTeacher; registerGrip(T); let last = null;
+await setTeacher(q.get('teacher') === 'suit' ? 'suit' : 'shirt'); const m = { advance: (a, b) => T.adv(a) };
+let w; const cues = []; let travelled = 0;
+const noFloorPoseAtElevation = (c) => { if (c !== 'pickup' && c !== 'bend') return false; const el = window.__w && __w.snapshot().elevation; return !!(el && (el.phase !== 'idle' || el.z > 0)); }; /* owner 2026-12-03 15:24 (53638906/8): no floor-crouch pickup pose when the reach is high (ladder top); the current art has no high-reach grip clip, so the teacher stays upright and ownership still moves at engine contact */ const driver = { setPosition(x, y) { }, setFacing(f) { T.face(f); }, play(c) { if (noFloorPoseAtElevation(c)) { (window.__adCueLog = window.__adCueLog || []).push([c, 'skipped: floor-pickup pose forbidden at elevation; no high-reach grip art (reported gap)']); return; } if (T.kind === 'shirt' && window.__skipPlay) return; /* MESK: the contact cue 'pickup' must not restart the bend clip a second time (double playback seen at slot 0301/0704); shirt only, driver side */ if (T.kind === 'shirt' && c === 'pickup' && window.__gripCur !== 'book' && T.m.man.clips.pickupItem) c = 'pickupItem'; T.play(c); } };
+w = E.createWorld(scene, settings, { manifest, driver }); w.setTeacherKind(T.kind); w.on('cue', (c) => cues.push(c)); w.on('cue', (c) => { if (c.cue === 'bend' || c.cue === 'putDown') { const gm = gripMotion(c.id); window.__gripCur = gm; window.__gripLog.push([c.cue, c.id, gm, T.kind]); if (window.__ad && T.kind === 'suit') { const ad = window.__ad; ad.cueMap.pickup = ad.cueMap.bend = gm === 'book' ? 'pick_up_book' : 'pick_up_item'; ad.cueMap.putDown = gm === 'book' ? 'put_down_book' : 'put_down_item'; settings.durations.bendHold = gm === 'book' ? 3.74 : 2.38; settings.durations.putDownHold = gm === 'book' ? 2.1 : 2.13; } } window.__skipPlay = c.cue === 'pickup'; if (c.cue === 'cancel' && window.__ad) { window.__ad.stop(); T.idle(); (window.__adCueLog = window.__adCueLog || []).push(['cancel', 'adapter stopped']); } });
+let renderedCGrip = null;
+// Trial C is scoped to this view; the normal route loads no drawing module and binds no listener.
+if (q.get('refusalTrial') === 'C') {
+  let active = true, trial;
+  const readGrip = () => {
+    const grip = renderedCGrip, att = w.attachment();
+    return grip && att?.socket === 'hand' && grip.id === att.id && grip.teacher === T && grip.el.isConnected && grip.el.style.display !== 'none' ? grip : null;
+  };
+  const resolveAnchor = () => {
+    const grip = readGrip();
+    return grip ? { kind: 'hand', id: grip.id, teacher: grip.teacher } : null;
+  };
+  const toScreen = (anchor) => {
+    const grip = readGrip();
+    if (!grip || grip.id !== anchor.id || grip.teacher !== anchor.teacher) return null;
+    const view = wl.getBoundingClientRect(), k = window.__fit || 1;
+    return { x: view.left + grip.x * k, y: view.top + grip.y * k };
+  };
+  addEventListener('pagehide', () => { active = false; trial?.dispose(); trial = undefined; });
+  try {
+    const { installR17C } = await import('./r17c-drawing.mjs');
+    const bind = () => { if (active && !trial) trial = installR17C({ enabled: true, world: w, document, toScreen, resolveAnchor }); };
+    addEventListener('pageshow', (e) => { if (e.persisted) { active = true; bind(); } });
+    bind();
+  } catch (e) { console.error('Mesk refusal trial C unavailable', e); }
+}
+/* BAG-PUTIN harness choreography: the engine owns ownership and timing; these wraps only drive the visual transit animation (harness-side, ?bag=0 disables the render). Progress runs on ENGINE time (accumulated advance dt), so manual __tick mode and real-time mode show the same frames. */
+window.__bagAnim = null; window.__simMs = 0;
+{ const _adv = w.advance.bind(w); w.advance = (dt) => { window.__simMs += dt * 1000; _adv(dt); };
+  const _pib = w.putInBag.bind(w); w.putInBag = () => { const id0 = w.state.carried[0]; const r = _pib(); if (r.ok && id0) window.__bagAnim = { phase: 'in', id: id0, t0: window.__simMs, dur: (settings.durations.putBag || 0.7) * 1000 }; return r; };
+  const _tfb = w.takeFromBag.bind(w); w.takeFromBag = (id) => { const r = _tfb(id); if (r.ok) window.__bagAnim = { phase: 'out', id: id != null ? id : w.state.bag[w.state.bag.length - 1], t0: window.__simMs, dur: (settings.durations.putBag || 0.7) * 1000 }; return r; };
+  const _ca = w.cancelAction.bind(w); w.cancelAction = () => { const ba = window.__bagAnim; const r = _ca(); if (r.ok && ba && ba.phase === 'in') window.__bagAnim = { phase: 'back', id: ba.id, t0: window.__simMs, dur: 250, from: ba.cur || ba.from }; else if (r.ok && ba && ba.phase === 'out') window.__bagAnim = null; /* bag lead 2026-12-04: world.takeFromBag is now cancelable before contact (item stays in the bag), so the take-out transit render must stop with it */ return r; }; }
+// Use the existing world snapshot. The mascot library bag is render-only here and is never mounted.
+// Isolated Shirt-only seat pose prototype; no state or save-schema changes.
+/* SEATS TABLE (Claude 14 Dec, owner approved the big purple beanbag as the "sofa"): Instinct's single shirt/desk-chair seat generalised to data.
+   Each entry = one delivered seat asset pack (pose + furniture-front occluder) with its registration in scene pixels. The desk-chair entry reproduces the
+   original hard-coded numbers exactly. New packs (suit chair, beanbag, bed) are added here as one data entry once their art is delivered and its files are
+   listed in build/mesk_runtime_assets.json; a pack whose images do not load (or do not match the declared sizes) stays disabled. Render-only: no save, no world-state change. */
+const SEATS = [
+  { id: 'shirt_desk_chair', teacher: 'shirt', furn: 'blue_desk_chair', root: '../libs/bayt-shared/assets_trial/mesk_seat_shirt/', pose: 'shirt-seat-right.png', front: 'chair-front-only.png', poseWH: [400, 765], frontWH: [227, 316], artH: 747, origin: [150.5, 735], at: [1110, 800], frontAt: [1110.5, 604, 196], approach: [1110, 811], hit: [1050, 616, 1174, 763], needSrc: 'desk_chair_front_recut.png', sitMsg: 'جلس المعلم. المس الكرسي ليقف.' },
+  /* TRIAL only (?seattrial=bed), Instinct batch shirt-bed-side-b1 (not approved): pose + footboard column front, registration.json in the asset folder, 8/8 present files match Instinct's SHA256SUMS */
+  { id: 'shirt_bed_side', trial: 'bed', teacher: 'shirt', furn: 'blue_bed', root: '../libs/bayt-shared/assets_trial/mesk_seat_shirt_bed/', pose: 'pose.png', front: 'bed-footboard-column-front.png', poseWH: [400, 765], frontWH: [215, 421], artH: 747, origin: [261, 730.5], at: [304.24, 677.1], frontAt: [418, 457, 286], approach: [266, 770], hit: [40, 457, 492, 743], needSrc: 'bed_closed_recut.png', sitMsg: 'جلس المعلم على السرير. المس السرير ليقف.' }
+].filter(st => !st.trial || new URLSearchParams(location.search).get('seattrial') === st.trial);
+const seatDemo = { seated: false, seat: null, pose: null, front: null, elements: [] };
+const seatSampleImage = src => { const im = new Image(); return new Promise(resolve => { im.onload = () => resolve(im); im.onerror = () => resolve(null); im.src = src; }); };
+SEATS.forEach(st => { const root = new URL(st.root, location.href); Promise.all([st.pose, st.front].map(f => seatSampleImage(new URL(f, root).href))).then(([p, f]) => {
+  if (p?.naturalWidth === st.poseWH[0] && p.naturalHeight === st.poseWH[1] && f?.naturalWidth === st.frontWH[0] && f.naturalHeight === st.frontWH[1]) Object.assign(st, { img: p, frontImg: f });
+}); });
+window.__seats = SEATS;
+const useRoomTools = window.__studentView && q.get('layout') === 'v6' && !q.has('refusalTrial');
+const roomSave = document.getElementById('mesk-save');
+if (useRoomTools) {
+  const key = 'bhl.mesk.v6.ownership' + (T.kind === 'shirt' ? '' : '.' + T.kind); // isolated from wheel/game results and the older mascot-only descriptors; one record per teacher (shirt keeps the original key)
+  let saved = null, canSave = !q.has('manual'); /* engine tests (?manual) neither read nor write the child's saved room */
+  const warn = (msg) => { roomSave.hidden = false; roomSave.textContent = msg; };
+  if (canSave) try {
+    saved = localStorage.getItem(key);
+    if (saved !== null) {
+      const r = w.importState(JSON.parse(saved));
+      if (!r.ok) throw Error(r.reason);
+    }
+  } catch (e) {
+    canSave = false;
+    warn('تعذّر استعادة الحفظ. يمكنك اللعب، لكن لن تُحفظ التغييرات هنا.');
+    console.warn('Mesk restore unavailable:', e);
+  }
+  const persist = () => {
+    if (!canSave) return;
+    try {
+      if (!w.checkAttachment().ok || localStorage.getItem(key) !== saved) throw Error('ownership-invalid-or-changed');
+      const next = JSON.stringify(w.exportState({ locations: true }));
+      if (next !== saved) { localStorage.setItem(key, next); saved = next; }
+    } catch (e) {
+      canSave = false;
+      warn('تعذّر حفظ التغييرات. أغراضك باقية في هذه الغرفة الآن.');
+      console.warn('Mesk save unavailable:', e);
+    }
+  };
+  w.on('bag', persist);
+  w.on('item', e => { if (e.carried || e.placed) persist(); });
+}
+const els = {}; const A = '../assets/mesk_trial/', R = '../assets/mesk_trial_recut/';
+const [reg, place] = await Promise.all([J('../libs/bayt-shared/data/door_registration_TEMP.json'), J(q.get('layout') === 'v6' ? '../docs/review_v7/MESK_TRIAL_PLACEMENTS_V6.json' : q.get('layout') === 'v1' ? '../docs/review_v7/MESK_TRIAL_PLACEMENTS_PROVISIONAL.json' : /^v3[ABiCS]?$/.test(q.get('layout') || '') ? '../docs/review_v7/MESK_TRIAL_PLACEMENTS_' + q.get('layout').replace('v3i', 'v3').toUpperCase() + '.json' : '../docs/review_v7/MESK_TRIAL_PLACEMENTS_V2.json')]);
+const CLEAN = new Set(['bed_open']); /* 16 Dec: bed_open_recut had a baked caption pill under it (owner field report); same pixels without the caption, see assets/mesk_trial_recut_clean/PROVENANCE.json */
+const recut = (f) => { if (f.startsWith('GEN:')) return ['../assets/mesk_trial_wardrobe_generated/' + f.slice(4)]; const p = f.split('/'), n = p[p.length - 1].replace('.png', ''), d = p[p.length - 2]; const c = d === 'door' ? 'door_' + n : d === 'chest' ? 'chest_' + n : (d === 'bed' || d === 'desk') ? d + '_' + n : d === 'small' && n.startsWith('cushion') ? n : null; return c ? [(CLEAN.has(c) ? R.replace(/\/$/, '_clean/') : R) + c + '_recut.png', A + f] : [A + f]; };
+const imgs = {}; const load = (f) => imgs[f] || (imgs[f] = new Promise((res) => { const c = f.startsWith('/NC/') ? ['../assets/mesk_trial_backgrounds_nocurtain/' + f.slice(4) + (q.get('bgfix') === '0' ? '_background_nocurtain_TRIAL.png' : '_background_nocurtain_seamfix_TRIAL.png')] : recut(f); const im = new Image(); let i = 0; im.onerror = () => { if (++i < c.length) im.src = c[i]; else res(null); }; im.onload = () => { im.dataset.src = c[i]; res(im); }; im.src = c[0]; }));
+const SF = { blue_wardrobe: { closed: 'GEN:wardrobe_closed_full_cut.png', open: 'GEN:wardrobe_open_layers_cut.png' }, green_chest: { closed: 'green/chest/closed.png', half: 'green/chest/half.png', open: 'green/chest/open.png' }, blue_bed: { closed: 'blue/bed/closed.png', open: 'blue/bed/open.png' }, blue_nightstand: { closed: 'blue/nightstand/closed.png', open: 'blue/nightstand/both_open.png' }, blue_desk: { closed: 'blue/desk/closed.png', open: 'blue/desk/all_open.png' } };
+const FG = { blue_desk: 'desk_drawer_fronts_fg_v2_TRIAL.png', blue_nightstand: 'nightstand_drawer_fronts_fg_TRIAL.png' }; window.__fgIm = {}; for (const [fid, fn] of Object.entries(FG)) { const im = new Image(); im.onload = () => { window.__fgIm[fid] = im; }; im.src = '../assets/mesk_trial_recut/' + fn; } /* TRIAL: open furniture + drawer-front fg occluder (items sit in the cavity behind the front panel); z fixed to 10+k with DOM after items (z9 was below the furniture body: never occluded) */
+const room = () => w.rooms.get(w.state.room); const pieces = {}; const flash = {};
+const put = (parent, im, x, y, wd, ht, z, id) => { const e = document.createElement('img'); e.src = im.src; e.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${wd}px;height:${ht}px;z-index:${z};pointer-events:none`; if (id) e.dataset.id = id; parent.appendChild(e); return e; };
+
+// Contact shadows (preview): one soft ellipse per floor piece at its OWN foot line, plus one under the teacher. ?shadow=0 turns them off for before/after comparison.
+const SHADOW = q.get('shadow') !== '0'; const shEls = {}; let tsh = null;
+const mkSh = (cls) => { const d = document.createElement('div'); d.className = cls; d.style.cssText = 'position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at center,rgba(40,20,0,.42) 0%,rgba(40,20,0,.22) 45%,rgba(40,20,0,0) 72%);'; return d; };
+function makeShadows(r) { document.querySelectorAll('.csh').forEach((e) => e.remove()); Object.keys(shEls).forEach((k) => delete shEls[k]); if (!SHADOW) return;
+  w.furn.forEach((f) => { if (f.room !== r.id) return; const bw = f.box[2] - f.box[0], cs = f.contactShadow; /* D11: optional per-furniture data {cx,cy,w,h,a}: shadow centred on the real floor-contact line of the art; no position change, absent = previous behaviour */ const hh = cs ? cs.h : Math.max(16, bw * 0.12), ww = cs ? cs.w : bw * 1.0, e = mkSh('csh'); e.style.left = (cs ? cs.cx - ww / 2 : f.box[0] + (bw - ww) / 2) + 'px'; e.style.top = (cs ? cs.cy - hh / 2 : f.depthY - hh * 0.55) + 'px'; e.style.width = ww + 'px'; e.style.height = hh + 'px'; e.style.zIndex = 2; if (cs && cs.a != null) e.style.opacity = cs.a; const ks = q.get('csk') != null ? +q.get('csk') : (cs && cs.s != null ? cs.s : 1); /* D11 strength multiplier on the gradient alphas (variant); 1 = base look */ if (cs && ks !== 1) { const A = (v) => Math.min(0.95, v * ks).toFixed(2); e.style.background = 'radial-gradient(ellipse at center,rgba(40,20,0,' + A(.42) + ') 0%,rgba(40,20,0,' + A(.22) + ') 45%,rgba(40,20,0,0) 72%)'; } wl.appendChild(e); shEls[f.id] = e; });
+  if (!tsh) { tsh = mkSh('tsh'); } wl.appendChild(tsh); }
+function paintTeacherShadow(t) { if (!SHADOW || !tsh) return; const ww = 90 * t.scale, hh = 22 * t.scale; tsh.style.left = (t.x - ww / 2) + 'px'; tsh.style.top = (t.y - hh * 0.5) + 'px'; tsh.style.width = ww + 'px'; tsh.style.height = hh + 'px'; tsh.style.background = 'radial-gradient(ellipse at center,rgba(30,15,0,.55) 0%,rgba(30,15,0,.25) 50%,rgba(30,15,0,0) 75%)'; }
+const roomFiles = (r) => { const key = r.id === 1 ? 'blue' : 'green'; const out = [new URLSearchParams(location.search).get('bg') === 'orig' ? key + '/background.png' : '/NC/' + key]; for (const p of place[key] || []) if (['wall', 'floor', 'decor'].includes(p.kind) && p.file) out.push(p.file); for (const f of w.furn.values()) if (f.room === r.id) Object.values(SF[f.id] || { closed: f.file }).forEach((u) => u && out.push(u)); return out; };
+const doorParts = (key) => { try { const FX2 = '../assets/mesk_trial_recut/door_fixed_frame_v2/'; return ['frame_fixed2', 'closed_leafL2', 'closed_leafR2', 'half_leafL2', 'half_leafR2', 'open_leafL2', 'open_leafR2'].map((n) => ld(FX2 + key + '_' + n + '.png')); } catch (e) { return []; } };
+/* Compose only from prepared room art. A Suit crossing presents the room, actor and held item in one render slot. */
+let suitRoomSwap = null;
+async function prepareRoom(r) {
+  const files = [...new Set(roomFiles(r))];
+  const [images] = await Promise.all([Promise.all(files.map(load)), ...doorParts(r.id === 1 ? 'blue' : 'green')]);
+  return new Map(files.map((f, i) => [f, images[i]]));
+}
+function composeRoom(r, art) {
+  wl.innerHTML = ''; Object.keys(pieces).forEach((k) => delete pieces[k]);
+  const key = r.id === 1 ? 'blue' : 'green';
+  const bg = art.get(new URLSearchParams(location.search).get('bg') === 'orig' ? key + '/background.png' : '/NC/' + key);
+  if (bg) put(wl, bg, 0, 0, 1672, 941, 0);
+  for (const p of place[key]) { if (!['wall', 'floor', 'decor'].includes(p.kind) || !p.file) continue; const im = art.get(p.file); if (im) put(wl, im, p.box[0], p.box[1], p.box[2] - p.box[0], p.box[3] - p.box[1], p.kind === 'floor' ? 1 : p.kind === 'wall' ? 2 : 4); }
+  for (const f of w.furn.values()) { if (f.room !== r.id) continue; const sf = SF[f.id] || { closed: f.file }; const imsd = {}; for (const st of Object.keys(sf)) imsd[st] = art.get(sf[st]); const c = imsd.closed; if (!c) continue; const sc = (f.box[3] - f.box[1]) / c.naturalHeight; const e = put(wl, c, f.box[0], f.box[1], (f.box[2] - f.box[0]), f.box[3] - f.box[1], 5, f.id); pieces[f.id] = { e, imsd, sc, f, c }; }
+  w.doors.forEach((d) => { const s = d.sides.find((z) => z.room === r.id); if (s && s.box) pieces[d.id] = { door: d, side: s, key, e: null }; });
+  makeShadows(r); Object.values(els).forEach((e) => wl.appendChild(e)); if (T?.el) wl.appendChild(T.el);
+  return paintDoors();
+}
+async function drawRoom() { const r = room(); const art = await prepareRoom(r); if (r === room() && !suitRoomSwap) await composeRoom(r, art); }
+function onRoomChange() {
+  if (T?.kind !== 'suit') { suitRoomSwap = null; return drawRoom(); }
+  const swap = suitRoomSwap = { room: room(), art: null };
+  prepareRoom(swap.room).then(art => { if (suitRoomSwap === swap) swap.art = art; });
+}
+window.__doorMode = 'fixed2'; const FX = '../assets/mesk_trial_recut/door_fixed_frame_trial/'; const fx = {};
+const ld = (u) => fx[u] || (fx[u] = new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; }));
+async function paintFixed2(P) {
+  const g = reg[P.key], b = P.side.box, sc = (b[3] - b[1]) / g.closed.size[1];
+  const state = P.door.state, st = state === 'ajar' ? 'half' : state;
+  const FX2 = '../assets/mesk_trial_recut/door_fixed_frame_v2/';
+  const request = P.fx2Request = (P.fx2Request || 0) + 1;
+  const parts = [['frame_fixed2', 5], [st + '_leafL2', 6], [st + '_leafR2', 6]];
+  const images = await Promise.all(parts.map(([name]) => ld(FX2 + P.key + '_' + name + '.png')));
+  if (P.fx2Request !== request || P.door.state !== state || pieces[P.door.id] !== P || window.__doorMode !== 'fixed2' || images.some(im => !im)) return;
+  // Keep the previous complete frame visible until both leaves and frame are available for this state.
+  P.fx2 = P.fx2 || [];
+  images.forEach((im, i) => {
+    const ht = im.naturalHeight * sc, wd = im.naturalWidth * sc;
+    if (!P.fx2[i]) P.fx2[i] = put(wl, im, b[0], b[3] - ht, wd, ht, parts[i][1]);
+    else { P.fx2[i].src = im.src; Object.assign(P.fx2[i].style, { left: b[0] + 'px', top: b[3] - ht + 'px', width: wd + 'px', height: ht + 'px' }); }
+  });
+  if (P.e) P.e.style.display = 'none';
+  if (P.fx) P.fx.forEach(e => { if (e) e.style.display = 'none'; });
+  P.fx2.forEach(e => { e.style.display = ''; });
+}
+async function paintFixed(P) { const g = reg[P.key], b = P.side.box, sc = (b[3] - b[1]) / g.closed.size[1], st = P.door.state === 'ajar' ? 'half' : P.door.state; const parts = [['frame_fixed', 0, 5], [st + '_leafL', 'leftInner', 6], [st + '_leafR', 'rightInner', 6]]; P.fx = P.fx || []; for (let i = 0; i < parts.length; i++) { const [n, ref, z] = parts[i]; const im = await ld(FX + P.key + '_' + n + '.png'); if (!im) continue; const dx = ref === 0 ? 0 : (g.closed[ref] - g[st][ref]) * sc; const left = b[0] + dx, ht = im.naturalHeight * sc, wd = im.naturalWidth * sc; if (!P.fx[i]) P.fx[i] = put(wl, im, left, b[3] - ht, wd, ht, z); else { P.fx[i].src = im.src; Object.assign(P.fx[i].style, { left: left + 'px', top: b[3] - ht + 'px', width: wd + 'px', height: ht + 'px' }); } } if (P.e) P.e.style.display = 'none'; P.fx.forEach((e) => e && (e.style.display = '')); }
+async function paintDoors() { for (const k of Object.keys(pieces)) { const P = pieces[k]; if (!P || !P.door) continue; if (window.__doorMode === 'fixed2') { await paintFixed2(P); continue; } if (P.fx2) P.fx2.forEach((e) => e && (e.style.display = 'none')); if (window.__doorMode === 'fixed') { await paintFixed(P); continue; } if (P.fx) P.fx.forEach((e) => e && (e.style.display = 'none')); if (P.e) P.e.style.display = ''; const st = P.door.state === 'ajar' ? 'half' : P.door.state; const files = P.door.files[P.key]; const im = await load(files[P.door.state === 'ajar' ? 'ajar' : st]); if (!im) continue; const g = reg[P.key], b = P.side.box, sc = (b[3] - b[1]) / g.closed.size[1]; const wd = im.naturalWidth * sc, ht = im.naturalHeight * sc, x = b[0] + (g.closed.mid - g[st].mid) * sc + (g.closed.mid - (g.closed.size[0] / 2)) * 0; const left = b[0] + (g.closed.mid - g[st].mid) * sc; if (!P.e) P.e = put(wl, im, left, b[3] - ht, wd, ht, 6); else { P.e.src = im.src; P.e.style.left = left + 'px'; P.e.style.top = b[3] - ht + 'px'; P.e.style.width = wd + 'px'; P.e.style.height = ht + 'px'; } } }
+const stOf = (f) => { const fl = flash[f.id]; return fl && fl > performance.now() ? 'half' : f.state; };
+function paintFurn() { w.furn.forEach((f) => { const P = pieces[f.id]; if (!P) return; let st = stOf(f); if (!P.imsd[st]) st = P.imsd.open && f.state === 'open' ? 'open' : 'closed'; const im = P.imsd[st]; if (!im) return; const wd = im.naturalWidth * P.sc, ht = im.naturalHeight * P.sc; let x = (f.box[0] + f.box[2]) / 2 - wd / 2, y = f.box[3] - ht; if (f.id === 'green_chest') { const g = reg.chest; x = (f.box[0] + f.box[2]) / 2 - g[st].bodyCentreX * P.sc; } else { y = f.box[1]; if (f.id === 'blue_wardrobe' && st === 'open') { x += -18 * P.sc; y += 32 * P.sc; } /* a3 open sprite: not pixel-registered to the closed one; aligned by canvas centre (-18 px) and foot line (+32 px) */ } if (P.e.src !== im.src) P.e.src = im.src; Object.assign(P.e.style, { left: x + 'px', top: y + 'px', width: wd + 'px', height: ht + 'px' }); const fgIm = window.__fgIm && window.__fgIm[f.id]; if (fgIm) { let e2 = els['__fg_' + f.id]; if (!e2) e2 = els['__fg_' + f.id] = put(wl, fgIm, x, y, wd, ht, 9); e2.style.display = st === 'open' ? '' : 'none'; Object.assign(e2.style, { left: x + 'px', top: y + 'px', width: wd + 'px', height: ht + 'px' }); } }); }
+const lastSt = {}; w.on('furniture', () => { }); w.on('room', onRoomChange); drawRoom().then(() => { for (const r of w.rooms.values()) { roomFiles(r).forEach((u) => load(u)); doorParts(r.id === 1 ? 'blue' : 'green'); } });
+const fixedSuitHandURL = name => `../libs/bayt-shared/assets_trial/suit_carry_hands_fixed/hand_${name}.webp`;
+const fixedSuitHands = new Map();
+function loadFixedSuitHand(name) {
+  if (fixedSuitHands.has(name)) return fixedSuitHands.get(name);
+  const image = new Image(); const entry = { image, size: null };
+  fixedSuitHands.set(name, entry);
+  image.onload = () => { entry.size = [image.naturalWidth, image.naturalHeight]; };
+  image.onerror = () => { entry.size = false; };
+  image.src = fixedSuitHandURL(name);
+  return entry;
+}
+let warmedFixedSuitHands = false;
+function stepMeskGait(t) { if (t.moving) { if (last) travelled += Math.hypot(t.x - last[0], t.y - last[1]); T.walk(t.facing, 1 + (Math.floor(travelled / 22) % T.frames)); } else if (last && last.moving) T.idle(); last = [t.x, t.y]; last.moving = t.moving; }
+function prepareSuitGroundCarry() {
+  if (T.kind !== 'suit' || q.get('carryfix') === '0' || !w.state.held.id || q.get('suitclimb') === '2' || window.__suitClimbShown || window.__ad?.run) return false;
+  const s = w.snapshot(), t = s.teacher;
+  if (s.elevation?.phase !== 'idle' || s.elevation.z || (!t.moving && (w.state.busy || w.state.pending))) return false;
+  // Set the ground carry pose before m.advance paints it. The DOM carry stack will read this same pose.
+  T.setHeight(H * t.scale); T.setPos(t.x, t.y); stepMeskGait(t);
+  return true;
+}
+const frame = (suitPosePrepared = false) => { renderedCGrip = null;
+  if (useRoomTools) syncMeskTools(); if (window.__hideFurn) window.__hideFurn.forEach((id) => { if (els[id]) els[id].style.display = 'none'; }); const s = w.snapshot(); w.furn.forEach((f) => { if (lastSt[f.id] !== undefined && lastSt[f.id] !== f.state && f.id === 'green_chest') flash[f.id] = performance.now() + 250; lastSt[f.id] = f.state; }); paintFurn(); w.doors.forEach((d) => { if (d._s !== d.state) { d._s = d.state; paintDoors(); } }); const elevZ = s.elevation ? s.elevation.z : 0; const tElev = (s.elevation && (s.elevation.phase === 'up' || s.elevation.phase === 'down')) ? Math.min(s.ladder && s.ladder.top || 362, Math.round(elevZ / 45.25) * 45.25) : elevZ; /* rendered climb height: feet on step tops (45.25 spacing); the whole carry stack follows the same value */ w.items.forEach((i) => { let e = els[i.id]; if (!e && i.room === w.state.room) { e = els[i.id] = document.createElement('div'); e.style.cssText = `position:absolute;left:${i.box[0]}px;top:${i.box[1]}px;width:${i.box[2] - i.box[0]}px;height:${i.box[3] - i.box[1]}px;z-index:8;background:rgba(255,220,0,.8);border:2px solid #a60;font:11px sans-serif;color:#000;text-align:center`; if (i.image) { e.style.background = `url(../${i.image}) center/contain no-repeat`; e.style.border = 'none'; e.title = i.name; } else e.textContent = i.name + (window.__studentView ? '' : ' (TEMP)'); e.dataset.meskItem = i.id; wl.appendChild(e); } if (e) e.style.display = (i.visible && i.room === w.state.room && i.where.kind !== 'bag' && i.where.kind !== 'carried') ? '' : 'none'; });
+  /* LADDER movable prop v3 (assembled from the room's own step_front.png parts, same wood as the furniture; EXPERIMENTAL until the owner's visual verdict): solid platform at 362, 7 steps at 45.25 spacing; the teacher's rendered feet quantize to the step tops while climbing (see the setPos line). The room's static step hides while the ladder is out (one ladder, moved - no duplicate) and returns when the engine puts the ladder away. */ { let L = els.__ladder; const showL = s.ladder && (!s.ladder.room || s.ladder.room === s.room); if (showL) { if (!L) { L = els.__ladder = document.createElement('img'); L.dataset.role = 'ladder-prop'; const LF = !!q.get('ladderfront'); /* TRIAL front-view ladder prop (Taha 11:27 via Main): generated, provisional; the approved side-view ladder stays the default */ L.src = LF ? '../libs/bayt-shared/assets_trial/suit_climb_20261204/ladder_front_trial_v1.png' : '../assets/mesk_trial_ladder/ladder_tall_v4.png'; L.style.cssText = 'position:absolute;pointer-events:none;width:' + (LF ? 143 : 200) + 'px;height:362px'; L.dataset.front = LF ? '1' : ''; wl.appendChild(L); } Object.assign(L.style, { display: '', left: s.ladder.x - (L.dataset.front ? 71.5 : 100) + 'px', top: s.ladder.y - 362 + 'px' }); } /* v4: platform widened to 200 (owner 15:24: feet must not overhang); same step_front parts, no new generation */ else if (L) L.style.display = 'none'; const stepId = s.room === 1 ? 'blue_step' : 'green_step'; const stepE = pieces[stepId] && pieces[stepId].e; if (stepE) stepE.style.display = showL ? 'none' : ''; window.__stepDup = { id: stepId, ladderOut: !!showL, domHidden: stepE ? stepE.style.display === 'none' : null }; } /* furniture imgs live on pieces[id].e, not els[] */
+  /* rig layers follow the carried state: hide when nothing is held (e.g. after putInBag) */ if (!s.held) { ['P', 'T', 'A2', 'A1', 'H', 'pinch'].forEach((part) => { const le = els['__rig_' + part]; if (le) le.style.display = 'none'; }); ['__cwBody', '__cwFront', '__suitHand'].forEach(k => { if (els[k]) els[k].style.display = 'none'; }); }
+  /* restore items that are no longer carried to their own box (carried render moved/zoomed the element) */ w.items.forEach((i) => { const e = els[i.id]; if (e && e.dataset.carried === '1' && !s.carried.includes(i.id)) { delete e.dataset.carried; Object.assign(e.style, { left: i.box[0] + 'px', top: i.box[1] + 'px', width: (i.box[2] - i.box[0]) + 'px', height: (i.box[3] - i.box[1]) + 'px', zIndex: 8, transform: '' }); } });
+  /* SHIRT CARRY RIG (offline prep 2026-12-03 08:53, owner directive item 4: no floating item, real grip pose).
+     Wiring for the shirt lane's carry assets (shirt-exp-20261202 @82513298: layers_left/, left_rig_anchors.json, hold anchor (90,314)).
+     FLAGGED OFF until the assets arrive through Main: nothing loads, nothing changes. When present, the plan is:
+     the carried item binds to the rig's shared grip point (one anchor for engine and art), the carry arm layers draw
+     above the item per the layer order, and the floating-at-chest fallback is removed for the shirt. */
+  /* SHIRT CARRY RIG wiring (owner 2026-12-03 item 4: real grip pose, one shared grip point for engine and art).
+     PRE-FIX assets (shirt lane @82513298, update expected): ?carryrig=0 disables. While walking or when the rig
+     fails to load, the plain hold-point render below stays as the documented fallback.
+     Mapping: rig canvas (right 520x724 / left 420x724) -> drawn teacher box (height H*t.scale, feet anchor at canvas
+     bottom centre [W/2,724] — configurable in __carryRig.foot if the final art uses another anchor).
+     Draw order per the owner contract P,T,A2,item,A1,H: body T is the mascot itself; here A2 (far arm) < item < A1 (near arm) < H (hand). */
+  if (!window.__carryRig) { window.__carryRig = { ready: false }; (async () => { try {
+    const J2 = (u) => fetch(u).then((r) => (r.ok ? r.json() : null));
+    const [rg, lf] = await Promise.all([J2('../assets/mesk_trial_shirt_carry/rig_anchors.json'), J2('../assets/mesk_trial_shirt_carry/left_rig_anchors.json')]);
+    if (!rg || !lf) return; const L = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; });
+    const base = '../assets/mesk_trial_shirt_carry/';
+    const R = { canvas: [520, 724], hold: rg.hold, bag: rg.bag_opening, P: await L(base + 'layers_right/P_v1.png'), T: await L(base + 'layers_right/T_v4.png'), A1: await L(base + 'layers_right/A1_v2.png'), A2: await L(base + 'layers_right/A2_v1.png'), H: await L(base + 'layers_right/H_v1.png'), pinch: await L('../libs/teacher-mascot-letters/assets/layered_exp/hand_pinch_gen_soft.png'), gripPinch: [341.1, 236.1] };
+    const F = { canvas: [420, 724], hold: lf.hold, bag: lf.bag_opening, P: await L(base + 'layers_left/P_v1.png'), T: await L(base + 'layers_left/T_v2.png'), A1: await L(base + 'layers_left/A1_v1.png'), A2: await L(base + 'layers_left/A2_v1.png'), H: await L(base + 'layers_left/H_v1.png') };
+    if (R.P && R.T && R.A1 && R.A2 && R.H && F.P && F.T && F.A1 && F.A2 && F.H) window.__carryRig = { ready: true, right: R, left: F, foot: { right: [260, 724], left: [210, 724] } };
+  } catch (e) { window.__carryRig = { ready: false, err: String(e) }; } })(); }
+  /* CW CARRY RIG (shirt lane hand-off 12:35, commit b78c3592, assets/cw_test + manifest.cwtest.json):
+     full-body frames with carry arms baked, item as a DOM element at cw.frames.<name>.hold (rel feet anchor,
+     width span), front layer (cwf_/cwfs_) above the item. Replaces the T/P/A/H overlay stack when present
+     (?cw=0 disables). Approval status per Main: walks slot-executed not owner-approved; right settle/stand
+     pending owner video; cwlstop/cwlstand generated 12:28, never browser-run. */
+  if (!window.__cwRig) { window.__cwRig = { ready: false }; (async () => { try {
+    const m = await fetch('../libs/teacher-mascot-letters/manifest.cwtest.json').then((r) => (r.ok ? r.json() : null));
+    if (m && m.frames && m.cw && m.cw.frames && m.frames.cwstand) { /* owner 14 Dec §4: preload + decode every carry frame so a turn or a new walk frame never shows an empty body layer (base mascot is hidden while carrying); the draw keeps the previous frame until the next one is decoded */
+      const imgs = {}; for (const [n, f] of Object.entries(m.frames)) { if (!f || !f.file || !/^cw/.test(n)) continue; const im = new Image(); im.src = '../libs/teacher-mascot-letters/' + f.file; imgs[n] = im; im.decode().then(() => { im.__ok = true; }).catch(() => { im.__ok = im.complete && im.naturalWidth > 0; }); }
+      window.__cwRig = { ready: true, data: m, imgs, ok: (n) => { const im = imgs[n]; return !im || im.__ok || (im.complete && im.naturalWidth > 0); } }; }
+  } catch (e) { window.__cwRig = { ready: false, err: String(e) }; } })(); }
+  /* BAG-PUTIN render assets (existing batch01 art, no generation): open body + inner back shell + front shell with a transparent mouth hole + close frame + carry idle. Anchors measured from the real frames (feet bottom, median of the lowest opaque band). */
+  if (!window.__bagRig) { window.__bagRig = { ready: false }; (async () => { try { const L2 = (u) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = u; }); const bb = '../libs/teacher-mascot-letters/assets/batch01/'; const [bo, bk, bf, bc, bi] = await Promise.all(['b1_bag_open', 'b1_bag_open_back', 'b1_bag_open_front', 'b1_bag_close', 'b1_carry_idle'].map((n) => L2(bb + n + '.webp'))); if (bo && bk && bf && bc) window.__bagRig = { ready: true, open: bo, back: bk, front: bf, close: bc, idle: bi, anchor: { open: [119, 739], back: [119, 739], front: [119, 739], close: [126, 746], idle: [103, 735] }, mouth: [233, 264], inside: [233, 315] }; if (q.get('bagset') === 'B') { /* BAG-B (owner board 12 Dec: open B, closing starts with D=gen1, F on back is the reference; opt-in, the default rig above is unchanged). Points measured by Claude (BAG_B_SPEC.md); B back/front = lining split of b1_bag_open_g2 (lossless, back+front == B). */ const cw = '../libs/teacher-mascot-letters/assets/cw_test/'; const [b2o, b2k, b2f, b2c, b2b] = await Promise.all([cw + 'b1_bag_open_g2', cw + 'b1_bag_open_g2_back', cw + 'b1_bag_open_g2_front', cw + 'b1_bag_close_gen1', bb + 'b1_bag_on_back'].map((n) => L2(n + '.webp'))); if (b2o && b2k && b2f && b2c && b2b) window.__bagRig = { ready: true, set: 'B', open: b2o, back: b2k, front: b2f, close: b2c, onback: b2b, idle: bi, anchor: { open: [122, 739], back: [122, 739], front: [122, 739], close: [118, 739], onback: [130, 745], idle: [103, 735] }, wh: { open: [316, 740], close: [316, 740], onback: [282, 746] }, closeDur: 700, mouth: [170, 252], inside: [170, 290] }; else window.__bagRigErr = 'bagset B assets missing'; } } catch (e) { window.__bagRig = { ready: false, err: String(e) }; } })(); }
+  /* SUIT GENERIC CARRY (owner 10:44 item 4: try an EXISTING suitable asset, no baked book, no extra arm).
+     Uses the suit lib's own carry/carry.json: per-frame hand anchors cropped from existing frames + hand overlays.
+     Harness-side wiring only; the frozen lib is untouched. */
+  if (!window.__suitCarry) { window.__suitCarry = { ready: false }; (async () => { try { const cj = await fetch('../libs/teacher-mascot-formal/carry/carry.json').then((r) => (r.ok ? r.json() : null)); if (cj && cj.frames && cj.frames.idle) window.__suitCarry = { ready: true, data: cj }; } catch (e) {} })(); }
+  if (T.kind === 'suit' && q.get('carryfix') !== '0' && window.__suitCarry.ready && !warmedFixedSuitHands) {
+    warmedFixedSuitHands = true;
+    Object.keys(window.__suitCarry.data.frames).forEach(loadFixedSuitHand);
+  }
+  /* CARRIED RENDER (trial, owner defect 6): an item whose ownership moved to the hands is drawn at the teacher's hold reference (handrefs.hold), scaled with depth, above the teacher. Shirt+bk1 keeps the library book pose (not drawn twice). */
+  let rigBody = false; /* declared at draw scope: used after this block to hide/restore the base mascot */
+  { /* UNIFIED GRIP RENDER (owner 2026-12-03 State+Attachment Contract): the held item is drawn from the engine's
+        attachment() of THIS frame (one ownership source, one socket, per-frame hand reference, facing-mirrored).
+        z = the teacher's own depth layer (never a flat overlay): anything naturally in front of the teacher (drawer-front
+        fg, furniture) occludes it, and it can never float above the face/UI. bk1+shirt keeps the library book pose:
+        the element stays hidden then, so there are never two copies. */
+    const att = w.attachment ? w.attachment() : null; const tt = s.teacher; const cid = s.held || null;
+    const bagOvl = !!(window.__bagAnim && window.__bagRig && window.__bagRig.ready && T.kind === 'shirt' && tt.facing !== 'left' && q.get('bag') !== '0'); /* the bag transit render below owns the item while it crosses the mouth */
+    if (cid && !(cid === 'bk1' && T.kind === 'shirt') && !(bagOvl && window.__bagAnim.id === cid) && att) { const it = w.items.get(cid); if (it) { let e = els[cid]; if (!e) { e = els[cid] = document.createElement('div'); e.style.cssText = `position:absolute;pointer-events:none`; if (it.image) { e.style.background = `url(../${it.image}) center/contain no-repeat`; e.title = it.name; } else { e.style.background = 'rgba(255,220,0,.8)'; e.textContent = it.name + ' (TEMP)'; } e.dataset.meskItem = cid; wl.appendChild(e); }
+      const hp = att.point; const bw = (it.box[2] - it.box[0]) * 0.8 * tt.scale, bh = (it.box[3] - it.box[1]) * 0.8 * tt.scale; const tOrd = (window.__order || []).indexOf('teacher'); const zT = 10 + Math.max(0, tOrd);
+      let hp2 = [hp[0], hp[1]], suitFrame = null;
+      if (T.kind === 'suit' && window.__suitCarry && window.__suitCarry.ready && T.m && T.m.lib) { const gs = T.m.getState(); const rec = (window.__suitClimb && window.__suitClimb.frames[gs.frame] && { hand: window.__suitClimb.frames[gs.frame].handCandidates[0] }) || window.__suitCarry.data.frames[gs.frame] || (window.__suitCarryExtra || {})[gs.frame] || window.__suitCarry.data.frames.idle; const fm = T.m.lib.frames[gs.frame] || {}; const gy = fm.air ? 1691 : (fm.footY || 1691); const u = gs.height / 1477; const sg = gs.flip ? -1 : 1; hp2 = [gs.x + sg * (rec.hand[0] - 620) * u, gs.y + (rec.hand[1] - gy) * u + bh * 0.35]; suitFrame = gs.frame;
+        /* CARRY-FRAME GRIP (16 Dec, field defect suit hand on the ball, measured): carry.json overlays are small crops whose `hand` is the TOP-LEFT of the crop and cx/cy the fist centre (as the suit lib draws them). The 260-unit box below enlarged them ~2x and centred them on that corner, so a big hand floated above the ball. For carry.json frames (not the pickup masks, which were made for the 260 box) the overlay is drawn at its true sprite size/position (mirrored with the frame) from repaired copies (same frame pixels, holes filled), and the ball hangs under the fist centre. */
+        const cmF = !/^pickup/.test(gs.frame) && q.get('carryfix') !== '0' && window.__suitCarry.data.frames[gs.frame]; if (cmF && cmF.cx != null) { hp2 = [gs.x + sg * (cmF.cx - 620) * u, gs.y + (cmF.cy - gy) * u + bh * 0.38]; window.__carryFixGeom = { frame: gs.frame, u, sg, gy, x0: gs.x, y0: gs.y, hand: cmF.hand }; } else window.__carryFixGeom = null; }
+      hp2[1] += (elevZ - tElev); /* the engine point carries the smooth climb z; the body renders on the quantized step z - follow the body */ Object.assign(e.style, { display: '', left: hp2[0] - bw / 2 + 'px', top: hp2[1] - bh / 2 + 'px', width: bw + 'px', height: bh + 'px', zIndex: zT }); wl.appendChild(e); /* after the teacher element: above the body at the same depth layer */ e.dataset.carried = '1';
+      // Record the same scene-space grip used for carry rendering; the Suit item has a draw offset below its grip.
+      const markGrip = (x, y) => { if (q.get('refusalTrial') === 'C') renderedCGrip = Number.isFinite(x) && Number.isFinite(y) ? { x, y, id: cid, teacher: T, el: e } : null; };
+      markGrip(hp2[0], hp2[1] - (suitFrame ? bh * 0.35 : 0));
+      const oh = els['__suitHand'] || (els['__suitHand'] = (() => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;pointer-events:none;background-size:contain;background-repeat:no-repeat;background-position:center'; wl.appendChild(d); return d; })()); oh.style.display = 'none';
+      if (suitFrame) { const u2 = (T.m.getState().height) / 1477; const fu = `../libs/teacher-mascot-formal/carry/hand_${suitFrame}.webp`; window.__fistBad = window.__fistBad || {}; if (!(fu in window.__fistBad)) { window.__fistBad[fu] = false; const pi = new Image(); pi.onerror = () => { window.__fistBad[fu] = true; }; pi.src = fu; } /* 4 Dec 22:35 walk-frame book hidden under the fist: skip the overlay when its file is missing (hand_bk_* never existed) and draw the book AFTER the fist */ const cg = window.__carryFixGeom && window.__carryFixGeom.frame === suitFrame ? window.__carryFixGeom : null;
+        if (cg) { const fx = fixedSuitHandURL(suitFrame); const sz = loadFixedSuitHand(suitFrame).size;
+          if (sz) { const ow = sz[0] * cg.u, ohh = sz[1] * cg.u; const xL = cg.sg > 0 ? cg.x0 + (cg.hand[0] - 620) * cg.u : cg.x0 - (cg.hand[0] + sz[0] - 620) * cg.u; const yT = cg.y0 + (cg.hand[1] - cg.gy) * cg.u + (elevZ - tElev); Object.assign(oh.style, { display: '', backgroundImage: `url(${fx})`, backgroundSize: '100% 100%', left: xL + 'px', top: yT + 'px', width: ow + 'px', height: ohh + 'px', transform: cg.sg > 0 ? '' : 'scaleX(-1)', zIndex: zT }); oh.dataset.carryFix = suitFrame; wl.appendChild(oh); } else { delete oh.dataset.carryFix; oh.style.display = 'none'; } wl.appendChild(e); }
+        else { oh.style.transform = ''; oh.style.backgroundSize = 'contain'; delete oh.dataset.carryFix; if (!window.__fistBad[fu]) oh.style.backgroundImage = `url(${fu})`; else oh.style.display = 'none'; Object.assign(oh.style, { display: '', left: hp2[0] - 130 * u2 + 'px', top: hp2[1] - bh * 0.35 - 130 * u2 + 'px', width: 260 * u2 + 'px', height: (suitFrame === 'pickup_book_2_nb' ? 280 : 260) * u2 + 'px', zIndex: zT }); wl.appendChild(oh); if (window.__fistBad[fu]) oh.style.display = 'none'; wl.appendChild(e); } } /* fist overlay wraps the item at the same anchor; book re-appended after it so the fingers do not cover it */
+      /* rig overlay: far arm behind the item, near arm + hand above it; one grip point (rig hold) drives the item when the shirt stands */
+      const cwR = window.__cwRig; const cwWant = (t2) => t2.moving ? ('cw' + (t2.facing === 'left' ? 'l' : 'r') + (Math.floor((performance.now() / 1000) * 6) % 8 + 1)) : (t2.facing === 'left' ? 'cwlstand' : 'cwstand');
+      const cwFn = (() => { if (!(cwR && cwR.ready)) return null; const want = cwWant(tt); if (!cwR.ok || cwR.ok(want)) return want; const last = els.__cwBody && els.__cwBody.dataset.fn; return last && cwR.ok(last) ? last : null; })(); /* null = nothing decoded yet: the normal mascot stays visible this frame instead of an empty body layer */
+      const useCw = !bagOvl && T.kind === 'shirt' && cwR && cwR.ready && !!cwFn && q.get('cw') !== '0' && q.get('carryrig') !== '0';
+      const cwMk = () => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat'; wl.appendChild(d); return d; };
+      const cwb = els.__cwBody || (els.__cwBody = cwMk()); const cwf = els.__cwFront || (els.__cwFront = cwMk());
+      cwb.style.display = 'none'; cwf.style.display = 'none';
+      if (useCw) { /* one baked full-body frame: base mascot hidden, exactly the baked two arms, item at the frame's hold */
+        const sd = tt.facing === 'left' ? 'l' : 'r';
+        const fn = cwFn; cwb.dataset.fn = fn; /* the wanted frame, or the last decoded one (see cwFn) */
+        const M = cwR.data, fr = M.frames[fn] || M.frames.cwstand, cw = (M.cw.frames[fn] || M.cw.frames.cwstand) || {};
+        const k = (M.frameScale || 0.5208) * tt.scale; /* frameScale fixed by the shirt contract; tt.scale keeps depth perspective */
+        Object.assign(cwb.style, { display: '', backgroundImage: `url(../libs/teacher-mascot-letters/${fr.file})`, left: tt.x - fr.ax * k + 'px', top: tt.y - tElev - fr.ay * k + 'px', width: fr.w * k + 'px', height: fr.h * k + 'px', zIndex: zT }); wl.appendChild(cwb);
+        if (cw.hold) { const iw = (cw.span || 120) * k, ih = iw * (bh / bw); /* item centred on the baked hand, front layer above it */
+          const gx = tt.x + cw.hold.x * k, gy = tt.y - tElev + cw.hold.y * k;
+          Object.assign(e.style, { left: gx - iw / 2 + 'px', top: gy - ih / 2 + 'px', width: iw + 'px', height: ih + 'px', zIndex: zT }); wl.appendChild(e); markGrip(gx, gy); } else renderedCGrip = null;
+        const ff = cw.front && M.frames[cw.front];
+        if (ff) Object.assign(cwf.style, { display: '', backgroundImage: `url(../libs/teacher-mascot-letters/${ff.file})`, left: tt.x - ff.ax * k + 'px', top: tt.y - tElev - ff.ay * k + 'px', width: ff.w * k + 'px', height: ff.h * k + 'px', zIndex: zT }); wl.appendChild(cwf);
+        rigBody = true; }
+      const rig = window.__carryRig; const useRig = !bagOvl && !useCw && T.kind === 'shirt' && rig && rig.ready && !tt.moving && q.get('carryrig') !== '0';
+      const side = tt.facing === 'left' ? 'left' : 'right'; const RG = rig[side];
+      ['P', 'T', 'A2', 'A1', 'H', 'pinch'].forEach((part) => { const le = els['__rig_' + part] || (els['__rig_' + part] = (() => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;pointer-events:none;background-size:contain;background-repeat:no-repeat'; wl.appendChild(d); return d; })()); le.style.display = 'none'; });
+      if (useRig && RG) { const drawnH = H * tt.scale; const k2 = drawnH / RG.canvas[1]; const fa = rig.foot[side]; const feetY = tt.y - tElev; const feetX = tt.x;
+        const at = (pt) => [feetX + (pt[0] - fa[0]) * k2, feetY + (pt[1] - fa[1]) * k2];
+        /* pen class holds (owner 10:44 item 2 + shirt-lane recipe): holdKind 'pinch' - item centred on the
+           thumb-index gap (gripPinch 341.1,236.1 on the 520x724 right canvas), pencil at 45deg, pinch hand layer
+           above the item. Left has no pinch art: the shirt lane's temporary offset (-8,-17) canvas px applies. */
+        const PINCH = cid === 'd1'; const isPinch = PINCH && side === 'right' && RG.pinch;
+        e.style.transform = '';
+        if (PINCH) { const gp = isPinch ? at(RG.gripPinch) : (() => { const g = at(RG.hold); return [g[0] - 8 * k2, g[1] - 17 * k2]; })();
+          Object.assign(e.style, { left: gp[0] - Math.min(14, bw / 2) + 'px', top: gp[1] - bh / 2 + 'px', transform: 'rotate(45deg)' }); markGrip(gp[0], gp[1]);
+        } else { const gp = at(RG.hold); /* the shared grip point in scene space */
+        Object.assign(e.style, { left: gp[0] - bw / 2 + 'px', top: gp[1] - bh / 2 + 'px' }); markGrip(gp[0], gp[1]); }
+        const lay = (part, z) => { const im = RG[part], le = els['__rig_' + part]; le.style.backgroundImage = `url(${im.src})`; const tl = at([0, 0]); Object.assign(le.style, { display: '', left: tl[0] + 'px', top: tl[1] + 'px', width: RG.canvas[0] * k2 + 'px', height: drawnH + 'px', zIndex: z }); wl.appendChild(le); };
+        /* owner 10:44 item 2 (explicit visual rejection of 4 arms): the base mascot hides while the rig stands -
+           the full stack P,T,A2,item,A1,H is the whole teacher, exactly two arms, item bound to the shared grip */
+        lay('P', zT); lay('T', zT); lay('A2', zT); e.style.zIndex = zT; /* A2 then item at teacher layer, DOM order keeps item above A2 */ lay('A1', zT); lay('H', zT); if (isPinch) lay('pinch', zT); rigBody = true; } } } }
+  /* BAG-PUTIN render: during put-in/take-out the open-bag body replaces the mascot, the item travels hand <-> bag mouth at constant size, and the front shell (transparent mouth hole) occludes it progressively at the crossing. Ownership still moves once, at the engine's contact moment. */
+  { const ba = window.__bagAnim, BR = window.__bagRig;
+    if (ba && T.kind === 'shirt' && s.teacher.facing === 'left') window.__bagAnim = null; /* no left bag art (no mirroring): engine outcome unchanged, plain render */
+    const bagOn = !!(window.__bagAnim && BR && BR.ready && T.kind === 'shirt' && s.teacher.facing !== 'left' && q.get('bag') !== '0');
+    if (bagOn) { ['__cwBody', '__cwFront', '__suitHand'].forEach((k2) => { if (els[k2]) els[k2].style.display = 'none'; }); ['P', 'T', 'A2', 'A1', 'H', 'pinch'].forEach((p2) => { const le = els['__rig_' + p2]; if (le) le.style.display = 'none'; }); /* the carried block is skipped for the transiting item, so its rig layers are hidden here */
+      const ba2 = window.__bagAnim; const tt = s.teacher; const drawnH = H * tt.scale; const tOrd = (window.__order || []).indexOf('teacher'); const zT = 10 + Math.max(0, tOrd);
+      const p = Math.min(1, (window.__simMs - ba2.t0) / ba2.dur);
+      const mkB = () => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat'; wl.appendChild(d); return d; };
+      const bB = els.__bagBody || (els.__bagBody = mkB()); const bK = els.__bagBack || (els.__bagBack = mkB()); const bF = els.__bagFront || (els.__bagFront = mkB());
+      const k = drawnH / 740, an = BR.anchor.open; const atC = (cx, cy) => [tt.x + (cx - an[0]) * k, tt.y - (an[1] - cy) * k]; const inside = atC(BR.inside[0], BR.inside[1]);
+      const it = w.items.get(ba2.id); let e = it && els[ba2.id];
+      if (it && !e) { e = els[ba2.id] = document.createElement('div'); e.style.cssText = 'position:absolute;pointer-events:none'; if (it.image) { e.style.background = `url(../${it.image}) center/contain no-repeat`; e.title = it.name; } else e.style.background = 'rgba(255,220,0,.8)'; e.dataset.meskItem = ba2.id; wl.appendChild(e); }
+      if (ba2.phase === 'close') { const onB = !!(BR.onback && p >= 0.55); /* bagset B: D (closing, hands on the edges) then F (bag back on the shoulders) */ const anc = onB ? BR.anchor.onback : BR.anchor.close, whc = (BR.wh && (onB ? BR.wh.onback : BR.wh.close)) || [317, 747]; Object.assign(bB.style, { display: '', opacity: '', backgroundImage: `url(${(onB ? BR.onback : BR.close).src})`, left: tt.x - anc[0] * k + 'px', top: tt.y - anc[1] * k + 'px', width: whc[0] * k + 'px', height: whc[1] * k + 'px', zIndex: zT }); wl.appendChild(bB); bK.style.display = 'none'; bF.style.display = 'none'; if (e) e.style.display = 'none';
+        /* BAG-B D->F (night 17 Dec, owner defect: double faces / overlapping hands): the 0.40..0.70 full-body crossfade drew D and F together; D (bag open in front) and F (bag on the back) are different poses with no drawn in-between, so any blend shows two faces. Now ONE body at every frame: D until p 0.55, F from 0.55 (onB above). A drawn in-between frame is an art request, not generated here. */
+        bK.style.opacity = '';
+        if (p >= 1) { window.__bagAnim = null; bK.style.display = 'none'; bK.style.opacity = ''; /* BAG END FRAME (Claude 14 Dec): keep bB (last closing pose) on this frame; the mascot is hidden by rigBody, so hiding bB here left one EMPTY frame (teacher vanished, measured at close p=1). Next frame lines below hide it or switch to the rest bag. */ } }
+      else { if (!ba2.from) { ba2.from = w.attachPoint('hand'); }
+        const hp1 = w.attachPoint('hand');
+        const seg = (a2, b2, q2) => [a2[0] + (b2[0] - a2[0]) * q2, a2[1] + (b2[1] - a2[1]) * q2];
+        const mouthW = atC(BR.mouth[0], BR.mouth[1]); /* two-segment path through the mouth: the item visibly enters/leaves via the cavity, never through the bag's front face */
+        const pp2 = ba2.phase === 'back' ? seg(ba2.from, hp1, p) : ba2.phase === 'out' ? (p < 0.45 ? seg(inside, mouthW, p / 0.45) : seg(mouthW, hp1, (p - 0.45) / 0.55)) : (p < 0.55 ? seg(ba2.from, mouthW, p / 0.55) : seg(mouthW, inside, (p - 0.55) / 0.45)); ba2.cur = pp2;
+        Object.assign(bB.style, { display: '', backgroundImage: `url(${BR.open.src})`, left: tt.x - an[0] * k + 'px', top: tt.y - an[1] * k + 'px', width: ((BR.wh && BR.wh.open[0]) || 316) * k + 'px', height: ((BR.wh && BR.wh.open[1]) || 740) * k + 'px', zIndex: zT }); wl.appendChild(bB);
+        Object.assign(bK.style, { display: '', backgroundImage: `url(${BR.back.src})`, left: tt.x - an[0] * k + 'px', top: tt.y - an[1] * k + 'px', width: ((BR.wh && BR.wh.open[0]) || 316) * k + 'px', height: ((BR.wh && BR.wh.open[1]) || 740) * k + 'px', zIndex: zT }); wl.appendChild(bK);
+        if (e && it) { const bw2 = (it.box[2] - it.box[0]) * 0.8 * tt.scale, bh2 = (it.box[3] - it.box[1]) * 0.8 * tt.scale; Object.assign(e.style, { display: '', left: pp2[0] - bw2 / 2 + 'px', top: pp2[1] - bh2 / 2 + 'px', width: bw2 + 'px', height: bh2 + 'px', zIndex: zT }); wl.appendChild(e); }
+        Object.assign(bF.style, { display: '', backgroundImage: `url(${BR.front.src})`, left: tt.x - an[0] * k + 'px', top: tt.y - an[1] * k + 'px', width: ((BR.wh && BR.wh.open[0]) || 316) * k + 'px', height: ((BR.wh && BR.wh.open[1]) || 740) * k + 'px', zIndex: zT }); wl.appendChild(bF);
+        if (p >= 1) { if (ba2.phase === 'in') { window.__bagAnim = { phase: 'close', id: ba2.id, t0: window.__simMs, dur: BR.closeDur || 350 }; } else { window.__bagAnim = null; /* BAG END FRAME: same as close; keep the last open-bag pose this frame instead of an empty frame */ } } }
+      rigBody = true; }
+    else if (BR && BR.ready && BR.set === 'B' && BR.onback && !window.__bagAnim && T.kind === 'shirt' && q.get('bag') !== '0' && w.state.bag.length && !w.state.carried.length && !w.state.busy && !w.state.pending && !s.teacher.moving && s.teacher.facing !== 'left' && !(s.elevation && (s.elevation.phase !== 'idle' || s.elevation.z > 0))) { /* BAG-B REST (owner/ChatGPT 13 Dec: no straps-only front stance after the bag is filled): while the bag holds something and the teacher stands empty-handed, he keeps pose F (bag body visible on the back) instead of the front idle; walking, carrying, any action or the left side return to the normal frames. Render only: the engine state is untouched. */
+      const tt = s.teacher, k = (H * tt.scale) / 740, anc = BR.anchor.onback, whF = BR.wh.onback, tOrd = (window.__order || []).indexOf('teacher'); const bB = els.__bagBody || (els.__bagBody = (() => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat'; wl.appendChild(d); return d; })());
+      Object.assign(bB.style, { display: '', opacity: '', backgroundImage: `url(${BR.onback.src})`, left: tt.x - anc[0] * k + 'px', top: tt.y - anc[1] * k + 'px', width: whF[0] * k + 'px', height: whF[1] * k + 'px', zIndex: 10 + Math.max(0, tOrd) }); wl.appendChild(bB); ['__bagBack', '__bagFront'].forEach((k2) => { if (els[k2]) els[k2].style.display = 'none'; }); window.__bagRestFrames = (window.__bagRestFrames || 0) + 1; rigBody = true; }
+    else { ['__bagBody', '__bagBack', '__bagFront'].forEach((k2) => { if (els[k2]) els[k2].style.display = 'none'; }); if (window.__bagAnim && (window.__simMs - window.__bagAnim.t0) >= window.__bagAnim.dur) window.__bagAnim = null; /* render not active (suit, ?bag=0, no rig): the state still expires at its own dur so it never leaks */ } }
+  T.el.style.visibility = rigBody ? 'hidden' : ''; /* rig stack replaces the mascot (two arms only); restored when not carrying */
+
+  w.layers().forEach((l, i) => { const P = pieces[l.id]; if (P && P.e) P.e.style.zIndex = 10 + i; });
+  const order = w.layers(); order.forEach((l, i) => { if (l.id === 'teacher') { T.el.style.zIndex = 10 + i; if (tsh) tsh.style.zIndex = 10 + i; if (els.__ladder) { els.__ladder.style.zIndex = 10 + i; if (T.el.parentNode === wl) wl.insertBefore(els.__ladder, T.el); else if (!window.__ladderZWarn) window.__ladderZWarn = 'T.el parent is ' + (T.el.parentNode && (T.el.parentNode.id || T.el.parentNode.className) || 'detached'); /* ladder prop rides the teacher's layer, just under him: above the furniture he climbs, below his body */ } } else if (els[l.id]) els[l.id].style.zIndex = 10 + i; }); window.__order = order.map((l) => l.id); w.items.forEach((i) => { const e = els[i.id]; if (e && i.where.kind === 'furniture') { const k = order.findIndex((l) => l.id === i.where.ref); if (k >= 0) e.style.zIndex = 10 + k; } });
+  /* Suit's m1 floor node shares the teacher depth only where the ball meets the feet.
+     Same z + adjacent DOM order leaves later furniture in front. Reset on every non-tie. */
+  {
+    const i = w.items.get('m1'), e = els.m1, t = s.teacher;
+    if (e && i?.where.kind === 'room') {
+      const z = order.findIndex(l => l.id === 'teacher');
+      const tie = useRoomTools && T.kind === 'suit' && i.visible && i.room === s.room &&
+        s.elevation.phase === 'idle' && z >= 0 && T.el.parentNode === wl &&
+        Math.abs(i.box[3] - t.y) <= 0.01 && t.x >= i.box[0] && t.x <= i.box[2];
+      e.style.zIndex = tie ? 10 + z : 8;
+      if (tie && T.el.nextSibling !== e) T.el.after(e);
+    }
+  }
+  order.forEach((l, i) => { const fe = els['__fg_' + l.id]; if (fe) { fe.style.zIndex = 10 + i; wl.appendChild(fe); } }); /* drawer-front fg rides its furniture z, re-appended so it draws above that furniture's items (cavity-behind-panel) and below any layer in front */
+  // An authored lid item is above the front graphic of its own furniture, without changing depth against the room.
+  w.items.forEach(i => {
+    if (!i.visible || i.room !== w.state.room || i.where.kind !== 'furniture' || i.slot != null || i.hiddenUntil) return;
+    const f = w.furn.get(i.where.ref), e = els[i.id];
+    if (e?.parentNode === wl && f?.exteriorTop?.some(({ support: [x, y] }) => (i.box[0] + i.box[2]) / 2 === x && i.box[3] === y)) wl.appendChild(e);
+  });
+  wl.style.left = -s.camera.x + 'px'; wl.style.top = -s.camera.y + 'px'; const t = s.teacher; if (!suitPosePrepared) { T.setHeight(H * t.scale); T.setPos(t.x, t.y - tElev); } if (T.kind === 'shirt' && s.elevation && s.elevation.phase === 'top' && (s.busy || w.state.pending)) { try { T.m._showFrame('b1_reach', 0); window.__reachPoseCount = (window.__reachPoseCount || 0) + 1; } catch (e) { window.__reachPoseErr = String(e); } } if (T.kind === 'suit' && s.elevation && s.elevation.phase === 'top' && s.elevation.band === 'LAD' && (s.busy || w.state.pending)) /* tpresA pose only while the LAD ref is in use (owner 19:43: MC for mid items); MC-band top pickups keep the plain standing render */ { try { T.m.cur.frame = (T.m.lib && T.m.lib.frames && T.m.lib.frames.tpresA) ? 'tpresA' : 'tpresB'; window.__reachPoseCount = (window.__reachPoseCount || 0) + 1; } catch (e) { window.__reachPoseErr = String(e); } } /* suit high reach: existing open-palm tpresA (hand measured [+382,-1028]), tpresB fallback; engine contact unchanged (MC pin is a separate owner decision) */ /* owner 2026-12-03 17:08 (54063075 item 3): high-reach reuses the existing batch01 open-hand reach frame (hand measured [+197,-507] vs its foot anchor, ~= MC math anchor [235.8,-517.6]); no generation, no limits change */ /* world coords: #wl already scrolled by the camera; tElev is the quantized climb height (feet on step tops) */ if (T.kind === 'suit' && window.__suitClimbReady && q.get('suitclimb') === '2') { /* BACK-VIEW climb (owner 4 Dec 11:12): back to the screen, face to the ladder. Frame counters are sim-tick based. */ const E = s.elevation, ph = E.phase, hasItem = !!(s.held || (s.carried && s.carried.length)); const C = (window.__bkC = window.__bkC || { ph: 'idle', n: 0, tail: 0 }); if (C.ph !== ph) { if (C.ph === 'down' && ph === 'idle') C.tail = 1; C.ph = ph; C.n = 0; } C.n++; let fn = null; if (ph === 'up') fn = C.n <= 8 ? 'bk_t1' : C.n <= 14 ? 'bk_b1' : (q.get('lowgrip') ? (Math.round(E.z / 45.25) % 2 ? 'bk_g6' : 'bk_g5') : (Math.floor(E.z / 45) % 2 ? 'bk_b3' : 'bk_b2')); else if (ph === 'top') fn = s.held ? 'bk_b6' : (s.busy || w.state.pending) ? 'bk_b5' : 'bk_b4'; else if (ph === 'down') fn = hasItem ? 'bk_b8' : (q.get('lowgrip') ? (Math.round(E.z / 45.25) % 2 ? 'bk_g6' : 'bk_g5') : (Math.floor(E.z / 45) % 2 ? 'bk_b7' : 'bk_b3')); else if (C.tail > 0) { C.tail++; fn = C.tail <= 10 ? 'bk_b9' : C.tail <= 18 ? 'bk_t1' : null; if (!fn) C.tail = 0; } if (fn) { try { T.m.cur.frame = fn; T.m.cur.prev = null; T.m.cur.fadeT = 1; window.__suitClimbShown = fn; } catch (e) { window.__suitClimbErr = String(e); } } else if (window.__suitClimbShown && !t.moving) { try { T.m.cur.frame = 'idle'; } catch (e) { } window.__suitClimbShown = null; } } else if (T.kind === 'suit' && window.__suitClimbReady && s.elevation && s.elevation.phase !== 'idle') { const ph = s.elevation.phase, hasItem = !!(s.held || (s.carried && s.carried.length)); const fn = ph === 'up' ? ((Math.floor(s.elevation.z / 45) % 2) ? 'sc_p1c' : 'sc_p1') : ph === 'top' ? (s.held ? 'sc_p5' : 'sc_p2b') : (hasItem ? 'sc_p3b' : 'sc_p4b'); try { T.m.cur.frame = fn; window.__suitClimbShown = fn; } catch (e) { window.__suitClimbErr = String(e); } }else if (T.kind === 'suit' && window.__suitClimbReady && window.__suitClimbShown) { /* hand-off: elevation ended, leave the climb frame (idle unless walking sets its own frame) */ try { if (!s.teacher.moving) T.m.cur.frame = 'idle'; } catch (e) { window.__suitClimbErr = String(e); } window.__suitClimbShown = null; } paintTeacherShadow(t);
+  if (!suitPosePrepared) stepMeskGait(t); if (T.kind === 'shirt') { /* MESK carry pose (harness only, existing asset): while the blue book bk1 is carried and the teacher stands still and is not busy, show the shirt library's own 'book' pose (standing, reading the book). Walking while carrying has no book frames in the manifest (no carry-walk set): book is NOT drawn then, documented gap, deferred with layered walking. No fake overlay. */ const clipRunning = !!T.m.busy; const held = w.state.carried.includes('bk1') && !w.state.busy && !t.moving && !clipRunning; const inBook = T.m.frameName === 'book'; if (held && !inBook) { try { T.m.setPose('book', 0); window.__bookPoseCount = (window.__bookPoseCount || 0) + 1; } catch (e) { window.__bookPoseErr = String(e); } } else if (!w.state.carried.includes('bk1') && inBook && !t.moving && !clipRunning) T.idle(); }
+  const seatNow = seatDemo.seated && seatDemo.seat; const seatFurn = seatNow && w.furn.get(seatNow.furn);
+  if (seatNow && T.kind === seatNow.teacher && seatFurn && s.room === seatFurn.room && !w.state.held.id && !w.state.busy && !t.moving) {
+    const st = seatNow, orderSeat = order.findIndex(l => l.id === st.furn), z = 10 + orderSeat;
+    const p = pieces[st.furn]?.e;
+    if (p?.parentNode === wl && (!st.needSrc || p.src.includes(st.needSrc))) {
+      const k = (H * w.depthScale(st.at[1])) / st.artH, kc = st.frontAt[2] / st.frontWH[1];
+      if (seatDemo.elements.some(e => e.parentNode !== wl) || seatDemo.elements.length !== 2) {
+        seatDemo.elements.forEach(e => e.remove());
+        seatDemo.elements = [put(wl, st.img, st.at[0] - st.origin[0]*k, st.at[1] - st.origin[1]*k, st.poseWH[0]*k, st.poseWH[1]*k, z),
+          put(wl, st.frontImg, st.frontAt[0] - st.frontWH[0]*kc/2, st.frontAt[1], st.frontWH[0]*kc, st.frontAt[2], z)];
+        seatDemo.elements[0].dataset.meskSeat = 'pose'; seatDemo.elements[1].dataset.meskSeat = 'front'; seatDemo.elements[0].dataset.seatId = st.id;
+      }
+      seatDemo.elements.forEach(el => { el.style.zIndex = String(z); });
+      T.el.style.visibility = 'hidden'; if (tsh) tsh.style.visibility = 'hidden';
+    } else { seatDemo.elements.forEach(e => e.remove()); seatDemo.elements = []; if (tsh) tsh.style.visibility = ''; seatDemo.seated = false; seatDemo.seat = null; syncMeskTools(); tell('وقف المعلم.'); } /* the seat's furniture changed under the teacher (bed drawer opened): stand up instead of keeping a stale pose beside the standing teacher (16 Dec, measured: pose 1 + teacher visible) */
+  } else { seatDemo.elements.forEach(e => e.remove()); seatDemo.elements = []; if (tsh) tsh.style.visibility = ''; }
+  { const hp = w.attachPoint('hand'), bp = w.attachPoint('bag'); dotH.style.left = hp[0] - s.camera.x + 'px'; dotH.style.top = hp[1] - s.camera.y + 'px'; dotB.style.left = bp[0] - s.camera.x + 'px'; dotB.style.top = bp[1] - s.camera.y + 'px'; }
+  hud.textContent = `room ${s.room} | teacher ${Math.round(t.x)},${Math.round(t.y)} ${t.facing} | carried [${s.carried}] bag [${s.bag}] | cam ${Math.round(s.camera.x)},${Math.round(s.camera.y)}`; };
+const mk = (c) => { const d = document.createElement('div'); d.style.cssText = `position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:${c};border:1px solid #000;z-index:90;pointer-events:none`; d.className = 'dot'; stage.appendChild(d); return d; }; const dotH = mk('#f0f'), dotB = mk('#0ff'); window.__dots = (on) => { dotH.style.display = dotB.style.display = on ? '' : 'none'; }; window.__dots(false);
+window.__settings = settings; window.__w = w; window.__m = m; window.__getT = () => T; wl.style.position = 'absolute'; window.__cues = cues;
+/* real-time loop step: advance EXACTLY the elapsed time in one step (the old loop ran tick(sec, 1/60), whose for-loop executed 2 steps whenever a frame was a hair above 1/60 s, so the simulation ran up to ~1.6x faster than wall time; measured 10:29 PM) */ function advanceMesk(dt) {
+  w.advance(dt);
+  if (suitRoomSwap && !suitRoomSwap.art) return; // Keep the last complete room and its actor while the destination loads.
+  if (suitRoomSwap) {
+    const swap = suitRoomSwap; suitRoomSwap = null;
+    composeRoom(swap.room, swap.art);
+    const { teacher: t, elevation } = w.snapshot();
+    // Place before Canvas paints even while a door action is busy; keep normal gait/clip selection below.
+    T.setHeight(H * t.scale); T.setPos(t.x, t.y - (elevation?.z || 0));
+    window.__order = w.layers().map(l => l.id);
+  }
+  const suitPosePrepared = prepareSuitGroundCarry(); m.advance(dt, dt); frame(suitPosePrepared);
+}
+window.__tickRT = advanceMesk;
+window.__tick = (sec, dt = 1 / 30) => { for (let t = 0; t < sec - 1e-9; t += dt) advanceMesk(dt); };
+const placeButton = document.getElementById('mesk-place'), bagIn = document.getElementById('mesk-stash');
+const bagOut = document.getElementById('mesk-take'), msg = document.getElementById('mesk-msg');
+let placing = false;
+const tell = (v) => { if (msg.textContent !== v) msg.textContent = v; };
+const reasonText = { busy: 'انتظر قليلًا.', closed: 'افتح الدرج أولًا.', full: 'هذا المكان ممتلئ.',
+  'bad-place': 'اختر مكانًا فارغًا على الأرض أو الطاولة أو رفًّا مناسبًا.', 'too-far': 'لا يمكن الوصول إلى هذا المكان.',
+  'needs-ladder': 'هذا المكان مرتفع. اختر مكانًا أقرب.', 'hands-full': 'ضع الغرض من يدك أولًا.',
+  'bag-empty': 'الحقيبة فارغة.', 'nothing-carried': 'المس غرضًا لالتقاطه أولًا.' };
+const tellError = (r) => tell(reasonText[r?.reason] || 'جرّب مكانًا آخر.');
+// Keep the recovery of saved items; neither currently qualified child path can promise visible deposit.
+const canOfferDeposit = () => false;
+function syncMeskTools() {
+  const { held, bag, busy, elev } = w.state, wait = seatDemo.seated || busy || elev.phase !== 'idle' || w.teacher.state.moving || !!window.__bagAnim;
+  if (!held.id) placing = false;
+  placeButton.disabled = !held.id || wait;
+  const pressed = String(placing);
+  if (placeButton.getAttribute('aria-pressed') !== pressed) placeButton.setAttribute('aria-pressed', pressed);
+  const bagSeen = canOfferDeposit();
+  bagIn.hidden = !bagSeen; bagOut.hidden = !bagSeen && !bag.length;
+  bagIn.disabled = !held.id || wait || !bagSeen;
+  bagOut.disabled = !!held.id || !bag.length || wait;
+  const label = bag.length ? 'أخرج غرضًا محفوظًا (' + String(bag.length).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) + ')' : 'الحقيبة فارغة';
+  if (bagOut.textContent !== label) bagOut.textContent = label;
+}
+const handsSwap = useRoomTools ? createHandsSwap({ w, host: roomTools, bagOption: canOfferDeposit, tell: (v) => tell(v) }) : null; window.__handsSwap = handsSwap;
+if (handsSwap) roomTools.insertBefore(handsSwap.el, document.getElementById('mesk-actions'));
+if (useRoomTools) {
+  roomTools.hidden = false; fitRoom?.();
+  if (fitRoom && typeof ResizeObserver === 'function') new ResizeObserver(fitRoom).observe(roomTools);
+  placeButton.addEventListener('click', () => { placing = !placing; tell(placing ? 'المس مكانًا فارغًا على الأرض أو الطاولة أو رفًّا مناسبًا.' : 'المس الغرفة للمشي.'); syncMeskTools(); });
+  bagIn.addEventListener('click', () => {
+    if (!canOfferDeposit() || bagIn.disabled) return;
+    const r = w.putInBag(); if (!r.ok) tellError(r); else { placing = false; tell('يضع المعلم الغرض في الحقيبة.'); } syncMeskTools();
+  });
+  bagOut.addEventListener('click', () => {
+    const r = w.takeFromBag(); if (!r.ok) tellError(r); else tell('يُخرج المعلم الغرض من الحقيبة.'); syncMeskTools();
+  });
+  w.on('item', e => {
+    if (e.carried) tell('الغرض في يد المعلم. اختر مكانًا لوضعه.');
+    else if (e.placed) tell('وُضع الغرض. المسه لالتقاطه من جديد.');
+  });
+  w.on('bag', () => tell('الغرض في الحقيبة.'));
+  w.on('refusal', e => { if (e.reason === 'hands-full') tellError(e); });
+  if (w.state.held.id) tell('الغرض في يد المعلم. اختر مكانًا لوضعه.');
+  syncMeskTools();
+}
+stage.addEventListener('pointerdown', (e) => {
+  if (suitRoomSwap) return; // The visible room is still the previous one.
+  if (useRoomTools && (e.isPrimary === false || e.button !== 0 || window.__bagAnim)) return;
+  const r = stage.getBoundingClientRect(), s = w.snapshot(), k = window.__fit || 1;
+  const x = (e.clientX - r.left) / k + s.camera.x, y = (e.clientY - r.top) / k + s.camera.y;
+  if (useRoomTools && handsSwap && handsSwap.isOpen()) return;
+  if (handsSwap?.isChoosingFloor?.() && handsSwap.offer(x, y)) { window.__lastTap = { ok: false, reason: 'floor-choice' }; return; }
+  /* sit and stand (owner 14 Dec section 7): Instinct's shirt seat pose on the blue desk chair; render-only, no save or world-state change */
+  const seatHit = useRoomTools ? SEATS.find(st => { const f = w.furn.get(st.furn); return st.teacher === T.kind && st.img && st.frontImg && f?.room === w.state.room && (!st.needSrc || pieces[st.furn]?.e?.src.includes(st.needSrc)) && x >= st.hit[0] && x <= st.hit[2] && y >= st.hit[1] && y <= st.hit[3]; }) : null;
+  if (seatDemo.seated) {
+    seatDemo.seated = false; seatDemo.seat = null; syncMeskTools(); tell('وقف المعلم.');
+    if (seatHit) return;
+  }
+  if (seatHit && !placing) {
+    if (w.state.held.id) { tellError({reason:'hands-full'}); return; }
+    if (w.state.busy || w.state.pending || w.state.elev.phase !== 'idle') return;
+    const st = seatHit, room = w.furn.get(st.furn).room;
+    w.teacher.tapTo(st.approach[0], st.approach[1], () => {
+      if (T.kind !== st.teacher || w.state.room !== room || w.state.busy || w.state.pending || w.state.held.id || w.state.elev.phase !== 'idle') return;
+      if (Math.hypot(w.teacher.state.x - st.approach[0], w.teacher.state.y - st.approach[1]) > 1) return;
+      seatDemo.seated = true; seatDemo.seat = st; syncMeskTools(); tell(st.sitMsg);
+    });
+    return;
+  }
+  if (useRoomTools && !placing && handsSwap && handsSwap.offer(x, y)) { window.__lastTap = { ok: false, reason: 'choice' }; return; } /* owner 14 Dec section 10: hands full + another item = choice (put down / bag where visible / cancel), never a silent refusal */
+  if (useRoomTools && placing) {
+    const a = w.placeAt(x, y, result => { if (!result.ok) tellError(result); });
+    window.__lastTap = a;
+    if (a.ok) { placing = false; tell('يذهب المعلم لوضع الغرض.'); } else tellError(a);
+    syncMeskTools();
+  } else window.__lastTap = w.tap(x, y);
+});
+if (!q.has('manual')) { let l = performance.now(); const loop = (n) => { requestAnimationFrame(loop); window.__tickRT(Math.min(0.1, (n - l) / 1000)); l = n; }; requestAnimationFrame(loop); }
+const ctl = document.getElementById('ctl'); const B = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.onclick = f; ctl.appendChild(b); };
+B('door open/close', () => window.__lastAct = w.toggleDoor('door12')); B('use door', () => window.__lastAct = w.useDoor('door12')); B('chest', () => window.__lastAct = w.toggleFurniture('green_chest')); B('bed drawer', () => window.__lastAct = w.toggleFurniture('blue_bed')); B('nightstand', () => window.__lastAct = w.toggleFurniture('blue_nightstand'));
+B('pick m1/m2', () => window.__lastAct = (w.items.get('m2').visible && w.state.room === 2) ? w.pickup('m2') : w.pickup('m1')); B('put in bag', () => window.__lastAct = w.putInBag()); B('door mode: fixed2/fixed/mid', () => { window.__doorMode = window.__doorMode === 'fixed2' ? 'fixed' : window.__doorMode === 'fixed' ? 'mid' : 'fixed2'; w.doors.forEach((d) => d._s = null); }); B('shirt', () => setTeacher('shirt')); B('suit', () => setTeacher('suit'));
+window.__door = (side) => { const d = w.doors.get('door12').sides.find((z) => z.room === side); w.teacher.teleport(d.spot[0], d.spot[1]); };
+frame(); window.__ready = true;
+</script></body></html>

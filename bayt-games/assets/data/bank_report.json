@@ -1,0 +1,284 @@
+{
+ "excluded": [
+  {
+   "word": "ليمونة",
+   "audio": false,
+   "picture": true
+  },
+  {
+   "word": "محظوظة",
+   "audio": false,
+   "picture": true
+  }
+ ],
+ "perLetter": {
+  "ا": {
+   "words": 12,
+   "forms": [
+    "final",
+    "isolated"
+   ],
+   "initial": 5
+  },
+  "ب": {
+   "words": 13,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 2
+  },
+  "ت": {
+   "words": 10,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 3
+  },
+  "ث": {
+   "words": 9,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 5
+  },
+  "ج": {
+   "words": 8,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 3
+  },
+  "ح": {
+   "words": 13,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 5
+  },
+  "خ": {
+   "words": 8,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 3
+  },
+  "د": {
+   "words": 11,
+   "forms": [
+    "final",
+    "isolated"
+   ],
+   "initial": 2
+  },
+  "ذ": {
+   "words": 8,
+   "forms": [
+    "final",
+    "isolated"
+   ],
+   "initial": 3
+  },
+  "ر": {
+   "words": 14,
+   "forms": [
+    "final",
+    "isolated"
+   ],
+   "initial": 2
+  },
+  "ز": {
+   "words": 11,
+   "forms": [
+    "final",
+    "isolated"
+   ],
+   "initial": 2
+  },
+  "س": {
+   "words": 13,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 3
+  },
+  "ش": {
+   "words": 10,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 3
+  },
+  "ص": {
+   "words": 10,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 4
+  },
+  "ض": {
+   "words": 10,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 3
+  },
+  "ط": {
+   "words": 9,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 4
+  },
+  "ظ": {
+   "words": 7,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 4
+  },
+  "ع": {
+   "words": 11,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 4
+  },
+  "غ": {
+   "words": 11,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 6
+  },
+  "ف": {
+   "words": 11,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 4
+  },
+  "ق": {
+   "words": 12,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 4
+  },
+  "ك": {
+   "words": 11,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 4
+  },
+  "ل": {
+   "words": 11,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 2
+  },
+  "م": {
+   "words": 14,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 4
+  },
+  "ن": {
+   "words": 12,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 4
+  },
+  "ه": {
+   "words": 13,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 5
+  },
+  "و": {
+   "words": 17,
+   "forms": [
+    "final",
+    "isolated"
+   ],
+   "initial": 3
+  },
+  "ي": {
+   "words": 8,
+   "forms": [
+    "final",
+    "initial",
+    "isolated",
+    "medial"
+   ],
+   "initial": 2
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "wave_nohand": {
+  "wave_hand": {
+   "img": "wave_hand.webp",
+   "pivot": [
+    355,
+    506
+   ],
+   "channel": "hand"
+  }
+ },
+ "explain_nohands": {
+  "explain_handL": {
+   "img": "explain_handL.webp",
+   "pivot": [
+    465,
+    752
+   ],
+   "channel": "handL"
+  },
+  "explain_handR": {
+   "img": "explain_handR.webp",
+   "pivot": [
+    828,
+    772
+   ],
+   "channel": "handR"
+  }
+ }
+}

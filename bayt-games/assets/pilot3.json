@@ -1,0 +1,98 @@
+{
+ "pc0": {
+  "w": 103,
+  "h": 167,
+  "ax": 0.5427,
+  "src": "source/generated/gen3_pilot_stairs.png"
+ },
+ "pc1": {
+  "w": 101,
+  "h": 166,
+  "ax": 0.5336,
+  "src": "source/generated/gen3_pilot_stairs.png"
+ },
+ "pc2": {
+  "w": 100,
+  "h": 167,
+  "ax": 0.5283,
+  "src": "source/generated/gen3_pilot_stairs.png"
+ },
+ "pc3": {
+  "w": 89,
+  "h": 167,
+  "ax": 0.58,
+  "src": "source/generated/gen3_pilot_stairs.png"
+ },
+ "pd0": {
+  "w": 116,
+  "h": 164,
+  "ax": 0.459,
+  "src": "source/generated/gen3_pilot_stairs.png"
+ },
+ "pd1": {
+  "w": 101,
+  "h": 163,
+  "ax": 0.5269,
+  "src": "source/generated/gen3_pilot_stairs.png"
+ },
+ "pd2": {
+  "w": 104,
+  "h": 162,
+  "ax": 0.5207,
+  "src": "source/generated/gen3_pilot_stairs.png"
+ },
+ "pd3": {
+  "w": 89,
+  "h": 165,
+  "ax": 0.5912,
+  "src": "source/generated/gen3_pilot_stairs.png"
+ },
+ "pj0": {
+  "w": 105,
+  "h": 146,
+  "ax": 0.6019,
+  "src": "source/generated/gen3_pilot_celebrate.png"
+ },
+ "pj1": {
+  "w": 119,
+  "h": 152,
+  "ax": 0.4824,
+  "src": "source/generated/gen3_pilot_celebrate.png"
+ },
+ "pj2": {
+  "w": 117,
+  "h": 148,
+  "ax": 0.4985,
+  "src": "source/generated/gen3_pilot_celebrate.png"
+ },
+ "pj3": {
+  "w": 127,
+  "h": 148,
+  "ax": 0.5031,
+  "src": "source/generated/gen3_pilot_celebrate.png"
+ },
+ "pk0": {
+  "w": 110,
+  "h": 167,
+  "ax": 0.5404,
+  "src": "source/generated/gen3_pilot_celebrate.png"
+ },
+ "pk1": {
+  "w": 98,
+  "h": 167,
+  "ax": 0.5616,
+  "src": "source/generated/gen3_pilot_celebrate.png"
+ },
+ "pk2": {
+  "w": 97,
+  "h": 167,
+  "ax": 0.5263,
+  "src": "source/generated/gen3_pilot_celebrate.png"
+ },
+ "pk3": {
+  "w": 119,
+  "h": 168,
+  "ax": 0.4749,
+  "src": "source/generated/gen3_pilot_celebrate.png"
+ }
+}

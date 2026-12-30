@@ -1,0 +1,24 @@
+{
+  "note": "Grip classes (owner directive 14 Dec, section 4: initial classification by shape, size and how the item is carried). One table for every environment. 'motion' selects the pick-up / put-down motion set: 'book' keeps the existing book motion untouched (pick up, open, read); 'item' is the general motion whose frames show no book (existing frames, book pixels masked out, nothing generated). The class is also the key for future per-class grip art (hand shape, hold offset); until that art exists every non-book class uses the same general grip. Items not listed fall back to 'small' (general motion), never to the book motion.",
+  "bookMotionIds": ["bk1"],
+  "bookMotionNote": "The book motion frames have the blue book painted in. Only items whose own picture is that book use them; every other book-class item uses the general motion (Instinct MESK_BOOK_CUE_SHIRT_BK1_ONLY-v2).",
+  "classes": {
+    "book":     { "motion": "book", "label": "كتب وكراسات" },
+    "round":    { "motion": "item", "label": "كرة وتفاحة وبرتقالة وأغراض مستديرة" },
+    "long":     { "motion": "item", "label": "مسطرة وقلم وأدوات طويلة" },
+    "small":    { "motion": "item", "label": "ممحاة ومكعب وأغراض صغيرة" },
+    "handle":   { "motion": "item", "label": "أغراض ذات مقابض" },
+    "clothing": { "motion": "item", "label": "حذاء وقبعة وملابس" },
+    "large":    { "motion": "item", "label": "وسائد وصناديق وأغراض كبيرة" }
+  },
+  "default": "small",
+  "items": {
+    "bk1": "book", "h1": "book", "h2": "book", "g1": "book",
+    "m1": "round", "c1": "round", "g3": "round", "apple": "round", "orange": "round",
+    "d1": "long", "d3": "long",
+    "d2": "small", "n1": "small", "n2": "small", "s1": "small", "s2": "small", "s3": "small", "b2": "small",
+    "g2": "handle",
+    "w1": "clothing", "w2": "clothing", "w3": "clothing",
+    "m2": "large", "c2": "large", "c3": "large", "b1": "large", "m3": "large"
+  }
+}

@@ -1,0 +1,426 @@
+{
+  "note": "TEMP scene for the FIRST VISUAL MODELS of Secret Islands (Taha 2026-11-30 08:04, relayed via main): FOUR models for the four forms of ب — بَطَّة (initial, pond/garden), عِنَب (final joining, grapevine/garden), بَاب (isolated final, door/home), جَبَل (medial, mountain/forest). جَبَل is a PILOT case (not a 110-table change; its transformation is PROPOSED and needs Taha's review). The ocean room was removed: the teacher no longer enters the sea (point 9). Home uses scene_sky as a TEMP backdrop because the بيت background is a known missing asset (ISLANDS_MISSING_ASSETS_V2). باب art: assets/wheel/b/door.webp (original app art; the true two-state door image is the documented missing asset — the 'open' state is a TEMP light-glow effect pending real art). Coordinates measured on the actual backgrounds. NOT approved placement; awaiting visual/educational review. Taha 4:54 fixes applied: duck visible & clear of teacher; grapes on canopy; door integrated into house facade with real closed/open states (shared Mesk door set); mountain transformation = summit flag (passive).",
+  "start": {
+    "room": "garden",
+    "x": 300,
+    "y": 760
+  },
+  "rooms": [
+    {
+      "id": "garden",
+      "env": "حديقة",
+      "size": [
+        1600,
+        900
+      ],
+      "walk": [
+        [
+          [
+            250,
+            610
+          ],
+          [
+            1300,
+            610
+          ],
+          [
+            1300,
+            880
+          ],
+          [
+            250,
+            880
+          ]
+        ]
+      ],
+      "block": [],
+      "background": "assets/bg/scene_garden.webp"
+    },
+    {
+      "id": "forest",
+      "env": "غابة",
+      "size": [
+        1600,
+        900
+      ],
+      "walk": [
+        [
+          [
+            180,
+            560
+          ],
+          [
+            1250,
+            560
+          ],
+          [
+            1250,
+            800
+          ],
+          [
+            180,
+            800
+          ]
+        ]
+      ],
+      "block": [],
+      "background": "assets/bg/scene_meadow.webp"
+    },
+    {
+      "id": "home",
+      "env": "بيت",
+      "size": [
+        1600,
+        900
+      ],
+      "walk": [
+        [
+          [
+            300,
+            760
+          ],
+          [
+            1300,
+            760
+          ],
+          [
+            1300,
+            880
+          ],
+          [
+            300,
+            880
+          ]
+        ]
+      ],
+      "block": [],
+      "background": "assets/bg/scene_sky.webp"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "pond",
+      "name": "البركة",
+      "room": "garden",
+      "box": [
+        340,
+        340,
+        1140,
+        545
+      ],
+      "states": [
+        "before",
+        "after"
+      ],
+      "interactive": false,
+      "useSpot": [
+        800,
+        640
+      ],
+      "effectKind": "pond-fills",
+      "visual": {
+        "kind": "duck",
+        "comment": "before = the pond without its duck. after = the duck appears and swims with a slow horizontal drift (translate only, no scale), anchored in the pond's open left water, clear of the teacher's useSpot [800,640] so he never hides it (Taha 4:54 fix 1).",
+        "left": 440,
+        "top": 320,
+        "height": 160,
+        "sprites": {
+          "appear": "assets/parts/duck_flap.webp",
+          "swim": [
+            "assets/parts/duck_swim0.webp",
+            "assets/parts/duck_swim1.webp"
+          ],
+          "happy": "assets/parts/duck_happy.webp"
+        },
+        "appearSec": 0.6,
+        "swimFrameSec": 0.45,
+        "driftPx": 55,
+        "driftSec": 4.0
+      }
+    },
+    {
+      "id": "grapevine",
+      "name": "عريشة العنب",
+      "room": "garden",
+      "box": [
+        1150,
+        391,
+        1430,
+        600
+      ],
+      "states": [
+        "before",
+        "after"
+      ],
+      "interactive": false,
+      "useSpot": [
+        1000,
+        700
+      ],
+      "effectKind": "plant-blooms",
+      "visual": {
+        "kind": "pergola",
+        "comment": "EXPERIMENTAL (rights unconfirmed): pergola from AI attempt 1 (assets/islands_pergola/pergola.png, resized from assets/islands_grapevine_candidate cutout) always standing; three INDEPENDENT cluster images hang from the beam anchors BELOW the vine layer (leaves overlap cluster tops) and appear once on the correct answer. Scale 280/1355.",
+        "vine": {
+          "img": "assets/islands_pergola/pergola.png",
+          "left": 1150,
+          "top": 391,
+          "width": 280,
+          "height": 209
+        },
+        "clusters": [
+          {
+            "img": "assets/pics/1f347.webp",
+            "cx": 1218,
+            "top": 438,
+            "height": 52,
+            "delaySec": 0.0
+          },
+          {
+            "img": "assets/pics/1f347.webp",
+            "cx": 1282,
+            "top": 438,
+            "height": 52,
+            "delaySec": 0.3
+          },
+          {
+            "img": "assets/pics/1f347.webp",
+            "cx": 1336,
+            "top": 438,
+            "height": 52,
+            "delaySec": 0.6
+          }
+        ],
+        "anchorsSrcPx": [
+          [
+            330,
+            255
+          ],
+          [
+            640,
+            255
+          ],
+          [
+            900,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mountain",
+      "name": "الجبل",
+      "room": "forest",
+      "box": [
+        620,
+        280,
+        900,
+        545
+      ],
+      "states": [
+        "before",
+        "after"
+      ],
+      "interactive": false,
+      "useSpot": [
+        760,
+        620
+      ],
+      "effectKind": "mountain-flag",
+      "visual": {
+        "kind": "mountain",
+        "comment": "PROPOSED transformation for the جَبَل pilot (needs Taha's review — not from the 110-table): a flag is planted on the summit after the correct answer — passive visual only, no drag/motor interaction (Taha 4:54: do not mix motor skill with letter-form assessment). Mountain = app bank 26f0 (320x226); flag = app bank 1f6a9.",
+        "img": "assets/pics/26f0.webp",
+        "left": 620,
+        "top": 280,
+        "height": 265,
+        "flag": {
+          "img": "assets/pics/1f6a9.webp",
+          "left": 795,
+          "top": 188,
+          "height": 115
+        }
+      }
+    },
+    {
+      "id": "door",
+      "name": "واجهة المنزل والباب",
+      "room": "home",
+      "box": [
+        590,
+        588,
+        806,
+        760
+      ],
+      "states": [
+        "before",
+        "after"
+      ],
+      "interactive": false,
+      "useSpot": [
+        1000,
+        790
+      ],
+      "effectKind": "opens",
+      "visual": {
+        "kind": "house",
+        "comment": "CANDIDATE house (owner-supplied images; main relayed on 2026-12-03 that the owner approved them visually as candidates, a relay recorded here as provenance only, not as authority; origin/tool and rights UNKNOWN): empty-doorway body + two closed leaves cut from the closed image + two open-OUTWARD leaves cut from the open image (assets/islands_house_v2, scripts there). The body never changes during motion; leaves swing OUTWARD about their hinges (closed face rotates edge-on, then the open leaf unfolds). Per Mesk/main: the raw mesk_trial/shared/door cutouts are NOT used (may carry frame/labels). RIGHTS: undocumented in the repo — recorded as UNDOCUMENTED, nothing claimed. Teacher useSpot stands BESIDE the facade.",
+        "facade": {
+          "img": "assets/islands_house_v2/house_body.png",
+          "left": 305,
+          "top": 335,
+          "scale": 0.52,
+          "srcSize": [
+            1200,
+            896
+          ],
+          "bodyBboxSrc": [
+            86,
+            84,
+            1091,
+            818
+          ],
+          "doorOuterSrc": [
+            640,
+            487,
+            870,
+            805
+          ],
+          "openingSrc": [
+            683,
+            530,
+            827,
+            774
+          ]
+        },
+        "closed": {
+          "L": {
+            "img": "assets/islands_house_v2/leafL_closed.png",
+            "boxSrc": [
+              683,
+              531,
+              755,
+              775
+            ],
+            "hingeSide": "left"
+          },
+          "R": {
+            "img": "assets/islands_house_v2/leafR_closed.png",
+            "boxSrc": [
+              755,
+              530,
+              828,
+              775
+            ],
+            "hingeSide": "right"
+          }
+        },
+        "open": {
+          "L": {
+            "img": "assets/islands_house_v2/leafL_open.png",
+            "boxSrc": [
+              554,
+              491,
+              681,
+              829
+            ],
+            "hingeSide": "right"
+          },
+          "R": {
+            "img": "assets/islands_house_v2/leafR_open.png",
+            "boxSrc": [
+              827,
+              490,
+              959,
+              830
+            ],
+            "hingeSide": "left"
+          }
+        },
+        "swingSec": {
+          "closedPhase": 0.8,
+          "openPhase": 0.8
+        }
+      }
+    }
+  ],
+  "items": [],
+  "doors": [
+    {
+      "id": "garden_forest",
+      "sides": [
+        {
+          "room": "garden",
+          "spot": [
+            1040,
+            780
+          ]
+        },
+        {
+          "room": "forest",
+          "spot": [
+            240,
+            660
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garden_home",
+      "sides": [
+        {
+          "room": "garden",
+          "spot": [
+            300,
+            720
+          ]
+        },
+        {
+          "room": "home",
+          "spot": [
+            1250,
+            810
+          ]
+        }
+      ]
+    }
+  ],
+  "casesMap": {
+    "4": {
+      "item": "pond",
+      "beforeState": "before",
+      "afterState": "after",
+      "effectKind": "pond-fills",
+      "word": "بطة"
+    },
+    "6": {
+      "item": "grapevine",
+      "beforeState": "before",
+      "afterState": "after",
+      "effectKind": "plant-blooms",
+      "word": "عنب"
+    },
+    "3": {
+      "item": "door",
+      "beforeState": "before",
+      "afterState": "after",
+      "effectKind": "opens",
+      "word": "باب"
+    },
+    "1000": {
+      "item": "mountain",
+      "beforeState": "before",
+      "afterState": "after",
+      "effectKind": "mountain-clouds",
+      "word": "جبل"
+    }
+  },
+  "wordAudio": {
+    "بطة": "assets/audio/words/word_02_03.mp3",
+    "عنب": "assets/audio/words/word_18_04.mp3",
+    "جبل": "assets/audio/words/word_05_05.mp3",
+    "باب": "assets/audio/words/word_02_08.mp3"
+  },
+  "wordAudioNote": "Recordings are played only if the file is installed (HEAD check, no 404s): present now بطة/عنب/جبل (ok-unreviewed). PROPOSED paths, owned by the audio worker, not yet installed: باب word_02_08.mp3 (index is a proposal) and instruction ui/complete_word_form.mp3; renaming is data-only. try_again has no islands hook (on-screen text only). Playback goes through the shared central block gate (src/core/blocked_audio.js + assets/data/pending_audio.json), fail-closed.",
+  "instructionAudio": "assets/audio/ui/complete_word_form.mp3"
+}

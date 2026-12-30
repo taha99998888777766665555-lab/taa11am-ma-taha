@@ -1,0 +1,213 @@
+@font-face{font-family:Readex;src:url(../assets/fonts/readex-pro-arabic-600-normal.woff2);font-weight:600}
+@font-face{font-family:Readex;src:url(../assets/fonts/readex-pro-arabic-400-normal.woff2);font-weight:400}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#1b2a1b;overflow:hidden;font-family:Readex,system-ui,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1366px;height:768px;transform-origin:0 0;overflow:hidden;
+ background:url(../assets/bg/wheel_garden.webp) center/cover no-repeat,#8fd3ff url(../assets/bg/scene_meadow.webp) center/cover no-repeat}
+.sun,.cloud,.hill,.path{display:none}.sun{position:absolute;left:1120px;top:30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(#fff6b0,#ffd54a 60%,rgba(255,213,74,0));}
+.cloud{position:absolute;width:160px;height:50px;border-radius:50px;background:#fff;opacity:.9;box-shadow:40px -18px 0 8px #fff,80px 0 0 0 #fff;animation:drift 60s linear infinite}
+@keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1600px)}}
+.calm .cloud,.calm .bulb,.calm .sun{animation:none!important}
+.hill{position:absolute;bottom:0;left:0;right:0;height:290px;background:linear-gradient(#7fcf55,#58a63a)}
+.path{position:absolute;bottom:0;left:300px;width:760px;height:120px;border-radius:50% 50% 0 0;background:#e9cfa0;opacity:.8}
+#title{position:absolute;left:463px;top:-14px;width:440px;height:108px;background:url(../assets/wheel/title_ribbon.webp) center/100% 100% no-repeat;color:#5b3a12;font-size:34px;font-weight:700;text-align:center;line-height:96px;text-shadow:0 1px 0 #fff8;z-index:3;pointer-events:none}
+#wheelWrap{position:absolute;left:353px;top:60px;width:660px;height:660px;z-index:3}
+#ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff0 62%,#f6c640 63%,#e7a21c 70%,#ffe27a 72%);box-shadow:0 12px 30px #0006}
+#ring2{position:absolute;inset:34px;border-radius:50%;background:#3b8bd8;border:6px solid #f3c542}
+#wheel{position:absolute;inset:46px;border-radius:50%;overflow:visible;transform:rotate(var(--th,0deg));
+ background:conic-gradient(from -18deg,#ffc4d6 0 36deg,#b9e6ff 0 72deg,#d9c8ff 0 108deg,#cdf2b0 0 144deg,#ffd0e6 0 180deg,#fff0a6 0 216deg,#c8d8ff 0 252deg,#ffd9a8 0 288deg,#bff0e0 0 324deg,#f1c8ff 0 360deg);box-shadow:inset 0 0 0 5px #fff8}
+.sep{position:absolute;left:50%;top:50%;width:3px;height:50%;background:#fffb;transform-origin:0 0;transform:rotate(var(--a))}
+.item{position:absolute;left:50%;top:50%;width:132px;margin:-60px 0 0 -66px;text-align:center;transform:rotate(var(--a)) translateY(-208px) rotate(calc(var(--a)*-1 + var(--inv,0deg))) scale(var(--sc,1));cursor:pointer;transition:filter .2s}
+.item .pic{display:block;width:100px;height:88px;margin:0 auto;object-fit:contain;filter:drop-shadow(0 3px 2px #0003);transition:transform .25s}
+.item .lab{display:inline-block;margin-top:2px;padding:1px 12px;border-radius:14px;background:#fffd;font-size:19px;font-weight:600;color:#222;min-width:64px;box-shadow:0 2px 3px #0002}
+.nowords .lab{visibility:hidden}
+.item.hov .pic{transform:scale(1.08)}
+.item.pop .pic{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.25)}}
+.item.ok .pic{transform:scale(1.12);filter:drop-shadow(0 0 8px #3be06b)}
+.item.ok .lab{background:#c8ffd6;box-shadow:0 0 0 3px #3be06b}
+.item.no{animation:shake .4s}
+@keyframes shake{25%{translate:-6px 0}75%{translate:6px 0}}
+.item.hint .pic{animation:hint 1s 3}
+@keyframes hint{50%{filter:drop-shadow(0 0 12px #ffd54a)}}
+.item.dim{opacity:.55;pointer-events:none}
+#hub{position:absolute;left:50%;top:50%;width:196px;height:196px;margin:-98px 0 0 -98px;border-radius:50%;background:radial-gradient(#fffdf2,#ffe9a8);border:9px solid #f0b834;box-shadow:0 4px 10px #0005,inset 0 0 14px #fff;display:flex;align-items:center;justify-content:center}
+#hub span{font-size:150px;font-weight:600;color:#d82525;line-height:1;margin-top:-18px;text-shadow:0 3px 0 #9a1616}
+#pointer{position:absolute;left:50%;top:0;margin-left:-28px;width:56px;height:60px;z-index:5;filter:drop-shadow(0 4px 3px #0006)}
+#pointer:before{content:"";position:absolute;inset:0;background:linear-gradient(#ffd45a,#f09a14);clip-path:polygon(0 0,100% 0,50% 100%);}
+#pointer:after{content:"";position:absolute;left:12px;top:8px;width:36px;height:28px;background:#f2593a;clip-path:polygon(0 0,100% 0,50% 100%)}
+.bulb{position:absolute;width:16px;height:16px;border-radius:50%;background:#fff6c0;box-shadow:0 0 8px 3px #fff3a0;animation:chase 1.6s infinite}
+@keyframes chase{0%,100%{opacity:.35}50%{opacity:1}}
+#side{position:absolute;right:18px;top:96px;width:260px;padding:46px 14px 14px;background:linear-gradient(#fbe6b8,#f2cf8a);border:6px solid #b07a38;border-radius:20px;z-index:4}
+#side h3{position:absolute;top:-22px;left:30px;right:30px;margin:0;text-align:center;background:#8d5a28;color:#fff3d0;border-radius:14px;font-size:25px;padding:3px 0;border:3px solid #e8b53a}
+.mode{display:flex;align-items:center;gap:8px;width:100%;margin:8px 0;padding:14px 12px;border:4px solid #fff;border-radius:22px;font:600 25px Readex;color:#2b2b2b;cursor:pointer;box-shadow:0 4px 0 #0003}
+.mode[data-m=discover]{background:#9be66c}.mode[data-m=discriminate]{background:#d8c6ff}.mode[data-m=understand]{background:#e7d0ff}
+.mode.on{outline:5px solid #ffcf3a;transform:scale(1.04)}
+
+#spin{display:flex;align-items:center;justify-content:center;gap:10px;position:absolute;right:30px;bottom:34px;width:300px;height:86px;border-radius:44px;border:6px solid #f6d54a;background:linear-gradient(#5be26a,#1ea63a);color:#fff;font:600 34px Readex;cursor:pointer;box-shadow:0 6px 0 #0a6a1e,0 10px 14px #0005;z-index:6}
+#spin:disabled{filter:grayscale(.7);opacity:.7;cursor:default}
+.ibtn{position:absolute;top:14px;width:64px;height:64px;border-radius:50%;border:5px solid #f3c542;background:radial-gradient(#4aa8ff,#1c6fd0);color:#fff;font-size:28px;cursor:pointer;z-index:9;box-shadow:0 3px 6px #0005}
+#bHome{right:100px}#bSet{right:22px}#bSnd{left:22px;background:radial-gradient(#ffa84a,#d06c1c)}
+#chip{position:absolute;left:100px;top:22px;height:52px;padding:0 22px;background:#fbe6b8;border:4px solid #e8b53a;border-radius:26px;font-size:24px;font-weight:600;line-height:44px;z-index:9}
+#teacher{position:absolute;left:10px;bottom:0;width:300px;height:640px;z-index:5;pointer-events:none}
+#teacher img{position:absolute;left:30px;bottom:0;height:520px;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite;transition:opacity .2s}
+.calm #teacher img{animation:none}
+@keyframes breathe{50%{transform:scaleY(1.012) translateY(-2px)}}
+#bubble{position:absolute;left:30px;top:0;width:250px;min-height:130px;padding:14px;background:#fff;border:4px solid #bcd3ee;border-radius:30px;font-size:25px;font-weight:600;color:#1b3a73;text-align:center;line-height:1.35;pointer-events:none;box-shadow:0 4px 8px #0003}
+#bubble:after{content:"";position:absolute;left:110px;bottom:-24px;border:14px solid transparent;border-top:20px solid #fff}
+#bubble em{color:#d82525;font-style:normal;font-size:34px}
+#score{position:absolute;left:353px;top:727px;width:660px;text-align:center;font-size:24px;font-weight:600;color:#fff;text-shadow:0 2px 3px #0008;z-index:7}
+#zoom{position:absolute;left:0;top:0;right:0;bottom:0;z-index:12;display:none;align-items:center;justify-content:center;background:#0005}
+#zoom.on{display:flex}
+#zoom .card{background:#fff;border:8px solid #f3c542;border-radius:30px;padding:20px 40px;text-align:center}
+/* Only the picture and word animate, so the touch targets do not move while becoming available. */
+#zoom .zoom-picture{animation:zin .35s;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#zoom .zoom-picture{animation:none}}
+@keyframes zin{from{transform:scale(.4);opacity:0}}
+#zoom img{height:300px;max-width:420px;object-fit:contain}
+#zoom .w{font-size:70px;font-weight:600;color:#222}
+#zoom button{margin:6px;font:600 26px Readex;padding:8px 24px;border-radius:20px;border:3px solid #f3c542;background:#e9f7ff;cursor:pointer}
+#cele{position:absolute;inset:0;z-index:13;display:none;align-items:center;justify-content:center;background:transparent;pointer-events:none}
+#cele.on{display:flex}
+#cele .banner{background:linear-gradient(#ffe27a,#f6b82c);border:4px solid #fff;border-radius:50%;width:176px;height:176px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;font-size:36px;line-height:1.15;font-weight:600;color:#7a3b00;animation:zin .5s;text-align:center;opacity:.95}
+#cele .banner small{display:block;font-size:17px;line-height:1.2}
+.conf{position:absolute;top:-20px;width:14px;height:22px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(820px) rotate(720deg)}}
+.calm .conf{display:none}
+#panel{position:absolute;inset:60px 360px 60px 360px;z-index:14;background:#fffef6;border:8px solid #8d5a28;border-radius:24px;padding:18px 26px;display:none;font-size:21px;overflow:auto;color:#222}
+#panel.on{display:block}
+#panel h2{margin:0 0 8px;font-size:30px}
+#panel .row{display:flex;align-items:center;gap:10px;margin:7px 0;flex-wrap:wrap}
+#panel button,#panel select{font:600 20px Readex;padding:6px 14px;border-radius:14px;border:3px solid #c9a35a;background:#fff2cf;cursor:pointer}
+#panel button.on{background:#9be66c}
+#panel table{width:100%;border-collapse:collapse;font-size:18px}#panel td,#panel th{border-bottom:1px solid #ddd;padding:3px 6px;text-align:right}
+
+.item.hintA::after{content:'';position:absolute;left:50%;top:-34px;margin-left:-16px;border:16px solid transparent;border-top:26px solid #ffb300;filter:drop-shadow(0 2px 0 #0006);animation:bob .7s infinite alternate;pointer-events:none}@keyframes bob{to{transform:translateY(8px)}}
+.tm-root{z-index:6}
+
+#side,#spin{transition:opacity .35s}.hintR #side,.hintR #spin{opacity:0;pointer-events:none}
+#pointer{top:-8px}
+
+#wheelWrap:after{content:'';position:absolute;left:50%;bottom:-34px;width:230px;height:46px;margin-left:-115px;background:linear-gradient(#b9783c,#7a4b25);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);z-index:-1;filter:drop-shadow(0 6px 4px #0005)}
+#stage:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#0000 55%,#0003 100%);pointer-events:none}
+@media (orientation:portrait) and (max-width:700px){body:after{content:"أدِر الجهاز بالعرض لتلعب";position:fixed;left:0;right:0;top:0;padding:14px;background:#8d5a28;color:#fff3d0;font:600 18px Readex,system-ui;text-align:center;z-index:99;direction:rtl}}
+
+/* EXPERIMENTAL (?hintproto=1 only): calm ring around the specific target picture. Slow breathing (2.4 s), no flashing; static when calm or reduced motion. */
+.item.hintRing .pic{outline:7px solid #ffb300;outline-offset:4px;border-radius:50%;box-shadow:0 0 0 12px #ffd54a55,0 0 26px 10px #ffd54a88;animation:ringBreath 2.4s ease-in-out infinite}
+@keyframes ringBreath{50%{box-shadow:0 0 0 16px #ffd54a33,0 0 34px 14px #ffd54a55}}
+body.calm .item.hintRing .pic,.calm .item.hintRing .pic{animation:none}
+@media (prefers-reduced-motion:reduce){.item.hintRing .pic{animation:none}}
+
+/* EXPERIMENTAL (?hintproto=1): bigger answer counter on a gold plate in the right column (not on the wheel, not at the bottom edge). 36 px label = about 17 px at 640x360 (stage scale 0.47). Arabic-Indic numerals come from HINDI(). */
+body.hp #score{left:1030px;top:448px;width:320px;height:auto;padding:10px 8px 12px;border:5px solid #e0a21c;border-radius:24px;background:linear-gradient(#ffe38a,#f6c744);color:#4a2c05;text-shadow:none;box-shadow:0 4px 10px #0005,inset 0 0 10px #fff9;line-height:1.15;font-weight:700}
+body.hp #score:empty{display:none}
+body.hp #score .sl{font-size:36px;white-space:nowrap}
+body.hp #score .sn{font-size:56px;font-weight:800;direction:rtl}
+/* EXPERIMENTAL: where the 16:9 stage leaves bands (4:3, tall windows) show the same garden, blurred, instead of flat dark green. The stage itself is never stretched. */
+body.hp::before{content:'';position:fixed;inset:-30px;background:url(../assets/bg/wheel_garden.webp) center/cover;filter:blur(14px) brightness(.8);z-index:0}
+body.hp #stage{z-index:1}
+/* PROTOTYPE true 4:3 layout (?hintproto=1&layout=43): own 1024x768 stage, wheel 92%, compact right column; teacher scaled uniformly */
+body.l43 #stage{width:1024px}
+body.l43 #title{left:298px;top:-12px;width:440px}
+body.l43 #wheelWrap{left:215px;top:76px;transform:scale(.92);transform-origin:0 0}
+body.l43 #side{right:8px;top:92px;width:190px;padding:44px 8px 10px}
+body.l43 #spin{right:10px;bottom:22px;width:230px;height:78px}
+body.l43 #bHome{right:84px}body.l43 #bSet{right:10px}body.l43 #bSnd{left:10px}body.l43 #chip{left:86px}
+body.l43 #teacher{left:0;transform:scale(.71);transform-origin:left bottom}
+body.l43 #panel{inset:50px 120px 50px 120px}
+body.l43 #score{left:826px;top:430px;width:190px;padding:8px 4px 10px}
+body.l43 #score .sl{font-size:25px}body.l43 #score .sn{font-size:46px}
+body.l43 #teacher{transform:none;scale:.71;transform-origin:left bottom}
+body.l43 #side h3{font-size:20px;white-space:nowrap;left:14px;right:14px}
+body.l43 #side button{font-size:20px;padding-left:6px;padding-right:6px}
+body.l43 #spin{font-size:28px;white-space:nowrap;gap:6px}
+body.l43 #score .sl{font-size:21px}
+body.l43 #bubble{top:-200px}
+body.l43 .item .lab{font-size:23px;padding:1px 14px}
+body.l43 #score .sn{font-size:40px;white-space:nowrap}
+body.l43 #panel{inset:24px 24px 24px 24px;font-size:18px;padding:12px 18px}
+/* 4:3 counter alternatives (?counter=bc | tl), prototype. Default stays the right column. */
+body.l43.cbc #score{left:352px;top:694px;width:320px;padding:4px 10px 6px;display:flex;align-items:baseline;justify-content:center;gap:14px;white-space:nowrap}
+body.l43.cbc #score .sl{font-size:24px}body.l43.cbc #score .sn{font-size:36px}
+body.l43.ctl #score{left:12px;top:70px;width:210px;padding:4px 6px 8px}
+body.l43.ctl #bubble{top:-80px}
+/* speech bubble follows the teacher to the right edge during the right-side hint route (4:3) */
+body.l43.tr #bubble{left:1090px;top:-75px}
+/* 4:3 teacher panel: two columns so everything fits without scrolling (prototype); rows never split across columns */
+body.l43 #panel{column-count:2;column-gap:28px;column-rule:2px solid #e8d7a8}
+body.l43 #panel>*{break-inside:avoid}
+body.l43 #panel>h2,body.l43 #panel>h3{column-span:all}
+body.l43 #panel{font-size:16px;padding:10px 16px;column-fill:auto}
+body.l43 #panel button{font-size:16px}
+body.l43 #panel button,body.l43 #panel select{min-height:44px}
+/* Taha (counter alternative A approved for the experiment): bottom row under the wheel = counter + spin; right column stays visible during the teacher's right-side route */
+body.l43 #score{left:300px;top:692px;width:272px;padding:3px 8px 5px}
+body.l43 #score .sl{font-size:22px}body.l43 #score .sn{font-size:34px}
+body.l43 #spin{right:auto;left:590px;bottom:12px;width:222px;height:68px;font-size:26px;white-space:nowrap}
+body.l43 .hintR #side,body.l43 .hintR #spin{opacity:1;pointer-events:auto}
+body.l43 #spin:disabled{opacity:.6}
+body.l43 #side{top:90px;padding:40px 8px 8px}
+body.l43 .mode{margin:6px 0;padding:8px 8px}
+/* touch: real size at least 44 px at any window size (--k = stage scale) */
+body.l43 #side button,body.l43 #spin,body.l43 #bHome,body.l43 #bSet,body.l43 #bSnd,body.l43 #zoom button,body.l43 #panel button,body.l43 #panel select{min-width:calc(44px / var(--k,1));min-height:calc(44px / var(--k,1))}
+body.l43.cbc #score{left:276px;width:262px}
+body.l43 #spin{left:552px;width:222px}
+body.l43.cbc #score{left:266px;width:280px;padding:3px 6px 5px;gap:8px;overflow:hidden}
+body.l43.cbc #score .sl{font-size:19px}body.l43.cbc #score .sn{font-size:30px}
+body.l43 #spin{left:558px}
+@media (prefers-reduced-motion:reduce){body.l43 .conf{display:none}body.l43 #teacher img{animation:none}}
+body.l43 #score:empty{display:none}
+/* real-pixel spacing between touch targets (>= 8 real px at any window size, 4:3) */
+body.l43 #bHome{right:calc(10px + max(64px, 44px / var(--k,1)) + max(10px, 9px / var(--k,1)))}
+body.l43 .mode{margin:max(8px, 9px / var(--k,1)) 0}
+body.l43 .mode{padding-top:4px;padding-bottom:4px}
+/* 16:9 option B (trial, Taha 8:03): counter and spin below the wheel (flanking its base), wheel and panel unchanged, no fade, teacher 350 px high (scale .745, trial) */
+body.hp:not(.l43) #bubble{min-height:0;padding:8px 14px 10px;top:auto;bottom:var(--bubb,403px)} /* bubble bottom 30 units above the teacher head (head top = 765 - height) */
+/* teacher standing on the right (target on the right half): the panel sits right above the head, so the bubble goes beside the head at the right edge, narrow, growing downward; tail points to the head. UNTESTED in browser when written. */
+body.hp:not(.l43).tr #bubble{left:1206px;top:272px;bottom:auto;width:140px;padding:8px 10px 10px;font-size:21px;line-height:1.3}
+body.hp:not(.l43).tr #bubble em{font-size:28px}
+body.hp:not(.l43).tr #bubble:after{left:-31px;bottom:auto;top:26px;border:14px solid transparent;border-right:20px solid #fff;border-top:14px solid transparent}
+body.hp:not(.l43) #score{left:214px;top:692px;width:388px;height:auto;padding:3px 6px 5px;display:flex;align-items:baseline;justify-content:center;gap:8px;white-space:nowrap;overflow:hidden;border-width:4px;border-radius:20px}
+body.hp:not(.l43) #score .sl{font-size:30px}body.hp:not(.l43) #score .sn{font-size:40px}
+body.hp:not(.l43) #spin{right:auto;left:792px;bottom:12px;width:214px;height:68px;font-size:26px;white-space:nowrap;gap:6px}
+body.hp:not(.l43) .hintR #side,body.hp:not(.l43) .hintR #spin{opacity:1;pointer-events:auto}
+/* 16:9 trial: same real-pixel touch rules as 4:3 (>= 44 px targets, >= 8 px gaps) */
+body.hp:not(.l43) #side button,body.hp:not(.l43) #spin,body.hp:not(.l43) #bHome,body.hp:not(.l43) #bSet,body.hp:not(.l43) #bSnd,body.hp:not(.l43) #zoom button,body.hp:not(.l43) #panel button,body.hp:not(.l43) #panel select{min-width:calc(44px / var(--k,1));min-height:calc(44px / var(--k,1))}
+body.hp:not(.l43) #bHome{right:calc(22px + max(64px, 44px / var(--k,1)) + max(10px, 9px / var(--k,1)))}
+body.hp:not(.l43) .mode{margin:max(8px, 9px / var(--k,1)) 0}
+body.hp:not(.l43) .mode{padding-top:8px;padding-bottom:8px}
+
+/* SMALL-SCREEN TEXT (hintproto only, never below 17 real px for the bubble, 16 for the counter label): font-size in stage units = real px / stage scale (--k). Larger on small windows, unchanged when the window is big. UNTESTED in browser when written (check overflow of #score and bubble overlap). */
+body.hp #bubble{font-size:max(25px,17px / var(--k,1))}
+body.hp #bubble em{font-size:max(34px,22px / var(--k,1))}
+body.hp:not(.l43) #score .sl{font-size:max(30px,16px / var(--k,1))}
+body.hp:not(.l43) #score .sn{font-size:max(40px,22px / var(--k,1))}
+body.hp.l43 #score .sl{font-size:max(19px,16px / var(--k,1))}
+body.hp.l43 #score .sn{font-size:max(30px,22px / var(--k,1))}
+
+/* 4:3 very small windows: counter label over number so 16 real px text fits (checked at 640x480 in the browser). */
+@media (max-width:820px){body.hp.l43.cbc #score{flex-direction:column;align-items:center;gap:0;top:auto;bottom:4px;line-height:1;padding:3px 6px 4px;width:240px;left:286px}}
+
+/* 16:9 windows shorter than 420 px: the counter at 16 real px touches the wheel foot (hint_proto H check at 640x360), so the old unit sizes stay there (about 14 px label). Space does not allow more. */
+@media (max-height:420px){body.hp:not(.l43) #score .sl{font-size:30px}body.hp:not(.l43) #score .sn{font-size:40px}}
+
+/* VERTICAL TRIAL (?hintproto=1&layout=pv): own 768 x 1024 stage. Wheel on top, bubble beside the teacher, counter and spin in one row, play modes in their own row, teacher stays at the bottom left and points from his place (ring is the reference). Horizontal layouts are untouched: every rule starts with body.pv. UNTESTED when written. */
+body.pv #stage{width:768px;height:1024px}
+body.pv #title{left:219px;top:12px}
+/* old (d1d90bc): left:87px;top:90px;scale .9. New (8183435 was .8 top 66 but covered the title): scale .76 top 92 so long bubbles clear the wheel foot */
+body.pv #wheelWrap{left:133px;top:92px;transform:scale(.76);transform-origin:0 0}
+body.pv #score{left:190px !important;top:806px !important;bottom:auto !important;width:270px !important;height:auto;flex-direction:row !important;gap:8px !important;line-height:1.1 !important}
+body.pv #spin{left:490px;right:auto;top:806px;bottom:auto;width:240px;height:56px}
+body.pv #side{left:190px;right:auto;top:890px;width:540px;padding:40px 8px 8px;display:flex;gap:14px}
+body.pv #side h3{font-size:22px;white-space:nowrap}
+body.pv #side .mode{margin:0;flex:1 1 0;min-width:0;padding:6px 6px;font-size:19px}
+body.pv #bubble{position:absolute;left:176px;top:auto;bottom:228px;width:540px;min-height:0;padding:8px 14px 10px;z-index:6;font-size:max(25px,17px / var(--k,1));line-height:1.2}
+body.pv #bubble em{font-size:max(34px,22px / var(--k,1))}
+body.pv #bubble:after{left:-31px;bottom:auto;top:20px;border:14px solid transparent;border-right:20px solid #fff;border-top:14px solid transparent}
+
+/* Shared hint system (owner 2026-12-04): the CORRECT CARD glows (identity follows the card when the wheel turns); the teacher stays still and only says «انظر هنا». Calm breathing ring, same language as hintRing; static in calm mode / reduced motion. */
+.item.hint-glow .pic{outline:7px solid #ffb300;outline-offset:4px;border-radius:50%;box-shadow:0 0 0 12px #ffd54a55,0 0 26px 10px #ffd54a88;animation:ringBreath 2.4s ease-in-out infinite}
+body.calm .item.hint-glow .pic,.calm .item.hint-glow .pic{animation:none}
+@media (prefers-reduced-motion:reduce){.item.hint-glow .pic{animation:none}}
+
+#wheel{touch-action:none} /* a finger drag turns the wheel; without this the browser takes the touch for panning and cancels the pointer */

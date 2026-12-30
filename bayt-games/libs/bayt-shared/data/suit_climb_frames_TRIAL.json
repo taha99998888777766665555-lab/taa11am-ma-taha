@@ -1,0 +1,712 @@
+{
+ "_note": "TRIAL, provisional. hand anchors are skin-blob centroids in 1280x1760 frame space, NOT validated palm points; D13 measures the drawn palm. Stored frames face image right, foot anchor (620,1691).",
+ "frames": {
+  "sc_p1": {
+   "footY": 1691,
+   "footRawBottom": 1378,
+   "scale": 1.18,
+   "offset": [
+    84,
+    65
+   ],
+   "faceOverlay": false,
+   "handCandidates": [
+    [
+     1016,
+     327
+    ],
+    [
+     965,
+     169
+    ]
+   ],
+   "handsRaw": [
+    [
+     790,
+     222
+    ],
+    [
+     747,
+     88
+    ]
+   ]
+  },
+  "sc_p2b": {
+   "footY": 1691,
+   "footRawBottom": 1354,
+   "scale": 1.18,
+   "offset": [
+    59,
+    93
+   ],
+   "faceOverlay": false,
+   "handCandidates": [
+    [
+     1047,
+     231
+    ]
+   ],
+   "handsRaw": [
+    [
+     837,
+     117
+    ]
+   ]
+  },
+  "sc_p3b": {
+   "footY": 1691,
+   "footRawBottom": 1351,
+   "scale": 1.18,
+   "offset": [
+    126,
+    97
+   ],
+   "faceOverlay": false,
+   "handCandidates": [
+    [
+     1003,
+     688
+    ],
+    [
+     992,
+     556
+    ]
+   ],
+   "handsRaw": [
+    [
+     743,
+     501
+    ],
+    [
+     734,
+     389
+    ]
+   ]
+  },
+  "sc_p4b": {
+   "footY": 1691,
+   "footRawBottom": 1366,
+   "scale": 1.18,
+   "offset": [
+    83,
+    79
+   ],
+   "faceOverlay": false,
+   "handCandidates": [
+    [
+     1039,
+     470
+    ],
+    [
+     1016,
+     293
+    ]
+   ],
+   "handsRaw": [
+    [
+     810,
+     331
+    ],
+    [
+     791,
+     181
+    ]
+   ]
+  },
+  "sc_p5": {
+   "footY": 1691,
+   "footRawBottom": 1355,
+   "scale": 1.18,
+   "offset": [
+    41,
+    92
+   ],
+   "faceOverlay": false,
+   "handCandidates": [
+    [
+     1025,
+     231
+    ],
+    [
+     781,
+     809
+    ]
+   ],
+   "handsRaw": [
+    [
+     834,
+     118
+    ],
+    [
+     627,
+     608
+    ]
+   ]
+  },
+  "sc_p1c": {
+   "footY": 1691,
+   "footRawBottom": 1381,
+   "scale": 1.18,
+   "offset": [
+    64,
+    61
+   ],
+   "faceOverlay": false,
+   "handCandidates": [
+    [
+     937,
+     144
+    ],
+    [
+     922,
+     486
+    ]
+   ],
+   "handsRaw": [
+    [
+     740,
+     70
+    ],
+    [
+     727,
+     360
+    ]
+   ]
+  },
+  "bk_b0": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    54,
+    208
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "handsRaw": [
+    [
+     345,
+     761
+    ],
+    [
+     726,
+     766
+    ]
+   ],
+   "handCandidates": [
+    [
+     415,
+     1005
+    ],
+    [
+     815,
+     1010
+    ]
+   ],
+   "note": "bk_b8 first hand = carry hand; others unlabelled skin-blob centroids (not validated palm points)"
+  },
+  "bk_b1": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    46,
+    210
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "handsRaw": [
+    [
+     361,
+     62
+    ],
+    [
+     721,
+     54
+    ]
+   ],
+   "handCandidates": [
+    [
+     424,
+     275
+    ],
+    [
+     801,
+     267
+    ]
+   ],
+   "note": "bk_b8 first hand = carry hand; others unlabelled skin-blob centroids (not validated palm points)"
+  },
+  "bk_b2": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    94,
+    257
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "handsRaw": [
+    [
+     402,
+     52
+    ],
+    [
+     719,
+     310
+    ]
+   ],
+   "handCandidates": [
+    [
+     515,
+     311
+    ],
+    [
+     847,
+     582
+    ]
+   ],
+   "note": "bk_b8 first hand = carry hand; others unlabelled skin-blob centroids (not validated palm points)"
+  },
+  "bk_b3": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    116,
+    216
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "handsRaw": [
+    [
+     732,
+     47
+    ],
+    [
+     333,
+     337
+    ]
+   ],
+   "handCandidates": [
+    [
+     883,
+     265
+    ],
+    [
+     465,
+     569
+    ]
+   ],
+   "note": "bk_b8 first hand = carry hand; others unlabelled skin-blob centroids (not validated palm points)"
+  },
+  "bk_b4": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    49,
+    234
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "handsRaw": [
+    [
+     718,
+     80
+    ],
+    [
+     369,
+     83
+    ]
+   ],
+   "handCandidates": [
+    [
+     801,
+     318
+    ],
+    [
+     436,
+     321
+    ]
+   ],
+   "note": "bk_b8 first hand = carry hand; others unlabelled skin-blob centroids (not validated palm points)"
+  },
+  "bk_b5": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    61,
+    235
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "handsRaw": [
+    [
+     734,
+     79
+    ],
+    [
+     371,
+     315
+    ]
+   ],
+   "handCandidates": [
+    [
+     830,
+     318
+    ],
+    [
+     450,
+     565
+    ]
+   ],
+   "note": "bk_b8 first hand = carry hand; others unlabelled skin-blob centroids (not validated palm points)"
+  },
+  "bk_b6": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    54,
+    230
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "handsRaw": [
+    [
+     741,
+     63
+    ],
+    [
+     323,
+     370
+    ]
+   ],
+   "handCandidates": [
+    [
+     830,
+     296
+    ],
+    [
+     392,
+     618
+    ]
+   ],
+   "note": "bk_b8 first hand = carry hand; others unlabelled skin-blob centroids (not validated palm points)"
+  },
+  "bk_b7": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    101,
+    262
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "handsRaw": [
+    [
+     739,
+     234
+    ],
+    [
+     349,
+     242
+    ]
+   ],
+   "handCandidates": [
+    [
+     875,
+     507
+    ],
+    [
+     467,
+     516
+    ]
+   ],
+   "note": "bk_b8 first hand = carry hand; others unlabelled skin-blob centroids (not validated palm points)"
+  },
+  "bk_b8": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    102,
+    256
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "handsRaw": [
+    [
+     841,
+     458
+    ],
+    [
+     348,
+     242
+    ]
+   ],
+   "handCandidates": [
+    [
+     983,
+     736
+    ],
+    [
+     467,
+     510
+    ]
+   ],
+   "note": "bk_b8 first hand = carry hand; others unlabelled skin-blob centroids (not validated palm points)"
+  },
+  "bk_b9": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    50,
+    215
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "handsRaw": [
+    [
+     346,
+     757
+    ],
+    [
+     728,
+     765
+    ]
+   ],
+   "handCandidates": [
+    [
+     412,
+     1008
+    ],
+    [
+     813,
+     1016
+    ]
+   ],
+   "note": "bk_b8 first hand = carry hand; others unlabelled skin-blob centroids (not validated palm points)"
+  },
+  "bk_t1": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    65,
+    211
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "handsRaw": [
+    [
+     362,
+     765
+    ],
+    [
+     702,
+     760
+    ]
+   ],
+   "handCandidates": [
+    [
+     444,
+     1012
+    ],
+    [
+     800,
+     1007
+    ]
+   ],
+   "note": "MANUAL palm anchors (eyeballed from the frame crop at 11:29, both hands hanging at hip level); the skin detector does not find these shaded hands, so D13 auto-measure is not valid for this frame; needs visual overlay check"
+  },
+  "bk_bag_onback": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    54,
+    210
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "handsRaw": [
+    [
+     344,
+     759
+    ],
+    [
+     733,
+     768
+    ]
+   ],
+   "handCandidates": [
+    [
+     414,
+     1005
+    ],
+    [
+     822,
+     1015
+    ]
+   ],
+   "note": "bag frame, skin-blob hand centroids, not validated palm points; bag opening point NOT yet defined"
+  },
+  "bk_bag_putin": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    54,
+    209
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "handsRaw": [
+    [
+     649,
+     193
+    ],
+    [
+     338,
+     760
+    ]
+   ],
+   "handCandidates": [
+    [
+     734,
+     411
+    ],
+    [
+     408,
+     1005
+    ]
+   ],
+   "note": "bag frame, skin-blob hand centroids, not validated palm points; bag opening point NOT yet defined"
+  },
+  "bk_g1": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    97,
+    255
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "lowgrip": true,
+   "handCandidates": [
+    [
+     453,
+     561
+    ],
+    [
+     862,
+     563
+    ]
+   ],
+   "note": "low-grip family, generated 4 Dec 11:40, provisional; handCandidates are skin-blob centroids, not validated palm points; hand height above foot = 1130 canvas px"
+  },
+  "bk_g2": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    2,
+    239
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "lowgrip": true,
+   "handCandidates": [
+    [
+     350,
+     557
+    ],
+    [
+     790,
+     557
+    ]
+   ],
+   "note": "low-grip family, generated 4 Dec 11:40, provisional; handCandidates are skin-blob centroids, not validated palm points; hand height above foot = 1134 canvas px"
+  },
+  "bk_g3": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    2,
+    253
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "lowgrip": true,
+   "handCandidates": [
+    [
+     378,
+     840
+    ],
+    [
+     757,
+     831
+    ]
+   ],
+   "note": "low-grip family, generated 4 Dec 11:40, provisional; handCandidates are skin-blob centroids, not validated palm points; hand height above foot = 851 canvas px"
+  },
+  "bk_g4": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    109,
+    283
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "lowgrip": true,
+   "handCandidates": [
+    [
+     473,
+     813
+    ],
+    [
+     864,
+     819
+    ]
+   ],
+   "note": "low-grip family, generated 4 Dec 11:40, provisional; handCandidates are skin-blob centroids, not validated palm points; hand height above foot = 878 canvas px"
+  },
+  "bk_g5": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    -5,
+    273
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "lowgrip": true,
+   "handCandidates": [
+    [
+     304,
+     976
+    ],
+    [
+     817,
+     972
+    ]
+   ],
+   "note": "low-grip family, generated 4 Dec 11:40, provisional; handCandidates are skin-blob centroids, not validated palm points; hand height above foot = 715 canvas px"
+  },
+  "bk_g6": {
+   "footY": 1691,
+   "scale": 1.0475852272727273,
+   "offset": [
+    108,
+    299
+   ],
+   "faceOverlay": false,
+   "back_view": true,
+   "lowgrip": true,
+   "handCandidates": [
+    [
+     393,
+     988
+    ],
+    [
+     952,
+     987
+    ]
+   ],
+   "note": "low-grip family, generated 4 Dec 11:40, provisional; handCandidates are skin-blob centroids, not validated palm points; hand height above foot = 703 canvas px"
+  }
+ }
+}

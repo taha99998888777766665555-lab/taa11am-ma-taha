@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المتجر — دراسة تطويرية</title>
+<style>
+@font-face{font-family:"Readex Pro";src:url("../assets/fonts/readex-pro/readex-pro-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Readex Pro";src:url("../assets/fonts/readex-pro/readex-pro-arabic-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#0f1b2b;--panel:#16263a;--panel2:#1d3149;--ink:#f3f7fb;--muted:#a9bdd4;--line:#2a3f5a;--effort:#f0a63a;--mastery:#3fb6a8;--indep:#7d8cf5;--ok:#59c07b;--bad:#e0654f}
+*{box-sizing:border-box}
+body{margin:0;padding:16px 18px 30px;background:var(--bg);color:var(--ink);font-family:"Readex Pro",system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1300px;margin:0 auto}
+h1{margin:0;font-size:24px;font-weight:600}
+h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.top{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}
+.wallets{display:flex;gap:10px;flex-wrap:wrap}
+.wallet{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:44px}
+.dot{width:10px;height:10px;border-radius:50%}
+.wallet b{font-size:18px}.wallet small{color:var(--muted);font-size:11px;display:block;line-height:1.1}
+.rule{margin-top:14px;background:#152a24;border:1px solid #2c5a48;color:#bfe8d6;border-radius:14px;padding:12px 14px;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(320px,1fr) minmax(360px,1.35fr);gap:16px;margin-top:16px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.tabs button{flex:0 0 auto;min-height:44px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-family:inherit;font-size:13px;cursor:pointer}
+.tabs button[aria-selected="true"]{border-color:#3f6a99;box-shadow:0 0 0 1px #3f6a99 inset}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:10px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;min-height:132px}
+.card h3{font-size:14px;margin:0}
+.card .price{font-size:12px;color:var(--effort)}
+.card .desc{font-size:11px;color:var(--muted);line-height:1.5}
+.card .row{display:flex;gap:6px;margin-top:auto}
+button{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#25405c;color:var(--ink);font-family:inherit;font-size:12px;cursor:pointer}
+button[disabled]{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent}
+.pill{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);align-self:flex-start}
+.pill.owned{color:var(--ok);border-color:var(--ok)}
+.pill.equipped{color:#9cc7f5;border-color:#3f6a99}
+.pill.badge{color:var(--mastery);border-color:var(--mastery)}
+.preview{display:grid;gap:12px}
+.stage{background:linear-gradient(180deg,#1b2c40,#12202f);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;place-items:center;min-height:300px}
+.stage svg{max-width:100%;height:auto}
+.hint{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+.toast{position:fixed;inset-inline:0;bottom:16px;display:flex;justify-content:center;pointer-events:none}
+.toast span{background:#0b1622;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:13px;opacity:0;transition:opacity .2s}
+.toast span.show{opacity:1}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+th,td{text-align:right;padding:8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:400}
+a.link{color:#9cc7f5}
+ul.notes{margin:6px 0 0;padding-inline-start:18px;font-size:12px;line-height:1.8;color:#cfe0f2}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+@media print{.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>المتجر — دراسة تطويرية</h1>
+      <div class="sub">نموذج بصري ووظيفي ببيانات اصطناعية · مبني على المتجر القائم عند <span dir="ltr">a7e8450</span> · مرتبط بحقيبة مسك وسجل الشهادات</div>
+    </div>
+    <div class="wallets" id="wallets"></div>
+  </div>
+
+  <div class="rule"><b>القاعدة:</b> يُشترى بالجهد فقط. الإتقان والاستقلالية شارات تُكتسب بالأداء ولا تُشترى بأي ثمن — والمنطق يرفض الشراء بهما، لا الواجهة وحدها.</div>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>معاينة الشخصية والغرفة</h2>
+      <div class="preview">
+        <div>
+          <div class="stage" id="charStage"></div>
+          <div class="hint">الشخصية هنا مجسّم محايد: المقتنيات تُعرض في خاناتها حتى تُوصل الشخصية المعتمدة، ولا تُعدّل ملامحها.</div>
+        </div>
+        <div>
+          <div class="stage" id="roomStage"></div>
+          <div class="hint">غرفة الشخصية: خلفية + سجادة + عنصر واحد.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>المعروض</h2>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="grid" id="grid"></div>
+      <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="ghost" id="btnExport">تنزيل نسخة (JSON)</button>
+        <button class="ghost" id="btnImport">استعادة من ملف</button>
+        <input type="file" id="fileInput" accept="application/json" hidden>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" style="margin-top:16px">
+    <h2>ما تحفظه هذه الدراسة من المتجر الحالي</h2>
+    <table>
+      <thead><tr><th>العنصر الحالي</th><th>النوع في التطبيق</th><th>السعر (نجوم)</th><th>مكانه في التصور الجديد</th></tr></thead>
+      <tbody id="legacyRows"></tbody>
+    </table>
+    <ul class="notes">
+      <li>المتجر الحالي مخفي في المرشح التطويري، وأصوله وعناصره ومنطق شرائه محفوظة هنا بلا حذف ولا إعادة تسمية.</li>
+      <li>منطق الشراء القديم: ملكية في <code>taha_store_owned</code>، تعيين في <code>taha_store_equipped</code>، شراء عبر سجل اليوم <code>BaytLedger.buy(id,cost)</code>، ورصيد النجوم <code>taha_app_stars</code>. هنا: نفس التسلسل (ملكية ← تعيين ← خصم مرة واحدة) بمحفظة جهد منفصلة.</li>
+      <li>ما يُضاف: ملابس وإكسسوارات وحقائب وتزيين غرفة قابلة للاستخدام الفعلي، لا إيموجي فقط.</li>
+      <li>الشارات (إتقان/استقلالية) لا تظهر بزر شراء إطلاقًا، والمنطق يرفض شراءها برمز <code>NOT_PURCHASABLE</code>.</li>
+      <li>روابط: <a class="link" href="../mesk-bag/index.html">حقيبة مسك</a> · <a class="link" href="../cert-log/index.html">سجل الشهادات</a></li>
+    </ul>
+  </section>
+
+  <section class="panel" style="margin-top:16px">
+    <h2>أسئلة للمالك قبل البناء داخل التطبيق</h2>
+    <ul class="notes">
+      <li>هل يُحوَّل رصيد النجوم الحالي إلى جهد، أم يبقى منفصلًا مع منع الشراء بالنجوم؟</li>
+      <li>هل العناصر الحالية (خلفيات/شخصيات/ملصقات) تبقى قابلة للشراء بالجهد أم تُمنح لمن يملكها مجانًا؟</li>
+      <li>هل تُباع الملابس لكل طالب على حدة أم تُشارك بين طلاب الجهاز؟</li>
+      <li>هل تحتاج بعض العناصر شرط إتقان للاستخدام (تُمنح لا تُشترى)؟</li>
+    </ul>
+  </section>
+</div>
+<div class="toast" aria-live="polite"><span id="toast"></span></div>
+
+<script src="store.js"></script>
+<script>
+const KEY = "taa_store_concept_demo";
+const store = StoreConcept.createStore({
+  read: () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } },
+  write: (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+});
+const CATALOG = store.catalog();
+const CATEGORIES = store.categories();
+let active = "clothes";
+
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1900); }
+const byId = (id) => CATALOG.filter(i => i.id === id)[0];
+
+function renderWallets(){
+  const w = store.wallet();
+  document.getElementById("wallets").innerHTML = [
+    ["effort","الجهد", w.effort, "يُشترى به"],
+    ["mastery","الإتقان", w.mastery, "لا يُشترى"],
+    ["indep","الاستقلالية", w.independence, "لا يُشترى"]
+  ].map(([k,label,val,note]) => `<div class="wallet"><span class="dot" style="background:var(--${k})"></span><span><b>${val}</b><small>${label} — ${note}</small></span></div>`).join("");
+}
+
+function renderTabs(){
+  document.getElementById("tabs").innerHTML = CATEGORIES.map(c =>
+    `<button role="tab" data-cat="${c.id}" aria-selected="${c.id===active}">${c.title}</button>`).join("");
+  document.getElementById("tabs").querySelectorAll("button").forEach(b =>
+    b.addEventListener("click", () => { active = b.dataset.cat; renderTabs(); renderGrid(); }));
+}
+
+function renderGrid(){
+  const s = store.state();
+  const items = CATALOG.filter(i => i.category === active);
+  const grid = document.getElementById("grid");
+  if (!items.length){ grid.innerHTML = `<div class="sub">لا عناصر.</div>`; return; }
+  grid.innerHTML = items.map(i => {
+    const owned = s.owned.indexOf(i.id) !== -1;
+    const equipped = Object.values(s.equipped).indexOf(i.id) !== -1;
+    const isBadge = i.purchasable === false;
+    const priceLabel = isBadge ? (i.currency === "mastery" ? "تُكتسب بالإتقان" : "تُكتسب بالاستقلالية") : i.cost + " جهد";
+    return `<article class="card">
+      <span class="pill ${isBadge ? "badge" : owned ? "owned" : ""}">${isBadge ? "شارة" : owned ? (equipped ? "مُعيَّن" : "مملوك") : "للبيع"}</span>
+      <h3>${i.name}</h3>
+      <div class="price">${priceLabel}</div>
+      ${i.desc ? `<div class="desc">${i.desc}</div>` : ""}
+      ${i.legacy ? `<div class="desc">من المتجر الحالي (${i.type})</div>` : ""}
+      <div class="row">
+        ${isBadge
+          ? `<button disabled title="الشارات تُكتسب بالأداء ولا تُشترى">لا يُشترى</button>`
+          : owned
+            ? `<button data-act="equip" data-id="${i.id}" ${equipped ? "disabled" : ""}>${equipped ? "مُعيَّن" : "تعيين"}</button>`
+            : `<button data-act="buy" data-id="${i.id}" ${s.wallets.effort < i.cost ? "disabled" : ""}>شراء</button>`}
+      </div>
+    </article>`;
+  }).join("");
+  grid.querySelectorAll("button[data-act]").forEach(b => b.addEventListener("click", () => {
+    try {
+      if (b.dataset.act === "buy") { const r = store.buy(b.dataset.id); toast(r.bought ? "تم الشراء بالجهد" : "مملوك مسبقًا"); }
+      else { store.equip(b.dataset.id); toast("تم التعيين"); }
+      renderAll();
+    } catch (e) { toast(e.message); }
+  }));
+}
+
+function charSvg(s){
+  const worn = Object.values(s.equipped).map(byId).filter(Boolean);
+  const torso = worn.filter(i => i.art && i.art.kind === "torso")[0];
+  const hat = worn.filter(i => i.art && i.art.kind === "hat")[0];
+  const glasses = worn.filter(i => i.art && i.art.kind === "glasses")[0];
+  const scarf = worn.filter(i => i.art && i.art.kind === "scarf")[0];
+  const bag = worn.filter(i => i.art && i.art.kind === "bag")[0];
+  return `<svg viewBox="0 0 220 300" width="220" height="300" role="img" aria-label="معاينة الشخصية">
+    <ellipse cx="110" cy="286" rx="58" ry="9" fill="#00000055"/>
+    <circle cx="110" cy="58" r="30" fill="#e8d3b8"/>
+    <rect x="96" y="84" width="28" height="14" rx="6" fill="#e8d3b8"/>
+    <rect x="72" y="96" width="76" height="96" rx="18" fill="${torso ? torso.art.color : "#9fb3c8"}"/>
+    <rect x="60" y="104" width="18" height="74" rx="9" fill="${torso ? torso.art.color : "#9fb3c8"}"/>
+    <rect x="142" y="104" width="18" height="74" rx="9" fill="${torso ? torso.art.color : "#9fb3c8"}"/>
+    <rect x="80" y="190" width="24" height="86" rx="10" fill="#4b5d72"/>
+    <rect x="116" y="190" width="24" height="86" rx="10" fill="#4b5d72"/>
+    ${hat ? `<path d="M74 34 h72 l-8 -14 h-56 z" fill="${hat.art.color}"/><rect x="66" y="32" width="88" height="8" rx="4" fill="${hat.art.color}"/>` : ""}
+    ${glasses ? `<rect x="86" y="50" width="20" height="12" rx="4" fill="none" stroke="${glasses.art.color}" stroke-width="3"/><rect x="114" y="50" width="20" height="12" rx="4" fill="none" stroke="${glasses.art.color}" stroke-width="3"/><line x1="106" y1="56" x2="114" y2="56" stroke="${glasses.art.color}" stroke-width="3"/>` : ""}
+    ${scarf ? `<path d="M84 92 q26 14 52 0 l4 16 q-30 16 -60 0 z" fill="${scarf.art.color}"/>` : ""}
+    ${bag ? `<rect x="146" y="150" width="34" height="40" rx="8" fill="${bag.art.color}"/><path d="M150 150 q13 -22 26 0" fill="none" stroke="${bag.art.color}" stroke-width="5"/>` : ""}
+  </svg>`;
+}
+
+function roomSvg(s){
+  const worn = Object.values(s.equipped).map(byId).filter(Boolean);
+  const wall = worn.filter(i => i.art && i.art.kind === "wall")[0];
+  const floor = worn.filter(i => i.art && i.art.kind === "floor")[0];
+  const prop = worn.filter(i => i.art && i.art.kind === "prop")[0];
+  return `<svg viewBox="0 0 260 200" width="260" height="200" role="img" aria-label="معاينة الغرفة">
+    <rect x="10" y="10" width="240" height="130" rx="10" fill="${wall ? wall.art.color : "#25374d"}"/>
+    <rect x="10" y="140" width="240" height="50" rx="10" fill="#3a2f2a"/>
+    ${floor ? `<ellipse cx="130" cy="160" rx="86" ry="18" fill="${floor.art.color}"/>` : ""}
+    ${prop ? `<rect x="170" y="86" width="52" height="54" rx="8" fill="${prop.art.color}"/><rect x="176" y="94" width="40" height="6" rx="3" fill="#00000044"/>` : ""}
+    <circle cx="60" cy="50" r="16" fill="#f0e6c8" opacity="0.9"/>
+    <rect x="34" y="150" width="60" height="10" rx="5" fill="#5b4a3a"/>
+  </svg>`;
+}
+
+function renderPreview(){
+  const s = store.state();
+  document.getElementById("charStage").innerHTML = charSvg(s);
+  document.getElementById("roomStage").innerHTML = roomSvg(s);
+}
+
+function renderLegacy(){
+  document.getElementById("legacyRows").innerHTML = CATALOG.filter(i => i.legacy).map(i =>
+    `<tr><td>${i.name}</td><td><code>${i.type}</code></td><td>${i.cost}</td><td>${i.category === "room" ? "خلفية الغرفة" : "إكسسوارات/شخصية"}</td></tr>`).join("");
+}
+
+function renderAll(){ renderWallets(); renderTabs(); renderGrid(); renderPreview(); }
+
+document.getElementById("btnExport").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(store.exportState(), null, 1)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = "store-concept-" + new Date().toISOString().slice(0,10) + ".json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("نُزّلت نسخة");
+});
+document.getElementById("btnImport").addEventListener("click", () => document.getElementById("fileInput").click());
+document.getElementById("fileInput").addEventListener("change", (ev) => {
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { const res = store.importState(JSON.parse(String(r.result))); renderAll(); toast("استُعيد: " + res.added + " عنصرًا جديدًا"); } catch (e) { toast(e.message); } };
+  r.readAsText(f); ev.target.value = "";
+});
+
+renderLegacy(); renderAll();
+</script>
+</body>
+</html>

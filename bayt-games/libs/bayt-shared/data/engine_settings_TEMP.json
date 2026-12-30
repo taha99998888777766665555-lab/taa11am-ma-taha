@@ -1,0 +1,115 @@
+{
+ "note": "TEMP engine settings. No final sizes, speeds or angles. Edit here.",
+ "walkSpeed": 220,
+ "navCell": 16,
+ "directionButtons": true,
+ "reach": 215,
+ "maxCarry": 1,
+ "durations": {
+  "furniture": 0.6,
+  "bend": 0.8,
+  "putBag": 0.9,
+  "fade": 0.4
+ },
+ "clips": {
+  "bend": "pickup",
+  "pickup": "pickup",
+  "carry": "carry",
+  "putBag": "putBag",
+  "open": "openFurniture",
+  "close": "closeFurniture"
+ },
+ "depthScale": {
+  "y0": 620,
+  "y1": 780,
+  "s0": 0.86,
+  "s1": 1.0,
+  "note": "TEMP: teacher size by floor depth: far 0.86 at y620 growing to 1.0 at y780, then CONSTANT (no growth near the screen bottom). Height 340 proposed (260 and 420 shown in comparison). Not final, awaiting Taha."
+ },
+ "teacherKind": "shirt",
+ "attachByTeacher": {
+  "shirt": null,
+  "suit": {
+   "refHeight": 1477,
+   "frames": "libs/teacher-mascot-formal idle/walk1/walkl1/tcrouch, canvas 1280x1760, foot anchor x 620, y 1691 (crouch footY 1567). Hand = fingertip band at y about 1000-1050 read from the alpha mask (+-20 canvas px). Suit has NO backpack: bag is a placeholder torso point, not art. Crouch frame does not reach the floor, so handPickupFloor is only its hand height.",
+   "hand": {
+    "default": [
+     214,
+     -641
+    ],
+    "right": [
+     280,
+     -691
+    ],
+    "left": [
+     -279,
+     -691
+    ]
+   },
+   "bag": {
+    "default": [
+     0,
+     -700
+    ]
+   },
+   "handPickupFloor": {
+    "default": [
+     -293,
+     -567
+    ]
+   }
+  }
+ },
+ "teacherHeight": 340,
+ "visualTolerance": 60,
+ "attach": {
+  "refHeight": 747,
+  "frames": "libs/teacher-mascot-letters idle/wr1/pickup (shirt teacher), measured by eye on 100px grids, about +-15 px in frame px. Offsets from the foot anchor (manifest ax, ay), in frame px at standHeight 747, converted to engine px by teacherHeight/747*depthScale. Suit teacher not measured.",
+  "hand": {
+   "default": [
+    94,
+    -302
+   ],
+   "right": [
+    147,
+    -354
+   ],
+   "left": [
+    -147,
+    -354
+   ]
+  },
+  "bag": {
+   "default": [
+    0,
+    -440
+   ],
+   "right": [
+    -73,
+    -444
+   ],
+   "left": [
+    73,
+    -444
+   ]
+  },
+  "handPickupFloor": {
+   "default": [
+    -18,
+    -49
+   ]
+  }
+ },
+ "camera": {
+  "view": [
+   1280,
+   720
+  ],
+  "follow": true,
+  "smooth": 6,
+  "deadZone": [
+   80,
+   40
+  ]
+ }
+}

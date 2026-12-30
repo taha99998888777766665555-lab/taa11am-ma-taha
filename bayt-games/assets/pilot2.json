@@ -1,0 +1,104 @@
+{
+ "walk": [
+  {
+   "name": "pw0",
+   "w": 108,
+   "h": 164,
+   "ax": 0.4728,
+   "src": "source/generated/gen2_pilot_walk.png"
+  },
+  {
+   "name": "pw1",
+   "w": 89,
+   "h": 166,
+   "ax": 0.5861,
+   "src": "source/generated/gen2_pilot_walk.png"
+  },
+  {
+   "name": "pw2",
+   "w": 92,
+   "h": 164,
+   "ax": 0.5681,
+   "src": "source/generated/gen2_pilot_walk.png"
+  },
+  {
+   "name": "pw3",
+   "w": 108,
+   "h": 162,
+   "ax": 0.4864,
+   "src": "source/generated/gen2_pilot_walk.png"
+  },
+  {
+   "name": "pw4",
+   "w": 108,
+   "h": 165,
+   "ax": 0.4901,
+   "src": "source/generated/gen2_pilot_walk.png"
+  },
+  {
+   "name": "pw5",
+   "w": 90,
+   "h": 165,
+   "ax": 0.5802,
+   "src": "source/generated/gen2_pilot_walk.png"
+  },
+  {
+   "name": "pw6",
+   "w": 97,
+   "h": 164,
+   "ax": 0.5464,
+   "src": "source/generated/gen2_pilot_walk.png"
+  },
+  {
+   "name": "pw7",
+   "w": 113,
+   "h": 164,
+   "ax": 0.4756,
+   "src": "source/generated/gen2_pilot_walk.png"
+  }
+ ],
+ "pose": [
+  {
+   "name": "pp0",
+   "w": 90,
+   "h": 167,
+   "ax": 0.5825,
+   "src": "source/generated/gen2_pilot_poses.png"
+  },
+  {
+   "name": "pp1",
+   "w": 106,
+   "h": 168,
+   "ax": 0.5105,
+   "src": "source/generated/gen2_pilot_poses.png"
+  },
+  {
+   "name": "pp2",
+   "w": 112,
+   "h": 168,
+   "ax": 0.5081,
+   "src": "source/generated/gen2_pilot_poses.png"
+  },
+  {
+   "name": "pp3",
+   "w": 116,
+   "h": 169,
+   "ax": 0.5039,
+   "src": "source/generated/gen2_pilot_poses.png"
+  },
+  {
+   "name": "pp4",
+   "w": 94,
+   "h": 170,
+   "ax": 0.5422,
+   "src": "source/generated/gen2_pilot_poses.png"
+  },
+  {
+   "name": "pp5",
+   "w": 123,
+   "h": 168,
+   "ax": 0.4682,
+   "src": "source/generated/gen2_pilot_poses.png"
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+# ISL-GRAPEVINE candidate, attempt 1 (TEST, not in the production path)
+Generated 2026-12-03 ~12:22 +03 with the image tool available to the islands agent, as a test authorized through main (lane confirmed 12:22). Prompt, references and the untouched original are kept here. Background removal is computed (cut.py: white flood-fill, erosion, edge decontamination); the original has no alpha.
+Rights record: tool terms unknown, owner informed 12:21. Cost: the tool reported no charge. Nothing here is wired into the scene or the tests; the owner must see it and the terms record first. PIL preview only (not a browser render).
