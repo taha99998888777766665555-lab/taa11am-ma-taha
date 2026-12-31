@@ -181,7 +181,9 @@
     var s = job.steps[i]; job.i = i; job.stepT = 0;
     var c = this.cur;
     var target = this.reduced && s.rm ? s.rm : s;
-    if (c.frame !== target.f) { c.prev = c.frame; c.fadeT = 0; c.frame = target.f; c.fadeMs = 1; c.prev = null; c.fadeT = 1; } /* hard switch: cross-fading different poses showed a double head */
+    if (c.frame !== target.f) { /* per-step cross-fade: armed only when the data asks for one (s.fade), otherwise the hard switch stays */
+      var fd = this.reduced ? 0 : (s.fade || 0);
+      c.prev = fd > 0 ? c.frame : null; c.fadeT = fd > 0 ? 0 : 1; c.fadeMs = fd > 0 ? fd : 1; c.frame = target.f; }
     var prevPropId = (this.prop && this.prop.id) || this._sceneProp || null; /* TRIAL contact fix: id of the floor prop in view before this step, for the itempick event when the pick marker (keep:false) sits on the grip step where book is null */
     if (s.book !== undefined) { var pd = this.lib.propDefs && this.lib.propDefs[s.book]; this.prop = (s.book && !(this.itemOwner === 'scene' && s.keep === true) && this.lib.propImgs && this.lib.propImgs[s.book]) ? { id: s.book, img: this.lib.propImgs[s.book], x: this.pos.x, y: this.pos.y, at: pd.at } : null; } /* TRIAL: independent floor book, fixed in the world, switched off at the grip frame */
     if (s.book !== undefined && this.itemOwner === 'scene') { this._sceneProp = s.book || null; this.prop = null; } /* TRIAL contact fix: in scene mode the scene draws the floor item until the contact event, so the engine must not draw its own copy of it */

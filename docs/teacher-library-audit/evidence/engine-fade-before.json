@@ -1,0 +1,597 @@
+{
+ "summary": {
+  "library": "/tmp/lib-before",
+  "skippedMotions": [
+   "turn_around_and_back",
+   "turn_around_left_and_back"
+  ],
+  "motionsTested": 9,
+  "armedSwitches": 0,
+  "switchesWithIntermediateFrames": 0,
+  "hardSwitches": 60,
+  "holdMotionsStayingOnLastPose": [
+   "turn_side:a90"
+  ],
+  "motionsEndingOnIdle": [
+   "wave",
+   "goodbye",
+   "jump",
+   "read",
+   "bow_deep",
+   "welcome",
+   "turn_around"
+  ]
+ },
+ "detail": [
+  {
+   "motion": "wave",
+   "endFrame": "idle",
+   "jobOpen": true,
+   "switches": [
+    {
+     "t": 0,
+     "from": "idle",
+     "to": "wave_nohand",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 1792,
+     "from": "wave_nohand",
+     "to": "idle",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    }
+   ],
+   "armedSwitches": 0,
+   "switchesWithIntermediateFrames": 0,
+   "hardSwitches": 2
+  },
+  {
+   "motion": "goodbye",
+   "endFrame": "idle",
+   "jobOpen": true,
+   "switches": [
+    {
+     "t": 0,
+     "from": "idle",
+     "to": "tbye",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 96,
+     "from": "tbye",
+     "to": "bye",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 1296,
+     "from": "bye",
+     "to": "bow",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 2192,
+     "from": "bow",
+     "to": "idle",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    }
+   ],
+   "armedSwitches": 0,
+   "switchesWithIntermediateFrames": 0,
+   "hardSwitches": 4
+  },
+  {
+   "motion": "jump",
+   "endFrame": "idle",
+   "jobOpen": true,
+   "switches": [
+    {
+     "t": 0,
+     "from": "idle",
+     "to": "tcrouch",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 160,
+     "from": "tcrouch",
+     "to": "tjump",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 240,
+     "from": "tjump",
+     "to": "jump",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 880,
+     "from": "jump",
+     "to": "tjump",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 960,
+     "from": "tjump",
+     "to": "tcrouch",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 1104,
+     "from": "tcrouch",
+     "to": "idle",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    }
+   ],
+   "armedSwitches": 0,
+   "switchesWithIntermediateFrames": 0,
+   "hardSwitches": 6
+  },
+  {
+   "motion": "read",
+   "endFrame": "idle",
+   "jobOpen": true,
+   "switches": [
+    {
+     "t": 0,
+     "from": "idle",
+     "to": "tread",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 96,
+     "from": "tread",
+     "to": "read",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 2528,
+     "from": "read",
+     "to": "tread",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 2640,
+     "from": "tread",
+     "to": "idle",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    }
+   ],
+   "armedSwitches": 0,
+   "switchesWithIntermediateFrames": 0,
+   "hardSwitches": 4
+  },
+  {
+   "motion": "bow_deep",
+   "endFrame": "idle",
+   "jobOpen": true,
+   "switches": [
+    {
+     "t": 0,
+     "from": "idle",
+     "to": "bow",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 288,
+     "from": "bow",
+     "to": "tbow",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 1264,
+     "from": "tbow",
+     "to": "bow",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 1616,
+     "from": "bow",
+     "to": "idle",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    }
+   ],
+   "armedSwitches": 0,
+   "switchesWithIntermediateFrames": 0,
+   "hardSwitches": 4
+  },
+  {
+   "motion": "welcome",
+   "endFrame": "idle",
+   "jobOpen": true,
+   "switches": [
+    {
+     "t": 0,
+     "from": "idle",
+     "to": "tpresA",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 96,
+     "from": "tpresA",
+     "to": "tpresB",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 208,
+     "from": "tpresB",
+     "to": "present",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 2064,
+     "from": "present",
+     "to": "tpresB",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 2192,
+     "from": "tpresB",
+     "to": "tpresA",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 2320,
+     "from": "tpresA",
+     "to": "idle",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    }
+   ],
+   "armedSwitches": 0,
+   "switchesWithIntermediateFrames": 0,
+   "hardSwitches": 6
+  },
+  {
+   "motion": "walk_in_place",
+   "endFrame": "walk1",
+   "jobOpen": true,
+   "switches": [
+    {
+     "t": 0,
+     "from": "idle",
+     "to": "walk1",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 192,
+     "from": "walk1",
+     "to": "walk2",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 400,
+     "from": "walk2",
+     "to": "walk3",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 608,
+     "from": "walk3",
+     "to": "walk4",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 816,
+     "from": "walk4",
+     "to": "walk1",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 1024,
+     "from": "walk1",
+     "to": "walk2",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 1232,
+     "from": "walk2",
+     "to": "walk3",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 1440,
+     "from": "walk3",
+     "to": "walk4",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 1648,
+     "from": "walk4",
+     "to": "walk1",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 1856,
+     "from": "walk1",
+     "to": "walk2",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 2064,
+     "from": "walk2",
+     "to": "walk3",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 2272,
+     "from": "walk3",
+     "to": "walk4",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 2480,
+     "from": "walk4",
+     "to": "walk1",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 2688,
+     "from": "walk1",
+     "to": "walk2",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 2896,
+     "from": "walk2",
+     "to": "walk3",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 3104,
+     "from": "walk3",
+     "to": "walk4",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 3312,
+     "from": "walk4",
+     "to": "walk1",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 3520,
+     "from": "walk1",
+     "to": "walk2",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 3728,
+     "from": "walk2",
+     "to": "walk3",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 3936,
+     "from": "walk3",
+     "to": "walk4",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 4144,
+     "from": "walk4",
+     "to": "walk1",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    }
+   ],
+   "armedSwitches": 0,
+   "switchesWithIntermediateFrames": 0,
+   "hardSwitches": 21
+  },
+  {
+   "motion": "turn_around",
+   "endFrame": "idle",
+   "jobOpen": true,
+   "switches": [
+    {
+     "t": 0,
+     "from": "idle",
+     "to": "a22",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 112,
+     "from": "a22",
+     "to": "a45",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 240,
+     "from": "a45",
+     "to": "a68",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 368,
+     "from": "a68",
+     "to": "a90",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 496,
+     "from": "a90",
+     "to": "a112",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 624,
+     "from": "a112",
+     "to": "a135",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 752,
+     "from": "a135",
+     "to": "a157",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 880,
+     "from": "a157",
+     "to": "a180",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 1184,
+     "from": "a180",
+     "to": "idle",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    }
+   ],
+   "armedSwitches": 0,
+   "switchesWithIntermediateFrames": 0,
+   "hardSwitches": 9
+  },
+  {
+   "motion": "turn_side",
+   "endFrame": "a90",
+   "jobOpen": false,
+   "switches": [
+    {
+     "t": 0,
+     "from": "idle",
+     "to": "a22",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 96,
+     "from": "a22",
+     "to": "a45",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 208,
+     "from": "a45",
+     "to": "a68",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    },
+    {
+     "t": 320,
+     "from": "a68",
+     "to": "a90",
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
+    }
+   ],
+   "armedSwitches": 0,
+   "switchesWithIntermediateFrames": 0,
+   "hardSwitches": 4
+  }
+ ]
+}

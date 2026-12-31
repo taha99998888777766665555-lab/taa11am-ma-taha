@@ -943,7 +943,8 @@
           "f": "a180",
           "ms": 300
         }
-      ]
+      ],
+      "hold": true
     },
     "turn_around_and_back": {
       "desc": "turn back from the back view to the front: the reverse of turn_around, step for step, ending on idle so the caller no longer snaps from a180",
@@ -994,23 +995,19 @@
       "steps": [
         {
           "f": "walk1",
-          "ms": 200,
-          "fade": 70
+          "ms": 200
         },
         {
           "f": "walk2",
-          "ms": 200,
-          "fade": 70
+          "ms": 200
         },
         {
           "f": "walk3",
-          "ms": 200,
-          "fade": 70
+          "ms": 200
         },
         {
           "f": "walk4",
-          "ms": 200,
-          "fade": 70
+          "ms": 200
         }
       ]
     },
@@ -1060,7 +1057,8 @@
           "f": "a180",
           "ms": 300
         }
-      ]
+      ],
+      "hold": true
     },
     "turn_around_left_and_back": {
       "desc": "turn back from the back view to the front via the left side: the reverse of turn_around_left, ending on idle",
@@ -1127,23 +1125,19 @@
       "steps": [
         {
           "f": "walkl1",
-          "ms": 200,
-          "fade": 70
+          "ms": 200
         },
         {
           "f": "walkl2",
-          "ms": 200,
-          "fade": 70
+          "ms": 200
         },
         {
           "f": "walkl3",
-          "ms": 200,
-          "fade": 70
+          "ms": 200
         },
         {
           "f": "walkl4",
-          "ms": 200,
-          "fade": 70
+          "ms": 200
         }
       ]
     },
