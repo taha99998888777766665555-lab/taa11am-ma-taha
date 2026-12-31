@@ -27,13 +27,24 @@ def frame_geo(f):
     fa = FA.get(f, {})
     return {'footY': fr.get('footY'), 'meas_bottom': bottom,
             'canvas': fa.get('canvas'), 'foot_x0': fa.get('foot_x0'), 'foot_x1': fa.get('foot_x1'),
-            'foot_cx': fa.get('foot_cx'), 'foot_span': fa.get('foot_span'), 'cx_minus_canvas': fa.get('cx_minus_canvas'),
+            'foot_cx': fa.get('foot_cx'), 'foot_cx_role': 'diagnostic only — not an anchor (see anchor_rule)',
+            'foot_span': fa.get('foot_span'), 'cx_minus_canvas': fa.get('cx_minus_canvas'),
+            'body_centroid': fa.get('body_centroid'), 'centroid_x_minus_canvas': fa.get('centroid_x_minus_canvas'),
             'head_above_ground': (top - bottom) if top is not None else None,
             'tip': fr.get('tip'), 'faceOverlay': bool(fr.get('faceOverlay')), 'mode': fr.get('mode')}
 reg = {'source': {'motions.json': sha(os.path.join(lib, 'engine/motions.json')),
                   'frames.json': sha(os.path.join(lib, 'frames/frames.json')),
                   'metrics': sha(met_path),
                   **({'foot_anchor': sha(foot_path)} if FA else {})},
+       'anchor_rule': {
+           'horizontal_anchor': 'canvas centre — ax = 0.5 for every frame (all frames share one 1280x1760 canvas)',
+           'vertical_anchor': 'ay = footY / 1760 (the declared footY matches the measured image bottom within 1-4 px on 97/97 frames)',
+           'foot_cx': 'DIAGNOSTIC ONLY — not a horizontal anchor. Do not place a record by it: measured, it jumps 351.5 px '
+                      '(the pickup bend), 194.5 px (welcome) and 141.0 px (clap, a certified motion) between consecutive frames.',
+           'body_centroid': 'DIAGNOSTIC — the separating indicator (median 26.3 px from the canvas centre vs 53 px for foot_cx). '
+                            'It tells a genuinely off-centre stance from a measurement artefact; it is not an anchor either.',
+           'why': 'the contact band can catch a single foot or a protruding instep, so foot_cx measures which foot is planted, not where the body is',
+           'evidence': 'docs/teacher-library-audit/TEACHER-TRANSITIONS-AR.md sections 7-8'},
        'motions': {}}
 for name, mo in MO['motions'].items():
     steps = mo['steps']; prev = None; geo_steps = []
@@ -47,7 +58,7 @@ for name, mo in MO['motions'].items():
                           'ease': s.get('ease'), 'fromDy': s.get('fromDy'), 'fade': s.get('fade', 0),
                           'ex': s.get('ex'), 'head_travel_from_prev_px': d,
                           'switch': ('hard cut' if not s.get('fade') else 'fade %d ms' % s['fade']) if d is not None else None,
-                          **{k: g[k] for k in ('footY', 'meas_bottom', 'head_above_ground', 'tip', 'faceOverlay', 'canvas', 'foot_x0', 'foot_x1', 'foot_cx', 'foot_span', 'cx_minus_canvas')}})
+                          **{k: g[k] for k in ('footY', 'meas_bottom', 'head_above_ground', 'tip', 'faceOverlay', 'canvas', 'foot_x0', 'foot_x1', 'foot_cx', 'foot_cx_role', 'foot_span', 'cx_minus_canvas', 'body_centroid', 'centroid_x_minus_canvas')}})
         prev = g
     reg['motions'][name] = {'loop': bool(mo.get('loop')), 'duration_ms': sum(s['ms'] for s in steps),
                             'steps': len(steps), 'end_frame': steps[-1]['f'],
