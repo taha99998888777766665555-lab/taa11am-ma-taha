@@ -65,7 +65,8 @@
         {
           "f": "wave_nohand",
           "ms": 250,
-          "hand": 0
+          "hand": 0,
+          "fade": 160
         },
         {
           "f": "wave_nohand",
@@ -416,7 +417,7 @@
           "f": "tcrouch",
           "ms": 170,
           "ex": "excited",
-          "fade": 0
+          "fade": 150
         },
         {
           "f": "tjump",
@@ -648,7 +649,7 @@
         {
           "f": "tread",
           "ms": 110,
-          "fade": 0
+          "fade": 140
         },
         {
           "f": "read",
@@ -1083,7 +1084,8 @@
       "steps": [
         {
           "f": "bow",
-          "ms": 300
+          "ms": 300,
+          "fade": 200
         },
         {
           "f": "tbow",
@@ -1326,7 +1328,7 @@
         {
           "f": "tread_blue",
           "ms": 110,
-          "fade": 0
+          "fade": 140
         },
         {
           "f": "read_blue",
