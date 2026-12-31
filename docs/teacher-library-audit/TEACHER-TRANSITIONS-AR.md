@@ -100,3 +100,16 @@
 ## ٦) حركات ناقصة أخرى — من قائمة إشارات المشهد
 
 `engine_settings_TEMP.json` يطلب ست إشارات: `bend`، `pickup`، `carry`، `putBag`، `open`، `close`. المكتبة تغطي `bend`/`pickup`، و**لا تملك** `carry` (المشي حاملًا)، `putBag`/`takeBag`، `openFurniture`/`closeFurniture`. المحوّل يوثّق الفجوة بنفسه («Cues without suit art … return null and do nothing»).
+
+## ٧) دليل مستقل على أن `foot_cx` لا يصلح مرساة أفقية
+
+طلبه العامل ٨ كرقم، فتوسّعتُ فيه: أكبر قفزة في **مركز التلامس** بين إطارين متتاليين داخل الحركة الواحدة (من `foot-anchor.json` و`motions.json`، لا من تقدير):
+
+| الحركة | القفزة | عند |
+|---|---|---|
+| `pick_up_book` / `pick_up_read_blue` / `put_down_book` / `pick_up_carry_place` | **٣٥١٫٥** بكسل | `pickup_book_2_nb → pickup_book_3` |
+| `welcome` | **١٩٤٫٥** | `tpresA → tpresB` |
+| `clap` | **١٤١٫٠** | `tclap → clap` |
+| `turn_front` / `turn_around_and_back` | ١٢٧٫٠ | `a22 → idle` |
+
+`clap` حركة معتمدة ضمن الـ٢١؛ فلو حُاذت سجلاتها على `foot_cx` لقفزت ١٤١ بكسل داخل حركة سليمة. و`welcome` — الحركة المرفوضة بالعين — تقفز ١٩٤٫٥ بكسل في مركز التلامس عند أول تبديل فيها. **المرساة الأفقية الصحيحة هي مركز اللوحة** (`ax = 0.5`، و`idle` يقع على ٧٫٥ بكسل منه)، و`foot_cx`/`foot_span` حقلان تشخيصيان فقط.
