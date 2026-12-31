@@ -277,6 +277,9 @@
     }
     /* زرّا الاستماع: عادي وبطيء ٠٫٨٥ */
     function listenRow(F, s, onPlay) {
+        /* د-١٢: لا زر «استمع» بلا تسجيل معتمد. المصدر قابل للربط (سجل العامل ٦). */
+        var A = window.TA_AUDIO_APPROVAL;
+        if (A && typeof A.has === "function" && !A.has(s)) return null;
         var row = el("div", "wb3-row center wb4-listen"); row.id = "wb4ListenRow";
         var n = iconBtn("listen xl", ICONS.speaker, "اسمع الجملة", function () { if (onPlay) onPlay(false); playSentence(s, null, NORMAL); });
         n.id = "wb4Listen"; n.setAttribute("aria-label", "اسمع الجملة بسرعة عادية");
@@ -517,7 +520,7 @@
         var show = el("div", "wb3-readshow wb4-show"); show.id = "wb4TeachShow";
         show.appendChild(sentEl(s, "huge"));
         F.area.appendChild(show);
-        F.area.appendChild(listenRow(F, s));
+        var lr = listenRow(F, s); if (lr) F.area.appendChild(lr);
         var wl = el("div", "wb3-row center wb4-words"); wl.id = "wb4Words";
         [s.u1, s.u2].forEach(function (u, k) {
             var b2 = el("button", "wb3-btn ghost wb4-wordbtn"); b2.type = "button"; b2.setAttribute("data-unit", String(k + 1));
@@ -590,7 +593,7 @@
         if (tiles[0].k === "u1") tiles = [tiles[1], tiles[0]];   /* لا تبدأ مرتبة جاهزة */
         tiles = tiles.map(function (t, i) { return { k: t.k, u: t.u, uid: "t" + i, slot: -1, el: null }; });
         var slots = [null, null];
-        F.area.appendChild(listenRow(F, s, function () { replays++; }));
+        var lr = listenRow(F, s, function () { replays++; }); if (lr) F.area.appendChild(lr);
         later(function () { playSentence(s, null, NORMAL); }, reduced() ? 100 : 350);
         if (model) {
             var mdl = el("div", "wb3-model"); mdl.id = "wb4Model";
@@ -744,7 +747,7 @@
             var sk = btn("ghost skip", "تخطَّ هذا السؤال", function () { if (locked) return; locked = true; R.tally.skip++; if (test) ctx.done("skip", {}); else { R.i++; nextQ(); } });
             F.acts.appendChild(sk);
         }
-        F.area.appendChild(listenRow(F, s, noted));
+        var lr = listenRow(F, s, noted); if (lr) F.area.appendChild(lr);
         later(function () {
             var started = playSentence(s, function (ok) { if (ok === false) { setMsg(F, "تعذّر تشغيل الصوت الآن."); skipBtn(); } }, NORMAL);
             if (!started) skipBtn();
