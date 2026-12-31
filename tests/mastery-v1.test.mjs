@@ -160,5 +160,71 @@ console.log('mastery-v1 — unit tests');
     ok('نجاح بمساعدة في نشاط جديد لا يُعد تعميمًا', r['1'].generalization === false, r['1']);
 }
 
+
+/* 10. مدخلات فارغة ومعيار مشوّه: لا انفجار ولا حكم مخترع */
+{
+    const s = store();
+    const r = M.evaluate(s, {});
+    ok('سجل فارغ ⇒ لا حكم ولا جلسات', r.verdict === 'none' && r.sessions.length === 0 && r.streak === 0, r);
+    ok('التسمية صريحة لا صفر مخترع', r.label === 'لم يبلغ العتبة', r.label);
+
+    const c = M.criteriaFor({ attempts: [], criteria: { pct: 150, sessions: 0, minAttempts: 0 } }, {});
+    ok('pct تُقصّ إلى ١٠٠', c.pct === 100, c.pct);
+    ok('sessions لا تقل عن ١', c.sessions === 1, c.sessions);
+    ok('minAttempts لا يقل عن ١', c.minAttempts === 1, c.minAttempts);
+    ok('acceptedHelp الافتراضي مستقل فقط', c.acceptedHelp.join(',') === 'ind', c.acceptedHelp);
+
+    ok('الاحتفاظ بلا أحداث ⇒ كائن فارغ لا حكم', JSON.stringify(M.retentionGeneralization([], {})) === '{}');
+
+    const bad = M.log(s, { id: 'x', assist: ['nonsense', 'ind', 'ind'], indep: 99 });
+    ok('indep يُقيَّد ٠..٤', bad.indep === 4, bad.indep);
+    ok('المساعدات المكررة تُطوى والمجهولة تُهمل', bad.assist.join(',') === 'ind', bad.assist);
+}
+
+/* 11. عتبة المحاولات: جلسة صغيرة لا تُحقق المعيار ولا تُعامَل كبلوغ */
+{
+    const s = store();
+    for (let i = 0; i < 2; i++) M.log(s, { id: 'a', session: 'g1', ok: true, assist: ['ind'], indep: 0 });
+    const r = M.evaluate(s, {}, { sessions: 1, minAttempts: 5, pct: 80 });
+    ok('جلستان صحيحتان من أصل اثنتين لا تبلغان مع minAttempts=5',
+        r.sessions[0].pct === 100 && r.sessions[0].meets === false && r.verdict === 'none', r.sessions[0]);
+    ok('ولا تُعلن بلوغًا بمساعدة', r.assistedQualifies === false);
+
+    /* جلسة كاملة مؤهلة ثم جلسة صغيرة: السلوك الحالي أن الصغيرة تكسر التتابع */
+    const s2 = store();
+    for (let i = 0; i < 5; i++) M.log(s2, { id: 'a', session: 'g1', ok: true, assist: ['ind'], indep: 0 });
+    M.log(s2, { id: 'a', session: 'g2', ok: true, assist: ['ind'], indep: 0 });
+    const r2 = M.evaluate(s2, {}, { sessions: 2, minAttempts: 5, pct: 80 });
+    ok('الجلسة المؤهلة الأولى تُسجَّل مؤهلة', r2.sessions[0].meets === true, r2.sessions[0]);
+    ok('والجلسة الصغيرة لا تُحقق', r2.sessions[1].meets === false, r2.sessions[1]);
+    /* سؤال مفتوح للمالك، مثبَّت هنا بالسلوك الحالي لا كحكم تربوي:
+       هل تكسر الجلسة الصغيرة التتابع، أم تُتجاهل وتُترك للجلسة المؤهلة السابقة؟ */
+    ok('السلوك الحالي: الجلسة الصغيرة تكسر التتابع (سؤال مفتوح للمالك)',
+        r2.streak === 0 && r2.verdict === 'none', { streak: r2.streak, verdict: r2.verdict });
+}
+
+/* 12. عدم الاستجابة: مستبعدة من النسبة، غير مانحة، ولا تكفي وحدها */
+{
+    const s = store();
+    for (let i = 0; i < 5; i++) M.log(s, { id: 'a', session: 'g1', ok: false, nr: true });
+    const r = M.evaluate(s, {}, { sessions: 1, minAttempts: 1, pct: 80 });
+    ok('جلسة كلها عدم استجابة ⇒ صفر محاولة محسوبة', r.sessions[0].scored === 0, r.sessions[0]);
+    ok('ولا تبلغ المعيار', r.sessions[0].meets === false && r.verdict === 'none');
+
+    const s2 = store();
+    for (let i = 0; i < 5; i++) M.log(s2, { id: 'a', session: 'g1', ok: false, nr: true });
+    const c2 = M.compare(s2, {}, { sessions: 1, minAttempts: 1, pct: 80 });
+    ok('القاعدة القديمة لا تمنح الإتقان بعدم الاستجابة', c2.old.mastery === false && c2.old.independentSuccesses === 0, c2.old);
+
+    /* أربع صحيحة مستقلة + واحدة عدم استجابة، وminAttempts=5 */
+    const s3 = store();
+    for (let i = 0; i < 4; i++) M.log(s3, { id: 'a', session: 'g1', ok: true, assist: ['ind'], indep: 0 });
+    M.log(s3, { id: 'a', session: 'g1', ok: false, nr: true });
+    const r3 = M.evaluate(s3, {}, { sessions: 1, minAttempts: 5, pct: 80 });
+    ok('عدم الاستجابة لا تُحتسب في المقام', r3.sessions[0].scored === 4 && r3.sessions[0].pct === 100, r3.sessions[0]);
+    ok('ولا تُحتسب في minAttempts ⇒ الجلسة لا تُحقق (سلوك حالي معلن)',
+        r3.sessions[0].meets === false && r3.verdict === 'none', r3.sessions[0]);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
