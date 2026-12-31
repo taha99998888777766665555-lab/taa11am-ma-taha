@@ -1,5 +1,5 @@
 {
- "schema": "audio-approval/v1",
+ "schema": "ta-audio-approval/1",
  "source": "سجل الحقوق المركزي dev/rights-ledger — مولّد من audio-manifest.json (status=approved) + قرار البدائل التسعة (٦ ديسمبر ٣١)؛ المفاتيح من audio-map.js وخريطة الدمج",
  "generated_at": "2026-12-31",
  "items": {
