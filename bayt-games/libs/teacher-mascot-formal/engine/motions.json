@@ -945,6 +945,49 @@
         }
       ]
     },
+    "turn_around_and_back": {
+      "desc": "turn back from the back view to the front: the reverse of turn_around, step for step, ending on idle so the caller no longer snaps from a180",
+      "flip": false,
+      "steps": [
+        {
+          "f": "a180",
+          "ms": 150,
+          "fade": 120
+        },
+        {
+          "f": "a157",
+          "ms": 115
+        },
+        {
+          "f": "a135",
+          "ms": 115
+        },
+        {
+          "f": "a112",
+          "ms": 115
+        },
+        {
+          "f": "a90",
+          "ms": 115
+        },
+        {
+          "f": "a68",
+          "ms": 115
+        },
+        {
+          "f": "a45",
+          "ms": 115
+        },
+        {
+          "f": "a22",
+          "ms": 115
+        },
+        {
+          "f": "idle",
+          "ms": 200
+        }
+      ]
+    },
     "walk_in_place": {
       "loop": true,
       "desc": "walk cycle on the spot",
@@ -1016,6 +1059,33 @@
         {
           "f": "a180",
           "ms": 300
+        }
+      ]
+    },
+    "turn_around_left_and_back": {
+      "desc": "turn back from the back view to the front via the left side: the reverse of turn_around_left, ending on idle",
+      "flip": false,
+      "steps": [
+        {
+          "f": "a180",
+          "ms": 150,
+          "fade": 120
+        },
+        {
+          "f": "a225",
+          "ms": 130
+        },
+        {
+          "f": "a270",
+          "ms": 115
+        },
+        {
+          "f": "a315",
+          "ms": 115
+        },
+        {
+          "f": "idle",
+          "ms": 200
         }
       ]
     },
