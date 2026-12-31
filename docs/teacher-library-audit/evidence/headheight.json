@@ -1,0 +1,226 @@
+{
+ "idle": {
+  "H": 1477,
+  "head_top": 215,
+  "neck_y": 447,
+  "neck_w": 108,
+  "head_h": 232
+ },
+ "present": {
+  "H": 1316,
+  "head_top": 194,
+  "neck_y": 438,
+  "neck_w": 123,
+  "head_h": 244
+ },
+ "tpresA": {
+  "H": 1491,
+  "head_top": 215,
+  "neck_y": 449,
+  "neck_w": 109,
+  "head_h": 234
+ },
+ "tpresB": {
+  "H": 1460,
+  "head_top": 218,
+  "neck_y": 434,
+  "neck_w": 123,
+  "head_h": 216
+ },
+ "point_r": {
+  "H": 1368,
+  "head_top": 216,
+  "neck_y": 442,
+  "neck_w": 119,
+  "head_h": 226
+ },
+ "point_l": {
+  "H": 1477,
+  "head_top": 215,
+  "neck_y": 443,
+  "neck_w": 119,
+  "head_h": 228
+ },
+ "point_up": {
+  "H": 1566,
+  "head_top": 215,
+  "neck_y": 441,
+  "neck_w": 113,
+  "head_h": 226
+ },
+ "point_down": {
+  "H": 1408,
+  "head_top": 215,
+  "neck_y": 445,
+  "neck_w": 116,
+  "head_h": 230
+ },
+ "bye": {
+  "H": 1373,
+  "head_top": 217,
+  "neck_y": 445,
+  "neck_w": 116,
+  "head_h": 228
+ },
+ "wave": {
+  "H": 1400,
+  "head_top": 214,
+  "neck_y": 450,
+  "neck_w": 114,
+  "head_h": 236
+ },
+ "thumb": {
+  "H": 1368,
+  "head_top": 216,
+  "neck_y": 446,
+  "neck_w": 112,
+  "head_h": 230
+ },
+ "think": {
+  "H": 1386,
+  "head_top": 218,
+  "neck_y": 446,
+  "neck_w": 115,
+  "head_h": 228
+ },
+ "read": {
+  "H": 1475,
+  "head_top": 200,
+  "neck_y": 436,
+  "neck_w": 119,
+  "head_h": 236
+ },
+ "listen": {
+  "H": 1477,
+  "head_top": 215,
+  "neck_y": 339,
+  "neck_w": 2,
+  "head_h": 124
+ },
+ "shrug": {
+  "H": 1399,
+  "head_top": 214,
+  "neck_y": 438,
+  "neck_w": 116,
+  "head_h": 224
+ },
+ "clap": {
+  "H": 1443,
+  "head_top": 216,
+  "neck_y": 508,
+  "neck_w": 2,
+  "head_h": 292
+ },
+ "cheer": {
+  "H": 1418,
+  "head_top": 219,
+  "neck_y": 447,
+  "neck_w": 111,
+  "head_h": 228
+ },
+ "explain_nohands": {
+  "H": 1460,
+  "head_top": 216,
+  "neck_y": 450,
+  "neck_w": 113,
+  "head_h": 234
+ },
+ "tread": {
+  "H": 1517,
+  "head_top": 197,
+  "neck_y": 433,
+  "neck_w": 117,
+  "head_h": 236
+ },
+ "bow": {
+  "H": 1356,
+  "head_top": 215,
+  "neck_y": 415,
+  "neck_w": 132,
+  "head_h": 200
+ },
+ "tpointA": {
+  "H": 1477,
+  "head_top": 215,
+  "neck_y": 449,
+  "neck_w": 108,
+  "head_h": 234
+ },
+ "tpointB": {
+  "H": 1481,
+  "head_top": 215,
+  "neck_y": 437,
+  "neck_w": 126,
+  "head_h": 222
+ },
+ "tthumb": {
+  "H": 1491,
+  "head_top": 215,
+  "neck_y": 447,
+  "neck_w": 110,
+  "head_h": 232
+ },
+ "tthink": {
+  "H": 1449,
+  "head_top": 216,
+  "neck_y": 440,
+  "neck_w": 111,
+  "head_h": 224
+ },
+ "tclap": {
+  "H": 1478,
+  "head_top": 216,
+  "neck_y": 448,
+  "neck_w": 109,
+  "head_h": 232
+ },
+ "tcheer": {
+  "H": 1489,
+  "head_top": 218,
+  "neck_y": 448,
+  "neck_w": 108,
+  "head_h": 230
+ },
+ "tshrug": {
+  "H": 1490,
+  "head_top": 216,
+  "neck_y": 446,
+  "neck_w": 110,
+  "head_h": 230
+ },
+ "tbye": {
+  "H": 1457,
+  "head_top": 220,
+  "neck_y": 446,
+  "neck_w": 110,
+  "head_h": 226
+ },
+ "walk1": {
+  "H": 1477,
+  "head_top": 215,
+  "neck_y": 473,
+  "neck_w": 132,
+  "head_h": 258
+ },
+ "wcyc1": {
+  "H": 1477,
+  "head_top": 216,
+  "neck_y": 454,
+  "neck_w": 124,
+  "head_h": 238
+ },
+ "a90": {
+  "H": 1477,
+  "head_top": 215,
+  "neck_y": 467,
+  "neck_w": 127,
+  "head_h": 252
+ },
+ "a180": {
+  "H": 1477,
+  "head_top": 215,
+  "neck_y": 443,
+  "neck_w": 118,
+  "head_h": 228
+ }
+}

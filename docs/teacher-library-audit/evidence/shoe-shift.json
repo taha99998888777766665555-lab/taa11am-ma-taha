@@ -1,0 +1,224 @@
+{
+ "cycle8": {
+  "frames": [
+   "wcyc1",
+   "wcyc2",
+   "wcyc3",
+   "wcyc4",
+   "wcyc5",
+   "wcyc6",
+   "wcyc7",
+   "wcyc8"
+  ],
+  "measured_shift_px": [
+   -320,
+   25,
+   98,
+   214,
+   -352,
+   55,
+   182
+  ],
+  "corr": [
+   0.543,
+   0.99,
+   0.997,
+   0.527,
+   0.551,
+   0.977,
+   0.973
+  ],
+  "declared_delta": [
+   228,
+   24,
+   101,
+   220,
+   218,
+   60,
+   188,
+   95
+  ],
+  "mean_measured": -14.0,
+  "dev_from_mean": [
+   -306.0,
+   39.0,
+   112.0,
+   228.0,
+   -338.0,
+   69.0,
+   196.0
+  ],
+  "max_abs_dev": 338.0,
+  "loop_step": [
+   92,
+   0.577
+  ],
+  "bottom_y": [
+   1693,
+   1692,
+   1693,
+   1692,
+   1692,
+   1693,
+   1693,
+   1692
+  ]
+ },
+ "cycle8L": {
+  "frames": [
+   "wcycL1",
+   "wcycL2",
+   "wcycL3",
+   "wcycL4",
+   "wcycL5",
+   "wcycL6",
+   "wcycL7",
+   "wcycL8"
+  ],
+  "measured_shift_px": [
+   358,
+   -35,
+   -143,
+   -183,
+   346,
+   27,
+   -301
+  ],
+  "corr": [
+   0.471,
+   0.939,
+   0.969,
+   0.484,
+   0.484,
+   0.992,
+   0.964
+  ],
+  "declared_delta": [
+   142,
+   40,
+   142,
+   206,
+   187,
+   5,
+   304,
+   59
+  ],
+  "mean_measured": 9.9,
+  "dev_from_mean": [
+   348.1,
+   -44.9,
+   -152.9,
+   -192.9,
+   336.1,
+   17.1,
+   -310.9
+  ],
+  "max_abs_dev": 348.1,
+  "loop_step": [
+   -50,
+   0.562
+  ],
+  "bottom_y": [
+   1692,
+   1692,
+   1692,
+   1692,
+   1692,
+   1692,
+   1692,
+   1692
+  ]
+ },
+ "walk_in_place": {
+  "frames": [
+   "walk1",
+   "walk2",
+   "walk3",
+   "walk4"
+  ],
+  "measured_shift_px": [
+   52,
+   3,
+   28
+  ],
+  "corr": [
+   0.743,
+   0.685,
+   0.711
+  ],
+  "declared_delta": null,
+  "mean_measured": 27.7,
+  "dev_from_mean": [
+   24.3,
+   -24.7,
+   0.3
+  ],
+  "max_abs_dev": 24.7,
+  "loop_step": [
+   -55,
+   0.783
+  ],
+  "bottom_y": [
+   1692,
+   1692,
+   1692,
+   1692
+  ]
+ },
+ "startR": {
+  "frames": [
+   "wstartR_1",
+   "wstartR_2",
+   "wstartR_3"
+  ],
+  "measured_shift_px": [
+   -235,
+   455
+  ],
+  "corr": [
+   0.452,
+   0.669
+  ],
+  "declared_delta": null,
+  "mean_measured": 110.0,
+  "dev_from_mean": [
+   -345.0,
+   345.0
+  ],
+  "max_abs_dev": 345.0,
+  "loop_step": null,
+  "bottom_y": [
+   1691,
+   1691,
+   1691
+  ]
+ },
+ "stopR": {
+  "frames": [
+   "wstopR_1",
+   "wstopR_2",
+   "wstopR_3"
+  ],
+  "measured_shift_px": [
+   -220,
+   39
+  ],
+  "corr": [
+   0.601,
+   0.844
+  ],
+  "declared_delta": null,
+  "mean_measured": -90.5,
+  "dev_from_mean": [
+   -129.5,
+   129.5
+  ],
+  "max_abs_dev": 129.5,
+  "loop_step": null,
+  "bottom_y": [
+   1691,
+   1691,
+   1691
+  ]
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "cycle8": {
+  "declared_delta": [
+   228,
+   24,
+   101,
+   220,
+   218,
+   60,
+   188,
+   95
+  ],
+  "measured_shift": [
+   137.1,
+   21.5,
+   98.6,
+   -261.7,
+   130.2,
+   59.8,
+   171.0
+  ],
+  "mean_measured": 50.9,
+  "declared_mean": 141.8,
+  "dev_from_mean": [
+   86.2,
+   -29.4,
+   47.7,
+   -312.6,
+   79.3,
+   8.8,
+   120.0
+  ],
+  "max_abs_dev": 312.6,
+  "loop_closure_local": -356.6,
+  "frameMs": 110
+ },
+ "cycle8L": {
+  "declared_delta": [
+   142,
+   40,
+   142,
+   206,
+   187,
+   5,
+   304,
+   59
+  ],
+  "measured_shift": [
+   -73.1,
+   -38.1,
+   -138.7,
+   265.8,
+   -117.0,
+   23.1,
+   -279.5
+  ],
+  "mean_measured": -51.1,
+  "declared_mean": 135.6,
+  "dev_from_mean": [
+   -22.0,
+   12.9,
+   -87.6,
+   316.9,
+   -65.9,
+   74.2,
+   -228.5
+  ],
+  "max_abs_dev": 316.9,
+  "loop_closure_local": 357.5,
+  "frameMs": 110
+ },
+ "walk_in_place": {
+  "measured_shift": [
+   2.1,
+   -6.3,
+   10.8
+  ],
+  "loop_closure_local": -6.6
+ },
+ "startR": {
+  "frames": [
+   "wstartR_1",
+   "wstartR_2",
+   "wstartR_3"
+  ],
+  "measured_shift": [
+   -191.5,
+   -58.4
+  ]
+ },
+ "startL": {
+  "frames": [
+   "a337_left_3q",
+   "wstartL_1",
+   "wstartL_2",
+   "wstartL_3"
+  ],
+  "measured_shift": [
+   17.5,
+   -69.9,
+   311.5
+  ]
+ },
+ "stopR": {
+  "frames": [
+   "wstopR_1",
+   "wstopR_2",
+   "wstopR_3"
+  ],
+  "measured_shift": [
+   167.2,
+   41.8
+  ]
+ },
+ "stopL": {
+  "frames": [
+   "wstopL_1b",
+   "wstopL_2",
+   "wstopL_3"
+  ],
+  "measured_shift": [
+   -1.6,
+   -139.0
+  ]
+ }
+}
