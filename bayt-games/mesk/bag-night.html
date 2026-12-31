@@ -76,10 +76,13 @@ button[aria-pressed="true"]{background:#24425f;border-color:#3f6a99}
       <h2>الجرد والمكافآت</h2>
       <div id="catalog"></div>
 
-      <h2 style="margin-top:14px">جلسة تجريبية</h2>
+      <h2 style="margin-top:14px">محاولات بالعقد الموحد</h2>
+      <div class="sub" style="margin-bottom:6px"><code>taallam.attempt/1</code> — لا أزرار نتائج: كل زر يرسل حمولة عقد كاملة إلى المُدخل.</div>
       <div class="controls">
-        <button id="bRight">إجابة صحيحة</button>
-        <button id="bWrong">إجابة خاطئة</button>
+        <button id="bFirst">إجابة أولى صحيحة</button>
+        <button id="bWrongHelp">خطأ ثم مساعدة</button>
+        <button id="bGen">محاولة تعميم</button>
+        <button id="bBad">محاولة مرفوضة</button>
         <button id="bNewSession">جلسة جديدة</button>
       </div>
       <p class="hint" id="sessionInfo"></p>
@@ -101,6 +104,7 @@ button[aria-pressed="true"]{background:#24425f;border-color:#3f6a99}
 <script type="module">
 import { createBagRig } from '../libs/teacher-mascot-letters/engine/bag_rig.mjs';
 import { createRewards, ITEMS_REAL_CATALOG } from '../libs/teacher-mascot-letters/engine/bag_rewards.mjs';
+import { createAttemptSink, SCHEMA as ATTEMPT_SCHEMA } from '../libs/teacher-mascot-letters/engine/taallam_attempts.mjs';
 
 const BASE = '../libs/teacher-mascot-letters/';
 const ART = BASE + 'assets/batch01/';
@@ -206,18 +210,47 @@ function paint() {
   }).join('');
   document.getElementById('log').innerHTML = R.log().slice(-14).reverse().map((l) =>
     `<div>${l.t.slice(11, 19)} · ${l.kind}${l.type ? ' · ' + l.type : ''}${l.item ? ' · ' + l.item : ''}${l.reason ? ' · ' + l.reason : ''}</div>`).join('');
-  document.getElementById('sessionInfo').textContent =
-    `الجلسة الحالية: ${sessionId} · المحاولات ${R.state().attempts.length} · الإتقان: ${R.evaluateMastery().eligible ? 'متحقق' : 'غير متحقق'} · الاستقلالية: ${R.evaluateIndependence().eligible ? 'متحققة' : 'غير متحققة'}`;
+  const st = sink.stats();
+  document.getElementById('sessionInfo').innerHTML =
+    `الجلسة: ${sessionId} · مقبولة ${st.accepted} · مرفوضة ${st.rejected} (تكرار ${st.duplicates}) · تعميم ${R.generalizationAttempts()}<br>` +
+    `الإتقان: ${R.evaluateMastery().eligible ? '<span class="ok">متحقق</span>' : 'غير متحقق'} · الاستقلالية: ${R.evaluateIndependence().eligible ? '<span class="ok">متحققة</span>' : 'غير متحققة'}` +
+    (lastEvent && lastEvent.kind === 'rejected' ? `<br><span class="bad">آخر رفض: ${lastEvent.errors.join(' · ')}</span>` : '');
 }
 
 /* ---------- أحداث ---------- */
-let sessionId = 's1', attemptNo = 0;
+let sessionId = 'engine-s1', attemptNo = 0, itemNo = 0;
+/* المُدخل: يحقق العقد ثم يمرّر إلى المكافآت. الشيم هنا للنموذج المستقل فقط. */
+const sink = createAttemptSink({ rewards: R, onEvent: (e) => { lastEvent = e; } });
+let lastEvent = null;
+const attach = sink.attach(window, { allowShim: true });
+function payload({ correct, helped = false, generalization = false, breakContract = false } = {}) {
+  const at = Date.now();
+  const p = {
+    schema: ATTEMPT_SCHEMA,
+    studentCode: 'ط-تجريبي',
+    sessionId,
+    skillId: 'sk-letters',
+    itemId: 'I' + (++itemNo),
+    phase: 'training',
+    firstResponse: { correct, rtMs: 1800, at },
+    prompts: helped ? [{ level: 2, afterFirstResponse: true, at: at + 400 }] : [],
+    postPromptResponses: helped ? [{ correct: true, level: 2, at: at + 900 }] : [],
+    context: { game: 'bag-night', generalization, locale: 'ar' },
+    startedAt: at - 3000,
+    closedAt: at,
+  };
+  if (breakContract) delete p.firstResponse;   // مثال مرفوض: لا إجابة أولى
+  return p;
+}
 document.getElementById('bOpen').onclick = () => { state = 'open'; draw(); };
 document.getElementById('bClose').onclick = () => { state = 'closed'; draw(); };
 document.getElementById('bBack').onclick = () => { state = 'onBack'; draw(); };
-document.getElementById('bRight').onclick = () => { R.applyAttempt({ correct: true, helped: false, sessionId }); paint(); };
-document.getElementById('bWrong').onclick = () => { R.applyAttempt({ correct: false, helped: false, sessionId }); paint(); };
-document.getElementById('bNewSession').onclick = () => { sessionId = 's' + (++attemptNo + 1); paint(); };
+const send = (opts) => { const r = sink.apply(payload(opts)); paint(); return r; };
+document.getElementById('bFirst').onclick = () => send({ correct: true });
+document.getElementById('bWrongHelp').onclick = () => send({ correct: false, helped: true });
+document.getElementById('bGen').onclick = () => send({ correct: true, generalization: true });
+document.getElementById('bBad').onclick = () => send({ correct: true, breakContract: true });
+document.getElementById('bNewSession').onclick = () => { sessionId = 'engine-s' + (++attemptNo + 2); paint(); };
 document.getElementById('bSave').onclick = () => { const r = R.save(); document.getElementById('saveInfo').textContent = r.ok ? `حُفظ (${r.bytes} بايت).` : 'تعذّر الحفظ: ' + r.reason; };
 document.getElementById('bRestore').onclick = () => { const r = R.restore(); document.getElementById('saveInfo').textContent = r.ok ? 'استُعيد الحفظ.' : 'لا استرجاع: ' + r.reason; paint(); draw(); };
 document.getElementById('bWipe').onclick = () => { store.set('mesk.rewards.v1', ''); document.getElementById('saveInfo').textContent = 'مُسح الحفظ التجريبي.'; };
@@ -257,7 +290,7 @@ document.getElementById('catalog').addEventListener('pointerdown', (e) => {
   document.addEventListener('pointerup', up);
 });
 
-window.__nightLab = { rig, R, get state() { return state; }, draw, paint, setState: (s) => { state = s; draw(); }, dropAt: (x, y) => rig.dropAt({ x, y }, R.bag().length), clientPoint: (fx, fy) => { const r = stage.getBoundingClientRect(); const a = geo.frames.b1_bag_open_front.registeredAnchorFrame; return { x: r.left + (feet.x - a[0] * k + fx * k), y: r.top + (feet.y - a[1] * k + fy * k) }; } };
+window.__nightLab = { rig, R, sink, payload, send, attach, get state() { return state; }, draw, paint, setState: (s) => { state = s; draw(); }, dropAt: (x, y) => rig.dropAt({ x, y }, R.bag().length), clientPoint: (fx, fy) => { const r = stage.getBoundingClientRect(); const a = geo.frames.b1_bag_open_front.registeredAnchorFrame; return { x: r.left + (feet.x - a[0] * k + fx * k), y: r.top + (feet.y - a[1] * k + fy * k) }; } };
 draw(); paint();
 </script>
 </body>

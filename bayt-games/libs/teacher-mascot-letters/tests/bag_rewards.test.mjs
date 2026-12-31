@@ -27,7 +27,8 @@ console.log('2) الخطأ لا يسحب مكافأة');
   ok('الجهد لم ينقص بعد ٢٠٠ محاولة', after.effort >= before.effort, JSON.stringify({ before, after }));
   ok('الإتقان لم ينقص', after.mastery >= before.mastery);
   ok('الاستقلالية لم تنقص', after.independence >= before.independence);
-  ok('كل محاولة خاطئة مسجلة بلا خصم', R.log().filter((l) => l.kind === 'attempt-wrong').every((l) => l.reason === 'no-deduction'));
+  ok('كل محاولة مسجلة (الجهد بالمحاولة لا بالإجابة)', R.log().filter((l) => l.type === 'effort').length === R.state().attempts.length);
+  ok('المحاولة الخاطئة لا تنقص شيئًا', after.effort === before.effort + 200);
 }
 
 console.log('3) الإتقان يحتاج ثلاث جلسات متتالية ≥ ٨٠٪');

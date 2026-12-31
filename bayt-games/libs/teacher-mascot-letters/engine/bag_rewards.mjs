@@ -90,15 +90,13 @@ export function createRewards({ catalog, store, now = () => Date.now(), state } 
 
   // ---------- الكسب ----------
   // المحاولة هي المصدر الوحيد. الخطأ لا يطرح شيئًا: الدالة لا تحتوي أي خصم إطلاقًا.
-  function applyAttempt({ correct, helped = false, sessionId = 's1' } = {}) {
+  // الجهد يُكتسب بالمحاولة نفسها (المحاولة والوقت، لا الإجابة الصحيحة فقط) — كما في تصميم الحقيبة.
+  // correct هنا = الإجابة الأولى المستقلة (firstResponse) كما يصل من عقد taallam.attempt/1.
+  function applyAttempt({ correct, helped = false, sessionId = 's1', itemId = null, skillId = null, generalization = false, rtMs = null, attemptId = null } = {}) {
     const before = { ...S.coins };
-    S.attempts.push({ correct: !!correct, helped: !!helped, sessionId, t: stamp() });
-    if (correct) {
-      S.coins.effort += 1;                          // الجهد يُكتسب بالمحاولة الصحيحة
-      log({ kind: 'earn', type: 'effort', amount: 1, reason: 'attempt-correct', sessionId });
-    } else {
-      log({ kind: 'attempt-wrong', reason: 'no-deduction', sessionId }); // لا تغيير في الأرصدة
-    }
+    S.attempts.push({ correct: !!correct, helped: !!helped, sessionId, itemId, skillId, generalization: !!generalization, rtMs, attemptId, t: stamp() });
+    S.coins.effort += 1;
+    log({ kind: 'earn', type: 'effort', amount: 1, reason: correct ? 'attempt-correct' : 'attempt-wrong', sessionId });
     const mastery = evaluateMastery();
     if (mastery.eligible && !S.issued.includes(mastery.key)) {
       S.coins.mastery += 1;
@@ -116,15 +114,19 @@ export function createRewards({ catalog, store, now = () => Date.now(), state } 
   }
 
   // ثلاث جلسات متتالية، كل واحدة ≥ ٨٠٪ صحيحة. الجلسة = مجموعة محاولات بالمعرّف نفسه.
+  // جلسات التقييم الأساسية: محاولات التعميم (context.generalization) لا تُحسب فيها
   function sessions() {
     const out = new Map();
     for (const a of S.attempts) {
+      if (a.generalization) continue;
       const s = out.get(a.sessionId) || { id: a.sessionId, total: 0, correct: 0, helped: 0, last: a.t };
       s.total += 1; if (a.correct) s.correct += 1; if (a.helped) s.helped += 1; s.last = a.t;
       out.set(a.sessionId, s);
     }
     return [...out.values()];
   }
+
+  function generalizationAttempts() { return S.attempts.filter((a) => a.generalization).length; }
 
   function evaluateMastery() {
     const ss = sessions();
@@ -259,7 +261,7 @@ export function createRewards({ catalog, store, now = () => Date.now(), state } 
     bag: () => S.bag.slice(),
     equipped: () => ({ ...S.equipped }),
     log: () => S.log.slice(),
-    sessions, evaluateMastery, evaluateIndependence,
+    sessions, generalizationAttempts, evaluateMastery, evaluateIndependence,
     assertRuleAllowed, addRule, rules: () => S.rules.slice(),
     applyAttempt, canBuy, buy, grant, equip, unequip, putInBag, takeFromBag,
     save, restore, snapshot, normalize,

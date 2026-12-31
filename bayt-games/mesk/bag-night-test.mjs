@@ -69,15 +69,26 @@ async function main() {
       const m = L.rig.geometry.mouth.bbox, zip = L.rig.geometry.zipLine.line[1];
       out.collision = { far: L.dropAt(m[0] - 200, m[1] - 200).state, inside: L.dropAt((m[0]+m[2])/2, (zip+m[3])/2).state };
 
-      // ٣) لا سحب مكافأة عند الخطأ
-      for (let i = 0; i < 6; i++) R.applyAttempt({ correct: true, helped: false, sessionId: 'x1' });
+      // ٣) المحاولات بالعقد: صحيحة أولى ثم خاطئة بمساعدة — ولا سحب مكافأة
+      const click = (id, n = 1) => { for (let i = 0; i < n; i++) document.getElementById(id).click(); };
+      click('bFirst', 6);
       const before = R.coins();
-      for (let i = 0; i < 25; i++) R.applyAttempt({ correct: false, helped: false, sessionId: 'x1' });
+      click('bWrongHelp', 10);
       const after = R.coins();
       out.noDeduction = { before, after, held: after.effort >= before.effort && after.mastery >= before.mastery && after.independence >= before.independence };
 
-      // ٤) الإتقان ثم المنح
-      for (const s of ['m1','m2','m3']) for (let i = 0; i < 5; i++) R.applyAttempt({ correct: true, helped: false, sessionId: s });
+      // محاولة مخالفة للعقد: تُرفض ولا تصل إلى المكافآت
+      const beforeBad = R.coins();
+      click('bBad');
+      out.contractReject = { rejected: L.sink.stats().rejected, coinsUnchanged: R.coins().effort === beforeBad.effort, msg: document.getElementById('sessionInfo').textContent.includes('آخر رفض') };
+
+      // محاولة تعميم: تُسجّل ولا تدخل الإتقان الأساسي
+      const genBefore = R.generalizationAttempts();
+      click('bGen');
+      out.generalization = { added: R.generalizationAttempts() - genBefore };
+
+      // ٤) الإتقان ثم المنح: ثلاث جلسات متتالية بإجابات أولى صحيحة
+      for (const s of ['m1','m2','m3']) { click('bNewSession'); click('bFirst', 5); }
       out.mastery = { eligible: R.evaluateMastery().eligible, grant: R.grant('book', { type: 'mastery' }).ok, coins: R.coins() };
 
       // ٥) الحقيبة: ملكية ثلاثة عناصر، ثم سعة خانتين فقط
