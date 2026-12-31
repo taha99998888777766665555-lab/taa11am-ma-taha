@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقارنة الاتجاهات الثلاثة — تعلم مع أ/ طه محمد</title>
+<link rel="stylesheet" href="../../ui-system/tokens.css">
+<link rel="stylesheet" href="../../ui-system/fonts.css">
+<style>
+  :root { --cmp-bg: #eef3fa; --cmp-card: #fff; --cmp-ink: #1b2333; --cmp-ink2: #4b5563; --cmp-line: #d7e1ee; --cmp-accent: #0b3d91; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 0 60px;
+    font-family: var(--ui-font-ui, "Readex Pro", Tahoma, sans-serif);
+    background: var(--cmp-bg); color: var(--cmp-ink); line-height: 1.7;
+  }
+  header.page { padding: 20px clamp(14px, 4vw, 40px) 10px; }
+  h1 { font-size: clamp(1.3rem, 2.4vw, 1.8rem); margin: 0 0 8px; }
+  .banner {
+    display: block; padding: 12px 16px; border-radius: 14px; margin: 12px 0 18px;
+    background: #fff4e5; border: 1px solid #f0c894; color: #7a4b00; font-weight: 600;
+  }
+  .lead { color: var(--cmp-ink2); max-width: 80ch; margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 10px clamp(14px, 4vw, 40px); }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .col { background: var(--cmp-card); border: 1px solid var(--cmp-line); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .col h2 { font-size: 1.1rem; margin: 0; display: flex; align-items: center; gap: 8px; }
+  .tag { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #eef3fa; color: var(--cmp-accent); border: 1px solid var(--cmp-line); }
+  .frame-wrap { position: relative; width: 100%; aspect-ratio: 390 / 760; overflow: hidden; border-radius: 14px; border: 1px solid var(--cmp-line); background: #fff; }
+  .frame-wrap iframe { position: absolute; top: 0; right: 0; width: 390px; height: 760px; border: 0; transform-origin: top right; }
+  .open { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: 12px; background: var(--cmp-accent); color: #fff; text-decoration: none; font-weight: 600; }
+  ul { margin: 4px 0 0; padding-inline-start: 18px; color: var(--cmp-ink2); font-size: .9rem; }
+  table { width: calc(100% - 2 * clamp(14px, 4vw, 40px)); margin: 24px clamp(14px, 4vw, 40px); border-collapse: collapse; background: var(--cmp-card); border-radius: 16px; overflow: hidden; }
+  th, td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--cmp-line); font-size: .92rem; vertical-align: top; }
+  th { background: #f7fafd; font-size: .85rem; }
+  td:first-child { font-weight: 600; }
+  .note { color: var(--cmp-ink2); font-size: .85rem; padding: 0 clamp(14px, 4vw, 40px); }
+  a { color: var(--cmp-accent); }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>الاتجاهات الثلاثة — مقارنة بصرية</h1>
+  <p class="banner">وسم صريح: هذه الثلاثة <b>بنيت الليلة كتفسير للاتجاه</b> من العامل ٥، وليست التصورات الأصلية المستعادة — مادة التصورات الأصلية لم تصل.</p>
+  <p class="lead">المحتوى في الثلاثة واحد: ١٥ قسمًا موجودة فعلًا في التطبيق (بيت الحروف، الكلمات، الكتابة، الأرقام، الجمع، الطرح، القرآن، الحديث، الأدعية، الألعاب، المكافآت، مهمة اليوم، الملف، المعلم، الإعدادات). الفرق في طريقة العرض والتنقّل فقط. كل بطاقة تفتح الشاشة الحقيقية عبر <code>showScreen</code> داخل إطار من نفس الأصل.</p>
+</header>
+
+<section class="grid">
+  <article class="col">
+    <h2>عالم <span class="tag">محطات مكانية</span></h2>
+    <div class="frame-wrap"><iframe src="../hybrid/index.html?dir=world" title="اتجاه العالم" loading="lazy"></iframe></div>
+    <a class="open" href="../hybrid/index.html?dir=world">افتح تفاعليًا</a>
+    <ul>
+      <li>خمس محطات دائرية كبيرة على مسار واحد — إحساس «مكان» لا «قائمة».</li>
+      <li>أقل حمل بصري في الشاشة الأولى: خمسة عناصر فقط.</li>
+      <li>لمسة واحدة إضافية للوصول إلى قسم (محطة ← ورقة ← قسم).</li>
+      <li>يناسب الطفل الذي يتشتّت بالقوائم الطويلة، ويحتاج تمريرًا أفقيًا.</li>
+    </ul>
+  </article>
+
+  <article class="col">
+    <h2>بطاقات <span class="tag">شبكة مسطّحة</span></h2>
+    <div class="frame-wrap"><iframe src="../hybrid/index.html?dir=cards" title="اتجاه البطاقات" loading="lazy"></iframe></div>
+    <a class="open" href="../hybrid/index.html?dir=cards">افتح تفاعليًا</a>
+    <ul>
+      <li>كل الأقسام في شبكة واحدة بلا شريط مناطق — أسرع وصول.</li>
+      <li>أعلى كثافة معلومات؛ يخدم الطفل القارئ والمعلّم.</li>
+      <li>يتضخّم بسرعة: ١٥ قسمًا اليوم، وأكثر غدًا.</li>
+      <li>أقل «عالمية»: يشبه قائمة تطبيق لا عالمًا.</li>
+    </ul>
+  </article>
+
+  <article class="col">
+    <h2>هجين <span class="tag">شريط عالم + بطاقات</span></h2>
+    <div class="frame-wrap"><iframe src="../hybrid/index.html?dir=hybrid" title="الاتجاه الهجين" loading="lazy"></iframe></div>
+    <a class="open" href="../hybrid/index.html?dir=hybrid">افتح تفاعليًا</a>
+    <ul>
+      <li>شريط مناطق لاصق للتنقّل السريع + بطاقات مقروءة لكل منطقة.</li>
+      <li>وصول بلمسة واحدة، ومعنى مكاني محفوظ.</li>
+      <li>حمل بصري متوسط؛ يتحمّل نمو الأقسام.</li>
+      <li>يحتاج انضباطًا: منطقة واحدة ظاهرة في كل مرة على الجوال.</li>
+    </ul>
+  </article>
+</section>
+
+<table>
+  <thead>
+    <tr><th>المعيار</th><th>عالم</th><th>بطاقات</th><th>هجين</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>لمسات للوصول إلى قسم</td><td>٢ (محطة ثم قسم)</td><td>١</td><td>١ (أو ٢ عبر شريط المناطق)</td></tr>
+    <tr><td>الحمل البصري في الشاشة الأولى</td><td>٥ عناصر</td><td>١٥ عنصرًا + ٥ عناوين</td><td>٥ شرائح + ٣ بطاقات</td></tr>
+    <tr><td>ملاءمة التربية الخاصة</td><td>الأفضل لتشتّت الانتباه</td><td>الأفضل للقارئ المستقل</td><td>وسط، قابل للضبط</td></tr>
+    <tr><td>النمو إلى ٣٠ قسمًا</td><td>محطات أكثر على المسار</td><td>شبكة أطول</td><td>مناطق أكثر، بطاقات كما هي</td></tr>
+    <tr><td>هدف اللمس ٤٨px</td><td>محقّق (المحطة أكبر بكثير)</td><td>محقّق</td><td>محقّق</td></tr>
+    <tr><td>الخطر الأكبر</td><td>التمرير الأفقي قد يُخفى</td><td>الازدحام</td><td>تكرار المنطقتين إن لم يُضبط</td></tr>
+  </tbody>
+</table>
+
+<script>
+/* تحجيم الإطارات ٣٩٠px إلى عرض العمود */
+(function () {
+  function fit() {
+    document.querySelectorAll(".frame-wrap").forEach(function (w) {
+      var f = w.querySelector("iframe");
+      if (!f) return;
+      var k = w.clientWidth / 390;
+      f.style.transform = "scale(" + k + ")";
+      w.style.height = Math.round(760 * k) + "px";
+      w.style.aspectRatio = "auto";
+    });
+  }
+  window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  fit();
+})();
+</script>
+
+<p class="note">الألوان والحواف والتركيز وهدف اللمس قابلة للتغيير حيًّا من زر «الخيارات» داخل النسخة التفاعلية. لم يُثبَّت أي اختيار — القفل للمالك صباحًا.</p>
+</body>
+</html>
