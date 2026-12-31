@@ -106,8 +106,8 @@
      "from": "bye",
      "to": "bow",
      "prev": "bye",
-     "fadeMs": 200,
-     "intermediate": 12
+     "fadeMs": 120,
+     "intermediate": 7
     },
     {
      "t": 2192,
@@ -148,8 +148,8 @@
      "from": "tjump",
      "to": "jump",
      "prev": "tjump",
-     "fadeMs": 100,
-     "intermediate": 6
+     "fadeMs": 70,
+     "intermediate": 4
     },
     {
      "t": 880,
