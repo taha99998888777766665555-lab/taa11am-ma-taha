@@ -1129,6 +1129,7 @@
     /* ---------- الدخول والخروج ---------- */
     function open() {
         if (!build()) return;
+        try { if (window.TA_AUDIO_APPROVAL && window.TA_AUDIO_APPROVAL.setLesson) window.TA_AUDIO_APPROVAL.setLesson("wbk4"); } catch (e) { /* لا شيء */ }
         try { if (window.taEnsureLessonAudio) window.taEnsureLessonAudio(); } catch (e) { /* بصمت */ }
         S.gate = false; S.start = null;
         try { showScreen(SCREEN); } catch (e) { /* لا شيء */ }
