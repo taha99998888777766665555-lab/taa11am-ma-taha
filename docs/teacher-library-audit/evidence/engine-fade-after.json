@@ -13,11 +13,11 @@
    },
    {
     "motion": "jump",
-    "fadeT": 0.48,
+    "fadeT": 0.46,
     "layers": 2,
     "layerAlphas": [
-     0.531,
-     0.469
+     0.567,
+     0.433
     ],
     "alphaSum": 1
    },
@@ -35,9 +35,9 @@
   "library": "/workspace/repo/bayt-games/libs/teacher-mascot-formal",
   "skippedMotions": [],
   "motionsTested": 11,
-  "armedSwitches": 10,
-  "switchesWithIntermediateFrames": 10,
-  "hardSwitches": 63,
+  "armedSwitches": 8,
+  "switchesWithIntermediateFrames": 8,
+  "hardSwitches": 65,
   "holdMotionsStayingOnLastPose": [
    "turn_around:a180",
    "turn_side:a90"
@@ -132,8 +132,8 @@
      "from": "idle",
      "to": "tcrouch",
      "prev": "idle",
-     "fadeMs": 150,
-     "intermediate": 8
+     "fadeMs": 70,
+     "intermediate": 3
     },
     {
      "t": 160,
@@ -273,9 +273,9 @@
      "t": 0,
      "from": "idle",
      "to": "a180",
-     "prev": "idle",
-     "fadeMs": 120,
-     "intermediate": 6
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
     },
     {
      "t": 144,
@@ -342,9 +342,9 @@
      "intermediate": 0
     }
    ],
-   "armedSwitches": 1,
-   "switchesWithIntermediateFrames": 1,
-   "hardSwitches": 8
+   "armedSwitches": 0,
+   "switchesWithIntermediateFrames": 0,
+   "hardSwitches": 9
   },
   {
    "motion": "turn_around_left_and_back",
@@ -355,9 +355,9 @@
      "t": 0,
      "from": "idle",
      "to": "a180",
-     "prev": "idle",
-     "fadeMs": 120,
-     "intermediate": 6
+     "prev": null,
+     "fadeMs": 1,
+     "intermediate": 0
     },
     {
      "t": 144,
@@ -392,9 +392,9 @@
      "intermediate": 0
     }
    ],
-   "armedSwitches": 1,
-   "switchesWithIntermediateFrames": 1,
-   "hardSwitches": 4
+   "armedSwitches": 0,
+   "switchesWithIntermediateFrames": 0,
+   "hardSwitches": 5
   },
   {
    "motion": "welcome",
