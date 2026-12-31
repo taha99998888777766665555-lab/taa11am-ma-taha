@@ -10,7 +10,7 @@
   "showScreen_targets_js": 25,
   "showScreen_targets_html": 16,
   "nav_entries": 18,
-  "diff_items": 108,
+  "diff_items": 106,
   "top_level": 18,
   "sub_screens": 26,
   "note": "أرقام الجرد السابق (20 هدف showScreen) كانت من script.js وحده؛ هنا كل ملفات السكربتات المحمّلة + onclick في index.html."
@@ -424,7 +424,7 @@
    "back_button": false,
    "has_heading": false,
    "entry_paths": [
-    "لا مدخل رصد"
+    "showScreen عبر متغيّر (مفتاح كائن: script.js)"
    ]
   },
   {
@@ -446,7 +446,7 @@
    "back_button": false,
    "has_heading": false,
    "entry_paths": [
-    "لا مدخل رصد"
+    "showScreen عبر متغيّر (مفتاح كائن: script.js)"
    ]
   },
   {
@@ -1292,14 +1292,9 @@
    "detail": "الألعاب التعليمية"
   },
   {
-   "kind": "شاشة بلا مدخل رصد",
-   "id": "balloonGame",
-   "detail": "لا showScreen ولا متغيّر ولا onclick — تحتاج تأكيد المالك: مهجورة أم مقصودة؟"
-  },
-  {
    "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
    "id": "balloonGame",
-   "detail": "لا مدخل رصد"
+   "detail": "showScreen عبر متغيّر (مفتاح كائن: script.js)"
   },
   {
    "kind": "بلا aria-label",
@@ -1317,14 +1312,9 @@
    "detail": "يعتمد على nav.js وحده"
   },
   {
-   "kind": "شاشة بلا مدخل رصد",
-   "id": "numberBalloonGame",
-   "detail": "لا showScreen ولا متغيّر ولا onclick — تحتاج تأكيد المالك: مهجورة أم مقصودة؟"
-  },
-  {
    "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
    "id": "numberBalloonGame",
-   "detail": "لا مدخل رصد"
+   "detail": "showScreen عبر متغيّر (مفتاح كائن: script.js)"
   },
   {
    "kind": "بلا aria-label",
@@ -1665,7 +1655,7 @@
  "diff_summary": {
   "بلا aria-label": 37,
   "بلا زر رجوع داخلي": 26,
-  "شاشة بلا مدخل رصد": 3,
+  "شاشة بلا مدخل رصد": 1,
   "شاشة فرعية خارج وجهات التنقل الـ18": 26,
   "بلا عنوان داخلي (h1/h2/h3)": 15,
   "وجهة عليا بلا استدعاء showScreen مباشر": 1

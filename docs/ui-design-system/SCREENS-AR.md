@@ -10,7 +10,7 @@
 | أهداف showScreen (كل السكربتات + onclick) | ٣٥ |
 | أهداف showScreen في script.js وحده (رقم الجرد السابق) | ٢٥ |
 | أهداف showScreen في onclick داخل index.html | ١٦ |
-| بنود قائمة الفروق | ١٠٨ |
+| بنود قائمة الفروق | ١٠٦ |
 
 ## الشاشات الـ٤٤
 
@@ -90,7 +90,7 @@
 |---|---|---|
 | بلا aria-label | ٣٧ | `home`، `letters`، `words`، `wbkL1`، `wbkL2`، `wbkL3`، `wbkL4`، `numbers`، `writing`، `writingPlay`، `addition`، `subtraction`، `quran`، `hadith` … |
 | بلا زر رجوع داخلي | ٢٦ | `home`، `wbkL1`، `wbkL2`، `wbkL3`، `wbkL4`، `writing`، `writingPlay`، `balloonGame`، `numberBalloonGame`، `letterRaceMap`، `letterRaceGame`، `matchingModes`، `additionHeroes`، `knightGame` … |
-| شاشة بلا مدخل رصد | ٣ | `letters`، `balloonGame`، `numberBalloonGame` |
+| شاشة بلا مدخل رصد | ١ | `letters` |
 | شاشة فرعية خارج وجهات التنقل الـ18 | ٢٦ | `wbkL1`، `wbkL2`، `wbkL3`، `wbkL4`، `writingPlay`، `balloonGame`، `numberBalloonGame`، `letterRaceMap`، `letterRaceGame`، `additionHeroes`، `knightGame`، `qafizGame`، `readingLettersRace`، `submarineGame` … |
 | بلا عنوان داخلي (h1/h2/h3) | ١٥ | `wbkL1`، `wbkL2`، `wbkL3`، `wbkL4`، `writingPlay`، `balloonGame`، `numberBalloonGame`، `additionHeroes`، `knightGame`، `qafizGame`، `readingLettersRace`، `submarineGame`، `matchingGame`، `ajPlay` … |
 | وجهة عليا بلا استدعاء showScreen مباشر | ١ | `letters` |
