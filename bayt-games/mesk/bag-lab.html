@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر حقيبة مسك — الهندسة المقيسة</title>
+<style>
+@font-face{font-family:"Readex Pro";src:url("../assets/fonts/readex-pro/readex-pro-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Readex Pro";src:url("../assets/fonts/readex-pro/readex-pro-arabic-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#0f1b2b;--panel:#16263a;--panel2:#1d3149;--ink:#f3f7fb;--muted:#a9bdd4;--line:#2a3f5a;--ok:#59c07b;--warn:#f0a63a;--bad:#e0654f;--acc:#3fb6a8}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro",system-ui,sans-serif}
+body{padding:14px 16px 28px}
+h1{font-size:20px;margin:0 0 2px}
+h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:12px}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:10px}
+.facts{display:flex;gap:8px;flex-wrap:wrap}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:11px;color:var(--muted)}
+.fact b{color:var(--ink);font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(260px,360px);gap:14px;margin-top:14px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stagebox{position:relative;overflow:hidden;background:#101d2c;border-radius:12px;border:1px solid var(--line);min-height:340px}
+#stage{position:relative;width:100%;height:420px}
+#stage .layer{position:absolute;pointer-events:none;image-rendering:auto}
+#stage .item{position:absolute;pointer-events:none;display:grid;place-items:center;font-size:14px;border-radius:6px}
+#stage .dbg{position:absolute;pointer-events:none;border:1px dashed;font:10px/1.1 system-ui;color:#fff}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{min-height:44px;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-family:inherit;font-size:13px;cursor:pointer}
+button[aria-pressed="true"]{background:#24425f;border-color:#3f6a99}
+button:active{transform:translateY(1px)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.over{color:var(--warn);border-color:var(--warn)}
+.tag.inside{color:var(--ok);border-color:var(--ok)}
+.tag.reject{color:var(--bad);border-color:var(--bad)}
+.drag{font-size:12px;width:64px;height:64px;border-radius:12px;border:1px solid var(--line);background:#20364f;display:grid;place-items:center;font-size:26px;touch-action:none;cursor:grab;user-select:none}
+.hint{color:var(--muted);font-size:12px;line-height:1.7;margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:400}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+#seq{font-size:12px;color:var(--muted);margin-top:6px;min-height:34px;line-height:1.7}
+.int{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b1622;margin-top:8px}
+.int .slot{position:absolute;border:1px dashed #3f6a99;border-radius:6px}
+.int .cavity{position:absolute;inset:0;background-repeat:no-repeat}
+.int .filled{position:absolute;display:grid;place-items:center;font-size:20px;background:#20364f;border-radius:6px}
+footer{color:var(--muted);font-size:11px;margin-top:16px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>مختبر حقيبة مسك — الهندسة المقيسة</h1>
+      <div class="sub">مفصلات ونقاط دوران · أقنعة حجب · صناديق تصادم · ثلاث حالات سحب · حمل بيد واحدة · منظر الداخل · إطارات تفاعل</div>
+    </div>
+    <div class="facts" id="facts"></div>
+  </header>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">المشهد</h2>
+        <span class="tag" id="stateTag">مغلقة</span>
+      </div>
+      <div class="stagebox" style="margin-top:8px">
+        <div id="stage">
+          <svg id="svgdefs" width="0" height="0" aria-hidden="true" style="position:absolute">
+            <defs>
+              <clipPath id="clipMouth" clipPathUnits="userSpaceOnUse"><path id="pathMouth" d=""/></clipPath>
+              <clipPath id="clipShell" clipPathUnits="userSpaceOnUse"><path id="pathShell" d="" clip-rule="evenodd"/></clipPath>
+            </defs>
+          </svg>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="bClosed" aria-pressed="true">مغلقة</button>
+        <button id="bOpen" aria-pressed="false">مفتوحة</button>
+        <button id="bBack" aria-pressed="false">على الظهر</button>
+        <button id="bHinge" aria-pressed="false">المفصلات</button>
+        <button id="bBox" aria-pressed="false">صناديق التصادم</button>
+        <button id="bMask" aria-pressed="false">قناع الحجب</button>
+        <button id="bReset">إفراغ الحقيبة</button>
+      </div>
+      <p class="hint" id="hint">اسحب الغرض إلى فتحة الحقيبة. الحالات الثلاث تظهر على الشارة: تحوم · داخل · رفض.</p>
+      <div class="row" style="gap:6px;margin-top:6px">
+        <span class="tag over">تحوم: داخل هالة الفتحة (+٢٤ إطار)</span>
+        <span class="tag inside">داخل: تحت خط السحّاب وفي المضلّع</span>
+        <span class="tag reject">رفض: خارج الهالة → يعود</span>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>السحب والإفلات</h2>
+      <div class="row">
+        <div class="drag" id="drag" draggable="false" aria-label="غرض للسحب">كتاب</div>
+        <div>
+          <div class="row"><span class="tag" id="dropTag">—</span></div>
+          <div class="sub" id="dropInfo" style="margin-top:6px">لم يبدأ سحب بعد.</div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:14px">منظر الداخل</h2>
+      <div class="int" id="interior"><div class="cavity" id="cavity"></div></div>
+      <div class="sub" id="intInfo" style="margin-top:6px"></div>
+
+      <h2 style="margin-top:14px">حمل بيد واحدة</h2>
+      <div class="sub" id="carryInfo"></div>
+
+      <h2 style="margin-top:14px">إطارات التفاعل</h2>
+      <div class="controls">
+        <button data-seq="reach_in">reach_in</button>
+        <button data-seq="put_in">put_in</button>
+        <button data-seq="take_out">take_out</button>
+      </div>
+      <div id="seq">اختر تسلسلًا لعرض إطاراته وأزمنتها المسجلة.</div>
+    </aside>
+  </div>
+
+  <section class="panel" style="margin-top:14px">
+    <h2>فحص ذاتي (٢٦ تحققًا من الهندسة مقابل الأصل)</h2>
+    <div id="checks"></div>
+  </section>
+
+  <footer>
+    كل الأرقام مقيسة من الأصول المسلَّمة (webp) بأدوات القياس في <code>tools/</code>، ولا يوجد أي رسم جديد للحقيبة أو للشخصية.
+    الأصول المستخدمة: b1_bag_close · b1_bag_open · b1_bag_open_front · b1_bag_open_back · b1_bag_on_back · b1_reach · b1_carry_idle.
+  </footer>
+</div>
+
+<script type="module">
+import { createBagRig } from '../libs/teacher-mascot-letters/engine/bag_rig.mjs';
+
+const BASE = '../libs/teacher-mascot-letters/';
+const ART = BASE + 'assets/batch01/';
+const stage = document.getElementById('stage');
+const q = new URLSearchParams(location.search);
+const H = +q.get('h') || Math.max(240, Math.min(420, (document.getElementById('stage').getBoundingClientRect().height || 420) - 26)); // teacher height in px, the same quantity the world uses
+
+const geo = await (await fetch(BASE + 'data/bag_geometry.v1.json')).json();
+const rig = createBagRig(geo, { height: H });
+const k = rig.scale;
+
+/* ---------- measured facts ---------- */
+const mouth = geo.mouth.bbox, cav = [mouth[2] - mouth[0], mouth[3] - mouth[1]];
+document.getElementById('facts').innerHTML = [
+  ['القياس', k.toFixed(3) + ' px/إطار'],
+  ['الفتحة', cav[0] + '×' + cav[1] + ' إطار'],
+  ['الخانات', geo.interiorSlots.count],
+  ['المفصلات', Object.keys(geo.hinges).filter((n) => geo.hinges[n] && geo.hinges[n].pivot).length],
+].map(([a, b]) => `<span class="fact">${a} <b>${b}</b></span>`).join('');
+
+/* ---------- paths, scaled from frame px to css px ---------- */
+function pathFromSpans(spans, scale) {
+  const p = (x, y) => `${(x * scale).toFixed(2)} ${(y * scale).toFixed(2)}`;
+  let d = `M ${p(spans[0][1], spans[0][0])}`;
+  for (const s of spans) d += ` L ${p(s[2], s[0])}`;
+  for (let i = spans.length - 1; i >= 0; i--) d += ` L ${p(spans[i][1], spans[i][0])}`;
+  return d + ' Z';
+}
+const shellSpans = geo.bagSilhouette.b1_bag_open_front.rowSpans;
+document.getElementById('pathMouth').setAttribute('d', pathFromSpans(geo.mouth.rowSpans, k));
+document.getElementById('pathShell').setAttribute('d', pathFromSpans(shellSpans, k) + ' ' + pathFromSpans(geo.mouth.rowSpans, k));
+
+/* ---------- stage ---------- */
+const feet = { x: 0, y: 0 };              // stage-local feet point, recomputed on resize
+const els = {};
+const mk = (id, cls) => { const e = document.createElement('div'); e.className = cls || 'layer'; e.id = id; stage.appendChild(e); return e; };
+const IMG = {
+  closed: ART + 'b1_bag_close.webp',
+  open: ART + 'b1_bag_open.webp',
+  openFront: ART + 'b1_bag_open_front.webp',
+  openBack: ART + 'b1_bag_open_back.webp',
+  onBack: ART + 'b1_bag_on_back.webp',
+  carry: ART + 'b1_carry_idle.webp',
+  reach: ART + 'b1_reach.webp',
+};
+const pre = {};
+for (const [n, u] of Object.entries(IMG)) { const i = new Image(); i.src = u; pre[n] = i; }
+
+let state = 'closed';
+let items = [];               // filled slot indexes
+let showHinge = false, showBox = false, showMask = false;
+let playing = null;
+
+function placeLayer(el, frame, opts = {}) {
+  const f = geo.frames[frame];
+  const a = f.registeredAnchorFrame || [0, 0];
+  const w = f.w * k, h = f.h * k;
+  Object.assign(el.style, {
+    left: (feet.x - a[0] * k) + 'px',
+    top: (feet.y - a[1] * k) + 'px',
+    width: w + 'px',
+    height: h + 'px',
+    backgroundImage: `url(${IMG[opts.img || 'closed']})`,
+    backgroundSize: '100% 100%',
+    backgroundRepeat: 'no-repeat',
+    display: '',
+    zIndex: opts.z || 1,
+    clipPath: opts.clip || '',
+    opacity: opts.opacity == null ? 1 : opts.opacity,
+  });
+  el.dataset.frame = frame;
+}
+
+function layout() {
+  const rect = stage.getBoundingClientRect();
+  const tall = H * k / k;             // frame height in css px
+  const fh = 747 * k;
+  feet.x = Math.round(rect.width / 2);
+  feet.y = Math.round(Math.min(rect.height - 12, fh + 8));
+}
+
+function draw() {
+  layout();
+  stage.querySelectorAll('.layer,.item,.dbg').forEach((e) => e.remove());
+
+  // body: the frame that carries the bag in this state
+  const bagFrame = state === 'closed' ? 'b1_bag_close' : state === 'onBack' ? 'b1_bag_on_back' : 'b1_bag_open';
+  const body = mk('body');
+  placeLayer(body, bagFrame, { img: state, z: 10 });
+
+  if (state === 'open') {
+    // the three-layer occlusion stack: lining, items, front shell (hole in the art)
+    const lining = mk('lining');
+    placeLayer(lining, 'b1_bag_open_back', { img: 'openBack', z: 11 });
+    // items sit in their slots, clipped to the mouth polygon so they never spill over the bag edge
+    geo.interiorSlots.slots.forEach((s, i) => {
+      if (!items.includes(i)) return;
+      const it = mk('item' + i, 'item');
+      const a = geo.frames.b1_bag_open_front.registeredAnchorFrame;
+      Object.assign(it.style, {
+        left: (feet.x - a[0] * k + s.rect[0] * k) + 'px',
+        top: (feet.y - a[1] * k + s.rect[1] * k) + 'px',
+        width: ((s.rect[2] - s.rect[0]) * k) + 'px',
+        height: ((s.rect[3] - s.rect[1]) * k) + 'px',
+        background: 'linear-gradient(160deg,#3d6ea8,#24425f)',
+        color: '#eaf3ff',
+        zIndex: 12,
+        clipPath: 'url(#clipMouth)',
+        fontSize: Math.max(10, 18 * k) + 'px',
+      });
+      it.textContent = 'كتاب';
+      it.style.clipPath = 'url(#clipMouth)';
+    });
+    const shell = mk('shell');
+    placeLayer(shell, 'b1_bag_open_front', { img: 'openFront', z: 13, clip: showMask ? 'url(#clipShell)' : '' });
+    shell.style.clipPath = showMask ? 'url(#clipShell)' : '';
+    if (showMask) {
+      const ov = mk('maskOverlay');
+      placeLayer(ov, 'b1_bag_open_front', { img: 'openFront', z: 14, clip: 'url(#clipShell)', opacity: 0 });
+      ov.style.clipPath = 'url(#clipShell)';
+      ov.style.background = 'repeating-linear-gradient(45deg,rgba(63,182,168,.16) 0 6px,rgba(63,182,168,.03) 6px 12px)';
+      ov.style.backgroundImage = 'repeating-linear-gradient(45deg,rgba(63,182,168,.16) 0 6px,rgba(63,182,168,.03) 6px 12px)';
+      ov.style.opacity = '1';
+      const lab = document.createElement('div');
+      lab.className = 'dbg';
+      lab.style.cssText = `left:${feet.x - geo.frames.b1_bag_open_front.registeredAnchorFrame[0] * k + geo.mouth.bbox[0] * k}px;top:${feet.y - geo.frames.b1_bag_open_front.registeredAnchorFrame[1] * k + (geo.mouth.bbox[3] + 6) * k}px;color:#3fb6a8;z-index:32;border:none`;
+      lab.textContent = 'قناع: كل ما تحت هذا السطح محجوب إلا الفتحة';
+      stage.appendChild(lab);
+    }
+  }
+
+  // carried item in the free hand (one-hand carry): bag on the back + carry frame
+  if (state === 'onBack' && carriedInHand) {
+    const h = geo.anchors_from_manifest.b1_carry_idle.hold;
+    const a = geo.frames.b1_bag_on_back.registeredAnchorFrame;
+    const it = mk('handitem', 'item');
+    Object.assign(it.style, {
+      left: (feet.x - a[0] * k + (h.x - 20) * k) + 'px',
+      top: (feet.y - a[1] * k + (-h.y - 20) * k) + 'px',
+      width: (40 * k) + 'px', height: (40 * k) + 'px',
+      background: 'linear-gradient(160deg,#3d6ea8,#24425f)', zIndex: 20, fontSize: Math.max(10, 18 * k) + 'px',
+    });
+    it.textContent = 'كتاب';
+  }
+
+  if (showHinge) {
+    for (const name of ['rim', 'strapTip', 'shoulder']) {
+      const h = rig.hinge(name);
+      if (!h) continue;
+      const frameName = h.frame;
+      const a = geo.frames[frameName].registeredAnchorFrame;
+      if (h.line[2] - h.line[0] >= 6) {
+      const line = document.createElement('div');
+      line.className = 'dbg';
+      Object.assign(line.style, {
+        left: (feet.x - a[0] * k + h.line[0] * k) + 'px',
+        top: (feet.y - a[1] * k + h.line[1] * k) + 'px',
+        width: ((h.line[2] - h.line[0]) * k) + 'px',
+        height: '0px',
+        borderTop: '3px solid #f0a63a',
+        borderLeft: 'none', borderRight: 'none', borderBottom: 'none',
+        zIndex: 30,
+      });
+      line.title = name;
+      stage.appendChild(line);
+      }
+      const dot = document.createElement('div');
+      dot.className = 'dbg';
+      Object.assign(dot.style, {
+        left: (feet.x - a[0] * k + h.pivot[0] * k - 4) + 'px',
+        top: (feet.y - a[1] * k + h.pivot[1] * k - 4) + 'px',
+        width: '8px', height: '8px', borderRadius: '50%', background: '#f0a63a',
+        border: '1px solid #7a4c00', zIndex: 31, color: 'transparent',
+      });
+      dot.title = name;
+      stage.appendChild(dot);
+    }
+  }
+
+  if (showBox) {
+    const boxes = [
+      ['body:' + state, rig.collision(state).body, '#3fb6a8'],
+      ['mouth', rig.collision(state).mouth, '#f0a63a'],
+      ['sweep', rig.collision(state).sweep, '#7d8cf5'],
+    ];
+    const frameName = state === 'closed' ? 'b1_bag_close' : state === 'onBack' ? 'b1_bag_on_back' : 'b1_bag_open';
+    const a = geo.frames[frameName].registeredAnchorFrame;
+    for (const [label, b, color] of boxes) {
+      if (!b) continue;
+      const d = document.createElement('div');
+      d.className = 'dbg';
+      Object.assign(d.style, {
+        left: (feet.x - a[0] * k + b[0] * k) + 'px',
+        top: (feet.y - a[1] * k + b[1] * k) + 'px',
+        width: ((b[2] - b[0]) * k) + 'px',
+        height: ((b[3] - b[1]) * k) + 'px',
+        borderColor: color, zIndex: 29, color,
+      });
+      d.textContent = label;
+      stage.appendChild(d);
+    }
+  }
+  document.getElementById('stateTag').textContent = state === 'closed' ? 'مغلقة' : state === 'onBack' ? 'على الظهر' : 'مفتوحة';
+  document.getElementById('bClosed').setAttribute('aria-pressed', String(state === 'closed'));
+  document.getElementById('bOpen').setAttribute('aria-pressed', String(state === 'open'));
+  document.getElementById('bBack').setAttribute('aria-pressed', String(state === 'onBack'));
+  drawInterior();
+}
+
+/* ---------- interior panel ---------- */
+function drawInterior() {
+  const box = document.getElementById('interior');
+  const cav = document.getElementById('cavity');
+  const view = rig.interior({ zoom: 1.6 });
+  box.style.height = view.panel.height + 'px';
+  const f = geo.frames.b1_bag_open_front, b = geo.mouth.bbox, z = 1.6;
+  Object.assign(cav.style, {
+    backgroundImage: `url(${ART}b1_bag_open_front.webp)`,
+    backgroundSize: `${f.w * z}px ${f.h * z}px`,
+    backgroundPosition: `${-b[0] * z}px ${-b[1] * z}px`,
+  });
+  box.querySelectorAll('.slot,.filled').forEach((e) => e.remove());
+  view.slots.forEach((s) => {
+    const d = document.createElement('div');
+    d.className = 'slot';
+    Object.assign(d.style, { left: s.x + 'px', top: s.y + 'px', width: s.w + 'px', height: s.h + 'px' });
+    box.appendChild(d);
+    if (items.includes(s.index)) {
+      const f = document.createElement('div');
+      f.className = 'filled';
+      Object.assign(f.style, { left: s.x + 'px', top: s.y + 'px', width: s.w + 'px', height: s.h + 'px' });
+      f.textContent = 'كتاب';
+      box.appendChild(f);
+    }
+  });
+  document.getElementById('intInfo').textContent =
+    `الفتحة ${mouth[2] - mouth[0]}×${mouth[3] - mouth[1]} إطار · ${view.capacity} خانة · المحتوى ${items.length}/${view.capacity}`;
+}
+
+/* ---------- drag and drop: three states ---------- */
+const drag = document.getElementById('drag');
+const dropTag = document.getElementById('dropTag');
+const dropInfo = document.getElementById('dropInfo');
+let carriedInHand = false, dragging = false, dragPt = null, dropState = null;
+
+function framePoint(clientX, clientY) {
+  const rect = stage.getBoundingClientRect();
+  const frameName = 'b1_bag_open_front';
+  const a = geo.frames[frameName].registeredAnchorFrame;
+  // css px inside the stage -> frame px of the open-front frame
+  const sx = clientX - rect.left, sy = clientY - rect.top;
+  return { x: (sx - (feet.x - a[0] * k)) / k, y: (sy - (feet.y - a[1] * k)) / k };
+}
+
+function updateDrop(clientX, clientY) {
+  const p = framePoint(clientX, clientY);
+  const r = rig.dropAt(p, items.length);
+  dropState = r;
+  dropTag.className = 'tag ' + r.state;
+  dropTag.textContent = r.state === 'over' ? 'تحوم على الحقيبة' : r.state === 'inside' ? 'داخل — يقبل' : 'رفض — يعود';
+  dropInfo.textContent = `نقطة الإطار ${Math.round(p.x)},${Math.round(p.y)} · ${r.reason}` + (r.state === 'inside' ? ` · الخانة ${r.slotIndex + 1}` : '');
+  if (r.state !== 'reject' && state !== 'open') { state = 'open'; draw(); }
+  return r;
+}
+
+drag.addEventListener('pointerdown', (e) => {
+  dragging = true; try { drag.setPointerCapture(e.pointerId); } catch (_) { /* synthetic pointer from the test harness has no capture */ }
+  drag.style.cursor = 'grabbing';
+  updateDrop(e.clientX, e.clientY);
+});
+drag.addEventListener('pointermove', (e) => { if (dragging) updateDrop(e.clientX, e.clientY); });
+drag.addEventListener('pointerup', (e) => {
+  if (!dragging) return;
+  dragging = false; drag.style.cursor = 'grab';
+  const r = updateDrop(e.clientX, e.clientY);
+  if (r.state === 'inside') {
+    const i = r.slotIndex;
+    if (!items.includes(i) && items.length < rig.slots().length) items.push(i);
+    else if (items.length >= rig.slots().length) dropInfo.textContent += ' · الحقيبة ممتلئة، الغرض يعود لليد';
+    draw();
+  } else if (r.state === 'over') {
+    dropInfo.textContent += ' · أسقطته أعلى الفتحة، فلم يدخل';
+  }
+});
+
+/* ---------- buttons ---------- */
+const setState = (s) => { state = s; draw(); };
+document.getElementById('bClosed').onclick = () => setState('closed');
+document.getElementById('bOpen').onclick = () => setState('open');
+document.getElementById('bBack').onclick = () => { carriedInHand = true; setState('onBack'); };
+document.getElementById('bHinge').onclick = (e) => { showHinge = !showHinge; e.currentTarget.setAttribute('aria-pressed', String(showHinge)); draw(); };
+document.getElementById('bBox').onclick = (e) => { showBox = !showBox; e.currentTarget.setAttribute('aria-pressed', String(showBox)); draw(); };
+document.getElementById('bMask').onclick = (e) => { showMask = !showMask; e.currentTarget.setAttribute('aria-pressed', String(showMask)); draw(); };
+document.getElementById('bReset').onclick = () => { items = []; carriedInHand = false; setState('closed'); };
+
+/* ---------- interaction sequences ---------- */
+document.querySelectorAll('[data-seq]').forEach((b) => {
+  b.onclick = () => {
+    const seq = rig.interaction(b.dataset.seq);
+    if (!seq) return;
+    playing = { seq, i: 0, t0: performance.now() };
+    document.getElementById('seq').textContent =
+      `${seq.name}: ${seq.frames.join(' ← ')} · ${seq.durationMs}ms (أزمنة تجريبية)`;
+    const tick = () => {
+      if (!playing) return;
+      const t = performance.now() - playing.t0;
+      let idx = 0;
+      for (let i = 0; i < seq.ms.length; i++) if (t >= seq.ms[i]) idx = i;
+      const frame = seq.frames[idx];
+      const body = document.getElementById('body');
+      if (body && IMG[frame]) { body.style.backgroundImage = `url(${IMG[frame]})`; body.dataset.frame = frame; }
+      if (t > seq.durationMs + 250) { playing = null; draw(); return; }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+});
+
+/* ---------- self-check table ---------- */
+const checks = rig.validate();
+document.getElementById('checks').innerHTML = '<table><tbody>' + checks.map((c) =>
+  `<tr><td class="${c.ok ? 'ok' : 'bad'}">${c.ok ? '✓' : '✗'} ${c.id}</td><td>${c.detail || ''}</td></tr>`).join('') +
+  '</tbody></table>' + `<div class="hint">${checks.filter((c) => c.ok).length}/${checks.length} تحققًا ناجحًا.</div>`;
+window.__bagLab = { rig, geo, checks,
+  clientPoint: (fx, fy) => { const r = stage.getBoundingClientRect(); const a = geo.frames.b1_bag_open_front.registeredAnchorFrame;
+    return { x: r.left + (feet.x - a[0] * k + fx * k), y: r.top + (feet.y - a[1] * k + fy * k) }; }, get state() { return state; }, get items() { return items.slice(); }, dropAt: (x, y) => rig.dropAt({ x, y }, items.length), setState, draw };
+
+document.getElementById('carryInfo').textContent = (() => {
+  const oh = rig.oneHandCarry();
+  return `الإطار ${oh.bagFrame} + اليد ${oh.handFrame} · الفتح أثناء الحمل: ${oh.canOpenWhileCarrying ? 'مسموح' : 'غير مرسوم'} — ${oh.reason}`;
+})();
+
+addEventListener('resize', () => draw());
+draw();
+</script>
+</body>
+</html>

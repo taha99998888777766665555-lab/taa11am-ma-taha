@@ -637,4 +637,24 @@ B('door open/close', () => window.__lastAct = w.toggleDoor('door12')); B('use do
 B('pick m1/m2', () => window.__lastAct = (w.items.get('m2').visible && w.state.room === 2) ? w.pickup('m2') : w.pickup('m1')); B('put in bag', () => window.__lastAct = w.putInBag()); B('door mode: fixed2/fixed/mid', () => { window.__doorMode = window.__doorMode === 'fixed2' ? 'fixed' : window.__doorMode === 'fixed' ? 'mid' : 'fixed2'; w.doors.forEach((d) => d._s = null); }); B('shirt', () => setTeacher('shirt')); B('suit', () => setTeacher('suit'));
 window.__door = (side) => { const d = w.doors.get('door12').sides.find((z) => z.room === side); w.teacher.teleport(d.spot[0], d.spot[1]); };
 frame(); window.__ready = true;
+/* BAG GEOMETRY (worker 4, 31 Dec): the measured bag rig — hinges/pivots, occlusion masks,
+   collision boxes, the three drop states, one-hand carry, interior slots and the
+   reach_in/put_in/take_out frame sequences. Loaded read-only from
+   libs/teacher-mascot-letters/data/bag_geometry.v1.json (measured from the delivered art by
+   tools/bag_*.py; nothing redrawn). Additive and guarded: if the file or the module is
+   missing, the world runs exactly as before. The world keeps its own render rig
+   (window.__bagRig); this one is the geometry authority for it: window.__bagGeom. */
+(async () => {
+  try {
+    const geoUrl = '../libs/teacher-mascot-letters/data/bag_geometry.v1.json';
+    const BG = await (await fetch(geoUrl)).json();
+    const { createBagRig } = await import('../libs/teacher-mascot-letters/engine/bag_rig.mjs');
+    const rig = createBagRig(BG, { height: H });
+    window.__bagGeom = rig;
+    window.__bagGeomChecks = rig.validate();
+    window.__bagGeomDrop = (frameX, frameY) => rig.dropAt({ x: frameX, y: frameY }, w.state.bag.length);
+    /* the measured mouth, for the existing transit render: frame px of the open-front frame */
+    window.__bagGeomMouth = { box: BG.mouth.bbox, zipLine: BG.zipLine.line, slots: BG.interiorSlots.slots };
+  } catch (e) { window.__bagGeomErr = String(e && e.message || e); }
+})();
 </script></body></html>
