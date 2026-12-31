@@ -1,5 +1,37 @@
 {
  "summary": {
+  "fadeAlphaAtMid": [
+   {
+    "motion": "wave",
+    "fadeT": 0.5,
+    "layers": 2,
+    "layerAlphas": [
+     0.5,
+     0.5
+    ],
+    "alphaSum": 1
+   },
+   {
+    "motion": "jump",
+    "fadeT": 0.48,
+    "layers": 2,
+    "layerAlphas": [
+     0.531,
+     0.469
+    ],
+    "alphaSum": 1
+   },
+   {
+    "motion": "bow_deep",
+    "fadeT": 0.48,
+    "layers": 2,
+    "layerAlphas": [
+     0.531,
+     0.469
+    ],
+    "alphaSum": 1
+   }
+  ],
   "library": "/workspace/repo/bayt-games/libs/teacher-mascot-formal",
   "skippedMotions": [],
   "motionsTested": 11,

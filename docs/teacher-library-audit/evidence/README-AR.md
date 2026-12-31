@@ -28,3 +28,5 @@
 **إضافة (دفعة الإصلاح):** `timeline_audit.py` يقيس بيانات الحركة لا البكسل: البدايات الحادة، وأكبر قفزة داخل كل حركة، ونهايات الحركات، وبقايا تراكب الوجه. `timeline-before.json` و`timeline-after.json` مخرجاه قبل تعديل `motions.json` وبعده. و`face-present.png` و`face-candidates.png` و`face-jump-candidates.png` هي أدلة سحب جدول إزاحة الوجه.
 
 **إضافة (دعم المحرك):** `engine_fade_test.js` يختبر المحرك بلا متصفح (DOM وهمي و`update(dt)` يدوية): هل تُسلَّح التلاشيات، وهل تُنتَج إطارات بينية، وهل تبقى الحركات ذات `hold` على وضعها الأخير. ثلاثة مخرجات: `engine-fade-before.json` (محرك وبيانات قديمة)، `engine-fade-oldengine-newdata.json` (عزل أثر المحرك)، `engine-fade-after.json`.
+
+**إضافة (تصحيح المزج):** `fade-compare.png` يقارن مزج منتصف التلاشي قبل التصحيح (١٫٠٠+٠٫٥٠) وبعده (٠٫٥+٠٫٥)، و`engine_fade_test.js` صار يسجّل عتامة كل طبقة عند المنتصف ويطبعها في `fadeAlphaAtMid`.

@@ -426,7 +426,7 @@
       if (m.faceOverlay && !self.reduced || (m.faceOverlay && self.reduced)) self.drawFace(ctx, name, alpha);
       ctx.restore();
     };
-    if (c.prev && c.fadeT < 1) { drawLayer(this, c.prev, 1); drawLayer(this, c.frame, EASE.io(c.fadeT)); }
+    if (c.prev && c.fadeT < 1) { var ft = EASE.io(c.fadeT); drawLayer(this, c.prev, 1 - ft); drawLayer(this, c.frame, ft); } /* true cross-dissolve: the outgoing and incoming layers' alphas sum to 1 through the fade, so no double exposure */
     else drawLayer(this, c.frame, 1);
   };
   P.blit = function (ctx, img, name) {

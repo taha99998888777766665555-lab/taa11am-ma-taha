@@ -5,7 +5,9 @@
 const fs = require('fs'), path = require('path');
 const LIB = path.resolve(process.argv[2] || '.');
 const noop = () => {};
-const fakeCtx = new Proxy({}, { get: () => () => {} });
+function makeCtx() { const rec = []; const ctx = { globalAlpha: 1, save() {}, restore() {}, setTransform() {}, clearRect() {}, translate() {}, scale() {}, rotate() {}, drawImage(img) { rec.push({ a: Number(this.globalAlpha.toFixed(3)), src: (img && (img._src || img.src)) || '' }); } }; return { ctx, rec }; }
+let CURRENT_CTX = makeCtx();
+const fakeCtx = { get globalAlpha() { return CURRENT_CTX.ctx.globalAlpha; }, set globalAlpha(v) { CURRENT_CTX.ctx.globalAlpha = v; }, save() { return CURRENT_CTX.ctx.save(); }, restore() { return CURRENT_CTX.ctx.restore(); }, setTransform() {}, clearRect() {}, translate() {}, scale() {}, rotate() {}, drawImage() { CURRENT_CTX.ctx.drawImage.apply(CURRENT_CTX.ctx, arguments); } };
 const fakeCanvas = () => ({ setAttribute: noop, style: {}, width: 0, height: 0, getContext: () => fakeCtx, appendChild: noop, parentNode: null });
 global.window = { addEventListener: noop, removeEventListener: noop, devicePixelRatio: 1 };
 global.document = { createElement: fakeCanvas };
@@ -36,6 +38,23 @@ function drive(mm, name, ms, dt) {
   return { motion: name, endFrame: mm.cur.frame, jobOpen: !!mm.job, switches };
 }
 
+function fadeAlphaProbe(mm, name, targetFadeT, dt) {
+  CURRENT_CTX = makeCtx();
+  mm.stop();
+  mm.cur = { frame: 'idle', prev: null, fadeT: 1, handRot: 0, tr: { dy: 0, sx: 1, sy: 1, rot: 0 } };
+  mm.play(name, { silent: true });
+  for (let t = 0; t < 4000; t += dt) {
+    mm.update(dt);
+    if (mm.cur.prev && mm.cur.fadeT >= targetFadeT && mm.cur.fadeT < 1) break;
+  }
+  CURRENT_CTX.rec.length = 0;
+  mm.draw();
+  const bySrc = {};  /* one entry per drawn layer: frame image -> its globalAlpha */
+  for (const r of CURRENT_CTX.rec) { if (r.src && r.src.indexOf('/frames/') >= 0 && !(r.src in bySrc)) bySrc[r.src] = r.a; }
+  const layerAlphas = Object.keys(bySrc).map(k => bySrc[k]);
+  return { motion: name, fadeT: Number(mm.cur.fadeT.toFixed(2)), layers: Object.keys(bySrc).length, layerAlphas, alphaSum: Number(layerAlphas.reduce((a, b) => a + b, 0).toFixed(3)) };
+}
+
 (async () => {
   const mm = await TM.create({ container, basePath: LIB, height: 420, standFirst: false, autoBlink: false });
   const out = [];
@@ -49,7 +68,9 @@ function drive(mm, name, ms, dt) {
     out.push(r);
     mm.stop(); mm.cur = { frame: 'idle', prev: null, fadeT: 1, handRot: 0, tr: { dy: 0, sx: 1, sy: 1, rot: 0 } };
   }
+  const alphaChecks = ['wave', 'jump', 'bow_deep'].filter(n => mm.lib.motions[n]).map(n => fadeAlphaProbe(mm, n, 0.45, 8));
   const summary = {
+    fadeAlphaAtMid: alphaChecks,
     library: LIB, skippedMotions: skipped,
     motionsTested: out.length,
     armedSwitches: out.reduce((a, r) => a + r.armedSwitches, 0),
