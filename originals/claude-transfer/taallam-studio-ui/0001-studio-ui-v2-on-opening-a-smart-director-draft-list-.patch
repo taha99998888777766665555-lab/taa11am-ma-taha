@@ -1,0 +1,29 @@
+From af0f0269827c7c80d45e06bbbcf60a11bd4be8bf Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 31 Dec 2026 11:53:37 +0000
+Subject: [PATCH] studio-ui v2: on opening a smart-director draft, list what
+ the engine cannot express yet (motions, props, environment, voice) instead of
+ hiding it
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01JnXXSZPKq9Ez9DgLQGrJyH
+---
+ studio-ui/v2/app.js | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/studio-ui/v2/app.js b/studio-ui/v2/app.js
+index f67cf27..b1b896b 100644
+--- a/studio-ui/v2/app.js
++++ b/studio-ui/v2/app.js
+@@ -534,6 +534,8 @@
+       if (d.schemaVersion > EDITOR_SCHEMA_MAX) return msg('إصدار أحدث من المحرر', el('p', { class: 'err' }, 'هذا المشروع بإصدار بيانات ' + ar(d.schemaVersion) + ' وهذا المحرر يدعم حتى ' + ar(EDITOR_SCHEMA_MAX) + '. لم يُفتح ولم يُغيَّر الملف، حتى لا تضيع بياناته. حدّث المحرر.'));
+       const { p, notes } = fromContractFile(d); const legacy = !d.education && (d.ui || {}).level !== undefined; if (legacy || notes.length || d.schemaVersion === undefined) await backupOriginal(p.id, txt);
+       $('#dlgOpen').close(); openProject(p); save();
++      const dirMeta = (d.ui || {}).director;   // مسودة من المخرج الذكي (production-studio/director): اعرض ما لم يستطع المحرك تمثيله بدل إخفائه
++      if (!notes.length && dirMeta && Array.isArray(dirMeta.unmapped) && dirMeta.unmapped.length) { const KIND = { teacher_motion: 'حركة معلم غير موجودة في سجل المحرك', prop: 'أداة أو حركة غرض غير موجودة في سجل المحرك', environment: 'بيئة غير موجودة في سجل المحرك', voice_over: 'تعليق صوتي يُسجَّل بصوت المالك' }; const g = {}; for (const u of dirMeta.unmapped) (g[u.kind] = g[u.kind] || []).push(u.id); msg('مسودة من المخرج الذكي', el('div', { id: 'dirNotes' }, el('p', {}, 'هذه مسودة مقترحة تُراجع وتُعدّل. عناصر لم تُنقل إلى المشهد لأن المحرك لا يملكها بعد (' + ar(dirMeta.unmapped.length) + '):'), el('ul', { class: 'errlist' }, Object.entries(g).map(([k, ids]) => el('li', {}, (KIND[k] || k) + ': ' + [...new Set(ids)].join('، ') + ' (' + ar(ids.length) + ')'))))); }
+       if (notes.length) msg('تعارض في بيانات المستوى', el('div', {}, el('p', {}, 'وُجدت قيم مختلفة بين ui وeducation. لم تُستبدل أي قيمة؛ حُفظت الأصلية وتُستعمل قيم education. التفاصيل:'), el('ul', { class: 'errlist' }, notes.map(x => el('li', {}, x)))));
+     } catch { msg('ملف غير صالح', el('p', { class: 'err' }, 'تعذّرت قراءة الملف كمشروع.')); } };
+   const setMode = (m) => { mode = m; $('#modeSimple').setAttribute('aria-pressed', String(m === 'simple')); $('#modeAdv').setAttribute('aria-pressed', String(m === 'adv')); renderAll(); };
+-- 
+2.43.0
+
