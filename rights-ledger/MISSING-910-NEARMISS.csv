@@ -1,0 +1,11 @@
+﻿item_id,step,index,item_text,item_type,bank,bank_id,bank_text,bank_file,bank_approved,verdict
+MISS-AUD-0138,15,5,رُفِ,pair,الحرفان,s06,رَفَـ,assets/audio/educational/final/syllables/s06.57059dbc.mp3,نعم,هيكل الحروف واحد والتشكيل مختلف — الربط يعلّم صيغة أخرى؛ ممنوع
+MISS-AUD-0141,15,8,جُمِ,pair,الحرفان,s24,جَمَـ,assets/audio/educational/final/syllables/s24.6e0d7861.mp3,نعم,هيكل الحروف واحد والتشكيل مختلف — الربط يعلّم صيغة أخرى؛ ممنوع
+MISS-AUD-0150,15,17,نَبُ,pair,الحرفان,s22,نَبَـ,assets/audio/educational/final/syllables/s22.b0ff6525.mp3,نعم,هيكل الحروف واحد والتشكيل مختلف — الربط يعلّم صيغة أخرى؛ ممنوع
+MISS-AUD-0161,16,6,رُفِعَ,word,الكلمات,w06,رَفَعَ,assets/audio/educational/final/words/w06.73d5074e.mp3,نعم,هيكل الحروف واحد والتشكيل مختلف — الربط يعلّم صيغة أخرى؛ ممنوع
+MISS-AUD-0162,16,7,طُبِخَ,word,كلمات الدرس الرابع,w08_taa-ba-khaa,طَبَخَ,,نعم,هيكل الحروف واحد والتشكيل مختلف — الربط يعلّم صيغة أخرى؛ ممنوع
+MISS-AUD-0164,16,9,جُمِعَ,word,الكلمات,w24,جَمَعَ,assets/audio/educational/final/words/w24.7d6a6a6f.mp3,نعم,هيكل الحروف واحد والتشكيل مختلف — الربط يعلّم صيغة أخرى؛ ممنوع
+MISS-AUD-0226,20,16,رُفِعَ,word,الكلمات,w06,رَفَعَ,assets/audio/educational/final/words/w06.73d5074e.mp3,نعم,هيكل الحروف واحد والتشكيل مختلف — الربط يعلّم صيغة أخرى؛ ممنوع
+MISS-AUD-0227,20,17,طُبِخَ,word,كلمات الدرس الرابع,w08_taa-ba-khaa,طَبَخَ,,نعم,هيكل الحروف واحد والتشكيل مختلف — الربط يعلّم صيغة أخرى؛ ممنوع
+MISS-AUD-0228,20,18,جُمِعَ,word,الكلمات,w24,جَمَعَ,assets/audio/educational/final/words/w24.7d6a6a6f.mp3,نعم,هيكل الحروف واحد والتشكيل مختلف — الربط يعلّم صيغة أخرى؛ ممنوع
+MISS-AUD-0255,22,13,حَرْ,syllable,الحرفان,s08,حَرَ,assets/audio/educational/final/syllables/s08.fef0cec7.mp3,نعم,هيكل الحروف واحد والتشكيل مختلف — الربط يعلّم صيغة أخرى؛ ممنوع
