@@ -1,8 +1,7 @@
 {
  "motions": 43,
  "classes": {
-  "مناسبة للمشاهد القريبة": 20,
-  "صالحة": 10,
+  "صالحة": 30,
   "معيبة": 13
  },
  "rows": [
@@ -31,7 +30,7 @@
    "edge_travel_px": 0,
    "edge_travel_at": "",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -171,7 +170,7 @@
    "edge_travel_px": 261,
    "edge_travel_at": "point_l->idle",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -227,7 +226,7 @@
    "edge_travel_px": 27,
    "edge_travel_at": "point_down->idle",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -311,7 +310,7 @@
    "edge_travel_px": 89,
    "edge_travel_at": "tcrouch->idle",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -339,7 +338,7 @@
    "edge_travel_px": 113,
    "edge_travel_at": "tcheer->idle",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -451,7 +450,7 @@
    "edge_travel_px": 15,
    "edge_travel_at": "explain_nohands->idle",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -479,7 +478,7 @@
    "edge_travel_px": 0,
    "edge_travel_at": "",
    "end_frame": "explain_nohands",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -563,7 +562,7 @@
    "edge_travel_px": 15,
    "edge_travel_at": "explain_nohands->idle",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -647,7 +646,7 @@
    "edge_travel_px": 90,
    "edge_travel_at": "a68->a45",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -759,7 +758,7 @@
    "edge_travel_px": 113,
    "edge_travel_at": "a315->a270",
    "end_frame": "a270",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -787,7 +786,7 @@
    "edge_travel_px": 24,
    "edge_travel_at": "a315->idle",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -815,7 +814,7 @@
    "edge_travel_px": 136,
    "edge_travel_at": "a270->a225",
    "end_frame": "a180",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -843,7 +842,7 @@
    "edge_travel_px": 136,
    "edge_travel_at": "a225->a270",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -871,7 +870,7 @@
    "edge_travel_px": 0,
    "edge_travel_at": "",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -899,7 +898,7 @@
    "edge_travel_px": 97,
    "edge_travel_at": "walkl1->walkl2",
    "end_frame": "walkl4",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -955,7 +954,7 @@
    "edge_travel_px": 20,
    "edge_travel_at": "a22->idle",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -983,7 +982,7 @@
    "edge_travel_px": 0,
    "edge_travel_at": "",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -1011,7 +1010,7 @@
    "edge_travel_px": 38,
    "edge_travel_at": "tthumb->idle",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -1039,7 +1038,7 @@
    "edge_travel_px": 113,
    "edge_travel_at": "tcheer->idle",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {
@@ -1067,7 +1066,7 @@
    "edge_travel_px": 195,
    "edge_travel_at": "tshrug->idle",
    "end_frame": "idle",
-   "class_ar": "مناسبة للمشاهد القريبة",
+   "class_ar": "صالحة",
    "reasons": ""
   },
   {

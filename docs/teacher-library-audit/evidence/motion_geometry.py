@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Export the GEOMETRY of every motion as one machine-readable register (no art is read or written).
+
+Per motion: steps with their transforms (dy, rot, sy/sx, ease, fromDy, fade), duration, loop flag, end pose.
+Per frame used: the ground the engine places it on (footY), the measured bottom, the head height above that ground,
+and the hand tip where one is declared. Per switch: the head travel and whether it is a fade or a hard cut.
+
+This is the layer the engine, the tools and the factory all need in the same shape, and the input the
+intermediate-frame gate (intermediate_frame_check.py) checks candidates against.
+
+Usage: python3 motion_geometry.py <lib> <out.json> <frame-metrics.csv>
+"""
+import json, csv, hashlib, os, sys
+lib, out, met_path = sys.argv[1:4]
+def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+FR = json.load(open(os.path.join(lib, 'frames/frames.json')))
+MO = json.load(open(os.path.join(lib, 'engine/motions.json')))
+met = {r['frame']: r for r in csv.DictReader(open(met_path))}
+def frame_geo(f):
+    m = met.get(f, {})
+    fr = FR.get(f, {})
+    bottom = int(float(m['meas_bottom'])) if m.get('meas_bottom') else fr.get('footY')
+    top = int(float(m['head_top'])) if m.get('head_top') else None
+    return {'footY': fr.get('footY'), 'meas_bottom': bottom,
+            'head_above_ground': (top - bottom) if top is not None else None,
+            'tip': fr.get('tip'), 'faceOverlay': bool(fr.get('faceOverlay')), 'mode': fr.get('mode')}
+reg = {'source': {'motions.json': sha(os.path.join(lib, 'engine/motions.json')),
+                  'frames.json': sha(os.path.join(lib, 'frames/frames.json')),
+                  'metrics': sha(met_path)},
+       'motions': {}}
+for name, mo in MO['motions'].items():
+    steps = mo['steps']; prev = None; geo_steps = []
+    for s in steps:
+        g = frame_geo(s['f'])
+        d = None
+        if prev is not None and prev.get('head_above_ground') is not None and g['head_above_ground'] is not None:
+            d = g['head_above_ground'] - prev['head_above_ground']
+        geo_steps.append({'frame': s['f'], 'ms': s['ms'],
+                          'dy': s.get('dy', 0), 'rot': s.get('rot', 0), 'sy': s.get('sy', 1), 'sx': s.get('sx', 1),
+                          'ease': s.get('ease'), 'fromDy': s.get('fromDy'), 'fade': s.get('fade', 0),
+                          'ex': s.get('ex'), 'head_travel_from_prev_px': d,
+                          'switch': ('hard cut' if not s.get('fade') else 'fade %d ms' % s['fade']) if d is not None else None,
+                          **{k: g[k] for k in ('footY', 'meas_bottom', 'head_above_ground', 'tip', 'faceOverlay')}})
+        prev = g
+    reg['motions'][name] = {'loop': bool(mo.get('loop')), 'duration_ms': sum(s['ms'] for s in steps),
+                            'steps': len(steps), 'end_frame': steps[-1]['f'],
+                            'max_head_travel_px': max([abs(s['head_travel_from_prev_px']) for s in geo_steps if s['head_travel_from_prev_px'] is not None] or [0]),
+                            'fades': sum(1 for s in steps if s.get('fade')), 'steps_geo': geo_steps}
+json.dump(reg, open(out, 'w'), ensure_ascii=False, indent=1)
+print('motions exported:', len(reg['motions']), '| file:', out, os.path.getsize(out), 'bytes')
+print('source hashes:', {k: v[:12] for k, v in reg['source'].items()})
+big = sorted(((m['max_head_travel_px'], n) for n, m in reg['motions'].items()), reverse=True)[:5]
+print('largest switch per motion (top 5):', big)

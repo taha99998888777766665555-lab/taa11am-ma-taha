@@ -8,10 +8,11 @@ Usage  : python3 motion_inventory.py <lib> <metrics.csv> <headheight.json> <out-
 Axes (all measured, nothing asserted by hand):
   transitions : pose change between consecutive distinct frames with no fade (a pop), as % of idle height
   foot anchor : |declared footY - measured bottom| per frame  (the ground the engine places the figure on)
-  head anchor : |face-overlay residual| on frames that carry a face overlay, and head length vs idle
+  head anchor : |face-overlay residual| on frames that carry a face overlay (head LENGTH is reported but NOT used:
+                neck detection fails on turned/bent heads in 60 of 98 frames, so it cannot decide anything)
   hand anchor : carry hold-point travel between consecutive frames, plus silhouette-edge travel (informational)
 Criteria (fixed in advance, not tuned to the result):
-  JUMP_PCT 2.0 | FOOT_PX 3 | FACE_PX 8 | HEAD_LEN_PCT 2.0 | CARRY_HAND_PX 40
+  JUMP_PCT 2.0 | FOOT_PX 3 | FACE_PX 8 | CARRY_HAND_PX 40 (informational) | head length: informational only
 Owner-approved hard cuts (FIXES-AR 13-14, 31 Dec, closed at 2c8e0471) are marked, not counted as defects.
 """
 import json, csv, sys, os
@@ -88,9 +89,7 @@ for name, mo in MO['motions'].items():
     if foot[0] > FOOT_PX: reasons.append('foot anchor %d px at %s' % (round(foot[0]), foot[1]))
     if abs(face) > FACE_PX: reasons.append('face overlay off %d px at %s' % (face, face_at))
     if clipped: reasons.append('clipped %s' % ','.join(clipped[:2]))
-    if reasons: cls = 'معيبة'
-    elif hl[0] <= HEAD_LEN_PCT and abs(face) <= 4: cls = 'مناسبة للمشاهد القريبة'
-    else: cls = 'صالحة'
+    cls = 'معيبة' if reasons else 'صالحة'
     rows.append(dict(motion=name, steps=len(steps), frames=len(dict.fromkeys(frames)), duration_ms=sum(s['ms'] for s in steps),
         fades=sum(1 for s in steps if s.get('fade')), loop=bool(mo.get('loop')), entry_frame=entry['f'], entry_pop_pct=entry_pop,
         entry_is_cut=bool(entry_cut), pops=len(pops), pop_max_pct=(max(pops)[0] if pops else 0.0), pop_at=(max(pops)[1] if pops else ''),
