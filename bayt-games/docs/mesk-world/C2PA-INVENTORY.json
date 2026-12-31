@@ -1,0 +1,228 @@
+{
+ "index": {
+  "path": "—",
+  "bytes": 0,
+  "sha256": "",
+  "plates": []
+ },
+ "matches": {},
+ "scanned": 1463,
+ "c2pa": [
+  {
+   "file": "bayt-games/assets/islands_grapevine_candidate/attempt1_original.png",
+   "bytes": 1693294,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/islands_trial/city_background_TRIAL_a1.png",
+   "bytes": 2515701,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/islands_trial/forest_background_TRIAL_a1.png",
+   "bytes": 3253368,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/islands_trial/ocean_background_TRIAL_a1.png",
+   "bytes": 2550031,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/islands_trial/space_background_TRIAL_a1.png",
+   "bytes": 2569691,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial/blue/background.png",
+   "bytes": 1748818,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial/blue/layout_reference.png",
+   "bytes": 2266282,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial/blue/bed/source.png",
+   "bytes": 2070027,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial/blue/desk/source.png",
+   "bytes": 1763546,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial/blue/nightstand/source.png",
+   "bytes": 1894575,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial/blue/table_rug/source.png",
+   "bytes": 1808642,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial/green/background.png",
+   "bytes": 1702571,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial/green/layout_reference.png",
+   "bytes": 2247151,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial/green/chest/source.png",
+   "bytes": 1893636,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial/green/seating/source.png",
+   "bytes": 2381920,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial/green/storage/source.png",
+   "bytes": 1982091,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial/shared/door/source.png",
+   "bytes": 1617929,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial/shared/shelves/source.png",
+   "bytes": 2048601,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial/shared/small/source.png",
+   "bytes": 2414880,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial_wardrobe_generated/RAW_a1_body_empty.png",
+   "bytes": 1685312,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial_wardrobe_generated/RAW_a1_doorL_FAILED.png",
+   "bytes": 1818909,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial_wardrobe_generated/RAW_a1_doorR_FAILED.png",
+   "bytes": 1743666,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial_wardrobe_generated/RAW_a2_closed_from_body.png",
+   "bytes": 1582044,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  },
+  {
+   "file": "bayt-games/assets/mesk_trial_wardrobe_generated/RAW_a3_open_layers.png",
+   "bytes": 1590292,
+   "generator": "OpenAI Media Service",
+   "issuer": "OpenAI OpCo, LLC",
+   "alg": "sha256",
+   "spec": "2.2.0",
+   "note": "استخراج نصي محدود، ليس تحققًا تشفيريًا"
+  }
+ ]
+}
