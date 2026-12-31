@@ -146,6 +146,10 @@
       }
     });
     host.appendChild(map);
+    var hint = document.createElement("p");
+    hint.className = "hx-map-hint";
+    hint.textContent = "اختر منطقة لتظهر أقسامها. المحطات الخمس كلها أمامك.";
+    host.appendChild(hint);
   }
 
   function openZoneSheet(z) {
@@ -230,7 +234,8 @@
     rows.forEach(function (r) {
       var d = document.createElement("div");
       d.className = "hx-stat";
-      d.innerHTML = "<b>" + ar(r[1]) + "</b><span>" + r[0] + "</span>";
+      var empty = r[1] === null || isNaN(r[1]);
+      d.innerHTML = '<b' + (empty ? ' class="is-empty"' : "") + ">" + ar(r[1]) + "</b><span>" + r[0] + "</span>";
       host.appendChild(d);
     });
   }

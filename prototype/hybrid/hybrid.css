@@ -371,17 +371,23 @@ body.calm .hx-btn:hover { transform: none; }
    اتجاه «عالم»: محطات مكانية + مسار
    ========================================================= */
 .hx-map {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-  padding: 18px 4px 26px;
-  scroll-snap-type: x mandatory;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  justify-items: center;
+  padding: 18px 4px 10px;
+}
+@media (min-width: 760px) {
+  .hx-map { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+.hx-map-hint {
+  color: var(--hx-ink-2);
+  font-size: 0.85rem;
+  text-align: center;
+  margin: 0 0 18px;
 }
 .hx-station {
-  flex: 0 0 auto;
-  scroll-snap-align: center;
-  width: clamp(132px, 34vw, 168px);
+  width: min(100%, clamp(128px, 30vw, 180px));
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -400,12 +406,16 @@ body.calm .hx-btn:hover { transform: none; }
 .hx-station:active { transform: scale(0.97); }
 .hx-station-ic { font-size: clamp(28px, 7vw, 38px); line-height: 1; }
 .hx-station-t { font-weight: 600; font-size: 0.95rem; text-align: center; }
-.hx-path {
-  flex: 0 0 auto;
-  width: clamp(24px, 8vw, 56px);
-  height: 6px;
-  border-radius: 999px;
-  background: repeating-linear-gradient(90deg, var(--hx-line) 0 8px, transparent 8px 16px);
+.hx-path { display: none; }
+@media (min-width: 760px) {
+  .hx-map { align-items: center; }
+  .hx-path {
+    display: block;
+    width: clamp(24px, 6vw, 48px);
+    height: 6px;
+    border-radius: 999px;
+    background: repeating-linear-gradient(90deg, var(--hx-line) 0 8px, transparent 8px 16px);
+  }
 }
 
 /* ورقة منطقة في اتجاه «عالم» */
@@ -443,3 +453,6 @@ body.hx-staged { overflow: hidden; }
 .hx-zone-ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .hx-station-ic { width: clamp(30px, 8vw, 40px); height: clamp(30px, 8vw, 40px); fill: none; stroke: var(--hx-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .hx-h-ic { width: 20px; height: 20px; fill: none; stroke: var(--hx-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+
+/* قيمة غائبة: أخفّ وأصغر من الرقم الحقيقي */
+.hx-stat b.is-empty { font-size: 1.1rem; color: var(--hx-ink-2); opacity: .7; }
