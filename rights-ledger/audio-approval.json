@@ -1,0 +1,583 @@
+{
+ "schema": "audio-approval/v1",
+ "source": "سجل الحقوق المركزي dev/rights-ledger — مولّد من audio-manifest.json (status=approved) + قرار البدائل التسعة (٦ ديسمبر ٣١)؛ المفاتيح من audio-map.js وخريطة الدمج",
+ "generated_at": "2026-12-31",
+ "items": {
+  "audio/fatha/L-efe4842c.21b027ce.mp3": {
+   "file": "audio/fatha/L-efe4842c.21b027ce.mp3",
+   "sha256": "21b027cee49b90287e7c99ca4cda0fce383d1a7d9ee3741dad18f30f2308fa05",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-efe4842c",
+   "keys": [
+    "1-0",
+    "2-0"
+   ],
+   "text": "أَ"
+  },
+  "audio/fatha/L-d431deab.b16ff4e2.mp3": {
+   "file": "audio/fatha/L-d431deab.b16ff4e2.mp3",
+   "sha256": "b16ff4e2eb8ed601bcd1552fbd963d93ae620dedf665111936c3364d0ee84f5a",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-d431deab",
+   "keys": [
+    "1-1",
+    "2-1"
+   ],
+   "text": "بَ"
+  },
+  "audio/fatha/L-6670f319.754d772a.mp3": {
+   "file": "audio/fatha/L-6670f319.754d772a.mp3",
+   "sha256": "754d772a22a3211cb2cadfa769134f280d9041c87c92bd1f63d14063617fb5ca",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-6670f319",
+   "keys": [
+    "1-2",
+    "2-2"
+   ],
+   "text": "تَ"
+  },
+  "audio/fatha/L-2d4d7a77.3c87ad58.mp3": {
+   "file": "audio/fatha/L-2d4d7a77.3c87ad58.mp3",
+   "sha256": "3c87ad58fa63b9caf7c4d6ee6ad7d5c5144b0dea84bf3b4646773a2ee799203f",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-2d4d7a77",
+   "keys": [
+    "1-3",
+    "2-3"
+   ],
+   "text": "ثَ"
+  },
+  "audio/fatha/L-97593879.d4a7e0ab.mp3": {
+   "file": "audio/fatha/L-97593879.d4a7e0ab.mp3",
+   "sha256": "d4a7e0abb4de25e581034d5e8e23c674b3c31ce1e575821a8ff6fa1e89298562",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-97593879",
+   "keys": [
+    "1-4",
+    "2-4"
+   ],
+   "text": "جَ"
+  },
+  "audio/fatha/L-5f387e8e.26d41197.mp3": {
+   "file": "audio/fatha/L-5f387e8e.26d41197.mp3",
+   "sha256": "26d41197f40a9fd44c6dbc9f4f203edc0cb14869fe29da2a315ce5a5b75a0207",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-5f387e8e",
+   "keys": [
+    "1-5",
+    "2-5"
+   ],
+   "text": "حَ"
+  },
+  "audio/fatha/L-314d2096.b3f004ae.mp3": {
+   "file": "audio/fatha/L-314d2096.b3f004ae.mp3",
+   "sha256": "b3f004ae9fb26aa3ac0da85605609c66e32ec087d936d0ec3adf6c2142331768",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-314d2096",
+   "keys": [
+    "1-6",
+    "2-6"
+   ],
+   "text": "خَ"
+  },
+  "audio/fatha/L-a3d77da2.84e48f6d.mp3": {
+   "file": "audio/fatha/L-a3d77da2.84e48f6d.mp3",
+   "sha256": "84e48f6deb3b27af2d12b18483d613d5899b8126f4e1bef8e22f126ba437ca36",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-a3d77da2",
+   "keys": [
+    "1-7",
+    "2-7"
+   ],
+   "text": "دَ"
+  },
+  "audio/fatha/L-f08e596e.e79f9f17.mp3": {
+   "file": "audio/fatha/L-f08e596e.e79f9f17.mp3",
+   "sha256": "e79f9f174a2bf68f435c46851b4c6d78f48a69783fdc7273f71fcb46a21c31fe",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-f08e596e",
+   "keys": [
+    "1-8",
+    "2-8"
+   ],
+   "text": "ذَ"
+  },
+  "audio/fatha/L-191edc44.70fadcc7.mp3": {
+   "file": "audio/fatha/L-191edc44.70fadcc7.mp3",
+   "sha256": "70fadcc7867a440b643deb368a3b72d82c3ad1b7790a782b08ffbe9e91c79f41",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-191edc44",
+   "keys": [
+    "1-9",
+    "2-9"
+   ],
+   "text": "رَ"
+  },
+  "audio/fatha/L-e019f1bb.c9c486f8.mp3": {
+   "file": "audio/fatha/L-e019f1bb.c9c486f8.mp3",
+   "sha256": "c9c486f8b22bb67152c3ee25c22eaae5790454ec2e7b2a5cabeb9b2129edb3ba",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-e019f1bb",
+   "keys": [
+    "1-10",
+    "2-10"
+   ],
+   "text": "زَ"
+  },
+  "audio/fatha/L-7fe1ea7b.00a1ab7b.mp3": {
+   "file": "audio/fatha/L-7fe1ea7b.00a1ab7b.mp3",
+   "sha256": "00a1ab7bf3351f75e397a010b0c33a4000c1ec3d367b879334ea1bb733e6a228",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-7fe1ea7b",
+   "keys": [
+    "1-11",
+    "2-11"
+   ],
+   "text": "سَ"
+  },
+  "audio/fatha/L-9a490665.e1602851.mp3": {
+   "file": "audio/fatha/L-9a490665.e1602851.mp3",
+   "sha256": "e16028511a76d96e87ba391a142a52bf4bc6e5dc90da70640b2ad4579661bb94",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-9a490665",
+   "keys": [
+    "1-12",
+    "2-12"
+   ],
+   "text": "شَ"
+  },
+  "audio/fatha/L-3aac02d5.7933b6ae.mp3": {
+   "file": "audio/fatha/L-3aac02d5.7933b6ae.mp3",
+   "sha256": "7933b6aec78e2b0808a022e29bb3a53b36b984e72bbe4db2a7c8fabda3834a10",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-3aac02d5",
+   "keys": [
+    "1-13",
+    "2-13"
+   ],
+   "text": "صَ"
+  },
+  "audio/fatha/L-56659341.536fec00.mp3": {
+   "file": "audio/fatha/L-56659341.536fec00.mp3",
+   "sha256": "536fec00cc62e95259fb0c97845715596b07bd2bd31eacee600fd5078bbc75ad",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-56659341",
+   "keys": [
+    "1-14",
+    "2-14"
+   ],
+   "text": "ضَ"
+  },
+  "audio/fatha/L-539b0d0d.380ca10e.mp3": {
+   "file": "audio/fatha/L-539b0d0d.380ca10e.mp3",
+   "sha256": "380ca10e44df11412b17930790e084d0ee6551220b4eda78ab8a076ae946d8c3",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-539b0d0d",
+   "keys": [
+    "1-15",
+    "2-15"
+   ],
+   "text": "طَ"
+  },
+  "audio/fatha/L-e8bbe8e8.9ba28325.mp3": {
+   "file": "audio/fatha/L-e8bbe8e8.9ba28325.mp3",
+   "sha256": "9ba28325bcb5c7e4e66c3009bbd510dc411989d1618a5e179c60a0e71a26a979",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-e8bbe8e8",
+   "keys": [
+    "1-16",
+    "2-16"
+   ],
+   "text": "ظَ"
+  },
+  "audio/fatha/L-40fa11ec.fc48958e.mp3": {
+   "file": "audio/fatha/L-40fa11ec.fc48958e.mp3",
+   "sha256": "fc48958ec0d2e4fe265b66321db067a9b58bbf0191b637314f757b5c6c728a48",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-40fa11ec",
+   "keys": [
+    "1-17",
+    "2-17"
+   ],
+   "text": "عَ"
+  },
+  "audio/fatha/L-9d91cae0.45e608f1.mp3": {
+   "file": "audio/fatha/L-9d91cae0.45e608f1.mp3",
+   "sha256": "45e608f1a34ca586cf207b8d9f2e27d04cdff196a5603345a640d3c16f870deb",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-9d91cae0",
+   "keys": [
+    "1-18",
+    "2-18"
+   ],
+   "text": "غَ"
+  },
+  "audio/fatha/L-974f76d0.637764c4.mp3": {
+   "file": "audio/fatha/L-974f76d0.637764c4.mp3",
+   "sha256": "637764c4a7789f946d3f5a4172827694f8c8b3005242f00a0c5f8ef41dbd7508",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-974f76d0",
+   "keys": [
+    "1-19",
+    "2-19"
+   ],
+   "text": "فَ"
+  },
+  "audio/fatha/L-b8ad739d.1103bb11.mp3": {
+   "file": "audio/fatha/L-b8ad739d.1103bb11.mp3",
+   "sha256": "1103bb11d6b3ec3198f4304866aebc581bef5a45e09afe5dd551abedeb0ebbc8",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-b8ad739d",
+   "keys": [
+    "1-20",
+    "2-20"
+   ],
+   "text": "قَ"
+  },
+  "audio/fatha/L-1b8031bb.de5b72fb.mp3": {
+   "file": "audio/fatha/L-1b8031bb.de5b72fb.mp3",
+   "sha256": "de5b72fb807a7e9293a5c9fb86fd52da87af5c7122a3eebb15573146cd7cdbe3",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-1b8031bb",
+   "keys": [
+    "1-21",
+    "2-21"
+   ],
+   "text": "كَ"
+  },
+  "audio/fatha/L-c4e931ac.fa69d6bd.mp3": {
+   "file": "audio/fatha/L-c4e931ac.fa69d6bd.mp3",
+   "sha256": "fa69d6bdbd98b4b3c40f31d59f3a03c084fbd098a75d50dc00f590ad535a4e79",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-c4e931ac",
+   "keys": [
+    "1-22",
+    "2-22"
+   ],
+   "text": "لَ"
+  },
+  "audio/fatha/L-377f54ce.bd4a12a8.mp3": {
+   "file": "audio/fatha/L-377f54ce.bd4a12a8.mp3",
+   "sha256": "bd4a12a8bd7fee7c5fec3c9caba8622dd3e54917aa100029626e93ebd5d3dc91",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-377f54ce",
+   "keys": [
+    "1-23",
+    "2-23"
+   ],
+   "text": "مَ"
+  },
+  "audio/fatha/L-40c8cf0f.54474c4f.mp3": {
+   "file": "audio/fatha/L-40c8cf0f.54474c4f.mp3",
+   "sha256": "54474c4f5c593470eb7997938dc5cf8427d69dacd1fa29b29d4b698c526bebf7",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-40c8cf0f",
+   "keys": [
+    "1-24",
+    "2-24"
+   ],
+   "text": "نَ"
+  },
+  "audio/fatha/L-f27e4b76.42326397.mp3": {
+   "file": "audio/fatha/L-f27e4b76.42326397.mp3",
+   "sha256": "42326397aae51cdce52e2ce3e454e478d6b934d4e2c286ba5a8cf752e552d366",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-f27e4b76",
+   "keys": [
+    "1-25",
+    "2-25"
+   ],
+   "text": "هَ"
+  },
+  "audio/fatha/L-f847ca2b.28d842b2.mp3": {
+   "file": "audio/fatha/L-f847ca2b.28d842b2.mp3",
+   "sha256": "28d842b232cdc9de7867ea4b406eaa2276d1c54de1b6974b4631663dcc182ea2",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-f847ca2b",
+   "keys": [
+    "1-26",
+    "2-26"
+   ],
+   "text": "وَ"
+  },
+  "audio/fatha/L-7ff1508c.c3acfe18.mp3": {
+   "file": "audio/fatha/L-7ff1508c.c3acfe18.mp3",
+   "sha256": "c3acfe183aae93a0a12c6d3bfe69670eb1b092a8141dc937b7fac22bb289f514",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار fatha (خطوة 1)",
+   "bank_id": "L-7ff1508c",
+   "keys": [
+    "1-27",
+    "2-27"
+   ],
+   "text": "يَ"
+  },
+  "audio/kasra/L-ecbc66cf.fef7fac5.mp3": {
+   "file": "audio/kasra/L-ecbc66cf.fef7fac5.mp3",
+   "sha256": "fef7fac5b1111ef127f9a8df275192f1fa2f98d302719119307f91e7a3be012f",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار kasra (خطوة 7)",
+   "bank_id": "L-ecbc66cf",
+   "keys": [
+    "7-2",
+    "8-2"
+   ],
+   "text": "تِ"
+  },
+  "audio/kasra/L-3aa0f2c8.c93c75fe.mp3": {
+   "file": "audio/kasra/L-3aa0f2c8.c93c75fe.mp3",
+   "sha256": "c93c75fe42eba0a255f6c2dc34eb97220d0add7c2982d4514c914d0f9982de64",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار kasra (خطوة 7)",
+   "bank_id": "L-3aa0f2c8",
+   "keys": [
+    "7-5",
+    "8-5"
+   ],
+   "text": "حِ"
+  },
+  "audio/damma/L-7d3d3519.c7e61544.mp3": {
+   "file": "audio/damma/L-7d3d3519.c7e61544.mp3",
+   "sha256": "c7e61544b541607c61a5023b65c5dfdd293945d4f715de0aa8e91924926ba825",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار damma (خطوة 13)",
+   "bank_id": "L-7d3d3519",
+   "keys": [
+    "13-2",
+    "14-2"
+   ],
+   "text": "تُ"
+  },
+  "audio/damma/L-a18d3e54.f2b98fdd.mp3": {
+   "file": "audio/damma/L-a18d3e54.f2b98fdd.mp3",
+   "sha256": "f2b98fdd61df873732da3b83de663d6768ab9b73b675b7c3838754963161367e",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار damma (خطوة 13)",
+   "bank_id": "L-a18d3e54",
+   "keys": [
+    "13-3",
+    "14-3"
+   ],
+   "text": "ثُ"
+  },
+  "audio/damma/L-7084c042.6037936a.mp3": {
+   "file": "audio/damma/L-7084c042.6037936a.mp3",
+   "sha256": "6037936ac86e858e570d2a788aa9adccbdb711c1532eae1e6d1a7a8b36c9526f",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار damma (خطوة 13)",
+   "bank_id": "L-7084c042",
+   "keys": [
+    "13-20",
+    "14-20"
+   ],
+   "text": "قُ"
+  },
+  "audio/damma/L-6f94d563.c1495707.mp3": {
+   "file": "audio/damma/L-6f94d563.c1495707.mp3",
+   "sha256": "c1495707514c939aa5fd2fedc5ab7e0aa995ebad568cc650e0322340b335bd21",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار damma (خطوة 13)",
+   "bank_id": "L-6f94d563",
+   "keys": [
+    "13-21",
+    "14-21"
+   ],
+   "text": "كُ"
+  },
+  "audio/damma/L-4fa06a5a.954ab569.mp3": {
+   "file": "audio/damma/L-4fa06a5a.954ab569.mp3",
+   "sha256": "954ab5699003b787784b9c732a739dbed42104e19147b6b06cd7a3930e13570b",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار damma (خطوة 13)",
+   "bank_id": "L-4fa06a5a",
+   "keys": [
+    "13-22",
+    "14-22"
+   ],
+   "text": "لُ"
+  },
+  "audio/damma/L-a41bdb0b.2a7f0361.mp3": {
+   "file": "audio/damma/L-a41bdb0b.2a7f0361.mp3",
+   "sha256": "2a7f0361471126b7ccad2537c2817bde62dcd730a7c0504bc5f6e4089bbbd477",
+   "approvedBy": "المالك — اعتماد مسجّل في بيان البنك (status: approved)",
+   "approvedAt": "غير موثق في البيان",
+   "scope": "حروف — مسار damma (خطوة 13)",
+   "bank_id": "L-a41bdb0b",
+   "keys": [
+    "13-23",
+    "14-23"
+   ],
+   "text": "مُ"
+  },
+  "audio/damma/L-7d3d3519.221a5321.mp3": {
+   "file": "audio/damma/L-7d3d3519.221a5321.mp3",
+   "sha256": "221a5321242243b6e8d5596b80000f4a823d3b8e95d84d0b523976ddfb0df416",
+   "approvedBy": "المالك — قرار البدائل التسعة (٣١ ديسمبر ٢٠٢٦)",
+   "approvedAt": "2026-12-31",
+   "scope": "بديل معتمد لمفتاح 13-2 (تُ)",
+   "keys": [
+    "13-2"
+   ],
+   "supersedes": "audio/damma/L-7d3d3519.c7e61544.mp3",
+   "supersedes_sha256": "c7e61544b541607c61a5023b65c5dfdd293945d4f715de0aa8e91924926ba825"
+  },
+  "audio/damma/L-a18d3e54.94cd58df.mp3": {
+   "file": "audio/damma/L-a18d3e54.94cd58df.mp3",
+   "sha256": "94cd58df7bf039e159798216c8d762cf1036f3c6dc9e3f7494c94fb59fed1e11",
+   "approvedBy": "المالك — قرار البدائل التسعة (٣١ ديسمبر ٢٠٢٦)",
+   "approvedAt": "2026-12-31",
+   "scope": "بديل معتمد لمفتاح 13-3 (ثُ)",
+   "keys": [
+    "13-3"
+   ],
+   "supersedes": "audio/damma/L-a18d3e54.f2b98fdd.mp3",
+   "supersedes_sha256": "f2b98fdd61df873732da3b83de663d6768ab9b73b675b7c3838754963161367e"
+  },
+  "audio/damma/L-7084c042.2152f4bd.mp3": {
+   "file": "audio/damma/L-7084c042.2152f4bd.mp3",
+   "sha256": "2152f4bdba5a17aaab5cbc82e75d6ee6489247e976593abd94d1778bf1a6dbdd",
+   "approvedBy": "المالك — قرار البدائل التسعة (٣١ ديسمبر ٢٠٢٦)",
+   "approvedAt": "2026-12-31",
+   "scope": "بديل معتمد لمفتاح 13-20 (قُ)",
+   "keys": [
+    "13-20"
+   ],
+   "supersedes": "audio/damma/L-7084c042.6037936a.mp3",
+   "supersedes_sha256": "6037936ac86e858e570d2a788aa9adccbdb711c1532eae1e6d1a7a8b36c9526f"
+  },
+  "audio/damma/L-6f94d563.08b05d12.mp3": {
+   "file": "audio/damma/L-6f94d563.08b05d12.mp3",
+   "sha256": "08b05d12687b4e1357b35b4cb52326bfb8c116c98cf2d890dc86d38375792378",
+   "approvedBy": "المالك — قرار البدائل التسعة (٣١ ديسمبر ٢٠٢٦)",
+   "approvedAt": "2026-12-31",
+   "scope": "بديل معتمد لمفتاح 13-21 (كُ)",
+   "keys": [
+    "13-21"
+   ],
+   "supersedes": "audio/damma/L-6f94d563.c1495707.mp3",
+   "supersedes_sha256": "c1495707514c939aa5fd2fedc5ab7e0aa995ebad568cc650e0322340b335bd21"
+  },
+  "audio/damma/L-4fa06a5a.40c4b13b.mp3": {
+   "file": "audio/damma/L-4fa06a5a.40c4b13b.mp3",
+   "sha256": "40c4b13bef6169fd78afaeaaec735e1b48de3bca324da4ffdfcc750ef2be1b9f",
+   "approvedBy": "المالك — قرار البدائل التسعة (٣١ ديسمبر ٢٠٢٦)",
+   "approvedAt": "2026-12-31",
+   "scope": "بديل معتمد لمفتاح 13-22 (لُ)",
+   "keys": [
+    "13-22"
+   ],
+   "supersedes": "audio/damma/L-4fa06a5a.954ab569.mp3",
+   "supersedes_sha256": "954ab5699003b787784b9c732a739dbed42104e19147b6b06cd7a3930e13570b"
+  },
+  "audio/damma/L-a41bdb0b.9f70731b.mp3": {
+   "file": "audio/damma/L-a41bdb0b.9f70731b.mp3",
+   "sha256": "9f70731b8bb911cf070d6c200a5c6480bb7a993ef921aaa6da4d97c560e54dd8",
+   "approvedBy": "المالك — قرار البدائل التسعة (٣١ ديسمبر ٢٠٢٦)",
+   "approvedAt": "2026-12-31",
+   "scope": "بديل معتمد لمفتاح 13-23 (مُ)",
+   "keys": [
+    "13-23"
+   ],
+   "supersedes": "audio/damma/L-a41bdb0b.2a7f0361.mp3",
+   "supersedes_sha256": "2a7f0361471126b7ccad2537c2817bde62dcd730a7c0504bc5f6e4089bbbd477"
+  },
+  "audio/fatha/L-d431deab.6c5638d8.mp3": {
+   "file": "audio/fatha/L-d431deab.6c5638d8.mp3",
+   "sha256": "6c5638d8eff9c093beb11c012e59a7709d2184c8780bfd869f061af2ee6a97c4",
+   "approvedBy": "المالك — قرار البدائل التسعة (٣١ ديسمبر ٢٠٢٦)",
+   "approvedAt": "2026-12-31",
+   "scope": "بديل معتمد لمفتاح 1-1 (بَ)",
+   "keys": [
+    "1-1"
+   ],
+   "supersedes": "audio/fatha/L-d431deab.b16ff4e2.mp3",
+   "supersedes_sha256": "b16ff4e2eb8ed601bcd1552fbd963d93ae620dedf665111936c3364d0ee84f5a"
+  },
+  "audio/kasra/L-ecbc66cf.83a0c28f.mp3": {
+   "file": "audio/kasra/L-ecbc66cf.83a0c28f.mp3",
+   "sha256": "83a0c28f4d9d5c03aad8848ca324899f8632ab97024947c712cdab1cc06ebb09",
+   "approvedBy": "المالك — قرار البدائل التسعة (٣١ ديسمبر ٢٠٢٦)",
+   "approvedAt": "2026-12-31",
+   "scope": "بديل معتمد لمفتاح 7-2 (تِ)",
+   "keys": [
+    "7-2"
+   ],
+   "supersedes": "audio/kasra/L-ecbc66cf.fef7fac5.mp3",
+   "supersedes_sha256": "fef7fac5b1111ef127f9a8df275192f1fa2f98d302719119307f91e7a3be012f"
+  },
+  "audio/kasra/L-3aa0f2c8.8c160cc3.mp3": {
+   "file": "audio/kasra/L-3aa0f2c8.8c160cc3.mp3",
+   "sha256": "8c160cc372cd3b854345477c3923e7695ceeb3e17dbd42e0011c2e14bdda4dc6",
+   "approvedBy": "المالك — قرار البدائل التسعة (٣١ ديسمبر ٢٠٢٦)",
+   "approvedAt": "2026-12-31",
+   "scope": "بديل معتمد لمفتاح 7-5 (حِ)",
+   "keys": [
+    "7-5"
+   ],
+   "supersedes": "audio/kasra/L-3aa0f2c8.c93c75fe.mp3",
+   "supersedes_sha256": "c93c75fe42eba0a255f6c2dc34eb97220d0add7c2982d4514c914d0f9982de64"
+  }
+ }
+}
