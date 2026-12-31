@@ -1,0 +1,12 @@
+file	purpose
+00-FINAL-RIGHTS-REPORT-AR.md	تقرير إغلاق نهائي وبند8 وبرتقال وموز ونور
+closure-matrix-13.tsv	مصفوفة إغلاق البنود 13 بحالة ودليل وبصمة وقيود
+OWNER-STATEMENT-2026-12-31-AR.md	بيان مالك معتمد
+ARCHIVE-CONDITIONS-AR.md	شروط حفظ واستعادة دون تنفيذ رفع
+evidence/shelf-11-textures.tsv	ربط خامات الرف الأحد عشر بمصادرها وبصماتها
+evidence/noor-5-assets.tsv	أصول نور الخمسة والوسيط وبصماتها ومضمّناتها
+evidence/prep_textures_artpass.py	سكربت خامات C الفعلي بذرة برتقال 23
+evidence/calibration.json	سجل فك Meshopt لنسخة تشغيل الرف
+ledger/README-AR.md	قاعدة نسخ السجل المركزي وعدم إعادة الفتح والتوثيق المستمر
+ledger/rights-index-prior.tsv	فهرس سابق محفوظ كما هو
+SHA256SUMS.txt	بصمات ملفات الحزمة عدا نفسه والحزمة

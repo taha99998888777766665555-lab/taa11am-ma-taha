@@ -1,0 +1,11 @@
+85aadc54e214072f5e04cb9426ea0d432544bdde22024cfe41a41400ec527dc1  ./00-FINAL-RIGHTS-REPORT-AR.md
+1d2c2b0b8c8ec4bf63a3128b99b5868fd14954b7164cf0dda45ff7eaaa96ff79  ./ARCHIVE-CONDITIONS-AR.md
+a077b9a6296f347a5ce5d527de639510ba376f31d960dceabc830a930580a398  ./OWNER-STATEMENT-2026-12-31-AR.md
+3679aab98a37f75fbbfce8f8ca9b727a0964c8a7ba09fcde6d79fa30c405bea7  ./closure-matrix-13.tsv
+683d3ad6b11f1dbc98cff27e28f7372bfe9c9c3509b4c53ea1989b354dd1c863  ./evidence/calibration.json
+771da14fa2fd591c95a173a697e2896e5f1680586e4b7a64b1a6be571963ec70  ./evidence/noor-5-assets.tsv
+1662c2a712c36074c04c48fb925516499d7a2e576382ede3a1cabf081a7a7bc3  ./evidence/prep_textures_artpass.py
+d9f647c456e29b592af7f95ddad4c987ea533b0f3188da3d9d65f5c10c35a037  ./evidence/shelf-11-textures.tsv
+d2cc9be36338ef7818b1e3120632f921cb6cbd16469cdee7db9fd76335769880  ./index.tsv
+e50405a509d3d691fd8477c41842e2ee871e08eabddb5197e65f6bb2a18e7758  ./ledger/README-AR.md
+85d25a1849b03ac89f27e98d7e0c2fafb17f22a033315511fa50ae49f3d9a3f1  ./ledger/rights-index-prior.tsv

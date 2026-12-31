@@ -1,0 +1,14 @@
+item	requirement	status	evidence	sha256_or_reference	restrictions
+1	source URL per fruit asset	closed	Poly Haven Food Apple 01 + Bananas URLs; orange internal script prep_textures_artpass.py seed23	apple 1070c972...; green 3e2cd8ad...; orange 5a4d00fc...	CC0 voluntary attribution; no public publish without owner approval
+2	license name/version	closed	CC0 1.0 external; project-owned internal per owner statement 2026-12-31	OWNER-STATEMENT-2026-12-31-AR.md	Vinish CC BY isolated
+3	license text copy	closed	CC0 deed + Poly Haven license references in prior closure; owner statement attached	https://creativecommons.org/publicdomain/zero/1.0/	attribution voluntary, not project CC0 grant
+4	file-hash to source binding	closed	download hashes + script literal paths + exact embedded/file matches; banana download hashes in report	prep_textures_artpass.py 1662c2a7...	closed; reopen only on asset/license change or new evidence
+5	attribution text	closed	Poly Haven Food Apple 01/Bananas/kitchen_wood CC0 voluntary attribution	evidence/shelf-11-textures.tsv	not a waiver of project rights
+6	shelf texture source URLs	closed	kitchen_wood + apple + bananas URLs; orange internal script	evidence/shelf-11-textures.tsv	Planks021 reference only for C runtime; actual C wood from kitchen_wood
+7	shelf license text	closed	CC0 1.0 + owner statement for internal frame/orange	OWNER-STATEMENT-2026-12-31-AR.md	no public publish without approval
+8	11 embedded shelf textures bound + conversion chain	closed	11/11 bound in evidence TSV; runtime images byte-identical to Meshopt variant; calibration.json meshopt-decoded-only; optimize-artpass.mjs chain	runtime c0535fd3...; meshopt 36e812ef...; raw 695bb06d...; optimize e02dece5...	closed; reopen only on change/new evidence
+9	shelf attribution	closed	Poly Haven kitchen_wood/Food Apple 01/Bananas CC0 voluntary; internal frame/orange project-owned	evidence/shelf-11-textures.tsv	not project CC0 grant
+10	Noor ownership record	closed	owner statement: HERO-001/Noor references created for project under owner supervision with AI tools; Muse 3D conversion	evidence/noor-5-assets.tsv	internal teams only; no public publish/redistribution
+11	Noor embedded-assets inventory	closed	GLB image inventory: 7 maps main/LOD, 1 cape map; no external image in GLB inventory	evidence/noor-5-assets.tsv	Blender GPL is build tool, not content asset
+12	Noor author/team record	closed	owner supervision + AI design tools + Muse engineering/3D/engines per statement and build_noor_v36.py	build_noor_v36.py 35cbdf8a...	roles documented per actual records
+13	owner rights statement + fifth asset identity	closed	owner statement attached; fifth = noor-v36.blend full source ae8ef564...; parts.blend intermediate retained ba8b8044...	OWNER-STATEMENT-2026-12-31-AR.md; evidence/noor-5-assets.tsv	internal use/modify/develop by Instinct/Claude/Muse/Antigravity; private repos; no public publish
