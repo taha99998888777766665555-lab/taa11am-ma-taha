@@ -165,9 +165,35 @@ function renderTabs(){
     b.addEventListener("click", () => { active = b.dataset.tab; renderTabs(); renderGrid(); }));
 }
 
+function certificatesFromLog(){
+  try {
+    const raw = localStorage.getItem("taa_cert_log_demo");
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    const list = (parsed && Array.isArray(parsed.certificates)) ? parsed.certificates : [];
+    return list.filter(c => !c.revoked).map(c => ({
+      id: c.cert_id || c.id,
+      tab: "certificates",
+      title: c.title || ("شهادة " + (c.skill || "")),
+      meta: "أُصدرت <span dir=\"ltr\">" + String(c.issued_at || c.issuedAt).slice(0, 10) + "</span>" +
+            (c.print_count ? " · طُبعت " + c.print_count : (c.reprints && c.reprints.length ? " · طُبعت " + c.reprints.length : "")),
+      reward: "mastery",
+      evidence: c.body || c.achievement || "",
+      status: "غير موقّعة تشفيريًا",
+      onCharacter: "شارة على الصدر"
+    }));
+  } catch (e) { return []; }
+}
+
 function renderGrid(){
-  const items = state.items.filter(i => i.tab === active);
+  let items = state.items.filter(i => i.tab === active);
+  if (active === "certificates") {
+    const fromLog = certificatesFromLog();
+    /* إن وُجد سجل إصدار فهو المصدر الوحيد لتبويب الشهادات */
+    if (fromLog.length) items = fromLog;
+  }
   const grid = document.getElementById("grid");
+  grid.innerHTML = "";                         /* كل تبويب يُرسم من جديد، لا تراكم من التبويب السابق */
   if (!items.length){ grid.innerHTML = `<div class="empty">لا يوجد شيء هنا بعد.</div>`; return; }
   if (active === "journey"){
     grid.innerHTML = `<div class="panel" style="grid-column:1/-1"><h2>رحلتي</h2><ul class="timeline">${
@@ -175,7 +201,14 @@ function renderGrid(){
     }</ul></div>`;
     return;
   }
-  grid.innerHTML = items.map(i => `
+  if (active === "certificates") {
+    grid.insertAdjacentHTML("beforeend", `<div class="panel" style="grid-column:1/-1">
+      <h2>سجل إصدار الشهادات</h2>
+      <p class="rule">الشهادات هنا تُقرأ من سجل الإصدار (معرّف ثابت وتاريخ إصدار حقيقي)، والسجل سجل داخلي <b>غير موقّع تشفيريًا</b>.</p>
+      <div class="actions"><a class="act" href="../cert-log/index.html" style="text-decoration:none;display:inline-flex;align-items:center">فتح سجل الشهادات</a></div>
+    </div>`);
+  }
+  grid.insertAdjacentHTML("beforeend", items.map(i => `
     <article class="card">
       <span class="badge b-${i.reward}">${REWARD_LABEL[i.reward]}</span>
       <h3>${i.title}</h3>
@@ -183,7 +216,7 @@ function renderGrid(){
       <div class="evidence">الدليل: ${i.evidence}</div>
       ${i.status ? `<div class="status">الحالة: ${i.status}</div>` : ""}
       ${i.onCharacter && i.onCharacter !== "—" ? `<div class="status">على الشخصية: ${i.onCharacter}</div>` : ""}
-    </article>`).join("");
+    </article>`).join(""));
 }
 
 function render(){

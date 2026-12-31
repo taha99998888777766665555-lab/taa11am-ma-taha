@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حقيبة مسك — المقتنيات والمكافآت (ليلي)</title>
+<style>
+@font-face{font-family:"Readex Pro";src:url("../assets/fonts/readex-pro/readex-pro-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{--bg:#0f1b2b;--panel:#16263a;--panel2:#1d3149;--ink:#f3f7fb;--muted:#a9bdd4;--line:#2a3f5a;--ok:#59c07b;--warn:#f0a63a;--bad:#e0654f;--effort:#f0a63a;--mastery:#3fb6a8;--indep:#7d8cf5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro",system-ui,sans-serif}
+body{padding:14px 16px 30px}
+h1{font-size:19px;margin:0 0 2px}h2{font-size:14px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:12px}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:10px}
+.grid{display:grid;grid-template-columns:minmax(300px,1fr) minmax(280px,380px);gap:14px;margin-top:14px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stagebox{position:relative;overflow:hidden;background:#101d2c;border-radius:12px;border:1px solid var(--line)}
+#stage{position:relative;width:100%;height:400px}
+#stage .layer{position:absolute;pointer-events:none}
+button{min-height:44px;padding:9px 13px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-family:inherit;font-size:13px;cursor:pointer}
+button[aria-pressed="true"]{background:#24425f;border-color:#3f6a99}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.coins{display:flex;gap:8px;flex-wrap:wrap}
+.coin{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px}
+.coin b{font-size:15px;display:block}
+.coin.effort{color:var(--effort)}.coin.mastery{color:var(--mastery)}.coin.indep{color:var(--indep)}
+.item{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:8px;background:var(--panel2)}
+.item img{width:40px;height:40px;object-fit:contain;background:#0b1622;border-radius:8px}
+.item .nm{font-size:13px}.item .meta{font-size:11px;color:var(--muted)}
+.item .acts{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+.item button{min-height:44px;padding:8px 12px;font-size:12px}
+.tag{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line)}
+.tag.effort{color:var(--effort);border-color:var(--effort)}.tag.mastery{color:var(--mastery);border-color:var(--mastery)}.tag.independence{color:var(--indep);border-color:var(--indep)}
+#log{font-size:11px;color:var(--muted);max-height:150px;overflow:auto;line-height:1.7;margin-top:8px}
+.hint{color:var(--muted);font-size:12px;line-height:1.7;margin-top:6px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+#dropTag{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+#dropTag.over{color:var(--warn);border-color:var(--warn)}#dropTag.inside{color:var(--ok);border-color:var(--ok)}#dropTag.reject{color:var(--bad);border-color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>حقيبة مسك — المقتنيات والمكافآت</h1>
+      <div class="sub">أصول قائمة فقط · بيانات خيالية · ثلاث عملات مفصولة · لا سحب مكافأة بسبب خطأ · لا ربط للتواصل أو الاحتياجات بالمكافآت</div>
+    </div>
+    <div class="coins" id="coins"></div>
+  </header>
+
+  <div class="grid">
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0">الحقيبة</h2>
+        <span id="dropTag">—</span>
+      </div>
+      <div class="stagebox" style="margin-top:8px">
+        <div id="stage">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+            <clipPath id="clipMouth" clipPathUnits="userSpaceOnUse"><path id="pathMouth" d=""/></clipPath>
+          </defs></svg>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="bOpen" aria-pressed="false">افتح الحقيبة</button>
+        <button id="bClose" aria-pressed="true">أغلقها</button>
+        <button id="bBack" aria-pressed="false">على الظهر</button>
+      </div>
+      <p class="hint">اسحب غرضًا من الجرد إلى فتحة الحقيبة: تحوم · داخل · رفض. السعة خانتان (مقيسة من الأصل).</p>
+    </section>
+
+    <aside class="panel">
+      <h2>الجرد والمكافآت</h2>
+      <div id="catalog"></div>
+
+      <h2 style="margin-top:14px">جلسة تجريبية</h2>
+      <div class="controls">
+        <button id="bRight">إجابة صحيحة</button>
+        <button id="bWrong">إجابة خاطئة</button>
+        <button id="bNewSession">جلسة جديدة</button>
+      </div>
+      <p class="hint" id="sessionInfo"></p>
+
+      <h2 style="margin-top:14px">الحفظ والاسترجاع</h2>
+      <div class="controls">
+        <button id="bSave">احفظ</button>
+        <button id="bRestore">استرجع</button>
+        <button id="bWipe">امسح الحفظ (تجريبي)</button>
+      </div>
+      <p class="hint" id="saveInfo">لم يُحفظ بعد.</p>
+
+      <h2 style="margin-top:14px">السجل</h2>
+      <div id="log"></div>
+    </aside>
+  </div>
+</div>
+
+<script type="module">
+import { createBagRig } from '../libs/teacher-mascot-letters/engine/bag_rig.mjs';
+import { createRewards, ITEMS_REAL_CATALOG } from '../libs/teacher-mascot-letters/engine/bag_rewards.mjs';
+
+const BASE = '../libs/teacher-mascot-letters/';
+const ART = BASE + 'assets/batch01/';
+const ITEMROOT = '../libs/teacher-mascot-letters/';
+const stage = document.getElementById('stage');
+const H = Math.max(240, Math.min(400, (stage.getBoundingClientRect().height || 400) - 20));
+
+const geo = await (await fetch(BASE + 'data/bag_geometry.v1.json')).json();
+const rig = createBagRig(geo, { height: H });
+const k = rig.scale;
+
+/* مخزن المتصفح: واجهة get/set كما يتوقعها المنطق */
+const store = {
+  get: (key) => { try { return localStorage.getItem(key); } catch (_) { return null; } },
+  set: (key, val) => { localStorage.setItem(key, val); },
+};
+const R = createRewards({ catalog: ITEMS_REAL_CATALOG, store });
+
+let state = 'closed';
+const feet = { x: 0, y: 0 };
+const frames = { closed: 'b1_bag_close', open: 'b1_bag_open', onBack: 'b1_bag_on_back' };
+const IMG = { closed: ART + 'b1_bag_close.webp', open: ART + 'b1_bag_open.webp', onBack: ART + 'b1_bag_on_back.webp', back: ART + 'b1_bag_open_back.webp', front: ART + 'b1_bag_open_front.webp' };
+
+function pathFromSpans(spans, scale) {
+  const p = (x, y) => `${(x * scale).toFixed(2)} ${(y * scale).toFixed(2)}`;
+  let d = `M ${p(spans[0][1], spans[0][0])}`;
+  for (const s of spans) d += ` L ${p(s[2], s[0])}`;
+  for (let i = spans.length - 1; i >= 0; i--) d += ` L ${p(spans[i][1], spans[i][0])}`;
+  return d + ' Z';
+}
+document.getElementById('pathMouth').setAttribute('d', pathFromSpans(geo.mouth.rowSpans, k));
+
+function layout() {
+  const r = stage.getBoundingClientRect();
+  feet.x = Math.round(r.width / 2);
+  feet.y = Math.round(Math.min(r.height - 10, 747 * k + 8));
+}
+
+function layer(frame, img, z, parent = stage) {
+  const f = geo.frames[frame], a = f.registeredAnchorFrame || [0, 0];
+  const d = document.createElement('div');
+  d.className = 'layer';
+  Object.assign(d.style, {
+    left: (feet.x - a[0] * k) + 'px', top: (feet.y - a[1] * k) + 'px',
+    width: (f.w * k) + 'px', height: (f.h * k) + 'px', zIndex: z,
+    background: `url(${IMG[img]}) 0 0/100% 100% no-repeat`,
+  });
+  parent.appendChild(d);
+  return d;
+}
+
+function draw() {
+  layout();
+  stage.querySelectorAll('.layer').forEach((e) => e.remove());
+  layer(frames[state], state, 10);
+  if (state === 'open') {
+    layer('b1_bag_open_back', 'back', 11);
+    const f = geo.frames.b1_bag_open_front, a = f.registeredAnchorFrame;
+    const clip = document.createElement('div');
+    Object.assign(clip.style, {
+      position: 'absolute', left: (feet.x - a[0] * k) + 'px', top: (feet.y - a[1] * k) + 'px',
+      width: (f.w * k) + 'px', height: (f.h * k) + 'px', zIndex: 12, clipPath: 'url(#clipMouth)',
+    });
+    stage.appendChild(clip);
+    R.bag().forEach((id, i) => {
+      const slot = rig.slots()[i]; if (!slot) return;
+      const it = R.byId.get(id);
+      const el = document.createElement('img');
+      el.src = ITEMROOT + it.asset;
+      Object.assign(el.style, {
+        position: 'absolute', left: (slot.rect[0] * k) + 'px', top: (slot.rect[1] * k) + 'px',
+        width: ((slot.rect[2] - slot.rect[0]) * k) + 'px', height: ((slot.rect[3] - slot.rect[1]) * k) + 'px',
+        objectFit: 'contain',
+      });
+      clip.appendChild(el);
+    });
+    layer('b1_bag_open_front', 'front', 13);
+  }
+  document.getElementById('bOpen').setAttribute('aria-pressed', String(state === 'open'));
+  document.getElementById('bClose').setAttribute('aria-pressed', String(state === 'closed'));
+  document.getElementById('bBack').setAttribute('aria-pressed', String(state === 'onBack'));
+}
+
+/* ---------- العملات والجرد ---------- */
+function paint() {
+  const c = R.coins();
+  document.getElementById('coins').innerHTML =
+    `<div class="coin effort">الجهد<b>${c.effort}</b></div>
+     <div class="coin mastery">الإتقان<b>${c.mastery}</b></div>
+     <div class="coin indep">الاستقلالية<b>${c.independence}</b></div>`;
+  const owned = R.owned(), bag = R.bag(), eq = R.equipped();
+  document.getElementById('catalog').innerHTML = ITEMS_REAL_CATALOG.map((it) => {
+    const has = owned.includes(it.id), inBag = bag.includes(it.id);
+    const price = it.reward === 'effort' ? `${it.price.effort} جهدًا` : 'يُمنح بالمعيار — لا يُشترى';
+    return `<div class="item" data-item="${it.id}">
+      <img src="${ITEMROOT}${it.asset}" alt="${it.name}">
+      <div><div class="nm">${it.name} <span class="tag ${it.reward}">${it.reward === 'effort' ? 'جهد' : it.reward === 'mastery' ? 'إتقان' : 'استقلالية'}</span></div>
+      <div class="meta">${price}${has ? ' · مملوك' : ''}${inBag ? ' · في الحقيبة' : ''}</div></div>
+      <div class="acts">
+        ${it.reward === 'effort' ? `<button data-act="buy" data-id="${it.id}">اشترِ</button>` : `<button data-act="grant" data-id="${it.id}">اطلب المنح</button>`}
+        <button data-act="bag" data-id="${it.id}">${inBag ? 'أخرج' : 'ضع في الحقيبة'}</button>
+      </div></div>`;
+  }).join('');
+  document.getElementById('log').innerHTML = R.log().slice(-14).reverse().map((l) =>
+    `<div>${l.t.slice(11, 19)} · ${l.kind}${l.type ? ' · ' + l.type : ''}${l.item ? ' · ' + l.item : ''}${l.reason ? ' · ' + l.reason : ''}</div>`).join('');
+  document.getElementById('sessionInfo').textContent =
+    `الجلسة الحالية: ${sessionId} · المحاولات ${R.state().attempts.length} · الإتقان: ${R.evaluateMastery().eligible ? 'متحقق' : 'غير متحقق'} · الاستقلالية: ${R.evaluateIndependence().eligible ? 'متحققة' : 'غير متحققة'}`;
+}
+
+/* ---------- أحداث ---------- */
+let sessionId = 's1', attemptNo = 0;
+document.getElementById('bOpen').onclick = () => { state = 'open'; draw(); };
+document.getElementById('bClose').onclick = () => { state = 'closed'; draw(); };
+document.getElementById('bBack').onclick = () => { state = 'onBack'; draw(); };
+document.getElementById('bRight').onclick = () => { R.applyAttempt({ correct: true, helped: false, sessionId }); paint(); };
+document.getElementById('bWrong').onclick = () => { R.applyAttempt({ correct: false, helped: false, sessionId }); paint(); };
+document.getElementById('bNewSession').onclick = () => { sessionId = 's' + (++attemptNo + 1); paint(); };
+document.getElementById('bSave').onclick = () => { const r = R.save(); document.getElementById('saveInfo').textContent = r.ok ? `حُفظ (${r.bytes} بايت).` : 'تعذّر الحفظ: ' + r.reason; };
+document.getElementById('bRestore').onclick = () => { const r = R.restore(); document.getElementById('saveInfo').textContent = r.ok ? 'استُعيد الحفظ.' : 'لا استرجاع: ' + r.reason; paint(); draw(); };
+document.getElementById('bWipe').onclick = () => { store.set('mesk.rewards.v1', ''); document.getElementById('saveInfo').textContent = 'مُسح الحفظ التجريبي.'; };
+
+document.getElementById('catalog').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const id = b.dataset.id, act = b.dataset.act;
+  let r;
+  if (act === 'buy') r = R.buy(id);
+  else if (act === 'grant') r = R.grant(id, { type: R.byId.get(id).reward });
+  else if (act === 'bag') r = R.bag().includes(id) ? R.takeFromBag(id) : R.putInBag(id, rig.slots().length);
+  if (r && !r.ok) document.getElementById('saveInfo').textContent = 'مرفوض: ' + r.reason;
+  paint(); draw();
+});
+
+/* السحب والإفلات إلى الفتحة: الحالات الثلاث من الهندسة */
+const dragSrc = document.createElement('div');
+dragSrc.style.cssText = 'position:fixed;left:-999px;top:-999px';
+document.body.appendChild(dragSrc);
+document.getElementById('catalog').addEventListener('pointerdown', (e) => {
+  const it = e.target.closest('.item'); if (!it) return;
+  const id = it.dataset.item;
+  const move = (ev) => {
+    const rect = stage.getBoundingClientRect();
+    const f = geo.frames.b1_bag_open_front, a = f.registeredAnchorFrame;
+    const fx = (ev.clientX - rect.left - (feet.x - a[0] * k)) / k;
+    const fy = (ev.clientY - rect.top - (feet.y - a[1] * k)) / k;
+    const d = rig.dropAt({ x: fx, y: fy }, R.bag().length);
+    const tag = document.getElementById('dropTag');
+    tag.className = d.state;
+    tag.textContent = d.state === 'over' ? 'تحوم على الحقيبة' : d.state === 'inside' ? 'داخل — يقبل' : 'رفض — يعود';
+    if (d.state === 'inside' && !R.bag().includes(id)) { state = 'open'; R.putInBag(id, rig.slots().length); paint(); draw(); }
+    if (d.state !== 'reject' && state !== 'open') { state = 'open'; draw(); }
+  };
+  const up = () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); };
+  document.addEventListener('pointermove', move);
+  document.addEventListener('pointerup', up);
+});
+
+window.__nightLab = { rig, R, get state() { return state; }, draw, paint, setState: (s) => { state = s; draw(); }, dropAt: (x, y) => rig.dropAt({ x, y }, R.bag().length), clientPoint: (fx, fy) => { const r = stage.getBoundingClientRect(); const a = geo.frames.b1_bag_open_front.registeredAnchorFrame; return { x: r.left + (feet.x - a[0] * k + fx * k), y: r.top + (feet.y - a[1] * k + fy * k) }; } };
+draw(); paint();
+</script>
+</body>
+</html>

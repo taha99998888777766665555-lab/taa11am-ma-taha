@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشهادات — الإتقان الحقيقي واعتماد المعلم</title>
+<style>
+@font-face{font-family:"Readex Pro";src:url("../assets/fonts/readex-pro/readex-pro-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Readex Pro";src:url("../assets/fonts/readex-pro/readex-pro-arabic-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#0f1b2b;--panel:#16263a;--panel2:#1d3149;--ink:#f3f7fb;--muted:#a9bdd4;--line:#2a3f5a;--warn:#e0a24f;--ok:#59c07b;--bad:#e0654f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro",system-ui,sans-serif}
+body{padding:16px 18px 30px}
+h1{font-size:19px;margin:0 0 2px}h2{font-size:14px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:12px}
+.wrap{max-width:1100px;margin:0 auto}
+.grid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,420px);gap:14px;margin-top:14px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+button{min-height:44px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-family:inherit;font-size:13px;cursor:pointer}
+button.primary{background:#24425f;border-color:#3f6a99}
+input,select{width:100%;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0d1926;color:var(--ink);font-family:inherit;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.field{margin-top:10px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.cert{background:#fffdf5;color:#12202f;border-radius:14px;padding:24px;border:8px double #ffca28;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cert h3{margin:0 0 4px;font-size:22px}
+.cert .sub2{color:#6a5a3a;font-size:13px}
+.cert .body{font-size:16px;line-height:1.9;margin:14px 0}
+.cert .name{font-size:26px;font-weight:600;margin:10px 0;color:#0f1b2b}
+.cert .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;font-size:12px;color:#4a5a6a;margin-top:10px}
+.cert .disc{margin-top:16px;font-size:11px;color:#7a6a4a;border-top:1px dashed #c9b98a;padding-top:8px;line-height:1.7}
+.tag{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.bad{color:var(--bad);border-color:var(--bad)}.tag.warn{color:var(--warn);border-color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:400}
+.hint{color:var(--muted);font-size:12px;line-height:1.7;margin-top:8px}
+#msg{font-size:12px;color:var(--muted);min-height:20px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>الشهادات — الإتقان الحقيقي واعتماد المعلم</h1>
+    <div class="sub">لا تُصدر شهادة إلا بإتقان متحقق (ثلاث جلسات متتالية ≥ ٨٠٪) واعتماد معلم مسجَّل. الاسم صريح: باسم الطالب أو بلا اسم. بيانات خيالية.</div>
+  </header>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>الجلسات</h2>
+      <div class="row">
+        <button data-session="full">جلسة ٥/٥</button>
+        <button data-session="four">جلسة ٤/٥</button>
+        <button data-session="low">جلسة ٣/٥</button>
+        <button data-session="helped">جلسة ٥/٥ بمساعدة</button>
+      </div>
+      <div id="sessions" class="hint"></div>
+      <div id="mastery" class="hint"></div>
+
+      <h2 style="margin-top:14px">الطلب</h2>
+      <div class="field"><label for="fType">نوع الشهادة</label><select id="fType"></select></div>
+      <div class="field"><label for="fName">اسم الطالب (خيالي)</label><input id="fName" value="سارة الخيالية"></div>
+      <div class="field"><label for="fMode">وضع الاسم</label>
+        <select id="fMode"><option value="named">باسم الطالب</option><option value="anonymous">بلا اسم</option></select>
+      </div>
+      <div class="field"><label for="fTeacher">المعلم المعتمد</label><input id="fTeacher" value="أ. طه"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" id="bRequest">اطلب الإصدار (آلي)</button>
+        <button id="bTeacherIssue">إصدار مباشر من المعلم</button>
+      </div>
+      <div id="msg"></div>
+
+      <h2 style="margin-top:14px">الطلبات</h2>
+      <div id="requests"></div>
+    </section>
+
+    <aside class="panel">
+      <h2>الشهادة</h2>
+      <div id="certHost" class="hint">لا شهادة بعد.</div>
+      <h2 style="margin-top:14px">سجل الإصدار</h2>
+      <div id="issued" class="hint"></div>
+    </aside>
+  </div>
+</div>
+
+<script src="certificates.js"></script>
+<script src="mastery_bridge.js"></script>
+<script>
+const KEY = "taa_cert_log_demo", REQKEY = "taa_cert_requests_demo";
+const log = CertLog.createLog(CertLog.localStorageAdapters(KEY));
+const reqStore = {
+  read: () => { try { return JSON.parse(localStorage.getItem(REQKEY) || "null"); } catch (e) { return null; } },
+  write: (s) => { try { localStorage.setItem(REQKEY, JSON.stringify(s)); } catch (e) {} },
+};
+const gate = CertMasteryBridge.createGate({ log, requests: reqStore });
+const STUDENT = { id: "stu_demo_001", name: "سارة الخيالية" };
+let sessions = [];
+let lastCert = null;
+
+document.getElementById("fType").innerHTML = Object.values(CertLog.constants.TYPES).map((t) => `<option value="${t.id}">${t.title}</option>`).join("");
+
+function toast(m) { document.getElementById("msg").textContent = m; }
+
+function records() {
+  const out = [];
+  sessions.forEach((s, i) => { for (let k = 0; k < 5; k++) out.push({ sessionId: "s" + i, correct: k < s.correct, helped: k < s.helped }); });
+  return out;
+}
+
+function paint() {
+  document.getElementById("sessions").textContent = sessions.length
+    ? sessions.map((s, i) => `جلسة ${i + 1}: ${s.correct}/٥${s.helped ? " (بمساعدة)" : ""}`).join(" · ")
+    : "لا جلسات بعد.";
+  const m = gate.evaluateMastery(records());
+  const el = document.getElementById("mastery");
+  el.innerHTML = `<span class="tag ${m.eligible ? "ok" : "bad"}">${m.eligible ? "الإتقان متحقق" : "غير متحقق"}</span> ` +
+    `الجلسات ${m.sessions.length}/${gate.CRITERION.minSessions} · العتبة ${Math.round(gate.CRITERION.minAccuracy * 100)}٪ · ${m.reason}`;
+
+  const reqs = gate.allRequests();
+  document.getElementById("requests").innerHTML = reqs.length
+    ? "<table><tbody>" + reqs.map((r) => `<tr><td>${r.id}</td><td>${r.cert_type}</td><td>${r.name_mode === "anonymous" ? "بلا اسم" : r.student_name}</td>
+        <td><span class="tag ${r.status === "issued" ? "ok" : r.status === "pending" ? "warn" : "bad"}">${r.status}</span></td>
+        <td>${r.status === "pending" ? `<button data-approve="${r.id}">اعتمد كمعلم</button>` : (r.issued_cert_id || "")}</td></tr>`).join("") + "</tbody></table>"
+    : "لا طلبات.";
+
+  const issued = log.list();
+  document.getElementById("issued").innerHTML = issued.length
+    ? "<table><tbody>" + issued.map((c) => `<tr><td>${c.cert_id}</td><td>${c.title}</td><td>${c.name_mode === "anonymous" ? "بلا اسم" : c.child_name}</td><td>${String(c.issued_at).slice(0, 10)}</td><td>${c.approved_by || "—"}</td><td><button data-view="${c.cert_id}">عرض</button></td></tr>`).join("") + "</tbody></table>"
+    : "لا شهادات صادرة.";
+
+  if (lastCert) renderCert(lastCert);
+}
+
+function renderCert(c) {
+  const v = gate.render(c);
+  lastCert = c;
+  document.getElementById("certHost").innerHTML = `
+    <div class="cert" id="certBody">
+      <h3>${v.title}</h3>
+      <div class="sub2">${v.subtitle}</div>
+      ${v.nameLine ? `<div class="name">${v.nameLine}</div>` : `<div class="sub2">— صدرت بلا اسم —</div>`}
+      <div class="body">${v.body}</div>
+      <div class="grid2">
+        <div>رقم الشهادة: ${c.cert_id}</div>
+        <div>تاريخ الإصدار: ${String(c.issued_at).slice(0, 10)}</div>
+        <div>أصدرها: ${c.issued_by === "teacher" ? "المعلم" : "آلي"}</div>
+        <div>اعتمدها: ${c.approved_by || "—"}</div>
+        <div>رمز المطابقة: ${c.verification_code}</div>
+        <div>وضع الاسم: ${v.anonymous ? "بلا اسم" : "باسم الطالب"}</div>
+      </div>
+      <div class="disc">${v.disclosure}${v.note ? " " + v.note : ""}</div>
+    </div>`;
+}
+
+document.querySelectorAll("[data-session]").forEach((b) => {
+  b.onclick = () => {
+    const k = b.dataset.session;
+    sessions.push({ correct: k === "low" ? 3 : k === "full" ? 5 : 4, helped: k === "helped" ? 1 : 0 });
+    paint();
+  };
+});
+
+document.getElementById("bRequest").onclick = () => {
+  const r = gate.request({
+    cert_type: document.getElementById("fType").value,
+    student: { ...STUDENT, name: document.getElementById("fName").value },
+    records: records(),
+    name_mode: document.getElementById("fMode").value,
+  });
+  if (r.ok) { lastCert = r.certificate; toast("صدرت الشهادة مباشرة (المعلم هو الطالب)."); }
+  else if (r.reason === "awaiting-teacher-approval") toast("الطلب معلّق بانتظار اعتماد المعلم: " + r.request_id);
+  else toast("لم تصدر: " + r.reason + (r.mastery ? " — " + r.mastery.reason : ""));
+  paint();
+};
+
+document.getElementById("bTeacherIssue").onclick = () => {
+  const r = gate.request({
+    cert_type: document.getElementById("fType").value,
+    student: { ...STUDENT, name: document.getElementById("fName").value },
+    records: records(),
+    name_mode: document.getElementById("fMode").value,
+    requested_by: "teacher",
+    approver: document.getElementById("fTeacher").value,
+  });
+  if (r.ok) { lastCert = r.certificate; toast("أصدرها المعلم مباشرة."); } else toast("لم تصدر: " + r.reason);
+  paint();
+};
+
+document.body.addEventListener("click", (e) => {
+  const ap = e.target.closest("[data-approve]");
+  if (ap) {
+    const r = gate.approve(ap.dataset.approve, { teacher: document.getElementById("fTeacher").value });
+    if (r.ok) { lastCert = r.certificate; toast("اعتُمدت وأصدرت."); } else toast("لم تُعتمد: " + r.reason);
+    paint();
+  }
+  const vw = e.target.closest("[data-view]");
+  if (vw) { const c = log.get(vw.dataset.view); if (c) renderCert(c); }
+});
+
+window.__certGate = { gate, log, records, paint, sessions: () => sessions, setSessions: (s) => { sessions = s; paint(); }, get lastCert() { return lastCert; } };
+paint();
+</script>
+</body>
+</html>
