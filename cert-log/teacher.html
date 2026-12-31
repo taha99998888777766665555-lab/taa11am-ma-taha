@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دور المعلم — اعتماد الشهادات</title>
+<style>
+@font-face{font-family:"Readex Pro";src:url("../assets/fonts/readex-pro/readex-pro-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{--bg:#0f1b2b;--panel:#16263a;--panel2:#1d3149;--ink:#f3f7fb;--muted:#a9bdd4;--line:#2a3f5a;--warn:#e0a24f;--ok:#59c07b;--bad:#e0654f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro",system-ui,sans-serif}
+body{padding:16px 18px 30px}
+h1{font-size:19px;margin:0 0 2px}h2{font-size:14px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:12px}
+.wrap{max-width:1150px;margin:0 auto}
+.banner{border:1px solid var(--warn);background:#2a2113;color:#ffd9a3;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.8;margin-top:10px}
+.grid{display:grid;grid-template-columns:minmax(320px,1fr) minmax(300px,460px);gap:14px;margin-top:14px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+button{min-height:44px;padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-family:inherit;font-size:13px;cursor:pointer}
+button.primary{background:#24425f;border-color:#3f6a99}
+button.danger{border-color:#7a3a30;background:#2b1a17;color:#ffb4a6}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0d1926;color:var(--ink);font-family:inherit;font-size:13px}
+textarea{min-height:64px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.field{margin-top:8px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.card{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;background:var(--panel2)}
+.card .head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.bad{color:var(--bad);border-color:var(--bad)}.tag.warn{color:var(--warn);border-color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+th,td{text-align:right;padding:5px 4px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:400}
+.hint{color:var(--muted);font-size:12px;line-height:1.7;margin-top:8px}
+#msg{font-size:12px;color:var(--warn);min-height:18px;margin-top:8px}
+.cert{background:#fffdf5;color:#12202f;border-radius:14px;padding:20px;border:8px double #ffca28;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cert h3{margin:0 0 4px;font-size:20px}
+.cert .sub2{color:#6a5a3a;font-size:12px}
+.cert .body{font-size:15px;line-height:1.9;margin:12px 0}
+.cert .name{font-size:22px;font-weight:600;margin:8px 0;color:#0f1b2b}
+.cert .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;font-size:11px;color:#4a5a6a;margin-top:8px}
+.cert .disc{margin-top:14px;font-size:11px;color:#7a6a4a;border-top:1px dashed #c9b98a;padding-top:8px;line-height:1.7}
+.cert.revoked{opacity:.72;filter:grayscale(.3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>دور المعلم — اعتماد الشهادات</h1>
+    <div class="sub">لا تصدر شهادة إلا بإتقان متحقق واعتماد معلم مسجَّل بالاسم والوقت. البيانات خيالية، وهذا نموذج مستقل لا نظام دخول.</div>
+  </header>
+
+  <div class="banner">
+    <b>حدود هذا الدور:</b> هذه واجهة نموذجية لدور المعلم، وليست نظام مصادقة ولا صلاحيات. لا يوجد اعتماد تلقائي ولا سحب تلقائي لأي مكافأة:
+    الرفض والإلغاء يحتاجان سببًا مكتوبًا ويُسجَّلان. الإلغاء هنا إجراء إداري مسجَّل، وليس عقوبة على خطأ — ولا يوجد في الكود أي مسار يلغي شهادة بسبب إجابة خاطئة.
+  </div>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">طلبات بانتظار الاعتماد</h2>
+        <span class="tag" id="queueCount">٠</span>
+      </div>
+      <div class="field"><label for="fTeacher">المعلم المعتمد</label><input id="fTeacher" value="أ. طه"></div>
+      <div class="row" style="margin-top:8px">
+        <button id="bSeed">تهيئة طلبين تجريبيين</button>
+      </div>
+      <div id="queue" class="hint">لا طلبات معلّقة.</div>
+      <div id="msg"></div>
+    </section>
+
+    <aside class="panel">
+      <h2>الشهادات الصادرة</h2>
+      <div id="issued" class="hint">لا شهادات.</div>
+      <h2 style="margin-top:14px">معاينة</h2>
+      <div id="preview" class="hint">اختر شهادة لعرضها.</div>
+    </aside>
+  </div>
+</div>
+
+<script src="certificates.js"></script>
+<script src="mastery_bridge.js"></script>
+<script>
+const KEY = "taa_cert_log_demo", REQKEY = "taa_cert_requests_demo";
+const log = CertLog.createLog(CertLog.localStorageAdapters(KEY));
+const reqStore = {
+  read: () => { try { return JSON.parse(localStorage.getItem(REQKEY) || "null"); } catch (e) { return null; } },
+  write: (s) => { try { localStorage.setItem(REQKEY, JSON.stringify(s)); } catch (e) {} },
+};
+const gate = CertMasteryBridge.createGate({ log, requests: reqStore });
+const STUDENT = { id: "stu_demo_001", name: "سارة الخيالية" };
+const msg = (m) => { document.getElementById("msg").textContent = m || ""; };
+const STATUS_AR = { issued: "صدرت", rejected: "مرفوض", pending: "معلّق", stale: "لقطة غير متحققة", failed: "فشل الإصدار" };
+const fmtDate = (iso) => { try { return new Date(iso).toLocaleDateString("ar-EG", { calendar: "gregory", year: "numeric", month: "long", day: "numeric" }); } catch (e) { return String(iso).slice(0, 10); } };
+
+function attempts(sessions, correct, total = 5, helped = 0) {
+  const out = [];
+  sessions.forEach((id) => { for (let i = 0; i < total; i++) out.push({ sessionId: id, correct: i < correct, helped: i < helped }); });
+  return out;
+}
+
+function seed() {
+  gate.request({ cert_type: "letters", student: STUDENT, records: attempts(["a", "b", "c"], 4), name_mode: "named" });
+  gate.request({ cert_type: "numbers", student: STUDENT, records: attempts(["d", "e", "f"], 5), name_mode: "anonymous" });
+  msg("طُلب إصدار شهادتين خياليتين: واحدة باسم الطالب وواحدة بلا اسم.");
+  paint();
+}
+
+function queueCard(r) {
+  const recheck = CertMasteryBridge.evaluateSessions(r.sessions || [], gate.CRITERION);
+  const stale = !recheck.eligible;
+  const rows = (r.sessions || []).map((s, i) => `<tr><td>جلسة ${i + 1}</td><td>${s.correct}/${s.total}</td><td>${Math.round(s.accuracy * 100)}٪</td><td>${s.helped ? "بمساعدة" : "بلا مساعدة"}</td></tr>`).join("");
+  return `<div class="card" data-req="${r.id}">
+    <div class="head">
+      <div><b>${r.cert_type === "letters" ? "شهادة الحروف" : "شهادة الأرقام"}</b>
+        <span class="tag ${r.name_mode === "anonymous" ? "warn" : ""}">${r.name_mode === "anonymous" ? "بلا اسم" : r.student_name}</span></div>
+      <span class="tag ${stale ? "bad" : "ok"}">${stale ? "لقطة غير متحققة الآن" : "متحقق"}</span>
+    </div>
+    <table><thead><tr><th>الجلسة</th><th>الصحيح</th><th>النسبة</th><th>مساعدة</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="hint">المعيار: ${gate.CRITERION.minSessions} جلسات متتالية · ≥ ${Math.round(gate.CRITERION.minAccuracy * 100)}٪ · ≥ ${gate.CRITERION.minAttemptsPerSession} محاولات · طُلب ${fmtDate(r.at)}</div>
+    <div class="field"><label>سبب الرفض (مطلوب عند الرفض)</label><input data-reason="${r.id}" placeholder="مثال: يحتاج جلسة رابعة"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="primary" data-approve="${r.id}" ${stale ? "disabled" : ""}>اعتمد وأصدر</button>
+      <button class="danger" data-reject="${r.id}">ارفض</button>
+    </div>
+  </div>`;
+}
+
+function paint() {
+  const pending = gate.pending();
+  document.getElementById("queueCount").textContent = pending.length ? pending.length : "٠";
+  document.getElementById("queue").innerHTML = pending.length ? pending.map(queueCard).join("") : "لا طلبات معلّقة.";
+  const all = gate.allRequests().filter((r) => r.status !== "pending");
+  if (all.length) {
+    document.getElementById("queue").innerHTML += `<div class="hint" style="margin-top:12px">سجل القرارات: ` +
+      all.map((r) => `${r.id} → ${STATUS_AR[r.status] || r.status}${r.approved_by ? " · " + r.approved_by : ""}${r.rejected_reason ? " · " + r.rejected_reason : ""}`).join("<br>") + "</div>";
+  }
+  const issued = log.list();
+  document.getElementById("issued").innerHTML = issued.length ? "<table><tbody>" + issued.map((c) => `<tr>
+      <td>${c.cert_id}</td><td>${c.title}</td>
+      <td>${c.name_mode === "anonymous" ? "بلا اسم" : c.child_name}</td>
+      <td>${c.approved_by || "—"}</td>
+      <td>${c.revoked ? '<span class="tag bad">ملغاة</span>' : '<span class="tag ok">سارية</span>'}</td>
+      <td><button data-view="${c.cert_id}">عرض</button></td></tr>`).join("") + "</tbody></table>"
+    : "لا شهادات.";
+}
+
+function preview(c) {
+  if (!c) { document.getElementById("preview").textContent = "اختر شهادة لعرضها."; return; }
+  const v = gate.render(c);
+  document.getElementById("preview").innerHTML = `<div class="cert ${c.revoked ? "revoked" : ""}">
+    <h3>${v.title}</h3><div class="sub2">${v.subtitle}</div>
+    ${v.nameLine ? `<div class="name">${v.nameLine}</div>` : `<div class="sub2">— بلا اسم —</div>`}
+    <div class="body">${v.body}</div>
+    <div class="grid2">
+      <div>الرقم: ${c.cert_id}</div><div>الإصدار: ${fmtDate(c.issued_at)}</div>
+      <div>اعتمدها: ${c.approved_by || "—"}</div><div>رمز المطابقة: ${c.verification_code}</div>
+      <div>طبعات: ${c.print_count || 0}</div><div>${c.revoked ? "ملغاة: " + (c.revoked.reason || "بلا سبب") : "سارية"}</div>
+    </div>
+    <div class="disc">${v.disclosure}${v.note ? " " + v.note : ""}</div>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button data-print="${c.cert_id}">تسجيل طبعة</button>
+    <div class="field" style="flex:1;margin:0"><input data-revoke-reason="${c.cert_id}" placeholder="سبب الإلغاء (إجراء إداري مسجَّل)"></div>
+    <button class="danger" data-revoke="${c.cert_id}">ألغِ الشهادة</button>
+  </div>`;
+}
+
+document.getElementById("bSeed").onclick = seed;
+
+document.body.addEventListener("click", (e) => {
+  const ap = e.target.closest("[data-approve]");
+  if (ap) {
+    const teacher = document.getElementById("fTeacher").value.trim();
+    if (!teacher) { msg("اسم المعلم مطلوب للاعتماد."); return; }
+    const r = gate.approve(ap.dataset.approve, { teacher });
+    msg(r.ok ? "اعتُمدت وأصدرت: " + r.certificate.cert_id : "لم تُعتمد: " + r.reason);
+    if (r.ok) preview(r.certificate);
+    paint();
+  }
+  const rj = e.target.closest("[data-reject]");
+  if (rj) {
+    const reason = (document.querySelector(`[data-reason="${rj.dataset.reject}"]`) || {}).value || "";
+    if (!reason.trim()) { msg("سبب الرفض مطلوب — لا رفض صامت."); return; }
+    const r = gate.reject(rj.dataset.reject, { teacher: document.getElementById("fTeacher").value.trim() }, reason);
+    msg(r.ok ? "رُفض الطلب وسُجّل السبب." : "تعذّر الرفض: " + r.reason);
+    paint();
+  }
+  const vw = e.target.closest("[data-view]");
+  if (vw) preview(log.get(vw.dataset.view));
+  const pr = e.target.closest("[data-print]");
+  if (pr) {
+    const r = log.recordPrint(pr.dataset.print, document.getElementById("fTeacher").value.trim() || "teacher");
+    msg("سُجّلت طبعة (" + r.printCount + ")."); preview(r.certificate); paint();
+  }
+  const rv = e.target.closest("[data-revoke]");
+  if (rv) {
+    const reason = (document.querySelector(`[data-revoke-reason="${rv.dataset.revoke}"]`) || {}).value || "";
+    if (!reason.trim()) { msg("سبب الإلغاء مطلوب — لا إلغاء صامت."); return; }
+    const c = log.revoke(rv.dataset.revoke, reason.trim());
+    msg("أُلغيت الشهادة وسُجّل السبب."); preview(c); paint();
+  }
+});
+
+window.__teacher = { gate, log, paint, preview, seed, pending: () => gate.pending() };
+paint();
+</script>
+</body>
+</html>
