@@ -18,7 +18,7 @@
  "screens": [
   {
    "id": "home",
-   "line": 1243,
+   "line": 1250,
    "aria_label": "",
    "heading": "ماذا تريد أن تتعلم اليوم؟",
    "is_default": true,
@@ -46,7 +46,7 @@
   },
   {
    "id": "letters",
-   "line": 1603,
+   "line": 1610,
    "aria_label": "",
    "heading": "🔤 تعلم الحروف",
    "is_default": false,
@@ -70,7 +70,7 @@
   },
   {
    "id": "words",
-   "line": 1723,
+   "line": 1730,
    "aria_label": "",
    "heading": "📖 الكلمات",
    "is_default": false,
@@ -97,7 +97,7 @@
   },
   {
    "id": "wbkL1",
-   "line": 1932,
+   "line": 1939,
    "aria_label": "",
    "heading": "",
    "is_default": false,
@@ -121,7 +121,7 @@
   },
   {
    "id": "wbkL2",
-   "line": 1942,
+   "line": 1949,
    "aria_label": "",
    "heading": "",
    "is_default": false,
@@ -146,7 +146,7 @@
   },
   {
    "id": "wbkL3",
-   "line": 1952,
+   "line": 1959,
    "aria_label": "",
    "heading": "",
    "is_default": false,
@@ -171,7 +171,7 @@
   },
   {
    "id": "wbkL4",
-   "line": 1962,
+   "line": 1969,
    "aria_label": "",
    "heading": "",
    "is_default": false,
@@ -196,7 +196,7 @@
   },
   {
    "id": "numbers",
-   "line": 1973,
+   "line": 1980,
    "aria_label": "",
    "heading": "قسم الأرقام",
    "is_default": false,
@@ -220,7 +220,7 @@
   },
   {
    "id": "writing",
-   "line": 2097,
+   "line": 2104,
    "aria_label": "",
    "heading": "✏️ الكتابة",
    "is_default": false,
@@ -243,7 +243,7 @@
   },
   {
    "id": "writingPlay",
-   "line": 2124,
+   "line": 2131,
    "aria_label": "",
    "heading": "",
    "is_default": false,
@@ -265,7 +265,7 @@
   },
   {
    "id": "addition",
-   "line": 2182,
+   "line": 2189,
    "aria_label": "",
    "heading": "➕ الجمع",
    "is_default": false,
@@ -288,7 +288,7 @@
   },
   {
    "id": "subtraction",
-   "line": 2414,
+   "line": 2421,
    "aria_label": "",
    "heading": "➖ الطرح",
    "is_default": false,
@@ -310,7 +310,7 @@
   },
   {
    "id": "quran",
-   "line": 2651,
+   "line": 2658,
    "aria_label": "",
    "heading": "📖 القرآن الكريم",
    "is_default": false,
@@ -332,7 +332,7 @@
   },
   {
    "id": "hadith",
-   "line": 2739,
+   "line": 2746,
    "aria_label": "",
    "heading": "🕌 الحديث الشريف",
    "is_default": false,
@@ -354,7 +354,7 @@
   },
   {
    "id": "duas",
-   "line": 2830,
+   "line": 2837,
    "aria_label": "",
    "heading": "🤲 الأدعية",
    "is_default": false,
@@ -376,7 +376,7 @@
   },
   {
    "id": "games",
-   "line": 2899,
+   "line": 2906,
    "aria_label": "",
    "heading": "الألعاب التعليمية",
    "is_default": false,
@@ -407,7 +407,7 @@
   },
   {
    "id": "balloonGame",
-   "line": 3267,
+   "line": 3274,
    "aria_label": "",
    "heading": "",
    "is_default": false,
@@ -429,7 +429,7 @@
   },
   {
    "id": "numberBalloonGame",
-   "line": 3279,
+   "line": 3286,
    "aria_label": "",
    "heading": "",
    "is_default": false,
@@ -451,7 +451,7 @@
   },
   {
    "id": "letterRaceMap",
-   "line": 3291,
+   "line": 3298,
    "aria_label": "",
    "heading": "🏁 سباق الحروف",
    "is_default": false,
@@ -473,7 +473,7 @@
   },
   {
    "id": "letterRaceGame",
-   "line": 3342,
+   "line": 3349,
    "aria_label": "",
    "heading": "🌟 أحسنت! أكملت المستوى",
    "is_default": false,
@@ -495,7 +495,7 @@
   },
   {
    "id": "matchingModes",
-   "line": 3804,
+   "line": 3811,
    "aria_label": "",
    "heading": "لعبة المطابقة",
    "is_default": false,
@@ -515,7 +515,7 @@
   },
   {
    "id": "additionHeroes",
-   "line": 3978,
+   "line": 3985,
    "aria_label": "تحدي أبطال الجمع",
    "heading": "",
    "is_default": false,
@@ -537,7 +537,7 @@
   },
   {
    "id": "knightGame",
-   "line": 3990,
+   "line": 3997,
    "aria_label": "مغامرة الفارس – تعلّم العد",
    "heading": "",
    "is_default": false,
@@ -559,7 +559,7 @@
   },
   {
    "id": "qafizGame",
-   "line": 4002,
+   "line": 4009,
    "aria_label": "قافز المنصات",
    "heading": "",
    "is_default": false,
@@ -581,7 +581,7 @@
   },
   {
    "id": "readingLettersRace",
-   "line": 4012,
+   "line": 4019,
    "aria_label": "سباق الحروف بالفتحة",
    "heading": "",
    "is_default": false,
@@ -606,7 +606,7 @@
   },
   {
    "id": "submarineGame",
-   "line": 4019,
+   "line": 4026,
    "aria_label": "مغامرة الغواصة – صياد الأرقام",
    "heading": "",
    "is_default": false,
@@ -628,7 +628,7 @@
   },
   {
    "id": "matchingGame",
-   "line": 4021,
+   "line": 4028,
    "aria_label": "",
    "heading": "",
    "is_default": false,
@@ -650,7 +650,7 @@
   },
   {
    "id": "matchingLettersGame",
-   "line": 4206,
+   "line": 4213,
    "aria_label": "",
    "heading": "🔤 حرف ↔ حرف",
    "is_default": false,
@@ -672,7 +672,7 @@
   },
   {
    "id": "matchingQuantityGame",
-   "line": 4315,
+   "line": 4322,
    "aria_label": "",
    "heading": "🔢 رقم ↔ كمية",
    "is_default": false,
@@ -694,7 +694,7 @@
   },
   {
    "id": "matchingPictureGame",
-   "line": 4440,
+   "line": 4447,
    "aria_label": "",
    "heading": "🖼️ حرف ↔ صورة",
    "is_default": false,
@@ -716,7 +716,7 @@
   },
   {
    "id": "matchingPictureWordGame",
-   "line": 4590,
+   "line": 4597,
    "aria_label": "",
    "heading": "📝 صورة ↔ كلمة",
    "is_default": false,
@@ -738,7 +738,7 @@
   },
   {
    "id": "ajHome",
-   "line": 4747,
+   "line": 4754,
    "aria_label": "",
    "heading": "أرقامي الجميلة",
    "is_default": false,
@@ -760,7 +760,7 @@
   },
   {
    "id": "ajPlay",
-   "line": 4877,
+   "line": 4884,
    "aria_label": "",
    "heading": "",
    "is_default": false,
@@ -782,7 +782,7 @@
   },
   {
    "id": "zooGame",
-   "line": 5098,
+   "line": 5105,
    "aria_label": "",
    "heading": "🐾 أصدقاء الحديقة",
    "is_default": false,
@@ -804,7 +804,7 @@
   },
   {
    "id": "wordBuilderGame",
-   "line": 5168,
+   "line": 5175,
    "aria_label": "",
    "heading": "🧱 بنّاء الكلمات",
    "is_default": false,
@@ -826,7 +826,7 @@
   },
   {
    "id": "sortGame",
-   "line": 5411,
+   "line": 5418,
    "aria_label": "",
    "heading": "🧺 سلال الفرز",
    "is_default": false,
@@ -850,7 +850,7 @@
   },
   {
    "id": "profile",
-   "line": 5450,
+   "line": 5457,
    "aria_label": "",
    "heading": "👤 ملفي الشخصي",
    "is_default": false,
@@ -872,7 +872,7 @@
   },
   {
    "id": "teacher",
-   "line": 5539,
+   "line": 5546,
    "aria_label": "",
    "heading": "👨‍🏫 لوحة المعلم وولي الأمر",
    "is_default": false,
@@ -897,7 +897,7 @@
   },
   {
    "id": "rewards",
-   "line": 5745,
+   "line": 5752,
    "aria_label": "",
    "heading": "🏆 مكافآتي",
    "is_default": false,
@@ -919,7 +919,7 @@
   },
   {
    "id": "certificateView",
-   "line": 5787,
+   "line": 5794,
    "aria_label": "",
    "heading": "شهادة تفوّق",
    "is_default": false,
@@ -941,7 +941,7 @@
   },
   {
    "id": "dailyQuest",
-   "line": 5826,
+   "line": 5833,
    "aria_label": "",
    "heading": "🗓️ مهمة اليوم",
    "is_default": false,
@@ -963,7 +963,7 @@
   },
   {
    "id": "assetCredits",
-   "line": 5853,
+   "line": 5860,
    "aria_label": "حقوق ومصادر الأصول",
    "heading": "📜 حقوق ومصادر الأصول",
    "is_default": false,
@@ -985,7 +985,7 @@
   },
   {
    "id": "settings",
-   "line": 5915,
+   "line": 5922,
    "aria_label": "",
    "heading": "⚙️ الإعدادات",
    "is_default": false,
@@ -1007,7 +1007,7 @@
   },
   {
    "id": "baytGamesSection",
-   "line": 5981,
+   "line": 5988,
    "aria_label": "بيت الحروف",
    "heading": "",
    "is_default": false,

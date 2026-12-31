@@ -16,50 +16,50 @@
 
 | المعرّف | السطر | المستوى | مسار الدخول | في التنقل | aria-label |
 |---|---|---|---|---|---|
-| `home` | ١٢٤٣ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `letters` | ١٦٠٣ | وجهة عليا | مرجع في ملف سكربت | نعم | لا |
-| `words` | ١٧٢٣ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `wbkL1` | ١٩٣٢ | شاشة فرعية | showScreen عبر متغير | لا | لا |
-| `wbkL2` | ١٩٤٢ | شاشة فرعية | showScreen عبر متغير | لا | لا |
-| `wbkL3` | ١٩٥٢ | شاشة فرعية | showScreen عبر متغير | لا | لا |
-| `wbkL4` | ١٩٦٢ | شاشة فرعية | showScreen عبر متغير | لا | لا |
-| `numbers` | ١٩٧٣ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `writing` | ٢٠٩٧ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `writingPlay` | ٢١٢٤ | شاشة فرعية | showScreen مباشر | لا | لا |
-| `addition` | ٢١٨٢ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `subtraction` | ٢٤١٤ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `quran` | ٢٦٥١ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `hadith` | ٢٧٣٩ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `duas` | ٢٨٣٠ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `games` | ٢٨٩٩ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `balloonGame` | ٣٢٦٧ | شاشة فرعية | مرجع في ملف سكربت | لا | لا |
-| `numberBalloonGame` | ٣٢٧٩ | شاشة فرعية | مرجع في ملف سكربت | لا | لا |
-| `letterRaceMap` | ٣٢٩١ | شاشة فرعية | showScreen مباشر | لا | لا |
-| `letterRaceGame` | ٣٣٤٢ | شاشة فرعية | showScreen مباشر | لا | لا |
-| `matchingModes` | ٣٨٠٤ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `additionHeroes` | ٣٩٧٨ | شاشة فرعية | showScreen مباشر | لا | نعم |
-| `knightGame` | ٣٩٩٠ | شاشة فرعية | showScreen مباشر | لا | نعم |
-| `qafizGame` | ٤٠٠٢ | شاشة فرعية | showScreen مباشر | لا | نعم |
-| `readingLettersRace` | ٤٠١٢ | شاشة فرعية | showScreen عبر متغير | لا | نعم |
-| `submarineGame` | ٤٠١٩ | شاشة فرعية | showScreen مباشر | لا | نعم |
-| `matchingGame` | ٤٠٢١ | شاشة فرعية | showScreen مباشر | لا | لا |
-| `matchingLettersGame` | ٤٢٠٦ | شاشة فرعية | showScreen مباشر | لا | لا |
-| `matchingQuantityGame` | ٤٣١٥ | شاشة فرعية | showScreen مباشر | لا | لا |
-| `matchingPictureGame` | ٤٤٤٠ | شاشة فرعية | showScreen مباشر | لا | لا |
-| `matchingPictureWordGame` | ٤٥٩٠ | شاشة فرعية | showScreen مباشر | لا | لا |
-| `ajHome` | ٤٧٤٧ | شاشة فرعية | showScreen مباشر | لا | لا |
-| `ajPlay` | ٤٨٧٧ | شاشة فرعية | showScreen مباشر | لا | لا |
-| `zooGame` | ٥٠٩٨ | شاشة فرعية | showScreen مباشر | لا | لا |
-| `wordBuilderGame` | ٥١٦٨ | شاشة فرعية | showScreen مباشر | لا | لا |
-| `sortGame` | ٥٤١١ | شاشة فرعية | showScreen عبر متغير | لا | لا |
-| `profile` | ٥٤٥٠ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `teacher` | ٥٥٣٩ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `rewards` | ٥٧٤٥ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `certificateView` | ٥٧٨٧ | شاشة فرعية | showScreen مباشر | لا | لا |
-| `dailyQuest` | ٥٨٢٦ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `assetCredits` | ٥٨٥٣ | شاشة فرعية | showScreen مباشر | لا | نعم |
-| `settings` | ٥٩١٥ | وجهة عليا | showScreen مباشر | نعم | لا |
-| `baytGamesSection` | ٥٩٨١ | وجهة عليا | showScreen مباشر | نعم | نعم |
+| `home` | ١٢٥٠ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `letters` | ١٦١٠ | وجهة عليا | مرجع في ملف سكربت | نعم | لا |
+| `words` | ١٧٣٠ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `wbkL1` | ١٩٣٩ | شاشة فرعية | showScreen عبر متغير | لا | لا |
+| `wbkL2` | ١٩٤٩ | شاشة فرعية | showScreen عبر متغير | لا | لا |
+| `wbkL3` | ١٩٥٩ | شاشة فرعية | showScreen عبر متغير | لا | لا |
+| `wbkL4` | ١٩٦٩ | شاشة فرعية | showScreen عبر متغير | لا | لا |
+| `numbers` | ١٩٨٠ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `writing` | ٢١٠٤ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `writingPlay` | ٢١٣١ | شاشة فرعية | showScreen مباشر | لا | لا |
+| `addition` | ٢١٨٩ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `subtraction` | ٢٤٢١ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `quran` | ٢٦٥٨ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `hadith` | ٢٧٤٦ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `duas` | ٢٨٣٧ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `games` | ٢٩٠٦ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `balloonGame` | ٣٢٧٤ | شاشة فرعية | مرجع في ملف سكربت | لا | لا |
+| `numberBalloonGame` | ٣٢٨٦ | شاشة فرعية | مرجع في ملف سكربت | لا | لا |
+| `letterRaceMap` | ٣٢٩٨ | شاشة فرعية | showScreen مباشر | لا | لا |
+| `letterRaceGame` | ٣٣٤٩ | شاشة فرعية | showScreen مباشر | لا | لا |
+| `matchingModes` | ٣٨١١ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `additionHeroes` | ٣٩٨٥ | شاشة فرعية | showScreen مباشر | لا | نعم |
+| `knightGame` | ٣٩٩٧ | شاشة فرعية | showScreen مباشر | لا | نعم |
+| `qafizGame` | ٤٠٠٩ | شاشة فرعية | showScreen مباشر | لا | نعم |
+| `readingLettersRace` | ٤٠١٩ | شاشة فرعية | showScreen عبر متغير | لا | نعم |
+| `submarineGame` | ٤٠٢٦ | شاشة فرعية | showScreen مباشر | لا | نعم |
+| `matchingGame` | ٤٠٢٨ | شاشة فرعية | showScreen مباشر | لا | لا |
+| `matchingLettersGame` | ٤٢١٣ | شاشة فرعية | showScreen مباشر | لا | لا |
+| `matchingQuantityGame` | ٤٣٢٢ | شاشة فرعية | showScreen مباشر | لا | لا |
+| `matchingPictureGame` | ٤٤٤٧ | شاشة فرعية | showScreen مباشر | لا | لا |
+| `matchingPictureWordGame` | ٤٥٩٧ | شاشة فرعية | showScreen مباشر | لا | لا |
+| `ajHome` | ٤٧٥٤ | شاشة فرعية | showScreen مباشر | لا | لا |
+| `ajPlay` | ٤٨٨٤ | شاشة فرعية | showScreen مباشر | لا | لا |
+| `zooGame` | ٥١٠٥ | شاشة فرعية | showScreen مباشر | لا | لا |
+| `wordBuilderGame` | ٥١٧٥ | شاشة فرعية | showScreen مباشر | لا | لا |
+| `sortGame` | ٥٤١٨ | شاشة فرعية | showScreen عبر متغير | لا | لا |
+| `profile` | ٥٤٥٧ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `teacher` | ٥٥٤٦ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `rewards` | ٥٧٥٢ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `certificateView` | ٥٧٩٤ | شاشة فرعية | showScreen مباشر | لا | لا |
+| `dailyQuest` | ٥٨٣٣ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `assetCredits` | ٥٨٦٠ | شاشة فرعية | showScreen مباشر | لا | نعم |
+| `settings` | ٥٩٢٢ | وجهة عليا | showScreen مباشر | نعم | لا |
+| `baytGamesSection` | ٥٩٨٨ | وجهة عليا | showScreen مباشر | نعم | نعم |
 
 ## خريطة التنقل — الوجهات الـ١٨
 
