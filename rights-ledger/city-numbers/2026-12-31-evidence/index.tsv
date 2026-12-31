@@ -1,0 +1,6 @@
+item	evidence	sha256_or_size	status
+apple-source	Poly Haven Food Apple 01 CC0; prep_textures.py lines 78,107; downloads excerpt	90d8c98cfa2072aa7aed7afd30175340c2bf395f39360ca3aba7ece9ef8f190f	conflict resolved, unknown superseded
+orange-script	evidence/prep_textures.py lines 110-144 Random(7)	same	attached internal procedural
+shelf-meshopt	evidence/shelf-C-lod1-webp-meshopt-481480.glb	481480 bytes 36e812eff00888d679fde96771618f3d96fad3e7822b72b04c083e5e86ca6580	attached for comparison, item8 still open
+wood-textures	ambientCG Planks021 + Poly Haven kitchen_wood CC0	see excerpt	documented
+internal-x5	board/internal-assets-board.png from existing renders	see report	owner statement pending items10-13

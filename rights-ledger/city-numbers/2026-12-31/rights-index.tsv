@@ -1,0 +1,12 @@
+asset	origin	source	license	sha256	restrictions	status
+red-apple-LOD1.glb	external-modified	Poly Haven Food Apple 01 https://polyhaven.com/a/food_apple_01	CC0 1.0	1070c9724e919b80cc15441f6debb8edbcd5cbb768a2e37fe2010fd8023f5b67	project gate until 13/13+owner	closed-evidence
+green-apple-LOD1.glb	external-modified-recolor	same	CC0 1.0	3e2cd8ad397713cd2a50b131d9f17dc8e4d92d36a1e9468fe99d76e746ff000f	project gate	closed-evidence
+banana-LOD1.glb	external-modified	Poly Haven Bananas https://polyhaven.com/a/bananas	CC0 1.0	848e8fcaf721ee168100279aaf4e08a3c2a0789494f1ed12743befd312500618	project gate	closed-evidence
+orange-LOD1.glb	internal-procedural	prep_textures.py 90d8c98c	project-owned claimed	5a4d00fc298f8a4676626c574c7b1fda76cacade4207afdfabb0c022c226e3b1	owner statement pending	closed-item-1-5
+grape-LOD1.glb	internal-procedural	prep_textures.py; Vinish comparison only excluded	project-owned claimed	f8ddc69d4a60a943bcc4fc11669769ff0d15757348fa77f88b292a6f05c40d67	no Vinish in production	closed-evidence
+shelf-H-lod1-webp.glb	internal+external-textures	build_direction.py 769f82f9; ambientCG Planks021; Poly Haven kitchen_wood	project+CC0	c0535fd3040632ea703ec2bd21f4d15db020c72003a803cebfac24c7693d7cc5	item8 open: 11 textures unbound individually	open
+engines-and-code	internal	Madina Engine Library + engine-next v2	internal no external license declared	see package manifest	private teams only by owner; no redistribution	 documented
+claude-review-sanitized.zip	internal-sanitized	final-v2	internal	651421552929b00395fcd6984d799944653f383a12edb4cae6e698ca9799449c	send only by owner decision	documented
+antigravity-sanitized.zip	internal-sanitized	final-v2	internal	65df6156e921855aa5e1cd8e2963966845c53fc90e67c54c57627b571306aa37	send only by owner decision	documented
+Noor/LOD/cloak x5	internal-claimed	HERO-001 references	project-owned claimed	see registry	DO-NOT-PUBLISH; owner statement required	open items 10-13
+Three.js/GLTFLoader	external-library	threejs.org	MIT	bundled	retain MIT notice on distribution	documented
