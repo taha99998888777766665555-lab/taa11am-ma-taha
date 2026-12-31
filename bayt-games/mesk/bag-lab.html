@@ -84,6 +84,7 @@ footer{color:var(--muted);font-size:11px;margin-top:16px;line-height:1.8}
         <button id="bBox" aria-pressed="false">صناديق التصادم</button>
         <button id="bMask" aria-pressed="false">قناع الحجب</button>
         <button id="bReset">إفراغ الحقيبة</button>
+        <button id="bBig" aria-pressed="false">غرض أكبر من الفتحة</button>
       </div>
       <p class="hint" id="hint">اسحب الغرض إلى فتحة الحقيبة. الحالات الثلاث تظهر على الشارة: تحوم · داخل · رفض.</p>
       <div class="row" style="gap:6px;margin-top:6px">
@@ -185,6 +186,7 @@ let state = 'closed';
 let items = [];               // filled slot indexes
 let showHinge = false, showBox = false, showMask = false;
 let playing = null;
+let bigItem = false;
 
 function placeLayer(el, frame, opts = {}) {
   const f = geo.frames[frame];
@@ -227,25 +229,63 @@ function draw() {
     // the three-layer occlusion stack: lining, items, front shell (hole in the art)
     const lining = mk('lining');
     placeLayer(lining, 'b1_bag_open_back', { img: 'openBack', z: 11 });
-    // items sit in their slots, clipped to the mouth polygon so they never spill over the bag edge
+    // items sit in their slots inside a clip container that matches the frame's own box,
+    // so the mouth path (built in frame px * k) cuts them exactly where the art opens
+    const a0 = geo.frames.b1_bag_open_front.registeredAnchorFrame;
+    const clipBox = mk('clipbox');
+    Object.assign(clipBox.style, {
+      position: 'absolute',
+      left: (feet.x - a0[0] * k) + 'px',
+      top: (feet.y - a0[1] * k) + 'px',
+      width: (geo.frames.b1_bag_open_front.w * k) + 'px',
+      height: (geo.frames.b1_bag_open_front.h * k) + 'px',
+      zIndex: 12,
+      clipPath: 'url(#clipMouth)',
+      pointerEvents: 'none',
+    });
     geo.interiorSlots.slots.forEach((s, i) => {
       if (!items.includes(i)) return;
-      const it = mk('item' + i, 'item');
-      const a = geo.frames.b1_bag_open_front.registeredAnchorFrame;
+      const it = document.createElement('div');
+      it.className = 'item';
       Object.assign(it.style, {
-        left: (feet.x - a[0] * k + s.rect[0] * k) + 'px',
-        top: (feet.y - a[1] * k + s.rect[1] * k) + 'px',
+        position: 'absolute',
+        left: (s.rect[0] * k) + 'px',
+        top: (s.rect[1] * k) + 'px',
         width: ((s.rect[2] - s.rect[0]) * k) + 'px',
         height: ((s.rect[3] - s.rect[1]) * k) + 'px',
-        background: 'linear-gradient(160deg,#3d6ea8,#24425f)',
-        color: '#eaf3ff',
-        zIndex: 12,
-        clipPath: 'url(#clipMouth)',
-        fontSize: Math.max(10, 18 * k) + 'px',
+        background: 'linear-gradient(160deg,#5b9bdd,#2f5f96)',
+        border: '1px solid #cfe6ff',
+        borderRadius: '4px',
+        color: '#06121f',
+        fontSize: Math.max(9, 15 * k) + 'px',
+        fontWeight: '600',
+        display: 'grid',
+        placeItems: 'center',
       });
       it.textContent = 'كتاب';
-      it.style.clipPath = 'url(#clipMouth)';
+      clipBox.appendChild(it);
     });
+    if (bigItem) {
+      const b = geo.mouth.bbox;
+      const big = document.createElement('div');
+      big.className = 'item';
+      Object.assign(big.style, {
+        position: 'absolute',
+        left: ((b[0] - 40) * k) + 'px',
+        top: ((b[1] + 20) * k) + 'px',
+        width: ((b[2] - b[0] + 80) * k) + 'px',
+        height: ((b[3] - b[1] - 40) * k) + 'px',
+        background: 'linear-gradient(160deg,#e8a33d,#a35f10)',
+        border: '1px solid #ffe0a3',
+        borderRadius: '4px',
+        color: '#1a1000',
+        fontSize: '10px',
+        display: 'grid',
+        placeItems: 'center',
+      });
+      big.textContent = 'غرض أكبر من الفتحة';
+      clipBox.appendChild(big);
+    }
     const shell = mk('shell');
     placeLayer(shell, 'b1_bag_open_front', { img: 'openFront', z: 13, clip: showMask ? 'url(#clipShell)' : '' });
     shell.style.clipPath = showMask ? 'url(#clipShell)' : '';
@@ -426,7 +466,8 @@ document.getElementById('bBack').onclick = () => { carriedInHand = true; setStat
 document.getElementById('bHinge').onclick = (e) => { showHinge = !showHinge; e.currentTarget.setAttribute('aria-pressed', String(showHinge)); draw(); };
 document.getElementById('bBox').onclick = (e) => { showBox = !showBox; e.currentTarget.setAttribute('aria-pressed', String(showBox)); draw(); };
 document.getElementById('bMask').onclick = (e) => { showMask = !showMask; e.currentTarget.setAttribute('aria-pressed', String(showMask)); draw(); };
-document.getElementById('bReset').onclick = () => { items = []; carriedInHand = false; setState('closed'); };
+document.getElementById('bReset').onclick = () => { items = []; carriedInHand = false; bigItem = false; document.getElementById('bBig').setAttribute('aria-pressed', 'false'); setState('closed'); };
+document.getElementById('bBig').onclick = (e) => { bigItem = !bigItem; e.currentTarget.setAttribute('aria-pressed', String(bigItem)); if (bigItem && state !== 'open') state = 'open'; draw(); };
 
 /* ---------- interaction sequences ---------- */
 document.querySelectorAll('[data-seq]').forEach((b) => {

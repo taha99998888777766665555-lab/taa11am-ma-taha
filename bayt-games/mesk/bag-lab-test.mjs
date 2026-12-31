@@ -119,7 +119,10 @@ async function main() {
     })()`);
     await new Promise((r) => setTimeout(r, 200));
     shots.push(await shot(v.name + "-drop-inside"));
-    await evaluate(`document.getElementById('bBack').click()`);
+    await evaluate(`(() => { document.getElementById('bBig').click(); })()`);
+    await new Promise((r) => setTimeout(r, 200));
+    shots.push(await shot(v.name + "-big-item-masked"));
+    await evaluate(`(() => { document.getElementById('bBig').click(); document.getElementById('bBack').click(); })()`);
     await new Promise((r) => setTimeout(r, 200));
     shots.push(await shot(v.name + "-carry"));
     report.views.push({ view: v.name, size: v.width + "x" + v.height, ready, ...base, drops, dropResult, shots });
