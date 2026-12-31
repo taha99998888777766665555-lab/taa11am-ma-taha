@@ -44,7 +44,9 @@ reg = {'source': {'motions.json': sha(os.path.join(lib, 'engine/motions.json')),
            'body_centroid': 'DIAGNOSTIC — the separating indicator (median 26.3 px from the canvas centre vs 53 px for foot_cx). '
                             'It tells a genuinely off-centre stance from a measurement artefact; it is not an anchor either.',
            'why': 'the contact band can catch a single foot or a protruding instep, so foot_cx measures which foot is planted, not where the body is',
-           'evidence': 'docs/teacher-library-audit/TEACHER-TRANSITIONS-AR.md sections 7-8'},
+           'evidence': 'docs/teacher-library-audit/TEACHER-TRANSITIONS-AR.md sections 7-8',
+           'motion_count': 'motions = 43 entries, of which 2 are helper keys and NOT motions (is_motion: false): '
+                           'idle (a looping rest state) and walk_settle_l (a single fade-to-idle step). Motions = 41.'},
        'motions': {}}
 for name, mo in MO['motions'].items():
     steps = mo['steps']; prev = None; geo_steps = []
@@ -60,7 +62,10 @@ for name, mo in MO['motions'].items():
                           'switch': ('hard cut' if not s.get('fade') else 'fade %d ms' % s['fade']) if d is not None else None,
                           **{k: g[k] for k in ('footY', 'meas_bottom', 'head_above_ground', 'tip', 'faceOverlay', 'canvas', 'foot_x0', 'foot_x1', 'foot_cx', 'foot_cx_role', 'foot_span', 'cx_minus_canvas', 'body_centroid', 'centroid_x_minus_canvas')}})
         prev = g
-    reg['motions'][name] = {'loop': bool(mo.get('loop')), 'duration_ms': sum(s['ms'] for s in steps),
+    HELPER = {'idle': 'helper key, not a motion: a looping rest state (two idle steps, loop: true)',
+              'walk_settle_l': 'helper key, not a motion: a single step {f: idle, ms: 220, fade: 140} — a fade to rest'}
+    reg['motions'][name] = {'is_motion': name not in HELPER, **({'role': HELPER[name]} if name in HELPER else {}),
+                            'loop': bool(mo.get('loop')), 'duration_ms': sum(s['ms'] for s in steps),
                             'steps': len(steps), 'end_frame': steps[-1]['f'],
                             'max_head_travel_px': max([abs(s['head_travel_from_prev_px']) for s in geo_steps if s['head_travel_from_prev_px'] is not None] or [0]),
                             'fades': sum(1 for s in steps if s.get('fade')), 'steps_geo': geo_steps}

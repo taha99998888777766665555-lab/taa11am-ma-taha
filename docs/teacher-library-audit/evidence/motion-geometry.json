@@ -11,10 +11,13 @@
   "foot_cx": "DIAGNOSTIC ONLY — not a horizontal anchor. Do not place a record by it: measured, it jumps 351.5 px (the pickup bend), 194.5 px (welcome) and 141.0 px (clap, a certified motion) between consecutive frames.",
   "body_centroid": "DIAGNOSTIC — the separating indicator (median 26.3 px from the canvas centre vs 53 px for foot_cx). It tells a genuinely off-centre stance from a measurement artefact; it is not an anchor either.",
   "why": "the contact band can catch a single foot or a protruding instep, so foot_cx measures which foot is planted, not where the body is",
-  "evidence": "docs/teacher-library-audit/TEACHER-TRANSITIONS-AR.md sections 7-8"
+  "evidence": "docs/teacher-library-audit/TEACHER-TRANSITIONS-AR.md sections 7-8",
+  "motion_count": "motions = 43 entries, of which 2 are helper keys and NOT motions (is_motion: false): idle (a looping rest state) and walk_settle_l (a single fade-to-idle step). Motions = 41."
  },
  "motions": {
   "idle": {
+   "is_motion": false,
+   "role": "helper key, not a motion: a looping rest state (two idle steps, loop: true)",
    "loop": true,
    "duration_ms": 4400,
    "steps": 2,
@@ -93,6 +96,7 @@
    ]
   },
   "welcome": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 2430,
    "steps": 8,
@@ -384,6 +388,7 @@
    ]
   },
   "wave": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1970,
    "steps": 9,
@@ -700,6 +705,7 @@
    ]
   },
   "goodbye": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 2510,
    "steps": 9,
@@ -1016,6 +1022,7 @@
    ]
   },
   "point_right": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 2120,
    "steps": 8,
@@ -1307,6 +1314,7 @@
    ]
   },
   "point_left": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1910,
    "steps": 4,
@@ -1462,6 +1470,7 @@
    ]
   },
   "point_up": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1910,
    "steps": 4,
@@ -1617,6 +1626,7 @@
    ]
   },
   "point_down": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1910,
    "steps": 4,
@@ -1772,6 +1782,7 @@
    ]
   },
   "thumbs_up": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1690,
    "steps": 7,
@@ -2020,6 +2031,7 @@
    ]
   },
   "clap": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1690,
    "steps": 14,
@@ -2506,6 +2518,7 @@
    ]
   },
   "jump": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1260,
    "steps": 8,
@@ -2788,6 +2801,7 @@
    ]
   },
   "celebrate": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 3170,
    "steps": 13,
@@ -3240,6 +3254,7 @@
    ]
   },
   "cheer": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1710,
    "steps": 9,
@@ -3556,6 +3571,7 @@
    ]
   },
   "think": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 4250,
    "steps": 6,
@@ -3770,6 +3786,7 @@
    ]
   },
   "read": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 2930,
    "steps": 5,
@@ -3950,6 +3967,7 @@
    ]
   },
   "explain": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 2710,
    "steps": 7,
@@ -4198,6 +4216,7 @@
    ]
   },
   "explain_loop": {
+   "is_motion": true,
    "loop": true,
    "duration_ms": 2700,
    "steps": 4,
@@ -4344,6 +4363,7 @@
    ]
   },
   "listen": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 3040,
    "steps": 3,
@@ -4456,6 +4476,7 @@
    ]
   },
   "bow": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1400,
    "steps": 3,
@@ -4568,6 +4589,7 @@
    ]
   },
   "gentle_retry": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 2320,
    "steps": 5,
@@ -4748,6 +4770,7 @@
    ]
   },
   "shrug_kind": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1670,
    "steps": 6,
@@ -4962,6 +4985,7 @@
    ]
   },
   "turn_side": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 470,
    "steps": 4,
@@ -5108,6 +5132,7 @@
    ]
   },
   "turn_front": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 470,
    "steps": 4,
@@ -5254,6 +5279,7 @@
    ]
   },
   "turn_around": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1105,
    "steps": 8,
@@ -5536,6 +5562,7 @@
    ]
   },
   "turn_around_and_back": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1155,
    "steps": 9,
@@ -5852,6 +5879,7 @@
    ]
   },
   "walk_in_place": {
+   "is_motion": true,
    "loop": true,
    "duration_ms": 800,
    "steps": 4,
@@ -5998,6 +6026,7 @@
    ]
   },
   "turn_left_side": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 280,
    "steps": 2,
@@ -6076,6 +6105,7 @@
    ]
   },
   "turn_front_from_left": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 280,
    "steps": 2,
@@ -6154,6 +6184,7 @@
    ]
   },
   "turn_around_left": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 660,
    "steps": 4,
@@ -6300,6 +6331,7 @@
    ]
   },
   "turn_around_left_and_back": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 710,
    "steps": 5,
@@ -6480,6 +6512,7 @@
    ]
   },
   "encourage": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1740,
    "steps": 5,
@@ -6660,6 +6693,7 @@
    ]
   },
   "walk_in_place_left": {
+   "is_motion": true,
    "loop": true,
    "duration_ms": 800,
    "steps": 4,
@@ -6806,6 +6840,7 @@
    ]
   },
   "bow_deep": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1900,
    "steps": 5,
@@ -6986,6 +7021,7 @@
    ]
   },
   "walk_settle_r": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 240,
    "steps": 2,
@@ -7064,6 +7100,8 @@
    ]
   },
   "walk_settle_l": {
+   "is_motion": false,
+   "role": "helper key, not a motion: a single step {f: idle, ms: 220, fade: 140} — a fade to rest",
    "loop": false,
    "duration_ms": 220,
    "steps": 1,
@@ -7108,6 +7146,7 @@
    ]
   },
   "thumbs_up_tf": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1690,
    "steps": 7,
@@ -7356,6 +7395,7 @@
    ]
   },
   "cheer_tf": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1710,
    "steps": 9,
@@ -7672,6 +7712,7 @@
    ]
   },
   "shrug_kind_tf": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 1670,
    "steps": 6,
@@ -7886,6 +7927,7 @@
    ]
   },
   "pick_up_book": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 3740,
    "steps": 9,
@@ -8202,6 +8244,7 @@
    ]
   },
   "read_blue": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 2930,
    "steps": 5,
@@ -8382,6 +8425,7 @@
    ]
   },
   "pick_up_read_blue": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 6150,
    "steps": 11,
@@ -8766,6 +8810,7 @@
    ]
   },
   "put_down_book": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 2100,
    "steps": 7,
@@ -9014,6 +9059,7 @@
    ]
   },
   "pick_up_carry_place": {
+   "is_motion": true,
    "loop": false,
    "duration_ms": 6030,
    "steps": 15,
