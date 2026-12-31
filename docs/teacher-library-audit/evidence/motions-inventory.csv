@@ -1,0 +1,44 @@
+motion,steps,frames,duration_ms,fades,loop,entry_frame,entry_pop_pct,entry_is_cut,pops,pop_max_pct,pop_at,approved_cuts,foot_err_px,foot_err_at,face_res_px,face_res_at,head_len_dev_pct,head_len_at,carry_hand_jump_px,carry_hand_at,edge_travel_px,edge_travel_at,end_frame,class_ar,reasons
+idle,2,1,4400,0,True,idle,0.0,False,0,0.0,,0,1,idle,0,,0.0,idle,0,,0,,idle,مناسبة للمشاهد القريبة,
+welcome,8,4,2430,2,False,tpresA,0.95,False,0,0.0,,2,2,present,0,,6.9,tpresB,0,,217,tpresA->idle,idle,صالحة,
+wave,9,2,1970,1,False,wave_nohand,0.0,False,1,5.21,wave_nohand->idle,0,2,wave_nohand,0,,0.0,idle,0,,72,wave_nohand->idle,idle,معيبة,pop 5.21% at wave_nohand->idle
+goodbye,9,4,2510,2,False,tbye,1.35,False,0,0.0,,1,2,bow,5,tbye,13.79,bow,0,,104,bye->bow,idle,صالحة,
+point_right,8,4,2120,0,False,tpointA,0.0,False,2,7.65,tpointB->point_r,0,1,tpointB,0,,4.31,tpointB,0,,230,tpointA->idle,idle,معيبة,pop 7.65% at tpointB->point_r
+point_left,4,2,1910,2,False,point_l,0.0,False,0,0.0,,0,1,point_l,0,,1.72,point_l,0,,261,point_l->idle,idle,مناسبة للمشاهد القريبة,
+point_up,4,2,1910,2,False,point_up,0.0,False,0,0.0,,0,1,point_up,0,,2.59,point_up,0,,58,point_up->idle,idle,صالحة,
+point_down,4,2,1910,2,False,point_down,0.0,False,0,0.0,,0,1,point_down,0,,0.86,point_down,0,,27,point_down->idle,idle,مناسبة للمشاهد القريبة,
+thumbs_up,7,3,1690,0,False,tthumb,0.95,False,2,8.33,tthumb->thumb,0,1,tthumb,0,,0.86,thumb,0,,38,tthumb->idle,idle,معيبة,pop 8.33% at tthumb->thumb
+clap,14,3,1690,0,False,tclap,0.07,False,2,2.37,tclap->clap,0,1,tclap,1,tclap,25.86,clap,0,,35,tclap->clap,idle,معيبة,pop 2.37% at tclap->clap
+jump,8,4,1260,0,False,tcrouch,8.26,True,0,0.0,,3,1,tjump,-2,tcrouch,0.0,idle,0,,89,tcrouch->idle,idle,مناسبة للمشاهد القريبة,
+celebrate,13,4,3170,2,False,tcheer,0.81,False,0,0.0,,4,1,tcheer,3,tcheer,1.72,cheer,0,,113,tcheer->idle,idle,مناسبة للمشاهد القريبة,
+cheer,9,3,1710,0,False,tcheer,0.81,False,2,4.81,tcheer->cheer,0,1,tcheer,3,tcheer,1.72,cheer,0,,113,tcheer->idle,idle,معيبة,pop 4.81% at tcheer->cheer
+think,6,3,4250,1,False,tthink,1.9,False,2,4.27,tthink->think,0,2,tthink,0,,3.45,tthink,0,,52,tthink->think,idle,معيبة,pop 4.27% at tthink->think
+read,5,3,2930,2,False,tread,0.0,False,2,2.84,tread->read,0,1,tread,0,,1.72,tread,0,,20,tread->idle,idle,معيبة,pop 2.84% at tread->read
+explain,7,2,2710,0,False,explain_nohands,1.15,False,0,0.0,,0,1,idle,0,,0.86,explain_nohands,0,,15,explain_nohands->idle,idle,مناسبة للمشاهد القريبة,
+explain_loop,4,1,2700,0,True,explain_nohands,1.15,False,0,0.0,,0,1,explain_nohands,0,,0.86,explain_nohands,0,,0,,explain_nohands,مناسبة للمشاهد القريبة,
+listen,3,2,3040,2,False,listen,0.0,False,0,0.0,,0,1,listen,0,,46.55,listen,0,,76,listen->idle,idle,صالحة,
+bow,3,2,1400,0,False,bow,8.19,True,0,0.0,,1,2,bow,0,,13.79,bow,0,,46,bow->idle,idle,صالحة,
+gentle_retry,5,2,2320,0,False,explain_nohands,1.15,False,0,0.0,,0,1,idle,0,,0.86,explain_nohands,0,,15,explain_nohands->idle,idle,مناسبة للمشاهد القريبة,
+shrug_kind,6,3,1670,1,False,tshrug,0.88,False,2,6.16,tshrug->shrug,0,1,tshrug,1,tshrug,3.45,shrug,0,,195,tshrug->idle,idle,معيبة,pop 6.16% at tshrug->shrug
+turn_side,4,4,470,0,False,a22,0.0,False,0,0.0,,0,1,a90,0,,8.62,a90,11,a22->a45,90,a45->a68,a90,صالحة,
+turn_front,4,4,470,0,False,a68,0.0,False,0,0.0,,0,1,idle,0,,0.0,idle,50,a22->idle,90,a68->a45,idle,مناسبة للمشاهد القريبة,
+turn_around,8,8,1105,0,False,a22,0.0,False,0,0.0,,0,1,a90,0,,8.62,a90,11,a22->a45,96,a90->a112,a180,صالحة,
+turn_around_and_back,9,9,1155,0,False,a180,0.0,False,0,0.0,,0,1,idle,0,,8.62,a90,50,a22->idle,96,a112->a90,idle,صالحة,
+walk_in_place,4,4,800,0,True,walk1,0.0,False,0,0.0,,0,1,walk4,0,,11.21,walk1,0,,80,walk2->walk3,walk4,صالحة,
+turn_left_side,2,2,280,0,False,a315,0.0,False,0,0.0,,0,1,a315,0,,0,,0,,113,a315->a270,a270,مناسبة للمشاهد القريبة,
+turn_front_from_left,2,2,280,0,False,a315,0.0,False,0,0.0,,0,1,idle,0,,0.0,idle,86,a315->idle,24,a315->idle,idle,مناسبة للمشاهد القريبة,
+turn_around_left,4,4,660,0,False,a315,0.0,False,0,0.0,,0,1,a315,0,,1.72,a180,0,,136,a270->a225,a180,مناسبة للمشاهد القريبة,
+turn_around_left_and_back,5,5,710,0,False,a180,0.0,False,0,0.0,,0,1,idle,0,,1.72,a180,86,a315->idle,136,a225->a270,idle,مناسبة للمشاهد القريبة,
+encourage,5,1,1740,0,False,idle,0.0,False,0,0.0,,0,1,idle,0,,0.0,idle,0,,0,,idle,مناسبة للمشاهد القريبة,
+walk_in_place_left,4,4,800,0,True,walkl1,0.0,False,0,0.0,,0,1,walkl4,0,,0,,0,,97,walkl1->walkl2,walkl4,مناسبة للمشاهد القريبة,
+bow_deep,5,3,1900,0,False,bow,8.19,True,0,0.0,,3,2,bow,0,,13.79,bow,0,,68,bow->tbow,idle,صالحة,
+walk_settle_r,2,2,240,1,False,a22,0.0,False,0,0.0,,0,1,idle,0,,0.0,idle,50,a22->idle,20,a22->idle,idle,مناسبة للمشاهد القريبة,
+walk_settle_l,1,1,220,1,False,idle,0.0,False,0,0.0,,0,1,idle,0,,0.0,idle,0,,0,,idle,مناسبة للمشاهد القريبة,
+thumbs_up_tf,7,2,1690,0,False,tthumb,0.95,False,0,0.0,,0,1,tthumb,0,,0.0,tthumb,0,,38,tthumb->idle,idle,مناسبة للمشاهد القريبة,
+cheer_tf,9,2,1710,0,False,tcheer,0.81,False,0,0.0,,0,1,tcheer,3,tcheer,0.86,tcheer,0,,113,tcheer->idle,idle,مناسبة للمشاهد القريبة,
+shrug_kind_tf,6,2,1670,1,False,tshrug,0.88,False,0,0.0,,0,1,tshrug,1,tshrug,0.86,tshrug,0,,195,tshrug->idle,idle,مناسبة للمشاهد القريبة,
+pick_up_book,9,8,3740,1,False,idle,0.0,False,6,23.36,pickup_book_2_nb->pickup_book_3,0,1,tread_blue,0,,0.0,idle,0,,144,pickup_book_1_nb->pickup_book_2_nb,idle,معيبة,pop 23.36% at pickup_book_2_nb->pickup_book_3
+read_blue,5,3,2930,2,False,tread_blue,0.0,False,2,2.84,tread_blue->read_blue,0,1,tread_blue,0,,0.0,idle,0,,20,tread_blue->idle,idle,معيبة,pop 2.84% at tread_blue->read_blue
+pick_up_read_blue,11,9,6150,1,False,idle,0.0,False,6,23.36,pickup_book_2_nb->pickup_book_3,0,1,tread_blue,0,,0.0,idle,0,,144,pickup_book_1_nb->pickup_book_2_nb,idle,معيبة,pop 23.36% at pickup_book_2_nb->pickup_book_3
+put_down_book,7,7,2100,0,False,pickup_book_6b,0.27,False,5,23.36,pickup_book_3->pickup_book_2_nb,0,1,idle,0,,0.0,idle,0,,144,pickup_book_2_nb->pickup_book_1_nb,idle,معيبة,pop 23.36% at pickup_book_3->pickup_book_2_nb
+pick_up_carry_place,15,7,6030,0,False,idle,0.0,False,10,23.36,pickup_book_3->pickup_book_2_nb,0,1,idle,0,,0.0,idle,0,,144,pickup_book_1_nb->pickup_book_2_nb,idle,معيبة,pop 23.36% at pickup_book_3->pickup_book_2_nb
