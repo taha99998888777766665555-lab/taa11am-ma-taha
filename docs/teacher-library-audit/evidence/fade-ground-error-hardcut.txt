@@ -1,0 +1,18 @@
+motion      step transition                       fade   ms  dFootY     d%  before after
+welcome        2 tpresA->tpresB                    120  110     -28  -1.66      28     0
+welcome        7 tpresB->tpresA                    120  120      28   1.66      28     0
+goodbye        2 tbye->bye                         150  170     -87  -5.14      87     0
+goodbye        7 bye->bow                          120  380     -20  -1.18      20     0
+jump           1 idle->tcrouch                      70  170    -124  -7.33     124     0
+jump           8 tcrouch->idle                      70  200     124   7.33     124     0
+celebrate      2 tcheer->cheer                     120  130     -70  -4.14      70     0
+celebrate      5 cheer->jump                        90  260    -219 -12.95     219     0
+celebrate      7 jump->cheer                        70  130     219  12.95     219     0
+celebrate      8 cheer->jump                        90  260    -219 -12.95     219     0
+celebrate     10 jump->cheer                        70  130     219  12.95     219     0
+celebrate     12 cheer->tcheer                     120  110      70   4.14      70     0
+bow_deep       1 idle->bow                         200  300    -122  -7.21     122     0
+bow_deep       5 bow->idle                         200  300     122   7.21     122     0
+
+steps with a fade: 14 | worst: celebrate cheer->jump -219 px (-12.95%)
+sum of |relative foot offset| across all fade steps: before 1671 px, after 0 px
