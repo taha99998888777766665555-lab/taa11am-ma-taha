@@ -35,9 +35,9 @@
   "library": "/workspace/repo/bayt-games/libs/teacher-mascot-formal",
   "skippedMotions": [],
   "motionsTested": 11,
-  "armedSwitches": 8,
-  "switchesWithIntermediateFrames": 8,
-  "hardSwitches": 65,
+  "armedSwitches": 18,
+  "switchesWithIntermediateFrames": 18,
+  "hardSwitches": 55,
   "holdMotionsStayingOnLastPose": [
    "turn_around:a180",
    "turn_side:a90"
@@ -97,9 +97,9 @@
      "t": 96,
      "from": "tbye",
      "to": "bye",
-     "prev": null,
-     "fadeMs": 1,
-     "intermediate": 0
+     "prev": "tbye",
+     "fadeMs": 150,
+     "intermediate": 9
     },
     {
      "t": 1296,
@@ -118,9 +118,9 @@
      "intermediate": 12
     }
    ],
-   "armedSwitches": 2,
-   "switchesWithIntermediateFrames": 2,
-   "hardSwitches": 2
+   "armedSwitches": 3,
+   "switchesWithIntermediateFrames": 3,
+   "hardSwitches": 1
   },
   {
    "motion": "jump",
@@ -155,9 +155,9 @@
      "t": 880,
      "from": "jump",
      "to": "tjump",
-     "prev": null,
-     "fadeMs": 1,
-     "intermediate": 0
+     "prev": "jump",
+     "fadeMs": 70,
+     "intermediate": 4
     },
     {
      "t": 960,
@@ -171,14 +171,14 @@
      "t": 1104,
      "from": "tcrouch",
      "to": "idle",
-     "prev": null,
-     "fadeMs": 1,
-     "intermediate": 0
+     "prev": "tcrouch",
+     "fadeMs": 70,
+     "intermediate": 4
     }
    ],
-   "armedSwitches": 2,
-   "switchesWithIntermediateFrames": 2,
-   "hardSwitches": 4
+   "armedSwitches": 4,
+   "switchesWithIntermediateFrames": 4,
+   "hardSwitches": 2
   },
   {
    "motion": "read",
@@ -239,30 +239,30 @@
      "t": 288,
      "from": "bow",
      "to": "tbow",
-     "prev": null,
-     "fadeMs": 1,
-     "intermediate": 0
+     "prev": "bow",
+     "fadeMs": 200,
+     "intermediate": 12
     },
     {
      "t": 1264,
      "from": "tbow",
      "to": "bow",
-     "prev": null,
-     "fadeMs": 1,
-     "intermediate": 0
+     "prev": "tbow",
+     "fadeMs": 200,
+     "intermediate": 12
     },
     {
      "t": 1616,
      "from": "bow",
      "to": "idle",
-     "prev": null,
-     "fadeMs": 1,
-     "intermediate": 0
+     "prev": "bow",
+     "fadeMs": 200,
+     "intermediate": 12
     }
    ],
-   "armedSwitches": 1,
-   "switchesWithIntermediateFrames": 1,
-   "hardSwitches": 3
+   "armedSwitches": 4,
+   "switchesWithIntermediateFrames": 4,
+   "hardSwitches": 0
   },
   {
    "motion": "turn_around_and_back",
@@ -413,33 +413,33 @@
      "t": 96,
      "from": "tpresA",
      "to": "tpresB",
-     "prev": null,
-     "fadeMs": 1,
-     "intermediate": 0
+     "prev": "tpresA",
+     "fadeMs": 120,
+     "intermediate": 6
     },
     {
      "t": 208,
      "from": "tpresB",
      "to": "present",
-     "prev": null,
-     "fadeMs": 1,
-     "intermediate": 0
+     "prev": "tpresB",
+     "fadeMs": 180,
+     "intermediate": 11
     },
     {
      "t": 2064,
      "from": "present",
      "to": "tpresB",
-     "prev": null,
-     "fadeMs": 1,
-     "intermediate": 0
+     "prev": "present",
+     "fadeMs": 180,
+     "intermediate": 7
     },
     {
      "t": 2192,
      "from": "tpresB",
      "to": "tpresA",
-     "prev": null,
-     "fadeMs": 1,
-     "intermediate": 0
+     "prev": "tpresB",
+     "fadeMs": 120,
+     "intermediate": 7
     },
     {
      "t": 2320,
@@ -450,9 +450,9 @@
      "intermediate": 0
     }
    ],
-   "armedSwitches": 0,
-   "switchesWithIntermediateFrames": 0,
-   "hardSwitches": 6
+   "armedSwitches": 4,
+   "switchesWithIntermediateFrames": 4,
+   "hardSwitches": 2
   },
   {
    "motion": "walk_in_place",

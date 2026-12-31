@@ -409,7 +409,7 @@
     var pr0 = this.prop || this.item; if (pr0) { var pr = pr0; ctx.save(); ctx.globalAlpha = this.alpha; ctx.translate(pr.x * d, pr.y * d); ctx.scale(u, u); ctx.translate(-ANCHOR_X, -IDLE_FOOT_Y); ctx.drawImage(pr.img, pr.at[0], pr.at[1]); ctx.restore(); }
     var drawLayer = function (self, name, alpha) {
       var m = self.lib.frames[name], img = self.imgFor(name); if (!img) return;
-      var g = gShared;
+      var g = (c.prev && c.fadeT < 1) ? self.groundOf(self.lib.frames[name]) : gShared; /* cross-fade: each layer keeps its OWN ground, so the two figures do not slide vertically against each other */
       ctx.save(); ctx.globalAlpha = alpha * self.alpha;
       ctx.translate(self.pos.x * d, self.pos.y * d);
       ctx.scale(s * u, u);
