@@ -24,7 +24,12 @@
    },
    "shadow_delta_cx": -0.5,
    "shadow_delta_span": -1,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    619.9,
+    941.6
+   ],
+   "centroid_x_minus_canvas": -20.1
   },
   "bye": {
    "canvas": [
@@ -50,7 +55,12 @@
    },
    "shadow_delta_cx": -2.5,
    "shadow_delta_span": 5,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    603.2,
+    865.5
+   ],
+   "centroid_x_minus_canvas": -36.8
   },
   "shrug": {
    "canvas": [
@@ -76,7 +86,12 @@
    },
    "shadow_delta_cx": -0.5,
    "shadow_delta_span": 1,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    631.0,
+    877.2
+   ],
+   "centroid_x_minus_canvas": -9.0
   },
   "present": {
    "canvas": [
@@ -102,7 +117,12 @@
    },
    "shadow_delta_cx": 2.0,
    "shadow_delta_span": -34,
-   "shadow_delta_bottom": -3
+   "shadow_delta_bottom": -3,
+   "body_centroid": [
+    614.7,
+    833.9
+   ],
+   "centroid_x_minus_canvas": -25.3
   },
   "wave": {
    "canvas": [
@@ -128,7 +148,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": 0,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    608.1,
+    880.7
+   ],
+   "centroid_x_minus_canvas": -31.9
   },
   "thumb": {
    "canvas": [
@@ -154,7 +179,12 @@
    },
    "shadow_delta_cx": -5.5,
    "shadow_delta_span": -13,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    628.5,
+    892.7
+   ],
+   "centroid_x_minus_canvas": -11.5
   },
   "point_r": {
    "canvas": [
@@ -180,7 +210,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": 0,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    630.7,
+    871.6
+   ],
+   "centroid_x_minus_canvas": -9.3
   },
   "point_up": {
    "canvas": [
@@ -206,7 +241,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": 0,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    617.9,
+    880.9
+   ],
+   "centroid_x_minus_canvas": -22.1
   },
   "point_down": {
    "canvas": [
@@ -232,7 +272,12 @@
    },
    "shadow_delta_cx": -1.0,
    "shadow_delta_span": 2,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    624.8,
+    910.7
+   ],
+   "centroid_x_minus_canvas": -15.2
   },
   "think": {
    "canvas": [
@@ -258,7 +303,12 @@
    },
    "shadow_delta_cx": 0.5,
    "shadow_delta_span": -1,
-   "shadow_delta_bottom": -3
+   "shadow_delta_bottom": -3,
+   "body_centroid": [
+    625.6,
+    902.4
+   ],
+   "centroid_x_minus_canvas": -14.4
   },
   "read": {
    "canvas": [
@@ -284,7 +334,12 @@
    },
    "shadow_delta_cx": 2.5,
    "shadow_delta_span": 5,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    624.1,
+    920.1
+   ],
+   "centroid_x_minus_canvas": -15.9
   },
   "cheer": {
    "canvas": [
@@ -310,7 +365,12 @@
    },
    "shadow_delta_cx": -1.5,
    "shadow_delta_span": -9,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    628.5,
+    871.0
+   ],
+   "centroid_x_minus_canvas": -11.5
   },
   "clap": {
    "canvas": [
@@ -336,7 +396,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": -2,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    626.6,
+    931.6
+   ],
+   "centroid_x_minus_canvas": -13.4
   },
   "explain_a": {
    "canvas": [
@@ -362,7 +427,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": 0,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    629.0,
+    929.4
+   ],
+   "centroid_x_minus_canvas": -11.0
   },
   "explain_b": {
    "canvas": [
@@ -388,7 +458,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": -2,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    633.0,
+    904.9
+   ],
+   "centroid_x_minus_canvas": -7.0
   },
   "jump": {
    "canvas": [
@@ -414,7 +489,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": 0,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    599.3,
+    734.3
+   ],
+   "centroid_x_minus_canvas": -40.7
   },
   "bow": {
    "canvas": [
@@ -440,7 +520,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": -2,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    615.6,
+    864.9
+   ],
+   "centroid_x_minus_canvas": -24.4
   },
   "point_l": {
    "canvas": [
@@ -466,7 +551,12 @@
    },
    "shadow_delta_cx": -0.5,
    "shadow_delta_span": -1,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    615.4,
+    910.9
+   ],
+   "centroid_x_minus_canvas": -24.6
   },
   "listen": {
    "canvas": [
@@ -492,7 +582,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": -2,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    623.6,
+    909.4
+   ],
+   "centroid_x_minus_canvas": -16.4
   },
   "a45": {
    "canvas": [
@@ -518,7 +613,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": -2,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    575.7,
+    959.8
+   ],
+   "centroid_x_minus_canvas": -64.3
   },
   "a90": {
    "canvas": [
@@ -544,7 +644,12 @@
    },
    "shadow_delta_cx": 0.5,
    "shadow_delta_span": -3,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    608.2,
+    939.7
+   ],
+   "centroid_x_minus_canvas": -31.8
   },
   "a135": {
    "canvas": [
@@ -570,7 +675,12 @@
    },
    "shadow_delta_cx": 6.0,
    "shadow_delta_span": 10,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    577.5,
+    970.4
+   ],
+   "centroid_x_minus_canvas": -62.5
   },
   "a180": {
    "canvas": [
@@ -596,7 +706,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": -2,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    627.1,
+    937.6
+   ],
+   "centroid_x_minus_canvas": -12.9
   },
   "walk1": {
    "canvas": [
@@ -622,7 +737,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": -2,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    575.7,
+    997.1
+   ],
+   "centroid_x_minus_canvas": -64.3
   },
   "walk2": {
    "canvas": [
@@ -648,7 +768,12 @@
    },
    "shadow_delta_cx": 1.5,
    "shadow_delta_span": -5,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    575.3,
+    1002.7
+   ],
+   "centroid_x_minus_canvas": -64.7
   },
   "walk3": {
    "canvas": [
@@ -674,7 +799,12 @@
    },
    "shadow_delta_cx": 2.5,
    "shadow_delta_span": 3,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    550.6,
+    1002.6
+   ],
+   "centroid_x_minus_canvas": -89.4
   },
   "walk4": {
    "canvas": [
@@ -700,7 +830,12 @@
    },
    "shadow_delta_cx": 1.5,
    "shadow_delta_span": 3,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    556.2,
+    988.0
+   ],
+   "centroid_x_minus_canvas": -83.8
   },
   "a22": {
    "canvas": [
@@ -726,7 +861,12 @@
    },
    "shadow_delta_cx": -0.5,
    "shadow_delta_span": 1,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    593.3,
+    953.0
+   ],
+   "centroid_x_minus_canvas": -46.7
   },
   "a68": {
    "canvas": [
@@ -752,7 +892,12 @@
    },
    "shadow_delta_cx": 0.5,
    "shadow_delta_span": -1,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    603.0,
+    976.1
+   ],
+   "centroid_x_minus_canvas": -37.0
   },
   "a112": {
    "canvas": [
@@ -778,7 +923,12 @@
    },
    "shadow_delta_cx": -1.5,
    "shadow_delta_span": -5,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    568.0,
+    973.4
+   ],
+   "centroid_x_minus_canvas": -72.0
   },
   "a157": {
    "canvas": [
@@ -804,7 +954,12 @@
    },
    "shadow_delta_cx": -0.5,
    "shadow_delta_span": -1,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    571.6,
+    955.4
+   ],
+   "centroid_x_minus_canvas": -68.4
   },
   "a225": {
    "canvas": [
@@ -830,7 +985,12 @@
    },
    "shadow_delta_cx": 3.0,
    "shadow_delta_span": 6,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    568.9,
+    966.3
+   ],
+   "centroid_x_minus_canvas": -71.1
   },
   "a270": {
    "canvas": [
@@ -856,7 +1016,12 @@
    },
    "shadow_delta_cx": -1.0,
    "shadow_delta_span": -6,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    661.7,
+    935.3
+   ],
+   "centroid_x_minus_canvas": 21.7
   },
   "a315": {
    "canvas": [
@@ -882,7 +1047,12 @@
    },
    "shadow_delta_cx": -0.5,
    "shadow_delta_span": 1,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    596.3,
+    952.6
+   ],
+   "centroid_x_minus_canvas": -43.7
   },
   "walkl1": {
    "canvas": [
@@ -908,7 +1078,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": -2,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    675.3,
+    985.4
+   ],
+   "centroid_x_minus_canvas": 35.3
   },
   "walkl2": {
    "canvas": [
@@ -934,7 +1109,12 @@
    },
    "shadow_delta_cx": 3.5,
    "shadow_delta_span": 1,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    709.6,
+    971.7
+   ],
+   "centroid_x_minus_canvas": 69.6
   },
   "walkl3": {
    "canvas": [
@@ -960,7 +1140,12 @@
    },
    "shadow_delta_cx": 1.0,
    "shadow_delta_span": -2,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    666.3,
+    971.3
+   ],
+   "centroid_x_minus_canvas": 26.3
   },
   "walkl4": {
    "canvas": [
@@ -986,7 +1171,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": -2,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    674.9,
+    984.5
+   ],
+   "centroid_x_minus_canvas": 34.9
   },
   "tpresA": {
    "canvas": [
@@ -1012,7 +1202,12 @@
    },
    "shadow_delta_cx": 0.5,
    "shadow_delta_span": -1,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    622.9,
+    936.3
+   ],
+   "centroid_x_minus_canvas": -17.1
   },
   "tpresB": {
    "canvas": [
@@ -1038,7 +1233,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": 0,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    602.1,
+    915.8
+   ],
+   "centroid_x_minus_canvas": -37.9
   },
   "tpointA": {
    "canvas": [
@@ -1064,7 +1264,12 @@
    },
    "shadow_delta_cx": -0.5,
    "shadow_delta_span": -1,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    622.1,
+    930.8
+   ],
+   "centroid_x_minus_canvas": -17.9
   },
   "tpointB": {
    "canvas": [
@@ -1090,7 +1295,12 @@
    },
    "shadow_delta_cx": -4.5,
    "shadow_delta_span": -11,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    615.7,
+    928.9
+   ],
+   "centroid_x_minus_canvas": -24.3
   },
   "wstartr": {
    "canvas": [
@@ -1116,7 +1326,12 @@
    },
    "shadow_delta_cx": -1.0,
    "shadow_delta_span": 0,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    541.8,
+    995.2
+   ],
+   "centroid_x_minus_canvas": -98.2
   },
   "wstartl": {
    "canvas": [
@@ -1142,7 +1357,12 @@
    },
    "shadow_delta_cx": 4.5,
    "shadow_delta_span": -11,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    661.0,
+    998.7
+   ],
+   "centroid_x_minus_canvas": 21.0
   },
   "tbow": {
    "canvas": [
@@ -1168,7 +1388,12 @@
    },
    "shadow_delta_cx": -0.5,
    "shadow_delta_span": -1,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    638.9,
+    1074.2
+   ],
+   "centroid_x_minus_canvas": -1.1
   },
   "wave_nohand": {
    "canvas": [
@@ -1194,7 +1419,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": 0,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    615.3,
+    894.1
+   ],
+   "centroid_x_minus_canvas": -24.7
   },
   "explain_nohands": {
    "canvas": [
@@ -1220,7 +1450,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": 0,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    626.6,
+    931.3
+   ],
+   "centroid_x_minus_canvas": -13.4
   },
   "tthumb": {
    "canvas": [
@@ -1246,7 +1481,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": -2,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    626.3,
+    942.7
+   ],
+   "centroid_x_minus_canvas": -13.7
   },
   "tcheer": {
    "canvas": [
@@ -1272,7 +1512,12 @@
    },
    "shadow_delta_cx": -0.5,
    "shadow_delta_span": -1,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    623.5,
+    914.5
+   ],
+   "centroid_x_minus_canvas": -16.5
   },
   "tthink": {
    "canvas": [
@@ -1298,7 +1543,12 @@
    },
    "shadow_delta_cx": 0.5,
    "shadow_delta_span": -3,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    621.1,
+    920.5
+   ],
+   "centroid_x_minus_canvas": -18.9
   },
   "tclap": {
    "canvas": [
@@ -1324,7 +1574,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": -2,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    621.5,
+    939.8
+   ],
+   "centroid_x_minus_canvas": -18.5
   },
   "wcyc1": {
    "canvas": [
@@ -1350,7 +1605,12 @@
    },
    "shadow_delta_cx": 196.5,
    "shadow_delta_span": -397,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    601.3,
+    1002.1
+   ],
+   "centroid_x_minus_canvas": -38.7
   },
   "wcyc2": {
    "canvas": [
@@ -1376,7 +1636,12 @@
    },
    "shadow_delta_cx": -6.0,
    "shadow_delta_span": -10,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    601.2,
+    979.0
+   ],
+   "centroid_x_minus_canvas": -38.8
   },
   "wcyc3": {
    "canvas": [
@@ -1402,7 +1667,12 @@
    },
    "shadow_delta_cx": -8.5,
    "shadow_delta_span": -7,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    586.6,
+    959.1
+   ],
+   "centroid_x_minus_canvas": -53.4
   },
   "wcyc4": {
    "canvas": [
@@ -1428,7 +1698,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": -2,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    611.2,
+    943.9
+   ],
+   "centroid_x_minus_canvas": -28.8
   },
   "wcyc5": {
    "canvas": [
@@ -1454,7 +1729,12 @@
    },
    "shadow_delta_cx": 0.5,
    "shadow_delta_span": 1,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    603.2,
+    1008.6
+   ],
+   "centroid_x_minus_canvas": -36.8
   },
   "wcyc6": {
    "canvas": [
@@ -1480,7 +1760,12 @@
    },
    "shadow_delta_cx": -6.5,
    "shadow_delta_span": -15,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    603.6,
+    974.9
+   ],
+   "centroid_x_minus_canvas": -36.4
   },
   "wcyc7": {
    "canvas": [
@@ -1506,7 +1791,12 @@
    },
    "shadow_delta_cx": -3.5,
    "shadow_delta_span": -7,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    597.6,
+    997.6
+   ],
+   "centroid_x_minus_canvas": -42.4
   },
   "wcyc8": {
    "canvas": [
@@ -1532,7 +1822,12 @@
    },
    "shadow_delta_cx": 8.5,
    "shadow_delta_span": -19,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    610.3,
+    972.7
+   ],
+   "centroid_x_minus_canvas": -29.7
   },
   "wcycL1": {
    "canvas": [
@@ -1558,7 +1853,12 @@
    },
    "shadow_delta_cx": -1.0,
    "shadow_delta_span": 2,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    674.8,
+    983.2
+   ],
+   "centroid_x_minus_canvas": 34.8
   },
   "wcycL2": {
    "canvas": [
@@ -1584,7 +1884,12 @@
    },
    "shadow_delta_cx": 2.5,
    "shadow_delta_span": -5,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    680.0,
+    973.4
+   ],
+   "centroid_x_minus_canvas": 40.0
   },
   "wcycL3": {
    "canvas": [
@@ -1610,7 +1915,12 @@
    },
    "shadow_delta_cx": 2.0,
    "shadow_delta_span": -4,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    671.0,
+    983.3
+   ],
+   "centroid_x_minus_canvas": 31.0
   },
   "wcycL4": {
    "canvas": [
@@ -1636,7 +1946,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": -2,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    665.8,
+    927.9
+   ],
+   "centroid_x_minus_canvas": 25.8
   },
   "wcycL5": {
    "canvas": [
@@ -1662,7 +1977,12 @@
    },
    "shadow_delta_cx": 1.0,
    "shadow_delta_span": -4,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    676.3,
+    997.2
+   ],
+   "centroid_x_minus_canvas": 36.3
   },
   "wcycL6": {
    "canvas": [
@@ -1688,7 +2008,12 @@
    },
    "shadow_delta_cx": 2.5,
    "shadow_delta_span": -7,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    680.8,
+    963.1
+   ],
+   "centroid_x_minus_canvas": 40.8
   },
   "wcycL7": {
    "canvas": [
@@ -1714,7 +2039,12 @@
    },
    "shadow_delta_cx": 3.5,
    "shadow_delta_span": -9,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    666.5,
+    970.1
+   ],
+   "centroid_x_minus_canvas": 26.5
   },
   "wcycL8": {
    "canvas": [
@@ -1740,7 +2070,12 @@
    },
    "shadow_delta_cx": 1.5,
    "shadow_delta_span": -7,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    679.9,
+    976.3
+   ],
+   "centroid_x_minus_canvas": 39.9
   },
   "tjump": {
    "canvas": [
@@ -1766,7 +2101,12 @@
    },
    "shadow_delta_cx": 0.5,
    "shadow_delta_span": -3,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    604.7,
+    829.2
+   ],
+   "centroid_x_minus_canvas": -35.3
   },
   "tread": {
    "canvas": [
@@ -1792,7 +2132,12 @@
    },
    "shadow_delta_cx": -0.5,
    "shadow_delta_span": 1,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    619.9,
+    933.6
+   ],
+   "centroid_x_minus_canvas": -20.1
   },
   "tshrug": {
    "canvas": [
@@ -1818,7 +2163,12 @@
    },
    "shadow_delta_cx": -1.0,
    "shadow_delta_span": 2,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    623.1,
+    931.4
+   ],
+   "centroid_x_minus_canvas": -16.9
   },
   "tbye": {
    "canvas": [
@@ -1844,7 +2194,12 @@
    },
    "shadow_delta_cx": -0.5,
    "shadow_delta_span": 1,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    618.2,
+    910.9
+   ],
+   "centroid_x_minus_canvas": -21.8
   },
   "tcrouch": {
    "canvas": [
@@ -1870,7 +2225,12 @@
    },
    "shadow_delta_cx": -1.0,
    "shadow_delta_span": 2,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    628.3,
+    864.7
+   ],
+   "centroid_x_minus_canvas": -11.7
   },
   "a337_left_3q": {
    "canvas": [
@@ -1896,7 +2256,12 @@
    },
    "shadow_delta_cx": 0.5,
    "shadow_delta_span": 1,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    626.9,
+    948.6
+   ],
+   "centroid_x_minus_canvas": -13.1
   },
   "wstartL_1": {
    "canvas": [
@@ -1922,7 +2287,12 @@
    },
    "shadow_delta_cx": 1.5,
    "shadow_delta_span": -9,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    638.4,
+    941.7
+   ],
+   "centroid_x_minus_canvas": -1.6
   },
   "wstartL_2": {
    "canvas": [
@@ -1948,7 +2318,12 @@
    },
    "shadow_delta_cx": 3.5,
    "shadow_delta_span": -11,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    650.5,
+    971.6
+   ],
+   "centroid_x_minus_canvas": 10.5
   },
   "wstartL_3": {
    "canvas": [
@@ -1974,7 +2349,12 @@
    },
    "shadow_delta_cx": 5.5,
    "shadow_delta_span": -13,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    639.8,
+    978.6
+   ],
+   "centroid_x_minus_canvas": -0.2
   },
   "wstopL_1": {
    "canvas": [
@@ -2000,7 +2380,12 @@
    },
    "shadow_delta_cx": 4.5,
    "shadow_delta_span": -11,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    654.6,
+    969.2
+   ],
+   "centroid_x_minus_canvas": 14.6
   },
   "wstopL_2": {
    "canvas": [
@@ -2026,7 +2411,12 @@
    },
    "shadow_delta_cx": 1.5,
    "shadow_delta_span": -3,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    624.3,
+    950.3
+   ],
+   "centroid_x_minus_canvas": -15.7
   },
   "wstopL_3": {
    "canvas": [
@@ -2052,7 +2442,12 @@
    },
    "shadow_delta_cx": -1.0,
    "shadow_delta_span": -8,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    633.2,
+    956.5
+   ],
+   "centroid_x_minus_canvas": -6.8
   },
   "wstartR_1": {
    "canvas": [
@@ -2078,7 +2473,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": -2,
-   "shadow_delta_bottom": -1
+   "shadow_delta_bottom": -1,
+   "body_centroid": [
+    596.7,
+    958.8
+   ],
+   "centroid_x_minus_canvas": -43.3
   },
   "wstartR_2": {
    "canvas": [
@@ -2104,7 +2504,12 @@
    },
    "shadow_delta_cx": -2.0,
    "shadow_delta_span": -6,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    582.9,
+    968.0
+   ],
+   "centroid_x_minus_canvas": -57.1
   },
   "wstartR_3": {
    "canvas": [
@@ -2130,7 +2535,12 @@
    },
    "shadow_delta_cx": -2.0,
    "shadow_delta_span": -6,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    574.5,
+    985.2
+   ],
+   "centroid_x_minus_canvas": -65.5
   },
   "wstopR_1": {
    "canvas": [
@@ -2156,7 +2566,12 @@
    },
    "shadow_delta_cx": 0.0,
    "shadow_delta_span": -6,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    571.6,
+    975.2
+   ],
+   "centroid_x_minus_canvas": -68.4
   },
   "wstopR_2": {
    "canvas": [
@@ -2182,7 +2597,12 @@
    },
    "shadow_delta_cx": -0.5,
    "shadow_delta_span": -11,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    597.8,
+    943.9
+   ],
+   "centroid_x_minus_canvas": -42.2
   },
   "wstopR_3": {
    "canvas": [
@@ -2208,7 +2628,12 @@
    },
    "shadow_delta_cx": 0.5,
    "shadow_delta_span": -9,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    604.0,
+    961.4
+   ],
+   "centroid_x_minus_canvas": -36.0
   },
   "pickup_book_3": {
    "canvas": [
@@ -2234,7 +2659,12 @@
    },
    "shadow_delta_cx": 1.0,
    "shadow_delta_span": -8,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    635.6,
+    1258.9
+   ],
+   "centroid_x_minus_canvas": -4.4
   },
   "pickup_book_4": {
    "canvas": [
@@ -2260,7 +2690,12 @@
    },
    "shadow_delta_cx": 6.0,
    "shadow_delta_span": -16,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    630.8,
+    1133.8
+   ],
+   "centroid_x_minus_canvas": -9.2
   },
   "pickup_book_5": {
    "canvas": [
@@ -2286,7 +2721,12 @@
    },
    "shadow_delta_cx": -0.5,
    "shadow_delta_span": -7,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    616.4,
+    980.2
+   ],
+   "centroid_x_minus_canvas": -23.6
   },
   "pickup_book_6": {
    "canvas": [
@@ -2312,7 +2752,12 @@
    },
    "shadow_delta_cx": 2.5,
    "shadow_delta_span": -7,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    607.3,
+    934.0
+   ],
+   "centroid_x_minus_canvas": -32.7
   },
   "pickup_book_1_nb": {
    "canvas": [
@@ -2338,7 +2783,12 @@
    },
    "shadow_delta_cx": 1.0,
    "shadow_delta_span": -8,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    452.4,
+    956.7
+   ],
+   "centroid_x_minus_canvas": -187.6
   },
   "pickup_book_2_nb": {
    "canvas": [
@@ -2364,7 +2814,12 @@
    },
    "shadow_delta_cx": 0.5,
    "shadow_delta_span": -5,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    553.7,
+    1061.0
+   ],
+   "centroid_x_minus_canvas": -86.3
   },
   "read_blue": {
    "canvas": [
@@ -2390,7 +2845,12 @@
    },
    "shadow_delta_cx": 2.5,
    "shadow_delta_span": 5,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    624.1,
+    920.1
+   ],
+   "centroid_x_minus_canvas": -15.9
   },
   "tread_blue": {
    "canvas": [
@@ -2416,7 +2876,12 @@
    },
    "shadow_delta_cx": -0.5,
    "shadow_delta_span": 1,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    619.9,
+    933.6
+   ],
+   "centroid_x_minus_canvas": -20.1
   },
   "pickup_book_5b": {
    "canvas": [
@@ -2442,7 +2907,12 @@
    },
    "shadow_delta_cx": -0.5,
    "shadow_delta_span": -7,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    616.4,
+    980.2
+   ],
+   "centroid_x_minus_canvas": -23.6
   },
   "pickup_book_6b": {
    "canvas": [
@@ -2468,7 +2938,12 @@
    },
    "shadow_delta_cx": 2.5,
    "shadow_delta_span": -7,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    607.3,
+    934.0
+   ],
+   "centroid_x_minus_canvas": -32.7
   },
   "wstopL_1b": {
    "canvas": [
@@ -2494,7 +2969,12 @@
    },
    "shadow_delta_cx": 1.5,
    "shadow_delta_span": -5,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    672.2,
+    958.8
+   ],
+   "centroid_x_minus_canvas": 32.2
   },
   "wstopL_2c": {
    "canvas": [
@@ -2520,7 +3000,12 @@
    },
    "shadow_delta_cx": 1.5,
    "shadow_delta_span": -3,
-   "shadow_delta_bottom": -2
+   "shadow_delta_bottom": -2,
+   "body_centroid": [
+    624.3,
+    950.3
+   ],
+   "centroid_x_minus_canvas": -15.7
   },
   "wstopL_3c": {
    "canvas": [
@@ -2546,7 +3031,12 @@
    },
    "shadow_delta_cx": -1.0,
    "shadow_delta_span": -8,
-   "shadow_delta_bottom": 0
+   "shadow_delta_bottom": 0,
+   "body_centroid": [
+    633.2,
+    956.5
+   ],
+   "centroid_x_minus_canvas": -6.8
   }
  },
  "band_rule": "max(6 rows, 0.6% of figure height) of the lowest silhouette rows"

@@ -41,6 +41,10 @@ for f in FR:
         rows = m[bot:bot + 1]; cys, cxs = np.nonzero(rows)
     x0, x1 = int(cxs.min()), int(cxs.max())
     soft = measure(a, 16, None); solid = measure(a, 200, None)
+    # the BODY centroid (area-weighted over the whole silhouette): the diagnostic that the eye round settled on,
+    # because the contact band can catch a single foot or a protruding instep and read as an off-centre stance
+    my, mx = np.nonzero(m)
+    centroid = (round(float(mx.mean()), 1), round(float(my.mean()), 1)) if len(mx) else (None, None)
     res[f] = {'canvas': [im.width, im.height], 'footY': FR[f].get('footY'), 'meas_bottom': bot,
               'contact_rows': band, 'foot_x0': x0, 'foot_x1': x1, 'foot_cx': round((x0 + x1) / 2.0, 1),
               'foot_span': x1 - x0, 'canvas_cx': im.width / 2.0,
@@ -49,7 +53,8 @@ for f in FR:
               # these two would disagree. They agree within a few px, so the band is the feet, not a shadow.
               'solid': solid, 'shadow_delta_cx': round(solid['cx'] - soft['cx'], 1) if solid and soft else None,
               'shadow_delta_span': (solid['span'] - soft['span']) if solid and soft else None,
-              'shadow_delta_bottom': (solid['bottom'] - soft['bottom']) if solid and soft else None}
+              'shadow_delta_bottom': (solid['bottom'] - soft['bottom']) if solid and soft else None,
+              'body_centroid': list(centroid), 'centroid_x_minus_canvas': round(centroid[0] - im.width / 2.0, 1) if centroid[0] is not None else None}
 json.dump({'frames': res, 'band_rule': 'max(6 rows, 0.6% of figure height) of the lowest silhouette rows'}, open(out, 'w'), ensure_ascii=False, indent=1)
 cx = [v['foot_cx'] for v in res.values()]
 print('frames measured:', len(res))
@@ -59,5 +64,7 @@ print('|foot_cx - canvas centre| median %.0f px, max %.0f px' % (
 static = ['idle', 'present', 'tpresA', 'tpresB', 'bow', 'tbow', 'wave', 'thumb', 'clap', 'cheer', 'think', 'read', 'bye', 'listen']
 sc = [res[f]['foot_cx'] for f in static if f in res]
 print('foot_cx spread on %d standing/pose frames: %.0f px (min %.0f, max %.0f)' % (len(sc), max(sc) - min(sc), min(sc), max(sc)))
+cen = [abs(v['centroid_x_minus_canvas']) for v in res.values() if v.get('centroid_x_minus_canvas') is not None]
+print('|body centroid - canvas centre| median %.1f px, max %.1f px' % (sorted(cen)[len(cen)//2], max(cen)))
 walk = [res[f]['foot_cx'] for f in res if f.startswith(('wcyc', 'walk', 'wstart', 'wstop'))]
 print('foot_cx spread on %d walk frames: %.0f px (min %.0f, max %.0f) — the contact point moves by design (stride)' % (len(walk), max(walk) - min(walk), min(walk), max(walk)))

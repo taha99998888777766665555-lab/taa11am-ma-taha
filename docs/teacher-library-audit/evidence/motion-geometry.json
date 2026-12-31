@@ -3,7 +3,7 @@
   "motions.json": "692e73e1b0b3fae7071acf57fc74c5b1540c0a346040fcb1b0e7b861ab07c84c",
   "frames.json": "1eecaf06fbc61641f3418c800d3e9e9d08f24e2830f58f7b9e2646705367255a",
   "metrics": "0887fd3528e6ad9047f2c0907029427a7c3d16fa93f558a3e39526f8c039c35d",
-  "foot_anchor": "06579dbdbb5aa18711ee6c0e56402e354e8ea6e9bd5c60f3fa8b26fad620e9f1"
+  "foot_anchor": "81c35e6e20c505477f21e19deb3bce5a27782161c7aec65efb99caa3e795578d"
  },
  "motions": {
   "idle": {
