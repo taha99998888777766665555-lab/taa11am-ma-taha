@@ -1,0 +1,1296 @@
+{
+ "meta": {
+  "policy": "لا يُستبدل أي إيموجي بأيقونة SVG قبل وصول مجموعة المصنع المعتمدة. هذا الملف بنية فقط.",
+  "distinct_html": 91,
+  "occurrences_html": 338,
+  "distinct_js": 410,
+  "occurrences_js": 2536,
+  "distinct_css": 64,
+  "occurrences_css": 135,
+  "note": "الأرقام السابقة في الجرد (285) كانت تقديرًا أوسع؛ هنا عدّ دقيق لنطاقات الإيموجي في index.html وscript.js.",
+  "replacement_rule": "عند وصول المجموعة: املأ svg بمسار الملف ثم استبدل النص في نفس السطر المذكور."
+ },
+ "icons": [
+  {
+   "slot": "icon-001",
+   "emoji": "⬅️",
+   "codepoints": "U+2B05+U+FE0F",
+   "count_html": 26,
+   "count_js": 6,
+   "first_lines": [
+    1647,
+    1677,
+    1847
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-002",
+   "emoji": "🏠",
+   "codepoints": "U+1F3E0",
+   "count_html": 21,
+   "count_js": 30,
+   "first_lines": [
+    1643,
+    1673,
+    1837
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-003",
+   "emoji": "🌟",
+   "codepoints": "U+1F31F",
+   "count_html": 18,
+   "count_js": 116,
+   "first_lines": [
+    1622,
+    1751,
+    2165
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-004",
+   "emoji": "🔊",
+   "codepoints": "U+1F50A",
+   "count_html": 16,
+   "count_js": 79,
+   "first_lines": [
+    1681,
+    1858,
+    2047
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-005",
+   "emoji": "🆕",
+   "codepoints": "U+1F195",
+   "count_html": 14,
+   "count_js": 37,
+   "first_lines": [
+    1609,
+    1738,
+    1820
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-006",
+   "emoji": "⭐",
+   "codepoints": "U+2B50",
+   "count_html": 14,
+   "count_js": 80,
+   "first_lines": [
+    2918,
+    3391,
+    4074
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-007",
+   "emoji": "🔤",
+   "codepoints": "U+1F524",
+   "count_html": 12,
+   "count_js": 20,
+   "first_lines": [
+    1618,
+    2170,
+    3445
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-008",
+   "emoji": "🏁",
+   "codepoints": "U+1F3C1",
+   "count_html": 11,
+   "count_js": 16,
+   "first_lines": [
+    2991,
+    3008,
+    3019
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-009",
+   "emoji": "🔢",
+   "codepoints": "U+1F522",
+   "count_html": 9,
+   "count_js": 27,
+   "first_lines": [
+    2209,
+    2441,
+    2963
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-010",
+   "emoji": "✅",
+   "codepoints": "U+2705",
+   "count_html": 8,
+   "count_js": 67,
+   "first_lines": [
+    1899,
+    2281,
+    2345
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-011",
+   "emoji": "💡",
+   "codepoints": "U+1F4A1",
+   "count_html": 8,
+   "count_js": 55,
+   "first_lines": [
+    2157,
+    2362,
+    2379
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-012",
+   "emoji": "📖",
+   "codepoints": "U+1F4D6",
+   "count_html": 7,
+   "count_js": 21,
+   "first_lines": [
+    1747,
+    2655,
+    2678
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-013",
+   "emoji": "🧩",
+   "codepoints": "U+1F9E9",
+   "count_html": 7,
+   "count_js": 25,
+   "first_lines": [
+    3048,
+    3057,
+    3801
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-014",
+   "emoji": "🏎️",
+   "codepoints": "U+1F3CE+U+FE0F",
+   "count_html": 6,
+   "count_js": 8,
+   "first_lines": [
+    2220,
+    3000,
+    3339
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-015",
+   "emoji": "📜",
+   "codepoints": "U+1F4DC",
+   "count_html": 6,
+   "count_js": 4,
+   "first_lines": [
+    3248,
+    5759,
+    5784
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-016",
+   "emoji": "🔁",
+   "codepoints": "U+1F501",
+   "count_html": 5,
+   "count_js": 30,
+   "first_lines": [
+    1685,
+    1868,
+    2400
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-017",
+   "emoji": "🐾",
+   "codepoints": "U+1F43E",
+   "count_html": 5,
+   "count_js": 4,
+   "first_lines": [
+    3104,
+    3113,
+    5094
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-018",
+   "emoji": "🙂",
+   "codepoints": "U+1F642",
+   "count_html": 5,
+   "count_js": 9,
+   "first_lines": [
+    5495,
+    5677,
+    5683
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-019",
+   "emoji": "🖼️",
+   "codepoints": "U+1F5BC+U+FE0F",
+   "count_html": 4,
+   "count_js": 15,
+   "first_lines": [
+    2208,
+    2440,
+    4434
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-020",
+   "emoji": "🧱",
+   "codepoints": "U+1F9F1",
+   "count_html": 4,
+   "count_js": 7,
+   "first_lines": [
+    3076,
+    3085,
+    5163
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-021",
+   "emoji": "🧺",
+   "codepoints": "U+1F9FA",
+   "count_html": 4,
+   "count_js": 8,
+   "first_lines": [
+    3132,
+    3141,
+    5407
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-022",
+   "emoji": "🏆",
+   "codepoints": "U+1F3C6",
+   "count_html": 4,
+   "count_js": 18,
+   "first_lines": [
+    5147,
+    5742,
+    5749
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-023",
+   "emoji": "⚙️",
+   "codepoints": "U+2699+U+FE0F",
+   "count_html": 4,
+   "count_js": 4,
+   "first_lines": [
+    5595,
+    5887,
+    5912
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-024",
+   "emoji": "🦁",
+   "codepoints": "U+1F981",
+   "count_html": 3,
+   "count_js": 25,
+   "first_lines": [
+    1201,
+    5459,
+    5587
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-025",
+   "emoji": "🍎",
+   "codepoints": "U+1F34E",
+   "count_html": 3,
+   "count_js": 26,
+   "first_lines": [
+    2039,
+    2224,
+    3839
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-026",
+   "emoji": "➡️",
+   "codepoints": "U+27A1+U+FE0F",
+   "count_html": 3,
+   "count_js": 10,
+   "first_lines": [
+    2074,
+    2810,
+    3736
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-027",
+   "emoji": "🔄",
+   "codepoints": "U+1F504",
+   "count_html": 3,
+   "count_js": 6,
+   "first_lines": [
+    2158,
+    2169,
+    5152
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-028",
+   "emoji": "🤲",
+   "codepoints": "U+1F932",
+   "count_html": 3,
+   "count_js": 5,
+   "first_lines": [
+    2839,
+    2847,
+    2879
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-029",
+   "emoji": "🎈",
+   "codepoints": "U+1F388",
+   "count_html": 3,
+   "count_js": 12,
+   "first_lines": [
+    2935,
+    2944,
+    3264
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-030",
+   "emoji": "🚗",
+   "codepoints": "U+1F697",
+   "count_html": 3,
+   "count_js": 11,
+   "first_lines": [
+    3159,
+    3168,
+    3981
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-031",
+   "emoji": "🐴",
+   "codepoints": "U+1F434",
+   "count_html": 3,
+   "count_js": 2,
+   "first_lines": [
+    3186,
+    3987,
+    5859
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-032",
+   "emoji": "🛡️",
+   "codepoints": "U+1F6E1+U+FE0F",
+   "count_html": 3,
+   "count_js": 5,
+   "first_lines": [
+    3195,
+    3993,
+    5867
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-033",
+   "emoji": "🦘",
+   "codepoints": "U+1F998",
+   "count_html": 3,
+   "count_js": 0,
+   "first_lines": [
+    3214,
+    3223,
+    3999
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-034",
+   "emoji": "🗺️",
+   "codepoints": "U+1F5FA+U+FE0F",
+   "count_html": 3,
+   "count_js": 14,
+   "first_lines": [
+    3288,
+    3504,
+    5079
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-035",
+   "emoji": "☁️",
+   "codepoints": "U+2601+U+FE0F",
+   "count_html": 3,
+   "count_js": 21,
+   "first_lines": [
+    3572,
+    3576,
+    3580
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-036",
+   "emoji": "📝",
+   "codepoints": "U+1F4DD",
+   "count_html": 3,
+   "count_js": 6,
+   "first_lines": [
+    3913,
+    4582,
+    4608
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-037",
+   "emoji": "🎯",
+   "codepoints": "U+1F3AF",
+   "count_html": 3,
+   "count_js": 31,
+   "first_lines": [
+    4142,
+    5472,
+    5611
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-038",
+   "emoji": "📚",
+   "codepoints": "U+1F4DA",
+   "count_html": 3,
+   "count_js": 6,
+   "first_lines": [
+    4519,
+    5488,
+    5637
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-039",
+   "emoji": "🔒",
+   "codepoints": "U+1F512",
+   "count_html": 3,
+   "count_js": 7,
+   "first_lines": [
+    5545,
+    5549,
+    5730
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-040",
+   "emoji": "🎨",
+   "codepoints": "U+1F3A8",
+   "count_html": 2,
+   "count_js": 12,
+   "first_lines": [
+    1250,
+    4957
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-041",
+   "emoji": "📲",
+   "codepoints": "U+1F4F2",
+   "count_html": 2,
+   "count_js": 1,
+   "first_lines": [
+    1547,
+    5965
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-042",
+   "emoji": "➜",
+   "codepoints": "U+279C",
+   "count_html": 2,
+   "count_js": 0,
+   "first_lines": [
+    1732,
+    4004
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-043",
+   "emoji": "📘",
+   "codepoints": "U+1F4D8",
+   "count_html": 2,
+   "count_js": 8,
+   "first_lines": [
+    1761,
+    1930
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-044",
+   "emoji": "📗",
+   "codepoints": "U+1F4D7",
+   "count_html": 2,
+   "count_js": 1,
+   "first_lines": [
+    1775,
+    1940
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-045",
+   "emoji": "📙",
+   "codepoints": "U+1F4D9",
+   "count_html": 2,
+   "count_js": 0,
+   "first_lines": [
+    1789,
+    1950
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-046",
+   "emoji": "📕",
+   "codepoints": "U+1F4D5",
+   "count_html": 2,
+   "count_js": 1,
+   "first_lines": [
+    1803,
+    1960
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-047",
+   "emoji": "✏️",
+   "codepoints": "U+270F+U+FE0F",
+   "count_html": 2,
+   "count_js": 21,
+   "first_lines": [
+    2106,
+    5500
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-048",
+   "emoji": "➕",
+   "codepoints": "U+2795",
+   "count_html": 2,
+   "count_js": 10,
+   "first_lines": [
+    2198,
+    5660
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-049",
+   "emoji": "🧸",
+   "codepoints": "U+1F9F8",
+   "count_html": 2,
+   "count_js": 7,
+   "first_lines": [
+    2207,
+    2439
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-050",
+   "emoji": "➖",
+   "codepoints": "U+2796",
+   "count_html": 2,
+   "count_js": 6,
+   "first_lines": [
+    2430,
+    5667
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-051",
+   "emoji": "🕌",
+   "codepoints": "U+1F54C",
+   "count_html": 2,
+   "count_js": 8,
+   "first_lines": [
+    2661,
+    2748
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-052",
+   "emoji": "🔥",
+   "codepoints": "U+1F525",
+   "count_html": 2,
+   "count_js": 2,
+   "first_lines": [
+    3665,
+    4085
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-053",
+   "emoji": "🐘",
+   "codepoints": "U+1F418",
+   "count_html": 2,
+   "count_js": 10,
+   "first_lines": [
+    3889,
+    5122
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-054",
+   "emoji": "👤",
+   "codepoints": "U+1F464",
+   "count_html": 2,
+   "count_js": 3,
+   "first_lines": [
+    5403,
+    5454
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-055",
+   "emoji": "😊",
+   "codepoints": "U+1F60A",
+   "count_html": 2,
+   "count_js": 52,
+   "first_lines": [
+    5502,
+    5834
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-056",
+   "emoji": "👨‍🏫",
+   "codepoints": "U+1F468+U+200D+U+1F3EB",
+   "count_html": 2,
+   "count_js": 2,
+   "first_lines": [
+    5536,
+    5543
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-057",
+   "emoji": "🔓",
+   "codepoints": "U+1F513",
+   "count_html": 2,
+   "count_js": 4,
+   "first_lines": [
+    5570,
+    5599
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-058",
+   "emoji": "🏅",
+   "codepoints": "U+1F3C5",
+   "count_html": 2,
+   "count_js": 12,
+   "first_lines": [
+    5700,
+    5755
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-059",
+   "emoji": "🗓️",
+   "codepoints": "U+1F5D3+U+FE0F",
+   "count_html": 2,
+   "count_js": 5,
+   "first_lines": [
+    5823,
+    5830
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-060",
+   "emoji": "✨",
+   "codepoints": "U+2728",
+   "count_html": 1,
+   "count_js": 31,
+   "first_lines": [
+    72
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-061",
+   "emoji": "🌤️",
+   "codepoints": "U+1F324+U+FE0F",
+   "count_html": 1,
+   "count_js": 1,
+   "first_lines": [
+    407
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-062",
+   "emoji": "⬆️",
+   "codepoints": "U+2B06+U+FE0F",
+   "count_html": 1,
+   "count_js": 0,
+   "first_lines": [
+    1556
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-063",
+   "emoji": "🔟",
+   "codepoints": "U+1F51F",
+   "count_html": 1,
+   "count_js": 9,
+   "first_lines": [
+    2228
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-064",
+   "emoji": "🎒",
+   "codepoints": "U+1F392",
+   "count_html": 1,
+   "count_js": 5,
+   "first_lines": [
+    2451
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-065",
+   "emoji": "❤️",
+   "codepoints": "U+2764+U+FE0F",
+   "count_html": 1,
+   "count_js": 6,
+   "first_lines": [
+    2761
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-066",
+   "emoji": "🎮",
+   "codepoints": "U+1F3AE",
+   "count_html": 1,
+   "count_js": 1,
+   "first_lines": [
+    2909
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-067",
+   "emoji": "🎧",
+   "codepoints": "U+1F3A7",
+   "count_html": 1,
+   "count_js": 5,
+   "first_lines": [
+    3520
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-068",
+   "emoji": "☀️",
+   "codepoints": "U+2600+U+FE0F",
+   "count_html": 1,
+   "count_js": 15,
+   "first_lines": [
+    3584
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-069",
+   "emoji": "👆",
+   "codepoints": "U+1F446",
+   "count_html": 1,
+   "count_js": 32,
+   "first_lines": [
+    3773
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-070",
+   "emoji": "🐪",
+   "codepoints": "U+1F42A",
+   "count_html": 1,
+   "count_js": 7,
+   "first_lines": [
+    3913
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-071",
+   "emoji": "🐠",
+   "codepoints": "U+1F420",
+   "count_html": 1,
+   "count_js": 5,
+   "first_lines": [
+    4017
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-072",
+   "emoji": "🪄",
+   "codepoints": "U+1FA84",
+   "count_html": 1,
+   "count_js": 0,
+   "first_lines": [
+    4998
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-073",
+   "emoji": "💾",
+   "codepoints": "U+1F4BE",
+   "count_html": 1,
+   "count_js": 11,
+   "first_lines": [
+    5526
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-074",
+   "emoji": "📊",
+   "codepoints": "U+1F4CA",
+   "count_html": 1,
+   "count_js": 6,
+   "first_lines": [
+    5576
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-075",
+   "emoji": "👥",
+   "codepoints": "U+1F465",
+   "count_html": 1,
+   "count_js": 3,
+   "first_lines": [
+    5594
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-076",
+   "emoji": "❌",
+   "codepoints": "U+274C",
+   "count_html": 1,
+   "count_js": 8,
+   "first_lines": [
+    5621
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-077",
+   "emoji": "📅",
+   "codepoints": "U+1F4C5",
+   "count_html": 1,
+   "count_js": 0,
+   "first_lines": [
+    5674
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-078",
+   "emoji": "🕓",
+   "codepoints": "U+1F553",
+   "count_html": 1,
+   "count_js": 0,
+   "first_lines": [
+    5680
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-079",
+   "emoji": "🔍",
+   "codepoints": "U+1F50D",
+   "count_html": 1,
+   "count_js": 12,
+   "first_lines": [
+    5686
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-080",
+   "emoji": "🌱",
+   "codepoints": "U+1F331",
+   "count_html": 1,
+   "count_js": 16,
+   "first_lines": [
+    5694
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-081",
+   "emoji": "🔐",
+   "codepoints": "U+1F510",
+   "count_html": 1,
+   "count_js": 0,
+   "first_lines": [
+    5704
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-082",
+   "emoji": "🛍️",
+   "codepoints": "U+1F6CD+U+FE0F",
+   "count_html": 1,
+   "count_js": 1,
+   "first_lines": [
+    5763
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-083",
+   "emoji": "🎁",
+   "codepoints": "U+1F381",
+   "count_html": 1,
+   "count_js": 7,
+   "first_lines": [
+    5765
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-084",
+   "emoji": "🖨️",
+   "codepoints": "U+1F5A8+U+FE0F",
+   "count_html": 1,
+   "count_js": 0,
+   "first_lines": [
+    5813
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-085",
+   "emoji": "🚫",
+   "codepoints": "U+1F6AB",
+   "count_html": 1,
+   "count_js": 0,
+   "first_lines": [
+    5834
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-086",
+   "emoji": "🎉",
+   "codepoints": "U+1F389",
+   "count_html": 1,
+   "count_js": 59,
+   "first_lines": [
+    5839
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-087",
+   "emoji": "🌳",
+   "codepoints": "U+1F333",
+   "count_html": 1,
+   "count_js": 15,
+   "first_lines": [
+    5875
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-088",
+   "emoji": "📄",
+   "codepoints": "U+1F4C4",
+   "count_html": 1,
+   "count_js": 1,
+   "first_lines": [
+    5897
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-089",
+   "emoji": "📳",
+   "codepoints": "U+1F4F3",
+   "count_html": 1,
+   "count_js": 0,
+   "first_lines": [
+    5932
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-090",
+   "emoji": "🌙",
+   "codepoints": "U+1F319",
+   "count_html": 1,
+   "count_js": 16,
+   "first_lines": [
+    5940
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  },
+  {
+   "slot": "icon-091",
+   "emoji": "🧘",
+   "codepoints": "U+1F9D8",
+   "count_html": 1,
+   "count_js": 0,
+   "first_lines": [
+    5948
+   ],
+   "status": "بانتظار مجموعة المصنع",
+   "svg": null,
+   "usage": "نص داخل HTML — لم يُستبدل"
+  }
+ ]
+}

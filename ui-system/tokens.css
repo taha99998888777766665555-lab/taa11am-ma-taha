@@ -1,0 +1,227 @@
+/* =========================================================
+   tokens.css — طبقة رموز التصميم (المرحلة ١)
+   منصة «تعلم مع أ/ طه محمد» · فرع dev/ui-design-system
+   ---------------------------------------------------------
+   لا يغيّر هذا الملف أي لون: كل رمز يساوي حرفيًا القيمة التي كان
+   style.css يستخدمها. الاستبدال في style.css مكتوب بالصيغة
+   var(--token, #قيمة) — فلو لم يُحمَّل هذا الملف يعود كل شيء
+   إلى قيمته الأصلية بلا أي تغيير بصري.
+   السجل الكامل والمرقّم للاستبدالات في tokens.json (C-0001…).
+   ========================================================= */
+
+:root {
+  /* ---------- ١) الأساس: ألوان مقيسة من style.css ---------- */
+  /* amber */
+  --ui-amber-100: #fff8e1;  /* ×19 */
+  --ui-amber-100b: #fff3e0;  /* ×11 */
+  --ui-amber-100c: #fffbeb;  /* ×6 */
+  --ui-amber-200: #fef3c7;  /* ×6 */
+  --ui-amber-200b: #fff3c4;  /* ×6 */
+  --ui-amber-200c: #fff2cc;  /* ×4 */
+  --ui-amber-200d: #ffecb3;  /* ×3 */
+  --ui-amber-300: #fde68a;  /* ×9 */
+  --ui-amber-300b: #ffe082;  /* ×6 */
+  --ui-amber-300c: #ffe0b2;  /* ×5 */
+  --ui-amber-400: #ffd54f;  /* ×5 */
+  --ui-amber-400b: #f2b45a;  /* ×4 */
+  --ui-amber-400c: #ffb74d;  /* ×4 */
+  --ui-amber-500: #fcd34d;  /* ×10 */
+  --ui-amber-500b: #ffca28;  /* ×10 */
+  --ui-amber-500c: #f9a825;  /* ×7 */
+  --ui-amber-500d: #f0b52b;  /* ×6 */
+  --ui-amber-500e: #e5b94a;  /* ×4 */
+  --ui-amber-500f: #cdaa5a;  /* ×3 */
+  --ui-amber-500g: #fbc02d;  /* ×3 */
+  --ui-amber-500h: #ffc93c;  /* ×3 */
+  --ui-amber-600: #f59e0b;  /* ×18 */
+  --ui-amber-600b: #ff9800;  /* ×7 */
+  --ui-amber-600c: #ffb300;  /* ×4 */
+  --ui-amber-700: #d39e00;  /* ×3 */
+  --ui-amber-900: #4a3d10;  /* ×4 */
+  --ui-amber-900b: #5a4300;  /* ×3 */
+  /* blue */
+  --ui-blue-50: #eef2ff;  /* ×9 */
+  --ui-blue-50b: #f1f8ff;  /* ×8 */
+  --ui-blue-50c: #f0f9ff;  /* ×5 */
+  --ui-blue-50d: #fbfcfe;  /* ×5 */
+  --ui-blue-50e: #eef6ff;  /* ×4 */
+  --ui-blue-50f: #f1f7fe;  /* ×4 */
+  --ui-blue-100: #e3f2fd;  /* ×20 */
+  --ui-blue-100b: #e0e7ff;  /* ×6 */
+  --ui-blue-100c: #e0f2fe;  /* ×5 */
+  --ui-blue-100d: #eef3f9;  /* ×3 */
+  --ui-blue-200: #bbdefb;  /* ×14 */
+  --ui-blue-200b: #dbe8f6;  /* ×11 */
+  --ui-blue-200c: #bae6fd;  /* ×7 */
+  --ui-blue-200d: #c7d2fe;  /* ×6 */
+  --ui-blue-200e: #d3e9fb;  /* ×4 */
+  --ui-blue-300: #90caf9;  /* ×17 */
+  --ui-blue-300b: #cbd5e1;  /* ×6 */
+  --ui-blue-300c: #93c5fd;  /* ×4 */
+  --ui-blue-300d: #a5b4fc;  /* ×3 */
+  --ui-blue-400: #60a5fa;  /* ×3 */
+  --ui-blue-500: #3b82f6;  /* ×3 */
+  --ui-blue-600: #1976d2;  /* ×12 */
+  --ui-blue-600b: #2196f3;  /* ×11 */
+  --ui-blue-600c: #2563eb;  /* ×5 */
+  --ui-blue-600d: #5b7a9d;  /* ×4 */
+  --ui-blue-600e: #3b82d6;  /* ×3 */
+  --ui-blue-700: #1565c0;  /* ×25 */
+  --ui-blue-700b: #0284c7;  /* ×3 */
+  --ui-blue-700c: #3a5a82;  /* ×3 */
+  --ui-blue-700d: #3f6fa3;  /* ×3 */
+  --ui-blue-800: #0d47a1;  /* ×11 */
+  --ui-blue-800b: #1e3a8a;  /* ×9 */
+  --ui-blue-800c: #0369a1;  /* ×4 */
+  --ui-blue-800d: #1f3b63;  /* ×3 */
+  --ui-blue-900: #232946;  /* ×14 */
+  --ui-blue-900b: #1b2a3a;  /* ×9 */
+  --ui-blue-900c: #172033;  /* ×7 */
+  --ui-blue-900d: #111827;  /* ×5 */
+  --ui-blue-900e: #1e2233;  /* ×5 */
+  --ui-blue-900f: #0c4a6e;  /* ×4 */
+  --ui-blue-900g: #0c2d3f;  /* ×3 */
+  --ui-blue-900h: #16263d;  /* ×3 */
+  /* cyan */
+  --ui-cyan-100: #ecfeff;  /* ×3 */
+  --ui-cyan-700: #1fa0b4;  /* ×4 */
+  --ui-cyan-800: #0f766e;  /* ×12 */
+  --ui-cyan-900: #134e4a;  /* ×10 */
+  --ui-cyan-900b: #0a2a28;  /* ×7 */
+  --ui-cyan-900c: #0f3d3a;  /* ×3 */
+  /* green */
+  --ui-green-50: #f0fdf4;  /* ×13 */
+  --ui-green-50b: #f2fbf5;  /* ×6 */
+  --ui-green-100: #e8f5e9;  /* ×17 */
+  --ui-green-100b: #dcfce7;  /* ×11 */
+  --ui-green-200: #c8f7d2;  /* ×12 */
+  --ui-green-200b: #bbf7d0;  /* ×7 */
+  --ui-green-200c: #dff5e8;  /* ×7 */
+  --ui-green-300: #c8e6c9;  /* ×10 */
+  --ui-green-400: #86efac;  /* ×9 */
+  --ui-green-400b: #a5d6a7;  /* ×9 */
+  --ui-green-500: #66bb6a;  /* ×13 */
+  --ui-green-500b: #81c784;  /* ×6 */
+  --ui-green-600: #22c55e;  /* ×12 */
+  --ui-green-700: #43a047;  /* ×49 */
+  --ui-green-700b: #16a34a;  /* ×22 */
+  --ui-green-800: #2e7d32;  /* ×35 */
+  --ui-green-800b: #15803d;  /* ×21 */
+  --ui-green-900: #14532d;  /* ×13 */
+  --ui-green-900b: #1b5e20;  /* ×13 */
+  --ui-green-900c: #0d2818;  /* ×3 */
+  --ui-green-900d: #17402b;  /* ×3 */
+  /* indigo */
+  --ui-indigo-50: #f5f3ff;  /* ×3 */
+  --ui-indigo-100: #e8eaf6;  /* ×23 */
+  --ui-indigo-200: #c4b5fd;  /* ×4 */
+  --ui-indigo-300: #c5cae9;  /* ×5 */
+  --ui-indigo-400: #6366f1;  /* ×9 */
+  --ui-indigo-500: #4f46e5;  /* ×6 */
+  --ui-indigo-500b: #5c6bc0;  /* ×3 */
+  --ui-indigo-600: #4338ca;  /* ×8 */
+  --ui-indigo-600b: #3f51b5;  /* ×4 */
+  --ui-indigo-700: #3949ab;  /* ×5 */
+  --ui-indigo-700b: #3730a3;  /* ×3 */
+  --ui-indigo-800: #1a237e;  /* ×9 */
+  --ui-indigo-800b: #27246b;  /* ×3 */
+  --ui-indigo-800c: #312e81;  /* ×3 */
+  --ui-indigo-900: #2a3050;  /* ×9 */
+  --ui-indigo-900b: #1e1b4b;  /* ×7 */
+  --ui-indigo-900c: #2c2740;  /* ×4 */
+  --ui-indigo-900d: #1a1d2e;  /* ×3 */
+  /* lime */
+  --ui-lime-100: #f1f8e9;  /* ×7 */
+  --ui-lime-200: #dcedc8;  /* ×5 */
+  /* neutral */
+  --ui-white: #ffffff;  /* ×196 */
+  --ui-neutral-50: #f8f9fa;  /* ×12 */
+  --ui-neutral-100: #eceff1;  /* ×11 */
+  --ui-neutral-200: #e0e0e0;  /* ×11 */
+  --ui-neutral-300: #cfd8dc;  /* ×8 */
+  --ui-neutral-400: #b0bec5;  /* ×9 */
+  --ui-neutral-400b: #94a3b8;  /* ×8 */
+  --ui-neutral-500: #90a4ae;  /* ×11 */
+  --ui-neutral-600: #64748b;  /* ×12 */
+  --ui-neutral-600b: #78909c;  /* ×12 */
+  --ui-neutral-600c: #607d8b;  /* ×11 */
+  --ui-neutral-600d: #667085;  /* ×5 */
+  --ui-neutral-600e: #8d6e63;  /* ×3 */
+  --ui-neutral-700: #546e7a;  /* ×11 */
+  --ui-neutral-800: #37474f;  /* ×39 */
+  --ui-neutral-800b: #455a64;  /* ×17 */
+  --ui-neutral-800c: #555555;  /* ×5 */
+  --ui-neutral-800d: #475569;  /* ×3 */
+  --ui-neutral-900: #263238;  /* ×10 */
+  --ui-neutral-900b: #333333;  /* ×3 */
+  /* orange */
+  --ui-orange-100: #fff7ed;  /* ×4 */
+  --ui-orange-600: #ef6c00;  /* ×7 */
+  --ui-orange-600b: #e65100;  /* ×4 */
+  --ui-orange-600c: #ff8f00;  /* ×3 */
+  --ui-orange-700: #b45309;  /* ×7 */
+  --ui-orange-700b: #795548;  /* ×5 */
+  --ui-orange-700c: #bf5a00;  /* ×4 */
+  --ui-orange-700d: #d97706;  /* ×4 */
+  --ui-orange-800: #78350f;  /* ×7 */
+  --ui-orange-800b: #5d4037;  /* ×5 */
+  --ui-orange-800c: #6d4c41;  /* ×3 */
+  --ui-orange-900: #2a1a05;  /* ×6 */
+  /* purple */
+  --ui-purple-100: #f3e5f5;  /* ×8 */
+  --ui-purple-300: #e1bee7;  /* ×3 */
+  --ui-purple-400: #ce93d8;  /* ×6 */
+  --ui-purple-700: #8e24aa;  /* ×3 */
+  /* red */
+  --ui-red-50: #fef2f2;  /* ×5 */
+  --ui-red-50b: #fff1f2;  /* ×3 */
+  --ui-red-200: #ffd0d0;  /* ×8 */
+  --ui-red-300: #ef9a9a;  /* ×3 */
+  --ui-red-500: #e53935;  /* ×12 */
+  --ui-red-500b: #ef4444;  /* ×4 */
+  --ui-red-600: #dc2626;  /* ×12 */
+  --ui-red-600b: #c62828;  /* ×4 */
+  --ui-red-800: #7f1d1d;  /* ×4 */
+  --ui-red-900: #450a0a;  /* ×4 */
+  --ui-red-900b: #4e342e;  /* ×4 */
+  /* teal */
+  --ui-teal-50: #f0fdfa;  /* ×9 */
+  --ui-teal-100: #ecfdf5;  /* ×6 */
+  --ui-teal-200: #ccfbf1;  /* ×5 */
+  --ui-teal-300: #99f6e4;  /* ×6 */
+  --ui-teal-500: #5eead4;  /* ×9 */
+  --ui-teal-700: #26a69a;  /* ×6 */
+  --ui-teal-800: #0d9488;  /* ×3 */
+  --ui-teal-900: #052e1a;  /* ×5 */
+  /* violet */
+  --ui-violet-500: #8a5cd6;  /* ×5 */
+  --ui-violet-500b: #7c3aed;  /* ×3 */
+  --ui-violet-600: #673ab7;  /* ×3 */
+  --ui-violet-700: #6a1b9a;  /* ×10 */
+  --ui-violet-700b: #7b1fa2;  /* ×4 */
+  --ui-violet-800: #4a148c;  /* ×5 */
+  /* yellow */
+  --ui-yellow-100: #fffde7;  /* ×9 */
+  --ui-yellow-100b: #fefce8;  /* ×4 */
+
+  /* ---------- ٢) الدلالة: مرادفات تشير إلى الأساس ---------- */
+  --ui-surface: var(--ui-white);  /* خلفية البطاقات والأسطح */
+  --ui-ink: var(--ui-neutral-900b);  /* لون النص الأساسي */
+  --ui-ink-soft: var(--ui-neutral-800c);  /* نص ثانوي */
+  --ui-page-2: var(--ui-amber-100);  /* نهاية تدرّج خلفية الصفحة */
+  --ui-brand: var(--ui-blue-600b);  /* أزرق الهوية (الرأس) */
+  --ui-brand-strong: var(--ui-blue-700);  /* أزرق الهوية الغامق */
+  --ui-brand-soft: var(--ui-blue-100);  /* تظليل أزرق فاتح */
+  --ui-accent: var(--ui-violet-600);  /* بنفسجي الهوية */
+  --ui-success: var(--ui-green-700);  /* أخضر النجاح (Material) */
+  --ui-success-alt: var(--ui-green-700b);  /* أخضر النجاح (Tailwind) */
+  --ui-danger: var(--ui-red-500);  /* أحمر الخطأ */
+  --ui-warning: var(--ui-amber-600);  /* برتقالي التنبيه */
+  --ui-ink-strong: var(--ui-neutral-800);  /* نص داكن (رمادي مزرق) */
+}
+
+/* مرادفات بلا رمز أساس (قيمتها مفردة) — تُعرَّف هنا لتوحيد الاسم فقط */
+:root {
+  --ui-page-1: #e0f7fa;  /* بداية تدرّج خلفية الصفحة */
+  --ui-focus: #ff6f00;  /* حلقة التركيز */
+}

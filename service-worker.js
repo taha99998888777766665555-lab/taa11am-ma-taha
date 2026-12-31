@@ -25,6 +25,12 @@ const APP_SHELL = [
     "./",
     "./index.html",
     "./style.css",
+    /* نظام التصميم (فرع dev/ui-design-system): الرموز والخطوط والحالات.
+       style.css يستخدم var(--رمز, القيمة الأصلية) — فلو غاب أي ملف منها
+       يعود كل شيء إلى قيمته الأصلية بلا كسر. تُخزَّن هنا ليعمل الخط دون إنترنت. */
+    "./ui-system/tokens.css",
+    "./ui-system/fonts.css",
+    "./ui-system/states.css",
     "./script.js",
     "./wbk2-data.js",
     "./wbk2.js",

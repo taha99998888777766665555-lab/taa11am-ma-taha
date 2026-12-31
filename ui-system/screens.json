@@ -1,0 +1,1673 @@
+{
+ "meta": {
+  "source": [
+   "index.html",
+   "script.js",
+   "nav.js"
+  ],
+  "screens": 44,
+  "showScreen_targets": 35,
+  "showScreen_targets_js": 25,
+  "showScreen_targets_html": 16,
+  "nav_entries": 18,
+  "diff_items": 108,
+  "top_level": 18,
+  "sub_screens": 26,
+  "note": "أرقام الجرد السابق (20 هدف showScreen) كانت من script.js وحده؛ هنا كل ملفات السكربتات المحمّلة + onclick في index.html."
+ },
+ "screens": [
+  {
+   "id": "home",
+   "line": 1243,
+   "aria_label": "",
+   "heading": "ماذا تريد أن تتعلم اليوم؟",
+   "is_default": true,
+   "showScreen_js": 2,
+   "showScreen_html": 19,
+   "in_nav_safe": true,
+   "js_refs": 25,
+   "assigned_to": [],
+   "js_files": [
+    "bayt-section-trial.js",
+    "nav.js",
+    "script.js",
+    "wbk2.js",
+    "wbk3.js",
+    "wbk4.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": false,
+   "has_heading": true,
+   "entry_paths": [
+    "زر/رابط في index.html (19)",
+    "showScreen في السكربت (2)"
+   ]
+  },
+  {
+   "id": "letters",
+   "line": 1603,
+   "aria_label": "",
+   "heading": "🔤 تعلم الحروف",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 0,
+   "in_nav_safe": true,
+   "js_refs": 38,
+   "assigned_to": [],
+   "js_files": [
+    "reading-race/reading-race-host.js",
+    "script.js",
+    "ui2.js"
+   ],
+   "entry": "مرجع في ملف سكربت",
+   "level": "وجهة عليا",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "لا مدخل رصد"
+   ]
+  },
+  {
+   "id": "words",
+   "line": 1723,
+   "aria_label": "",
+   "heading": "📖 الكلمات",
+   "is_default": false,
+   "showScreen_js": 4,
+   "showScreen_html": 1,
+   "in_nav_safe": true,
+   "js_refs": 27,
+   "assigned_to": [],
+   "js_files": [
+    "bk-app.js",
+    "script.js",
+    "wbk2.js",
+    "wbk3.js",
+    "wbk4.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "زر/رابط في index.html (1)",
+    "showScreen في السكربت (4)"
+   ]
+  },
+  {
+   "id": "wbkL1",
+   "line": 1932,
+   "aria_label": "",
+   "heading": "",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 3,
+   "assigned_to": [
+    "SCREEN"
+   ],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen عبر متغير",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": false,
+   "entry_paths": [
+    "عبر متغيّر: SCREEN"
+   ]
+  },
+  {
+   "id": "wbkL2",
+   "line": 1942,
+   "aria_label": "",
+   "heading": "",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 2,
+   "assigned_to": [
+    "SCREEN"
+   ],
+   "js_files": [
+    "ui2.js",
+    "wbk2.js"
+   ],
+   "entry": "showScreen عبر متغير",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": false,
+   "entry_paths": [
+    "عبر متغيّر: SCREEN"
+   ]
+  },
+  {
+   "id": "wbkL3",
+   "line": 1952,
+   "aria_label": "",
+   "heading": "",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 2,
+   "assigned_to": [
+    "SCREEN"
+   ],
+   "js_files": [
+    "ui2.js",
+    "wbk3.js"
+   ],
+   "entry": "showScreen عبر متغير",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": false,
+   "entry_paths": [
+    "عبر متغيّر: SCREEN"
+   ]
+  },
+  {
+   "id": "wbkL4",
+   "line": 1962,
+   "aria_label": "",
+   "heading": "",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 2,
+   "assigned_to": [
+    "SCREEN"
+   ],
+   "js_files": [
+    "ui2.js",
+    "wbk4.js"
+   ],
+   "entry": "showScreen عبر متغير",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": false,
+   "entry_paths": [
+    "عبر متغيّر: SCREEN"
+   ]
+  },
+  {
+   "id": "numbers",
+   "line": 1973,
+   "aria_label": "",
+   "heading": "قسم الأرقام",
+   "is_default": false,
+   "showScreen_js": 2,
+   "showScreen_html": 1,
+   "in_nav_safe": true,
+   "js_refs": 14,
+   "assigned_to": [],
+   "js_files": [
+    "script.js",
+    "submarine.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "زر/رابط في index.html (1)",
+    "showScreen في السكربت (2)"
+   ]
+  },
+  {
+   "id": "writing",
+   "line": 2097,
+   "aria_label": "",
+   "heading": "✏️ الكتابة",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 1,
+   "in_nav_safe": true,
+   "js_refs": 6,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": false,
+   "has_heading": true,
+   "entry_paths": [
+    "زر/رابط في index.html (1)",
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "writingPlay",
+   "line": 2124,
+   "aria_label": "",
+   "heading": "",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 3,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": false,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "addition",
+   "line": 2182,
+   "aria_label": "",
+   "heading": "➕ الجمع",
+   "is_default": false,
+   "showScreen_js": 2,
+   "showScreen_html": 1,
+   "in_nav_safe": true,
+   "js_refs": 17,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "زر/رابط في index.html (1)",
+    "showScreen في السكربت (2)"
+   ]
+  },
+  {
+   "id": "subtraction",
+   "line": 2414,
+   "aria_label": "",
+   "heading": "➖ الطرح",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 1,
+   "in_nav_safe": true,
+   "js_refs": 13,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "زر/رابط في index.html (1)"
+   ]
+  },
+  {
+   "id": "quran",
+   "line": 2651,
+   "aria_label": "",
+   "heading": "📖 القرآن الكريم",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 1,
+   "in_nav_safe": true,
+   "js_refs": 3,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "زر/رابط في index.html (1)"
+   ]
+  },
+  {
+   "id": "hadith",
+   "line": 2739,
+   "aria_label": "",
+   "heading": "🕌 الحديث الشريف",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 1,
+   "in_nav_safe": true,
+   "js_refs": 3,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "زر/رابط في index.html (1)"
+   ]
+  },
+  {
+   "id": "duas",
+   "line": 2830,
+   "aria_label": "",
+   "heading": "🤲 الأدعية",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 1,
+   "in_nav_safe": true,
+   "js_refs": 3,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "زر/رابط في index.html (1)"
+   ]
+  },
+  {
+   "id": "games",
+   "line": 2899,
+   "aria_label": "",
+   "heading": "الألعاب التعليمية",
+   "is_default": false,
+   "showScreen_js": 15,
+   "showScreen_html": 3,
+   "in_nav_safe": true,
+   "js_refs": 22,
+   "assigned_to": [
+    "creditsFrom"
+   ],
+   "js_files": [
+    "bayt-section-trial.js",
+    "heroes-app.js",
+    "knight-app.js",
+    "qafiz-app.js",
+    "reading-race/reading-race-host.js",
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "زر/رابط في index.html (3)",
+    "showScreen في السكربت (15)",
+    "عبر متغيّر: creditsFrom"
+   ]
+  },
+  {
+   "id": "balloonGame",
+   "line": 3267,
+   "aria_label": "",
+   "heading": "",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 1,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "مرجع في ملف سكربت",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": false,
+   "entry_paths": [
+    "لا مدخل رصد"
+   ]
+  },
+  {
+   "id": "numberBalloonGame",
+   "line": 3279,
+   "aria_label": "",
+   "heading": "",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 1,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "مرجع في ملف سكربت",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": false,
+   "entry_paths": [
+    "لا مدخل رصد"
+   ]
+  },
+  {
+   "id": "letterRaceMap",
+   "line": 3291,
+   "aria_label": "",
+   "heading": "🏁 سباق الحروف",
+   "is_default": false,
+   "showScreen_js": 5,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 6,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": true,
+   "entry_paths": [
+    "showScreen في السكربت (5)"
+   ]
+  },
+  {
+   "id": "letterRaceGame",
+   "line": 3342,
+   "aria_label": "",
+   "heading": "🌟 أحسنت! أكملت المستوى",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 6,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": true,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "matchingModes",
+   "line": 3804,
+   "aria_label": "",
+   "heading": "لعبة المطابقة",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 1,
+   "in_nav_safe": true,
+   "js_refs": 0,
+   "assigned_to": [],
+   "js_files": [],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": false,
+   "has_heading": true,
+   "entry_paths": [
+    "زر/رابط في index.html (1)"
+   ]
+  },
+  {
+   "id": "additionHeroes",
+   "line": 3978,
+   "aria_label": "تحدي أبطال الجمع",
+   "heading": "",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 2,
+   "assigned_to": [],
+   "js_files": [
+    "heroes-app.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": false,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "knightGame",
+   "line": 3990,
+   "aria_label": "مغامرة الفارس – تعلّم العد",
+   "heading": "",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 2,
+   "assigned_to": [],
+   "js_files": [
+    "knight-app.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": false,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "qafizGame",
+   "line": 4002,
+   "aria_label": "قافز المنصات",
+   "heading": "",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 2,
+   "assigned_to": [],
+   "js_files": [
+    "qafiz-app.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": true,
+   "has_heading": false,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "readingLettersRace",
+   "line": 4012,
+   "aria_label": "سباق الحروف بالفتحة",
+   "heading": "",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 2,
+   "assigned_to": [
+    "SCREEN"
+   ],
+   "js_files": [
+    "reading-race/reading-race-host.js",
+    "script.js"
+   ],
+   "entry": "showScreen عبر متغير",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": false,
+   "entry_paths": [
+    "عبر متغيّر: SCREEN"
+   ]
+  },
+  {
+   "id": "submarineGame",
+   "line": 4019,
+   "aria_label": "مغامرة الغواصة – صياد الأرقام",
+   "heading": "",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 2,
+   "assigned_to": [],
+   "js_files": [
+    "submarine.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": false,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "matchingGame",
+   "line": 4021,
+   "aria_label": "",
+   "heading": "",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 3,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": false,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "matchingLettersGame",
+   "line": 4206,
+   "aria_label": "",
+   "heading": "🔤 حرف ↔ حرف",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 2,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": true,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "matchingQuantityGame",
+   "line": 4315,
+   "aria_label": "",
+   "heading": "🔢 رقم ↔ كمية",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 2,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": true,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "matchingPictureGame",
+   "line": 4440,
+   "aria_label": "",
+   "heading": "🖼️ حرف ↔ صورة",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 2,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": true,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "matchingPictureWordGame",
+   "line": 4590,
+   "aria_label": "",
+   "heading": "📝 صورة ↔ كلمة",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 2,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": true,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "ajHome",
+   "line": 4747,
+   "aria_label": "",
+   "heading": "أرقامي الجميلة",
+   "is_default": false,
+   "showScreen_js": 2,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 3,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": true,
+   "entry_paths": [
+    "showScreen في السكربت (2)"
+   ]
+  },
+  {
+   "id": "ajPlay",
+   "line": 4877,
+   "aria_label": "",
+   "heading": "",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 4,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": false,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "zooGame",
+   "line": 5098,
+   "aria_label": "",
+   "heading": "🐾 أصدقاء الحديقة",
+   "is_default": false,
+   "showScreen_js": 2,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 4,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": true,
+   "entry_paths": [
+    "showScreen في السكربت (2)"
+   ]
+  },
+  {
+   "id": "wordBuilderGame",
+   "line": 5168,
+   "aria_label": "",
+   "heading": "🧱 بنّاء الكلمات",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 2,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": true,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "sortGame",
+   "line": 5411,
+   "aria_label": "",
+   "heading": "🧺 سلال الفرز",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 1,
+   "assigned_to": [
+    "SB_SCREEN"
+   ],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen عبر متغير",
+   "level": "شاشة فرعية",
+   "back_button": false,
+   "has_heading": true,
+   "entry_paths": [
+    "عبر متغيّر: SB_SCREEN"
+   ]
+  },
+  {
+   "id": "profile",
+   "line": 5450,
+   "aria_label": "",
+   "heading": "👤 ملفي الشخصي",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": true,
+   "js_refs": 2,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "teacher",
+   "line": 5539,
+   "aria_label": "",
+   "heading": "👨‍🏫 لوحة المعلم وولي الأمر",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 1,
+   "in_nav_safe": true,
+   "js_refs": 8,
+   "assigned_to": [],
+   "js_files": [
+    "script.js",
+    "wbk2.js",
+    "wbk3.js",
+    "wbk4.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "زر/رابط في index.html (1)"
+   ]
+  },
+  {
+   "id": "rewards",
+   "line": 5745,
+   "aria_label": "",
+   "heading": "🏆 مكافآتي",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 2,
+   "in_nav_safe": true,
+   "js_refs": 1,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "زر/رابط في index.html (2)"
+   ]
+  },
+  {
+   "id": "certificateView",
+   "line": 5787,
+   "aria_label": "",
+   "heading": "شهادة تفوّق",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 1,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "dailyQuest",
+   "line": 5826,
+   "aria_label": "",
+   "heading": "🗓️ مهمة اليوم",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 1,
+   "in_nav_safe": true,
+   "js_refs": 1,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "زر/رابط في index.html (1)"
+   ]
+  },
+  {
+   "id": "assetCredits",
+   "line": 5853,
+   "aria_label": "حقوق ومصادر الأصول",
+   "heading": "📜 حقوق ومصادر الأصول",
+   "is_default": false,
+   "showScreen_js": 1,
+   "showScreen_html": 0,
+   "in_nav_safe": false,
+   "js_refs": 1,
+   "assigned_to": [],
+   "js_files": [
+    "knight-app.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "شاشة فرعية",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "showScreen في السكربت (1)"
+   ]
+  },
+  {
+   "id": "settings",
+   "line": 5915,
+   "aria_label": "",
+   "heading": "⚙️ الإعدادات",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 2,
+   "in_nav_safe": true,
+   "js_refs": 1,
+   "assigned_to": [],
+   "js_files": [
+    "script.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": true,
+   "has_heading": true,
+   "entry_paths": [
+    "زر/رابط في index.html (2)"
+   ]
+  },
+  {
+   "id": "baytGamesSection",
+   "line": 5981,
+   "aria_label": "بيت الحروف",
+   "heading": "",
+   "is_default": false,
+   "showScreen_js": 0,
+   "showScreen_html": 2,
+   "in_nav_safe": true,
+   "js_refs": 1,
+   "assigned_to": [],
+   "js_files": [
+    "bayt-section-trial.js"
+   ],
+   "entry": "showScreen مباشر",
+   "level": "وجهة عليا",
+   "back_button": true,
+   "has_heading": false,
+   "entry_paths": [
+    "زر/رابط في index.html (2)"
+   ]
+  }
+ ],
+ "nav": [
+  {
+   "screen": "home",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "letters",
+   "exists": true,
+   "showScreen_literal": false
+  },
+  {
+   "screen": "words",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "writing",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "numbers",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "addition",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "subtraction",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "quran",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "hadith",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "duas",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "games",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "baytGamesSection",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "matchingModes",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "rewards",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "dailyQuest",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "teacher",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "profile",
+   "exists": true,
+   "showScreen_literal": true
+  },
+  {
+   "screen": "settings",
+   "exists": true,
+   "showScreen_literal": true
+  }
+ ],
+ "diff": [
+  {
+   "kind": "بلا aria-label",
+   "id": "home",
+   "detail": "ماذا تريد أن تتعلم اليوم؟"
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "home",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة بلا مدخل رصد",
+   "id": "letters",
+   "detail": "لا showScreen ولا متغيّر ولا onclick — تحتاج تأكيد المالك: مهجورة أم مقصودة؟"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "letters",
+   "detail": "🔤 تعلم الحروف"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "words",
+   "detail": "📖 الكلمات"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "wbkL1",
+   "detail": "عبر متغيّر: SCREEN"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "wbkL1",
+   "detail": ""
+  },
+  {
+   "kind": "بلا عنوان داخلي (h1/h2/h3)",
+   "id": "wbkL1",
+   "detail": ""
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "wbkL1",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "wbkL2",
+   "detail": "عبر متغيّر: SCREEN"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "wbkL2",
+   "detail": ""
+  },
+  {
+   "kind": "بلا عنوان داخلي (h1/h2/h3)",
+   "id": "wbkL2",
+   "detail": ""
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "wbkL2",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "wbkL3",
+   "detail": "عبر متغيّر: SCREEN"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "wbkL3",
+   "detail": ""
+  },
+  {
+   "kind": "بلا عنوان داخلي (h1/h2/h3)",
+   "id": "wbkL3",
+   "detail": ""
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "wbkL3",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "wbkL4",
+   "detail": "عبر متغيّر: SCREEN"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "wbkL4",
+   "detail": ""
+  },
+  {
+   "kind": "بلا عنوان داخلي (h1/h2/h3)",
+   "id": "wbkL4",
+   "detail": ""
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "wbkL4",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "numbers",
+   "detail": "قسم الأرقام"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "writing",
+   "detail": "✏️ الكتابة"
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "writing",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "writingPlay",
+   "detail": "showScreen في السكربت (1)"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "writingPlay",
+   "detail": ""
+  },
+  {
+   "kind": "بلا عنوان داخلي (h1/h2/h3)",
+   "id": "writingPlay",
+   "detail": ""
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "writingPlay",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "addition",
+   "detail": "➕ الجمع"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "subtraction",
+   "detail": "➖ الطرح"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "quran",
+   "detail": "📖 القرآن الكريم"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "hadith",
+   "detail": "🕌 الحديث الشريف"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "duas",
+   "detail": "🤲 الأدعية"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "games",
+   "detail": "الألعاب التعليمية"
+  },
+  {
+   "kind": "شاشة بلا مدخل رصد",
+   "id": "balloonGame",
+   "detail": "لا showScreen ولا متغيّر ولا onclick — تحتاج تأكيد المالك: مهجورة أم مقصودة؟"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "balloonGame",
+   "detail": "لا مدخل رصد"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "balloonGame",
+   "detail": ""
+  },
+  {
+   "kind": "بلا عنوان داخلي (h1/h2/h3)",
+   "id": "balloonGame",
+   "detail": ""
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "balloonGame",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة بلا مدخل رصد",
+   "id": "numberBalloonGame",
+   "detail": "لا showScreen ولا متغيّر ولا onclick — تحتاج تأكيد المالك: مهجورة أم مقصودة؟"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "numberBalloonGame",
+   "detail": "لا مدخل رصد"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "numberBalloonGame",
+   "detail": ""
+  },
+  {
+   "kind": "بلا عنوان داخلي (h1/h2/h3)",
+   "id": "numberBalloonGame",
+   "detail": ""
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "numberBalloonGame",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "letterRaceMap",
+   "detail": "showScreen في السكربت (5)"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "letterRaceMap",
+   "detail": "🏁 سباق الحروف"
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "letterRaceMap",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "letterRaceGame",
+   "detail": "showScreen في السكربت (1)"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "letterRaceGame",
+   "detail": "🌟 أحسنت! أكملت المستوى"
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "letterRaceGame",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "matchingModes",
+   "detail": "لعبة المطابقة"
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "matchingModes",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "additionHeroes",
+   "detail": "showScreen في السكربت (1)"
+  },
+  {
+   "kind": "بلا عنوان داخلي (h1/h2/h3)",
+   "id": "additionHeroes",
+   "detail": ""
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "additionHeroes",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "knightGame",
+   "detail": "showScreen في السكربت (1)"
+  },
+  {
+   "kind": "بلا عنوان داخلي (h1/h2/h3)",
+   "id": "knightGame",
+   "detail": ""
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "knightGame",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "qafizGame",
+   "detail": "showScreen في السكربت (1)"
+  },
+  {
+   "kind": "بلا عنوان داخلي (h1/h2/h3)",
+   "id": "qafizGame",
+   "detail": ""
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "readingLettersRace",
+   "detail": "عبر متغيّر: SCREEN"
+  },
+  {
+   "kind": "بلا عنوان داخلي (h1/h2/h3)",
+   "id": "readingLettersRace",
+   "detail": ""
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "readingLettersRace",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "submarineGame",
+   "detail": "showScreen في السكربت (1)"
+  },
+  {
+   "kind": "بلا عنوان داخلي (h1/h2/h3)",
+   "id": "submarineGame",
+   "detail": ""
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "submarineGame",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "matchingGame",
+   "detail": "showScreen في السكربت (1)"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "matchingGame",
+   "detail": ""
+  },
+  {
+   "kind": "بلا عنوان داخلي (h1/h2/h3)",
+   "id": "matchingGame",
+   "detail": ""
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "matchingGame",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "matchingLettersGame",
+   "detail": "showScreen في السكربت (1)"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "matchingLettersGame",
+   "detail": "🔤 حرف ↔ حرف"
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "matchingLettersGame",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "matchingQuantityGame",
+   "detail": "showScreen في السكربت (1)"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "matchingQuantityGame",
+   "detail": "🔢 رقم ↔ كمية"
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "matchingQuantityGame",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "matchingPictureGame",
+   "detail": "showScreen في السكربت (1)"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "matchingPictureGame",
+   "detail": "🖼️ حرف ↔ صورة"
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "matchingPictureGame",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "matchingPictureWordGame",
+   "detail": "showScreen في السكربت (1)"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "matchingPictureWordGame",
+   "detail": "📝 صورة ↔ كلمة"
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "matchingPictureWordGame",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "ajHome",
+   "detail": "showScreen في السكربت (2)"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "ajHome",
+   "detail": "أرقامي الجميلة"
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "ajHome",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "ajPlay",
+   "detail": "showScreen في السكربت (1)"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "ajPlay",
+   "detail": ""
+  },
+  {
+   "kind": "بلا عنوان داخلي (h1/h2/h3)",
+   "id": "ajPlay",
+   "detail": ""
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "ajPlay",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "zooGame",
+   "detail": "showScreen في السكربت (2)"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "zooGame",
+   "detail": "🐾 أصدقاء الحديقة"
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "zooGame",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "wordBuilderGame",
+   "detail": "showScreen في السكربت (1)"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "wordBuilderGame",
+   "detail": "🧱 بنّاء الكلمات"
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "wordBuilderGame",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "sortGame",
+   "detail": "عبر متغيّر: SB_SCREEN"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "sortGame",
+   "detail": "🧺 سلال الفرز"
+  },
+  {
+   "kind": "بلا زر رجوع داخلي",
+   "id": "sortGame",
+   "detail": "يعتمد على nav.js وحده"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "profile",
+   "detail": "👤 ملفي الشخصي"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "teacher",
+   "detail": "👨‍🏫 لوحة المعلم وولي الأمر"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "rewards",
+   "detail": "🏆 مكافآتي"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "certificateView",
+   "detail": "showScreen في السكربت (1)"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "certificateView",
+   "detail": "شهادة تفوّق"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "dailyQuest",
+   "detail": "🗓️ مهمة اليوم"
+  },
+  {
+   "kind": "شاشة فرعية خارج وجهات التنقل الـ18",
+   "id": "assetCredits",
+   "detail": "showScreen في السكربت (1)"
+  },
+  {
+   "kind": "بلا aria-label",
+   "id": "settings",
+   "detail": "⚙️ الإعدادات"
+  },
+  {
+   "kind": "بلا عنوان داخلي (h1/h2/h3)",
+   "id": "baytGamesSection",
+   "detail": ""
+  },
+  {
+   "kind": "وجهة عليا بلا استدعاء showScreen مباشر",
+   "id": "letters",
+   "detail": "موجودة في SAFE ولا يوجد لها showScreen نصّي في أي ملف محمّل"
+  }
+ ],
+ "diff_summary": {
+  "بلا aria-label": 37,
+  "بلا زر رجوع داخلي": 26,
+  "شاشة بلا مدخل رصد": 3,
+  "شاشة فرعية خارج وجهات التنقل الـ18": 26,
+  "بلا عنوان داخلي (h1/h2/h3)": 15,
+  "وجهة عليا بلا استدعاء showScreen مباشر": 1
+ }
+}

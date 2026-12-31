@@ -1,0 +1,121 @@
+/* =========================================================
+   states.css — طبقة حالات المكونات الموحّدة
+   منصة «تعلم مع أ/ طه محمد» · فرع dev/ui-design-system
+   ---------------------------------------------------------
+   القياس قبل هذا الملف (style.css كما هو على main):
+     :hover          98 ورودًا في 68 قاعدة   — 45 قيمة transform مختلفة
+     :disabled       68 ورودًا في 43 قاعدة   — ستة أنماط تعتيم مختلفة
+     :focus-visible  57 ورودًا في 27 قاعدة   — 9 حلقات تركيز بألوان وسماكات مختلفة
+     :active         51 ورودًا في 48 قاعدة   — 12 قيمة انضغاط مختلفة
+   لا اصطلاح واحد. هذا الملف يضع الاصطلاح في مكان واحد.
+
+   قاعدتان تحكمان هذا الملف:
+   ١) لا يغيّر شيئًا قائمًا: كل ما هنا إما رمز (متغيّر) أو قاعدة بـ :where()
+      (تخصيص صفر) لا تُطبَّق إلا على عنصر لا تنسيقه أصلاً. أي قاعدة قائمة
+      في style.css تتقدّم عليها دائمًا.
+   ٢) كل رمز هنا مأخوذ من قيمة موجودة فعلًا في style.css ومقيسة، لا من ذوق
+      مصمّم: القيمة الأكثر تكرارًا في التطبيق هي الاصطلاح.
+   ========================================================= */
+
+:root {
+  /* ---------- الحركة عند المرور ---------- */
+  --ui-state-hover-lift: translateY(-2px);            /* ×17 — الأكثر شيوعًا */
+  --ui-state-hover-lift-lg: translateY(-3px);         /* ×7  — بطاقات كبيرة */
+  --ui-state-hover-scale: scale(1.03);                /* ×3  — أزرار دائرية */
+  --ui-state-hover-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); /* ×3 */
+
+  /* ---------- الانضغاط عند اللمس ---------- */
+  --ui-state-press: scale(0.97);                      /* ×12 — الأكثر شيوعًا */
+  --ui-state-press-sink: translateY(2px);             /* ×6  — أزرار مسطّحة */
+
+  /* ---------- الانتقال ---------- */
+  --ui-state-transition-quick: 0.15s;                 /* ×12 */
+  --ui-state-transition-press: transform 0.12s;       /* ×9  */
+  --ui-state-transition-full:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;                      /* ×5  */
+
+  /* ---------- التعطيل ---------- */
+  --ui-state-disabled-opacity: 0.55;                  /* وسط القيم المقيسة .35–.55 */
+  --ui-state-disabled-cursor: not-allowed;
+
+  /* ---------- التركيز بلوحة المفاتيح ----------
+     الحلقة الفعلية في التطبيق اليوم: 4px #0b3d91 (ui2.css، على
+     body[data-ui="v2"]). وقاعدة style.css تعلن #ff6f00 لعناصر أ/زر/حقل فقط
+     وهي تُغلَب عليها. الرمز هنا يوحّد الاسم على القيمة الفعلية. */
+  --ui-focus-ring: #0b3d91;
+  --ui-focus-ring-legacy: #ff6f00;
+  --ui-focus-ring-width: 4px;
+  --ui-focus-ring-offset: 3px;
+  --ui-focus-ring-width-compact: 3px;                 /* للعناصر الصغيرة: ×15 قاعدة قائمة */
+  --ui-focus-ring-offset-compact: 2px;
+}
+
+/* =========================================================
+   عقد الحالات — ما يجب أن يفعله كل مكوّن تفاعلي
+   ---------------------------------------------------------
+   hover      : إما رفع (--ui-state-hover-lift) أو تظليل خلفية، وليس الاثنان معًا.
+   active     : انضغاط (--ui-state-press) أو هبوط (--ui-state-press-sink)، درجة واحدة فقط.
+   focus-visible : حلقة ظاهرة دائمًا (--ui-focus-ring)، ولا يُستخدم :focus بدلًا منها.
+   disabled   : إمّا تعتيم (opacity) أو تبديل لون/خلفية — وليس الاثنان، ولا "بلا شيء".
+   الانتقال   : --ui-state-transition-quick أو --ui-state-transition-press، لا قيم حرة.
+   اللمس      : لا تُبنَ وظيفة على hover وحده؛ لكل تأثير hover بديل ظاهر باللمس.
+   ========================================================= */
+
+/* ---------- سدّ فجوات التركيز ----------
+   الحلقة العامة في التطبيق مشروطة بوضع الواجهة v2 (ui2.css). حين يُطفئ المستخدم
+   هذا الوضع (ui2.js يحذف data-ui) لا تبقى إلا قاعدة style.css الضيقة
+   (a, button, input, .option). هذه القاعدة تملأ الفراغ هناك فقط:
+   :where() تخصيصها صفر، فكل قاعدة قائمة تتقدّم عليها دائمًا.
+   مُتحقَّق منه: ٧٠ عنصرًا في ٦ شاشات بالتنقل بلوحة المفاتيح — صفر تغيير في
+   الحلقات القائمة (انظر FONTS/STATES في docs). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--ui-focus-ring-width) solid var(--ui-focus-ring);
+  outline-offset: var(--ui-focus-ring-offset);
+}
+
+/* لا حلقة على شاشة كاملة (نفس سلوك style.css القائم) */
+:where(.screen):focus-visible {
+  outline: none;
+}
+
+/* الوضع عالي التباين في ويندوز: حلقة النظام لا لوننا */
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- أدوات اختيارية للمكونات الجديدة (لا يستخدمها كود قائم) ----------
+   لا تُطبَّق على أي عنصر في التطبيق الحالي؛ للمكوّنات التي تُبنى بعد هذا الفرع. */
+.ui-interactive {
+  transition: var(--ui-state-transition-quick);
+}
+
+.ui-interactive:hover {
+  transform: var(--ui-state-hover-lift);
+}
+
+.ui-interactive:active {
+  transform: var(--ui-state-press);
+}
+
+.ui-interactive:disabled,
+.ui-interactive[aria-disabled="true"] {
+  opacity: var(--ui-state-disabled-opacity);
+  cursor: var(--ui-state-disabled-cursor);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-interactive {
+    transition: none;
+  }
+
+  .ui-interactive:hover,
+  .ui-interactive:active {
+    transform: none;
+  }
+}
