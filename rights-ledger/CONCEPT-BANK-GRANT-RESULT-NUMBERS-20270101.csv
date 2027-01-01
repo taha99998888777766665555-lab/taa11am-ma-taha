@@ -1,0 +1,356 @@
+﻿grant_key,entity_type,concept_id,status,note
+concept:number:0,concept,CNC-ba1c6v6eyb-z,existing,عدد مفرد
+concept:number:1,concept,CNC-gay9nr38dm-4,existing,عدد مفرد
+concept:number:2,concept,CNC-br09fjjk73-0,existing,عدد مفرد
+concept:number:3,concept,CNC-dvb22hasnz-m,existing,عدد مفرد
+concept:number:4,concept,CNC-7g4t8w3cve-p,existing,عدد مفرد
+concept:number:5,concept,CNC-rkab24rj77-y,existing,عدد مفرد
+concept:number:6,concept,CNC-q3nd7vbfhm-j,existing,عدد مفرد
+concept:number:7,concept,CNC-dwhnzrd3ss-w,existing,عدد مفرد
+concept:number:8,concept,CNC-m2kb3mtejv-h,existing,عدد مفرد
+concept:number:9,concept,CNC-perxzz9t9v-8,existing,عدد مفرد
+concept:number:10,concept,CNC-849pvddah4-v,existing,عدد مفرد
+concept:number:11,concept,CNC-r2wfawkgqm-s,existing,عدد مفرد
+concept:number:12,concept,CNC-nw157sgykc-q,existing,عدد مفرد
+concept:number:13,concept,CNC-ewj89sjej9-0,existing,عدد مفرد
+concept:number:14,concept,CNC-qtfnp5mbb4-y,existing,عدد مفرد
+concept:number:15,concept,CNC-6wt5n6vnt5-5,existing,عدد مفرد
+concept:number:16,concept,CNC-6aqn6en6zg-p,existing,عدد مفرد
+concept:number:17,concept,CNC-td3r8641rm-4,existing,عدد مفرد
+concept:number:18,concept,CNC-yw3095wyqd-6,existing,عدد مفرد
+concept:number:19,concept,CNC-czewcxgq21-9,existing,عدد مفرد
+concept:number:20,concept,CNC-9gb7rxzt79-5,existing,عدد مفرد
+concept:number:21,concept,CNC-mtaewerrsy-a,granted,عدد مفرد
+concept:number:22,concept,CNC-mn5rthytgn-g,granted,عدد مفرد
+concept:number:23,concept,CNC-nx1z0aknbb-z,granted,عدد مفرد
+concept:number:24,concept,CNC-6y1abjhhav-e,granted,عدد مفرد
+concept:number:25,concept,CNC-29zyhbevwa-h,granted,عدد مفرد
+concept:number:26,concept,CNC-jdkpq9fwnv-h,granted,عدد مفرد
+concept:number:27,concept,CNC-eqhxb3a8bj-0,granted,عدد مفرد
+concept:number:28,concept,CNC-qbv3jmbtq8-f,granted,عدد مفرد
+concept:number:29,concept,CNC-taq5nrvyda-x,granted,عدد مفرد
+concept:number:30,concept,CNC-14y5k5tzqx-a,granted,عدد مفرد
+concept:number:31,concept,CNC-s69087x09c-x,granted,عدد مفرد
+concept:number:32,concept,CNC-wjb983yez2-3,granted,عدد مفرد
+concept:number:33,concept,CNC-cr7m2789pw-a,granted,عدد مفرد
+concept:number:34,concept,CNC-fgtw5fhap4-c,granted,عدد مفرد
+concept:number:35,concept,CNC-25pawvvcvq-h,granted,عدد مفرد
+concept:number:36,concept,CNC-81ndp72b52-k,granted,عدد مفرد
+concept:number:37,concept,CNC-zky5m426wd-2,granted,عدد مفرد
+concept:number:38,concept,CNC-15w69yqjsw-s,granted,عدد مفرد
+concept:number:39,concept,CNC-7586tynxdd-0,granted,عدد مفرد
+concept:number:40,concept,CNC-t1qywgwaf8-7,granted,عدد مفرد
+concept:number:41,concept,CNC-ka30e87chj-v,granted,عدد مفرد
+concept:number:42,concept,CNC-fjvbfp5akr-4,granted,عدد مفرد
+concept:number:43,concept,CNC-ys9pt78nna-7,granted,عدد مفرد
+concept:number:44,concept,CNC-5g3k6aycj6-v,granted,عدد مفرد
+concept:number:45,concept,CNC-106z2mvxa0-7,granted,عدد مفرد
+concept:number:46,concept,CNC-5jcvn88jq0-0,granted,عدد مفرد
+concept:number:47,concept,CNC-6rgh4qf1h1-k,granted,عدد مفرد
+concept:number:48,concept,CNC-m20wyrvhxm-q,granted,عدد مفرد
+concept:number:49,concept,CNC-7s5de4vfc3-g,granted,عدد مفرد
+concept:number:50,concept,CNC-sh1d3ttccw-e,granted,عدد مفرد
+concept:number:51,concept,CNC-k92swctade-1,granted,عدد مفرد
+concept:number:52,concept,CNC-t82t9j9kq8-y,granted,عدد مفرد
+concept:number:53,concept,CNC-zqbjjakdsj-5,granted,عدد مفرد
+concept:number:54,concept,CNC-59pvcq4dyv-2,granted,عدد مفرد
+concept:number:55,concept,CNC-5tey3zt5zr-0,granted,عدد مفرد
+concept:number:56,concept,CNC-396mj764xt-5,granted,عدد مفرد
+concept:number:57,concept,CNC-ade244n8mf-p,granted,عدد مفرد
+concept:number:58,concept,CNC-reha98fq39-s,granted,عدد مفرد
+concept:number:59,concept,CNC-yned8k9mm5-w,granted,عدد مفرد
+concept:number:60,concept,CNC-3tmxmjba52-c,granted,عدد مفرد
+concept:number:61,concept,CNC-ddm60mdzf2-r,granted,عدد مفرد
+concept:number:62,concept,CNC-czxbf6m0ta-d,granted,عدد مفرد
+concept:number:63,concept,CNC-3c25kxnjxs-v,granted,عدد مفرد
+concept:number:64,concept,CNC-pvzsk3zmh0-7,granted,عدد مفرد
+concept:number:65,concept,CNC-pa758jg1nj-7,granted,عدد مفرد
+concept:number:66,concept,CNC-2jhcexwp9r-9,granted,عدد مفرد
+concept:number:67,concept,CNC-x6dq5f6xk2-7,granted,عدد مفرد
+concept:number:68,concept,CNC-p8b74ey4kr-f,granted,عدد مفرد
+concept:number:69,concept,CNC-dg777tsdf7-r,granted,عدد مفرد
+concept:number:70,concept,CNC-r52pk4xvd6-2,granted,عدد مفرد
+concept:number:71,concept,CNC-m44edd365c-g,granted,عدد مفرد
+concept:number:72,concept,CNC-e173hp65j7-v,granted,عدد مفرد
+concept:number:73,concept,CNC-z036vsm1f0-f,granted,عدد مفرد
+concept:number:74,concept,CNC-yern9nqnjt-7,granted,عدد مفرد
+concept:number:75,concept,CNC-k39j0rcqkq-0,granted,عدد مفرد
+concept:number:76,concept,CNC-sbsmv1rcw2-6,granted,عدد مفرد
+concept:number:77,concept,CNC-aksp0ty8jm-2,granted,عدد مفرد
+concept:number:78,concept,CNC-9a9hnzq1yk-b,granted,عدد مفرد
+concept:number:79,concept,CNC-p4j1jg6abs-0,granted,عدد مفرد
+concept:number:80,concept,CNC-rpspfzwdpf-b,granted,عدد مفرد
+concept:number:81,concept,CNC-4r7arbwgfk-b,granted,عدد مفرد
+concept:number:82,concept,CNC-3vch0nvk9j-g,granted,عدد مفرد
+concept:number:83,concept,CNC-90dazqd6j8-h,granted,عدد مفرد
+concept:number:84,concept,CNC-ggc5j71ktd-e,granted,عدد مفرد
+concept:number:85,concept,CNC-eeck8wecrf-h,granted,عدد مفرد
+concept:number:86,concept,CNC-rdmtmrdn0g-4,granted,عدد مفرد
+concept:number:87,concept,CNC-m34fc4ncf7-d,granted,عدد مفرد
+concept:number:88,concept,CNC-hd7ahg82xg-1,granted,عدد مفرد
+concept:number:89,concept,CNC-kzm1n1za9z-7,granted,عدد مفرد
+concept:number:90,concept,CNC-j8x2pnkzj4-b,granted,عدد مفرد
+concept:number:91,concept,CNC-9vp1g74ebq-b,granted,عدد مفرد
+concept:number:92,concept,CNC-efyz5wds34-0,granted,عدد مفرد
+concept:number:93,concept,CNC-xtrkc6592f-f,granted,عدد مفرد
+concept:number:94,concept,CNC-8q8nhdwb28-t,granted,عدد مفرد
+concept:number:95,concept,CNC-vpnp3k3q2p-h,granted,عدد مفرد
+concept:number:96,concept,CNC-r9dqa492gx-f,granted,عدد مفرد
+concept:number:97,concept,CNC-rzarmf44z8-c,granted,عدد مفرد
+concept:number:98,concept,CNC-xjwwxsak7g-0,granted,عدد مفرد
+concept:number:99,concept,CNC-1a16hdryp5-t,granted,عدد مفرد
+concept:number:100,concept,CNC-87hn8445bw-k,granted,عدد مفرد
+recording:file:assets/audio/educational/math/nl_arrived.mp3,recording,REC-x5trj5j9sf-1,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/nl_arrived.mp3:وَصَلْنَا إِلَى,pronunciation,PRN-ztgdgvzwfq-6,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/nl_go_back.mp3,recording,REC-xqsta74d3j-4,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/nl_go_back.mp3:وَارْجِعْ لِلْخَلْفْ,pronunciation,PRN-5tnswq2vgt-3,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/nl_start_from.mp3,recording,REC-40835qcb8s-g,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/nl_start_from.mp3:اِبْدَأْ مِنْ,pronunciation,PRN-awx95erhfp-m,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/nl_step_one.mp3,recording,REC-b5693e6yfe-j,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/nl_step_one.mp3:خَطْوَةً وَاحِدَة,pronunciation,PRN-v7cprthezs-8,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/nl_step_two.mp3,recording,REC-cy0v23amye-7,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/nl_step_two.mp3:خَطْوَتَيْنِ,pronunciation,PRN-pe44bemmka-b,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/nl_steps.mp3,recording,REC-g8gben3e39-h,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/nl_steps.mp3:خُطُوَاتْ,pronunciation,PRN-bvw09xq49f-f,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/op_minus.mp3,recording,REC-na1092dn60-n,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/op_minus.mp3:نَاقِصْ,pronunciation,PRN-xfntfxd22m-q,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/op_plus.mp3,recording,REC-gk1p9ghb8v-t,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/op_plus.mp3:زَائِدْ,pronunciation,PRN-zpc66pk4n3-0,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/q_equals_how_many.mp3,recording,REC-3hx4bbakgk-8,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/q_equals_how_many.mp3:يُسَاوِي كَمْ؟,pronunciation,PRN-73v280pzj9-k,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/q_missing_number.mp3,recording,REC-3ehgdk7nfn-e,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/q_missing_number.mp3:مَا هُوَ العَدَدُ المَفْقُودْ؟,pronunciation,PRN-y8qd1vjv20-d,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/q_picture_sum.mp3,recording,REC-mxqh59gbkx-j,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/q_picture_sum.mp3:كَمْ مَجْمُوعُ هَذِهِ الصُّوَرْ؟,pronunciation,PRN-b3fy2s7xsn-s,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/q_tenframe_left.mp3,recording,REC-hj1zt6br4n-m,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/q_tenframe_left.mp3:كَمْ قُرْصًا بَقِيَ؟,pronunciation,PRN-mtqpqjv30q-p,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/remain_bus.mp3,recording,REC-fz0xp0xkxb-w,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/remain_bus.mp3:كَمْ رَاكِبًا بَقِيَ فِي الحَافِلَة؟,pronunciation,PRN-3y74791tx2-4,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/remain_carrot.mp3,recording,REC-f254mff7az-r,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/remain_carrot.mp3:كَمْ جَزَرَةً بَقِيَتْ؟,pronunciation,PRN-2zkdys400d-e,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/remove_only_pre.mp3,recording,REC-ceqjqq1p3g-v,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/remove_only_pre.mp3:أَزِلْ,pronunciation,PRN-6pd4h5twbt-g,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_balloon_post.mp3,recording,REC-r23pyh8ww1-e,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_balloon_post.mp3:مِنَ البَالُونَاتْ,pronunciation,PRN-69xew8exs3-3,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_balloon_pre.mp3,recording,REC-41ak7pffzk-4,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_balloon_pre.mp3:فَرْقِعْ,pronunciation,PRN-xcj683bznc-e,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_bird_post.mp3,recording,REC-1wzmj8x836-9,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_bird_post.mp3:مِنَ العَصَافِيرِ لِتَطِيرَ بَعِيدًا,pronunciation,PRN-shffz3h7a5-3,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_bird_pre.mp3,recording,REC-gm7j82xr94-4,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_bird_pre.mp3:اِضْغَطْ عَلَى,pronunciation,PRN-2mm1ck09bt-y,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_bus_post.mp3,recording,REC-v4whkn4y9x-e,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_bus_post.mp3:مِنَ الرُّكَّابِ مِنَ الحَافِلَة,pronunciation,PRN-3xzpp8rwc3-s,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_bus_pre.mp3,recording,REC-af0a8nm5mg-n,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_bus_pre.mp3:أَنْزِلْ,pronunciation,PRN-f1bvw4b4b0-9,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_carrot_post.mp3,recording,REC-bf80nv12z2-5,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_carrot_post.mp3:مِنَ الجَزَرْ,pronunciation,PRN-favbbqa1zx-z,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_carrot_pre.mp3,recording,REC-40546ngc29-j,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_carrot_pre.mp3:أَطْعِمِ الأَرْنَبَ وَأَزِلْ,pronunciation,PRN-ek2r31z5zt-2,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add1_p1.mp3,recording,REC-rr5pe8jcqb-q,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add1_p1.mp3:عِنْدَ أَحْمَدْ,pronunciation,PRN-at475jby6a-s,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add1_p2.mp3,recording,REC-d4jbh7vp8g-2,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add1_p2.mp3:تُفَّاحَاتْ، وَأَعْطَتْهُ أُمُّهْ,pronunciation,PRN-w2jcswb7qg-p,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add1_p3.mp3,recording,REC-3n350mapkk-r,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add1_p3.mp3:تُفَّاحَاتٍ أُخْرَى. كَمْ تُفَّاحَةً أَصْبَحَتْ مَعَهْ؟,pronunciation,PRN-8emtbm1q7t-g,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add2_p1.mp3,recording,REC-casfdc9npk-j,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add2_p1.mp3:فِي الحَدِيقَة,pronunciation,PRN-rbnbt32pf3-7,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add2_p2.mp3,recording,REC-j77t1jj1p7-q,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add2_p2.mp3:عُصْفُورْ، وَجَاءَ,pronunciation,PRN-q94z1enphx-z,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add2_p3.mp3,recording,REC-s34zqpj8mc-z,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add2_p3.mp3:عُصْفُورٌ آخَرْ. كَمْ عُصْفُورًا فِي الحَدِيقَةِ الآنَ؟,pronunciation,PRN-fy2vwzg5sh-x,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add3_p1.mp3,recording,REC-2e25khh0mh-9,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add3_p1.mp3:مَعَ سَارَة,pronunciation,PRN-b3hvr58jgc-d,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add3_p2.mp3,recording,REC-gww4efkq17-f,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add3_p2.mp3:بَالُونَاتْ، وَاشْتَرَتْ,pronunciation,PRN-j4xvh9ht3n-k,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add3_p3.mp3,recording,REC-zf1bdvhs6r-b,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add3_p3.mp3:بَالُونَاتٍ جَدِيدَة. كَمْ بَالُونَةً أَصْبَحَ مَعَهَا؟,pronunciation,PRN-zb2jppd0gd-s,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add4_p1.mp3,recording,REC-0sd4tpseqy-0,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add4_p1.mp3:عِنْدَ البَائِعْ,pronunciation,PRN-cnj0pwzav5-7,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add4_p2.mp3,recording,REC-bwxjtkcvxh-8,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add4_p2.mp3:كُتُبْ، وَأَحْضَرَ,pronunciation,PRN-9yvt6kj567-7,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add4_p3.mp3,recording,REC-fkfnmwkq9c-z,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add4_p3.mp3:كُتُبٍ أُخْرَى. كَمْ كِتَابًا أَصْبَحَ عِنْدَهْ؟,pronunciation,PRN-0ahd12ksgp-w,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add5_p1.mp3,recording,REC-ka1weyc4g2-3,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add5_p1.mp3:فِي الحَوْضْ,pronunciation,PRN-r92p5zr6hy-f,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add5_p2.mp3,recording,REC-7kste91twy-j,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add5_p2.mp3:سَمَكَة، وَأَضَافَ خَالِدْ,pronunciation,PRN-d2czpbzqrf-q,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add5_p3.mp3,recording,REC-cdgn69f40p-t,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add5_p3.mp3:سَمَكَاتْ. كَمْ سَمَكَةً فِي الحَوْضِ الآنَ؟,pronunciation,PRN-gjnsv67cs8-v,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub1_p1.mp3,recording,REC-66g24px35h-k,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub1_p1.mp3:كَانَ فِي الشَّجَرَة,pronunciation,PRN-4v9s4h8hr5-m,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub1_p2.mp3,recording,REC-b891kygdhz-b,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub1_p2.mp3:عَصَافِيرْ، طَارَ مِنْهَا,pronunciation,PRN-02kkgevb87-7,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub1_p3.mp3,recording,REC-2z6t7748jp-r,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub1_p3.mp3:كَمْ عُصْفُورًا بَقِيَ؟,pronunciation,PRN-nh2fbqtrx1-p,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub2_p1.mp3,recording,REC-z9z4h1e5br-d,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub2_p1.mp3:عِنْدَ سَارَة,pronunciation,PRN-q8xd4wadvm-e,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub2_p2.mp3,recording,REC-zyhgjf4x5f-0,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub2_p2.mp3:تُفَّاحَاتْ، أَخَذَتْ مِنْهَا أُخْتُهَا,pronunciation,PRN-xq1k1d411g-h,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub2_p3.mp3,recording,REC-xwrj2bzr3x-y,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub2_p3.mp3:كَمْ تُفَّاحَةً بَقِيَتْ مَعَهَا؟,pronunciation,PRN-dg7ytrsetz-2,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub3_p1.mp3,recording,REC-0wb5x1sh1d-x,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub3_p1.mp3:كَانَ مَعَ أَحْمَدْ,pronunciation,PRN-5scw19mdcn-f,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub3_p2.mp3,recording,REC-m4rqs18d3f-b,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub3_p2.mp3:بَالُونَاتْ، اخْتَفَتْ مِنْهَا,pronunciation,PRN-gvdt80xd8q-n,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub3_p3.mp3,recording,REC-hr0mksmj0d-v,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub3_p3.mp3:كَمْ بَالُونَةً بَقِيَتْ؟,pronunciation,PRN-rwcayd5xqw-9,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub4_p1.mp3,recording,REC-7h19r1dg8g-8,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub4_p1.mp3:عِنْدَ خَالِدْ,pronunciation,PRN-kvgjm69d3w-t,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub4_p2.mp3,recording,REC-r2fbsczj08-a,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub4_p2.mp3:حَلْوَيَاتْ، أَكَلَ مِنْهَا,pronunciation,PRN-y9r9sxdx1b-r,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub4_p3.mp3,recording,REC-xxmhej2y1x-9,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub4_p3.mp3:كَمْ حَلْوَى بَقِيَتْ؟,pronunciation,PRN-azr55acdyw-j,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub5_p1.mp3,recording,REC-95qav6ps6w-j,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub5_p1.mp3:كَانَتْ فِي المَوْقِفْ,pronunciation,PRN-g05gh08b4e-b,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub5_p2.mp3,recording,REC-7tx4c60vs7-r,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub5_p2.mp3:سَيَّارَاتْ، غَادَرَتْ مِنْهَا,pronunciation,PRN-n74z92yv73-2,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub5_p3.mp3,recording,REC-agrr03ehde-6,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub5_p3.mp3:كَمْ سَيَّارَةً بَقِيَتْ؟,pronunciation,PRN-hnd9arfp5f-v,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/tenframe_intro.mp3,recording,REC-cg3kc93fh7-p,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/tenframe_intro.mp3:إِطَارُ العَشَرَة,pronunciation,PRN-vf7wjaxxsd-1,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/tenframe_remove_post.mp3,recording,REC-egm7dagcrg-2,existing,ملف قائم في المستودع
+pron:assets/audio/educational/math/tenframe_remove_post.mp3:مِنَ الأَقْرَاصِ المُمْتَلِئَة,pronunciation,PRN-8htt06fdht-9,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/and_tens_40.mp3,recording,REC-mq30c7518x-x,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/and_tens_40.mp3:وَأَرْبَعُونْ,pronunciation,PRN-fzc98wc4pg-p,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/and_tens_50.mp3,recording,REC-5spccjjmnr-k,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/and_tens_50.mp3:وَخَمْسُونْ,pronunciation,PRN-6f0r7bw51t-s,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/and_tens_60.mp3,recording,REC-sm0c6j5bgh-7,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/and_tens_60.mp3:وَسِتُّونْ,pronunciation,PRN-t0drf68372-a,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/and_tens_70.mp3,recording,REC-gr8vm8k6td-g,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/and_tens_70.mp3:وَسَبْعُونْ,pronunciation,PRN-awjhje2524-h,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/and_tens_80.mp3,recording,REC-4y7e6fddz8-6,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/and_tens_80.mp3:وَثَمَانُونْ,pronunciation,PRN-bnevm2cy5p-z,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/and_tens_90.mp3,recording,REC-fr6bts5yqs-8,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/and_tens_90.mp3:وَتِسْعُونْ,pronunciation,PRN-egj036v0mb-d,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_00.mp3,recording,REC-jhe0rh09vq-m,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_00.mp3:صِفْرْ,pronunciation,PRN-05tyvhrbnc-9,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_01.mp3,recording,REC-83p81wzmra-9,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_01.mp3:واحد,pronunciation,PRN-jwmb1k5yec-9,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_02.mp3,recording,REC-7x7jvmfrkd-a,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_02.mp3:اثنان,pronunciation,PRN-v7hxnzf3mr-f,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_03.mp3,recording,REC-ckj3964bxq-v,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_03.mp3:ثلاثة,pronunciation,PRN-kfhsmh66cz-5,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_04.mp3,recording,REC-ber36ab9vs-e,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_04.mp3:أربعة,pronunciation,PRN-5t8df2anga-n,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_05.mp3,recording,REC-345v10099r-b,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_05.mp3:خمسة,pronunciation,PRN-cnbd7q9swz-8,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_06.mp3,recording,REC-s4hd0q4c8r-x,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_06.mp3:ستة,pronunciation,PRN-v5ngrhzkc3-m,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_07.mp3,recording,REC-r3qgzw0rjz-n,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_07.mp3:سبعة,pronunciation,PRN-7nyxzjbygw-2,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_08.mp3,recording,REC-abjk17shfr-p,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_08.mp3:ثمانية,pronunciation,PRN-9q58z7mpn0-v,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_09.mp3,recording,REC-j758kf9db2-x,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_09.mp3:تسعة,pronunciation,PRN-tqn2pe0ydr-x,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_10.mp3,recording,REC-fyjzxj7ar4-j,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_10.mp3:عشرة,pronunciation,PRN-h81dz9h5ww-k,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_100.mp3,recording,REC-y2xmc6z7e4-q,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_100.mp3:مِئَة,pronunciation,PRN-259ebt8cmp-h,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_11.mp3,recording,REC-vv3075esfn-n,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_11.mp3:أحد عشر,pronunciation,PRN-6yfqxetryx-d,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_12.mp3,recording,REC-py3172r5wm-s,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_12.mp3:اثنا عشر,pronunciation,PRN-7xp0j10jww-y,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_13.mp3,recording,REC-f55afv6am1-c,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_13.mp3:ثلاثة عشر,pronunciation,PRN-204yv9va6a-1,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_14.mp3,recording,REC-zv06p463mq-6,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_14.mp3:أربعة عشر,pronunciation,PRN-tcwcv6qk83-q,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_15.mp3,recording,REC-sezp4f1qky-5,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_15.mp3:خمسة عشر,pronunciation,PRN-xrgzc3vnha-0,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_16.mp3,recording,REC-w34j0ae1mp-3,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_16.mp3:ستة عشر,pronunciation,PRN-jpm26wj0ef-h,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_17.mp3,recording,REC-t062hecrcm-w,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_17.mp3:سبعة عشر,pronunciation,PRN-ccvwq2qbkf-n,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_18.mp3,recording,REC-3k7n70jc9p-q,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_18.mp3:ثمانية عشر,pronunciation,PRN-be6z1jfxh6-3,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_19.mp3,recording,REC-k6xhntdb3m-c,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_19.mp3:تسعة عشر,pronunciation,PRN-21p2emvzr4-r,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_20.mp3,recording,REC-hhkk0j8ad0-r,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_20.mp3:عشرون,pronunciation,PRN-1ch7xtj9f4-1,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_21.mp3,recording,REC-wsdkarxfrm-x,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_21.mp3:واحد وعشرون,pronunciation,PRN-vgvfjxnnjt-8,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_22.mp3,recording,REC-6km9sqh567-5,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_22.mp3:اثنان وعشرون,pronunciation,PRN-87era1tka1-1,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_23.mp3,recording,REC-sf4x6d1v2e-q,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_23.mp3:ثلاثة وعشرون,pronunciation,PRN-d0m94p8bsb-v,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_24.mp3,recording,REC-1ragsyn0gf-g,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_24.mp3:أربعة وعشرون,pronunciation,PRN-th9aqsj65j-e,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_25.mp3,recording,REC-yb9qfaw3v7-y,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_25.mp3:خمسة وعشرون,pronunciation,PRN-5dn0pzevgn-s,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_26.mp3,recording,REC-6z6n2eh1g3-c,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_26.mp3:ستة وعشرون,pronunciation,PRN-91fxh42j0b-w,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_27.mp3,recording,REC-1sytt7yhdy-k,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_27.mp3:سبعة وعشرون,pronunciation,PRN-srtr1abq40-r,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_28.mp3,recording,REC-wmx0t2kmwf-q,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_28.mp3:ثمانية وعشرون,pronunciation,PRN-zj48hf16nf-z,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_29.mp3,recording,REC-bqtjw4sj9k-r,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_29.mp3:تسعة وعشرون,pronunciation,PRN-ykgcq9hwgx-d,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_30.mp3,recording,REC-nz6wtsnxq8-y,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_30.mp3:ثلاثون,pronunciation,PRN-04sth5ws0m-s,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_31.mp3,recording,REC-0tnassps1g-g,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_31.mp3:واحد وثلاثون,pronunciation,PRN-mgnmc6gqfa-d,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_32.mp3,recording,REC-dg7rwkynj7-s,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_32.mp3:اثنان وثلاثون,pronunciation,PRN-7cjxpe1x50-y,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_33.mp3,recording,REC-3j15yjt5hf-4,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_33.mp3:ثلاثة وثلاثون,pronunciation,PRN-kthtft9nm4-3,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_34.mp3,recording,REC-bg0f0t2bns-q,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_34.mp3:أربعة وثلاثون,pronunciation,PRN-s1cv7682vq-a,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_35.mp3,recording,REC-p324yp20wq-k,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_35.mp3:خمسة وثلاثون,pronunciation,PRN-mbtk4e9ys7-s,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_36.mp3,recording,REC-bwyty27zsh-j,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_36.mp3:ستة وثلاثون,pronunciation,PRN-m9awvenfc9-q,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_37.mp3,recording,REC-ghyfafr1zf-8,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_37.mp3:سبعة وثلاثون,pronunciation,PRN-2m1gk1wdp4-3,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_38.mp3,recording,REC-nxp0b553e4-y,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_38.mp3:ثمانية وثلاثون,pronunciation,PRN-16x8f338a6-3,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_39.mp3,recording,REC-bm8vyjr9d3-k,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_39.mp3:تسعة وثلاثون,pronunciation,PRN-v4cm1xqw0b-g,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_40.mp3,recording,REC-zws934rq0v-j,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_40.mp3:أربعون,pronunciation,PRN-q45zczr031-4,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_50.mp3,recording,REC-jzte8ec6fh-y,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_50.mp3:خَمْسُونْ,pronunciation,PRN-4g841hapye-y,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_60.mp3,recording,REC-1yjfw0r3r3-8,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_60.mp3:سِتُّونْ,pronunciation,PRN-kdtyqwacra-7,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_70.mp3,recording,REC-ady39qfprh-k,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_70.mp3:سَبْعُونْ,pronunciation,PRN-p4qmd2c9h1-p,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_80.mp3,recording,REC-rs3620jckh-z,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_80.mp3:ثَمَانُونْ,pronunciation,PRN-4y7vcf7ncf-9,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_90.mp3,recording,REC-gp57ja2hag-4,existing,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_90.mp3:تِسْعُونْ,pronunciation,PRN-nv7z366qj3-8,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/ahsant_ya_batal.mp3,recording,REC-bfta5dyjk5-w,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/ahsant_ya_batal.mp3:أحسنت يا بطل,pronunciation,PRN-a8vty27zn7-r,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/balloon_no_worries_retry.mp3,recording,REC-kw3dpzw9a0-d,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/balloon_no_worries_retry.mp3:لَا بَأْسَ. حَاوِلْ مَرَّةً أُخْرَى,pronunciation,PRN-2b5wjgha21-b,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/balloon_number_game_done.mp3,recording,REC-92phkknjdf-9,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/balloon_number_game_done.mp3:مُمْتَاز! أَنْهَيْتَ لُعْبَة الأَرْقَام,pronunciation,PRN-ppm8pvhh43-6,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/balloon_time_up.mp3,recording,REC-xxf89hyvxx-z,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/balloon_time_up.mp3:اِنْتَهَى الوَقْت,pronunciation,PRN-0sa010859g-x,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/balloon_try_again.mp3,recording,REC-6nn7r3yd1g-f,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/balloon_try_again.mp3:حَاوِلْ مَرَّةً أُخْرَى,pronunciation,PRN-9ck8ymg2jz-q,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/correct_answer.mp3,recording,REC-e3pzzep4zf-z,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/correct_answer.mp3:أحسنت! إجابة صحيحة,pronunciation,PRN-drtcpy846m-a,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/correct_short.mp3,recording,REC-fjh6bqzbb0-a,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/correct_short.mp3:صحيح,pronunciation,PRN-7thz6cvjja-t,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/great_attempt_retry.mp3,recording,REC-sb6mqnf1yk-p,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/great_attempt_retry.mp3:محاولة رائعة، لنحاول مرة أخرى,pronunciation,PRN-qeccq73yzk-n,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/group_locked.mp3,recording,REC-594zebh9zb-2,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/group_locked.mp3:أكمل المجموعة السابقة أولًا لتفتح هذه المجموعة,pronunciation,PRN-kdabjvsa7t-c,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/letter_completed.mp3,recording,REC-r0zfv5ewwt-f,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/letter_completed.mp3:أحسنت! أتممت هذا الحرف بنجاح,pronunciation,PRN-5gsrdraaq8-d,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/level_completed.mp3,recording,REC-fy4q3bpj53-g,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/level_completed.mp3:أحسنت! أكملت المستوى بنجاح,pronunciation,PRN-tryjf5xj4a-f,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/level_locked.mp3,recording,REC-5fqegrwqjy-1,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/level_locked.mp3:أكمل المستوى السابق أولًا لتفتح هذا المستوى,pronunciation,PRN-y1br5h5tpa-m,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/match_game_done.mp3,recording,REC-kzgwp5a1w8-e,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/match_game_done.mp3:أَحْسَنْتَ! أَكْمَلْتَ لُعْبَةَ المُطَابَقَة,pronunciation,PRN-ew2r8gtrms-f,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/match_round_done.mp3,recording,REC-t6f5ypvega-s,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/match_round_done.mp3:أَحْسَنْتَ! أَكْمَلْتَ الجَوْلَة,pronunciation,PRN-d94eqjqf85-c,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/progress_reset.mp3,recording,REC-yq1vmkw6vt-k,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/progress_reset.mp3:تم تصفير المكافآت والإحصائيات,pronunciation,PRN-jwhntj4dt2-r,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/round_completed.mp3,recording,REC-4fx3g53s8r-z,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/round_completed.mp3:أَحْسَنْتَ! أَتْمَمْتَ الجَوْلَةَ بِنَجَاحْ,pronunciation,PRN-w6m5b3zmx3-m,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/time_up.mp3,recording,REC-76scpde3j1-7,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/time_up.mp3:انتهى الوقت,pronunciation,PRN-fez8dkkgbx-w,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/try_again.mp3,recording,REC-s90e8zeaf6-h,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/try_again.mp3:حاول مرة أخرى,pronunciation,PRN-dj6x2ynd84-q,granted,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/writing_done.mp3,recording,REC-5pmnwdy55e-5,existing,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/writing_done.mp3:أحسنت، عمل رائع,pronunciation,PRN-2gj8r37tx1-9,granted,نطق قائم: نص مشكَّل ← ملف
