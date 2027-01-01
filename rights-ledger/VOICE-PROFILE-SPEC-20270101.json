@@ -1,0 +1,281 @@
+{
+ "$comment": "Voice Profile v1 - مواصفة لا تنفيذ. لا معرّفات مكتوبة بيد: voice_id يُمنح من بنك المفاهيم.",
+ "type": "object",
+ "required": [
+  "voice_key",
+  "voice_id",
+  "character_ref",
+  "engine",
+  "reference_sample",
+  "generation_params",
+  "prosody",
+  "styles",
+  "edit_bounds",
+  "rights",
+  "approval",
+  "integrity",
+  "locale",
+  "limits"
+ ],
+ "properties": {
+  "voice_key": {
+   "type": "string",
+   "pattern": "^voice:[a-z_]+:[a-z0-9.]+$",
+   "comment": "المفتاح الوحيد المكتوب بيد"
+  },
+  "voice_id": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^VOX-[0-9a-z]{10}-[0-9a-z]$",
+   "comment": "ممنوح من البنك؛ null حتى المنح"
+  },
+  "character_ref": {
+   "type": "string",
+   "pattern": "^(character:[a-z_]+|unassigned)$"
+  },
+  "engine": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "provider": {
+     "type": "string"
+    },
+    "mode": {
+     "enum": [
+      "tts",
+      "clone",
+      "recorded-human"
+     ]
+    }
+   }
+  },
+  "reference_sample": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "path": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "seconds": {
+     "type": "number"
+    },
+    "sample_rate": {
+     "type": "integer"
+    },
+    "text_spoken": {
+     "type": "string"
+    },
+    "consent_ref": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "generation_params": {
+   "type": "object",
+   "comment": "إعدادات المحرك كما هي + params_hash"
+  },
+  "prosody": {
+   "type": "object",
+   "properties": {
+    "rate_wpm": {
+     "type": "number"
+    },
+    "pitch_semitones": {
+     "type": "number"
+    },
+    "pitch_range_st": {
+     "type": "number"
+    },
+    "energy_db": {
+     "type": "number"
+    },
+    "tone": {
+     "enum": [
+      "neutral",
+      "encourage",
+      "question",
+      "gentle-correction",
+      "narration"
+     ]
+    }
+   }
+  },
+  "styles": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "key": {
+      "type": "string"
+     },
+     "sample_ref": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "edit_bounds": {
+   "type": "object",
+   "properties": {
+    "rate_allow_pct": {
+     "type": "number"
+    },
+    "pitch_allow_st": {
+     "type": "number"
+    },
+    "energy_allow_db": {
+     "type": "number"
+    },
+    "forbidden": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "rights": {
+   "type": "object",
+   "properties": {
+    "rights_status": {
+     "enum": [
+      "approved",
+      "provisional-listening",
+      "pending-listening",
+      "unapproved",
+      "allowlisted",
+      "unclassified"
+     ]
+    },
+    "licence": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "licence_sha256": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "consent_ref": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "territory": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "expiry": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "real_person_clone": {
+     "type": "boolean"
+    }
+   }
+  },
+  "approval": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "enum": [
+      "draft",
+      "pending-listening",
+      "provisional-listening",
+      "approved",
+      "unapproved",
+      "superseded"
+     ]
+    },
+    "approved_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "approved_at": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "listening_ref": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "integrity": {
+   "type": "object",
+   "properties": {
+    "profile_hash": {
+     "type": "string"
+    },
+    "engine_locked": {
+     "type": "boolean"
+    },
+    "created_at": {
+     "type": "string"
+    },
+    "supersedes": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "locale": {
+   "type": "object",
+   "properties": {
+    "locale": {
+     "type": "string"
+    },
+    "register": {
+     "type": "string"
+    },
+    "dialect_policy": {
+     "type": "string"
+    }
+   }
+  },
+  "limits": {
+   "type": "string"
+  }
+ }
+}
