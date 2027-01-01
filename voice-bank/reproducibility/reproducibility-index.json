@@ -1,0 +1,613 @@
+{
+ "generated": "2027-01-02T02:29+03:00",
+ "owner": "voice-factory / models researcher (task agent)",
+ "environment": {
+  "python": "3.10.12",
+  "cpu": "2 vCPU Intel Xeon AVX-512, no GPU/CUDA",
+  "ram_mb": 1982,
+  "numpy": "1.26.4",
+  "torch": "2.14.1+cpu",
+  "librosa": "0.11.0",
+  "soundfile": "0.14.0",
+  "asr": [
+   "faster-whisper base (int8)",
+   "faster-whisper small (int8)"
+  ],
+  "speaker_embedding": "speechbrain/spkrec-ecapa-voxceleb",
+  "notes": "All work local. No owner recording uploaded to any external voice service; the only external call was the VoxCPM2 public demo with one owner-approved sentence."
+ },
+ "experiments": [
+  {
+   "id": "E1-ivc-splitting",
+   "title": "تقطيع تسجيلات ElevenLabs IVC الستة إلى مقاطع",
+   "scripts": [
+    {
+     "path": "/downloads/voice_repro/scripts/ivc_words.py",
+     "sha256": "f64d507b94cfd844df64ab3509266af4f43d4cdccef2c92c118c6cd8faa61ec9",
+     "bytes": 709
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/cut_segments.py",
+     "sha256": "136a92e51834da01ccbb4895db1f1048f83d4f7a848b763659cbe419095132d2",
+     "bytes": 4616
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/downloads/ElevenLabs_2027_01_01T20_03_11_Taha_Mohamed_Arabic_ivc_s75_sim75-97cc60ab.mp3",
+     "sha256": "a521ecf90ebbfee7bd570f46c36762c04c6200c0c2ef09335849f2dfcaf24dda",
+     "bytes": 185791
+    },
+    {
+     "path": "/downloads/ElevenLabs_2027_01_01T20_07_51_Taha_Mohamed_Arabic_ivc_s75_sim75-8e49f97c.mp3",
+     "sha256": "9a8045123cbd0effb52fc3671764af7bf5b0aaff6757f56d14395ef0cf6be475",
+     "bytes": 281504
+    },
+    {
+     "path": "/downloads/ElevenLabs_2027_01_01T20_28_32_Taha_Mohamed_Arabic_ivc_s75_sim75-b1fb5044.mp3",
+     "sha256": "7f390e600fbae7610a90050e397b0a9d5ec93d90df5fe3f4eed8371a03670323",
+     "bytes": 194568
+    },
+    {
+     "path": "/downloads/ElevenLabs_2027_01_01T20_31_52_Taha_Mohamed_Arabic_ivc_s75_sim75-4e6c87c0.mp3",
+     "sha256": "24ab11dd96d4104618428244cfbacba15f1c31e8f86077d087d8a5f470073587",
+     "bytes": 192060
+    },
+    {
+     "path": "/downloads/ElevenLabs_2027_01_01T20_33_16_Taha_Mohamed_Arabic_ivc_s75_sim75-8b62c0a8.mp3",
+     "sha256": "e3e89d4f337f521e86d1639701d1fdb7f216db3519dc01fa70474041b112b7f3",
+     "bytes": 174088
+    },
+    {
+     "path": "/downloads/ElevenLabs_2027_01_01T20_36_34_Taha_Mohamed_Arabic_ivc_s75_sim75-6406f76e.mp3",
+     "sha256": "a74bf3b8bf2539fd24fa9bd244a196fae977891f53f5a37070a5a3fce8e6f738",
+     "bytes": 247231
+    }
+   ],
+   "outputs": [
+    {
+     "path": "/downloads/ivc_segments/map.json",
+     "sha256": "d0f3f6973d1c486c64177765c2c0c812cbeaee431914ad62e1541d6267d0de4a",
+     "bytes": 11935
+    },
+    {
+     "path": "/downloads/ivc_segments/n_01.wav",
+     "sha256": "766fb8b15c67b6d3a1fe97d2ad2a8cc6cb417d9c09be049dfd9397bef7547a56",
+     "bytes": 63548
+    },
+    {
+     "path": "/downloads/ivc_segments/n_05.wav",
+     "sha256": "b3d847fa3ed21119541620e9a15825d81aa2e1c627b78dfb40ccdfa4e8ce6f4e",
+     "bytes": 97946
+    },
+    {
+     "path": "/downloads/ivc_segments/n_09.wav",
+     "sha256": "2a85fe2ccba362488a3fc651d64cdf7b139afef17f3c84bec9a7f41d82d21fdc",
+     "bytes": 81188
+    },
+    {
+     "path": "/downloads/ivc_segments/n_09_wide.wav",
+     "sha256": "1da13d0a81a7222c133117e5886a60ec6db3e461f1e155e370c0ff8d8ac234be",
+     "bytes": 105884
+    },
+    {
+     "path": "/downloads/ivc_segments/d_60.wav",
+     "sha256": "4aa857ad09fa485873919bca64825eac7ad795b7fe350b1e22dcbc3708c04166",
+     "bytes": 91772
+    },
+    {
+     "path": "/downloads/ivc_segments/d_90.wav",
+     "sha256": "613c60141c39fac124dd193152e8ca64c707b51483050a753d2977e7d7f4c3f1",
+     "bytes": 72368
+    },
+    {
+     "path": "/downloads/ivc_segments/d_90b.wav",
+     "sha256": "e66dce34eeeaa1b40d937ca65fbc83eaaa0b3cddc516b1f6386250dd4f2ac414",
+     "bytes": 95298
+    },
+    {
+     "path": "/downloads/ivc_segments/e_60.wav",
+     "sha256": "ba46f2092f0687e8ca86a30dd1ddd4a693951a38cba3efbabc21a51af6a7c481",
+     "bytes": 70604
+    },
+    {
+     "path": "/downloads/ivc_segments/e_80.wav",
+     "sha256": "fe8c530107423e013ec6bf97b2e69d2b4c516f824843a4928995fd03d2f45358",
+     "bytes": 79424
+    }
+   ],
+   "method": "word-level timestamps (faster-whisper base) -> cut at midpoints of inter-word gaps -> trim -42 dB -> 8 ms fades; 44.1 kHz mono",
+   "caveats": "d_90 first cut at 10.78 s, later found truncated; re-cut 9.96-11.04 s (d_90b). Original cut preserved."
+  },
+  {
+   "id": "E2-number-composition",
+   "title": "تركيب الأعداد المركبة 21-99",
+   "scripts": [
+    {
+     "path": "/downloads/voice_repro/scripts/build_numbers.py",
+     "sha256": "604c5970dfb7bf8a63589726156e0652e20ad707c48043bf1ff033c716abeece",
+     "bytes": 3102
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/build2.py",
+     "sha256": "e8061c19743a848f6fefd76c1ef2225a2056a802e4b47731061b114de56031c5",
+     "bytes": 3689
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/join_metrics3.py",
+     "sha256": "19b411547663a47b40692aea7acc58f30b6ff76f92c9d040c07bf39ecf3f4028",
+     "bytes": 2361
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/inspect72.py",
+     "sha256": "a21aecd74018d554414ab89127932b255deae3bb5b8eb45e2774b13b826ee536",
+     "bytes": 2620
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/downloads/ivc_segments/map.json",
+     "sha256": "d0f3f6973d1c486c64177765c2c0c812cbeaee431914ad62e1541d6267d0de4a",
+     "bytes": 11935
+    }
+   ],
+   "outputs": [
+    {
+     "path": "/downloads/numbers_set_72_v3.zip",
+     "sha256": "44ec101337ea18a305f82e5530f391afa91324c9f063772b7932e43dbaabac3f",
+     "bytes": 10724978
+    },
+    {
+     "path": "/downloads/voice_inventory_registration/numbers_set_72_v3.manifest.json",
+     "sha256": "8f091a37097a426123822939d0c119a49e30a25497d4492f3e12b6d38a40dada",
+     "bytes": 31664
+    }
+   ],
+   "method": "unit + waw+tens, 45 ms seam; per-segment loudness -20 dBFS (max +-5 dB), peak ceiling -1.5 dBFS; 66/69/76/88 rebuilt as unit + waw + plain tens (30 ms)",
+   "caveats": "CER is relative to intended text and unstable on 1.5-2.5 s clips; owner ear decides. v2 manifest carried over CER for 92-99; corrected in v3."
+  },
+  {
+   "id": "E3-math-problems",
+   "title": "تركيب مسائل الجمع والطرح بصيغتين",
+   "scripts": [
+    {
+     "path": "/downloads/voice_repro/scripts/build2.py",
+     "sha256": "e8061c19743a848f6fefd76c1ef2225a2056a802e4b47731061b114de56031c5",
+     "bytes": 3689
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/downloads/ivc_segments/map.json",
+     "sha256": "d0f3f6973d1c486c64177765c2c0c812cbeaee431914ad62e1541d6267d0de4a",
+     "bytes": 11935
+    }
+   ],
+   "outputs": [
+    {
+     "path": "/downloads/numbers_out/prob3_full.wav",
+     "sha256": "eb1413561b087a846905d50483e581da02003add2a873af53b9ff8eb7f7f78db",
+     "bytes": 479850
+    },
+    {
+     "path": "/downloads/numbers_out/prob3_q.wav",
+     "sha256": "0ac9271620d360990b9043ccbdbff0883bc9cd4c23a627c495681d5aad562749",
+     "bytes": 500136
+    },
+    {
+     "path": "/downloads/numbers_out/prob_add_full.wav",
+     "sha256": "f436b2142a7ec72497f0742e53d3772bb3a4e3892cd8d83ff4bc7c8abf3512ec",
+     "bytes": 443690
+    },
+    {
+     "path": "/downloads/numbers_out/prob_add_q.wav",
+     "sha256": "09b55af78fa863bc6914de114897dbdc244a12b5207eba742c9f0ef72fc415f6",
+     "bytes": 456038
+    },
+    {
+     "path": "/downloads/numbers_out/prob_sub_full.wav",
+     "sha256": "d654733ffc50be363e557adad45f0b32c75012714e8e2700c48894d8acbf7dd1",
+     "bytes": 440162
+    },
+    {
+     "path": "/downloads/numbers_out/prob_sub_q.wav",
+     "sha256": "e826d2a3f12b5d1520a9c50a2de1a8210e31c3368fd468a6cd58712c0c79fd2b",
+     "bytes": 450746
+    }
+   ],
+   "method": "150 ms around operators, 190 ms before ysawi, 230 ms before the question phrase",
+   "caveats": "prob3 (3+4) drops arbaea in ASR; the arbaea clip is the shortest (1.06 s)."
+  },
+  {
+   "id": "E4-openvoice-conversion",
+   "title": "تحويل صوت المالك إلى هويات OpenVoice V2",
+   "scripts": [
+    {
+     "path": "/downloads/voice_repro/scripts/own_conv_chunked.py",
+     "sha256": "4a1bea6a75722e232f9fc42c9f08906e3e76a9abb0e396ac919bac1a72d09155",
+     "bytes": 1438
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/own_concat2.py",
+     "sha256": "ad31447e63d80c82d89507cd33555ca35fd07b51059f3f894a4124eda07e31bc",
+     "bytes": 2108
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/own_chunk_metrics.py",
+     "sha256": "edefa50f3ab57e65ae32e85c64234f351f7bbba90e42b402dc96928653246b03",
+     "bytes": 2102
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/own_ecapa.py",
+     "sha256": "36c28091721ebbf6b37ba85a3c1e612b0210e24f6f32ee9d4783be6dcdc7e149",
+     "bytes": 1303
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/own_cer5.py",
+     "sha256": "c225ea68af88e0d83f402e76ae0f26cd542cc16ae55eca9843769c87638d257c",
+     "bytes": 1445
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/downloads/own_voice_cmp/00_original.m4a",
+     "sha256": "9d642869d603cf0b6738591d85cc13120b8cdd822f1f929bbf1adfc2aec0ead5",
+     "bytes": 1766364
+    },
+    {
+     "path": "/downloads/voice_repro/refs/id_boy_older_sm3.wav",
+     "sha256": "f46c1c941badf5da217b5c9ba26e09663e33d312ea1f4295b6d3fc5e154917df",
+     "bytes": 328236
+    },
+    {
+     "path": "/downloads/voice_repro/refs/id_girl_older_a000.wav",
+     "sha256": "c5cddced2820cd63752c4b9a1b9100d8050f1b1cddfaa73789f8f9bbd8496eb3",
+     "bytes": 287788
+    },
+    {
+     "path": "/downloads/voice_repro/refs/id_girl_small_sf1_p2.wav",
+     "sha256": "895fe42e1b03bc81ea2315ad3227b9eb769d05281671bdb65d001dfa5fa72e22",
+     "bytes": 330284
+    },
+    {
+     "path": "/downloads/voice_repro/refs/id_boy_small_sm3_p3.wav",
+     "sha256": "75a6a97a79f7c98531e9a24ec9192687b63397269e62512b1acdfb443a52b609",
+     "bytes": 328236
+    }
+   ],
+   "outputs": [
+    {
+     "path": "/downloads/own_voice_cmp/faisal_converted.mp3",
+     "sha256": "cbb8f6048b5c15ca136c14131cfd430993fb7a9f1df83c1a0750f4b92eda40ed",
+     "bytes": 1322572
+    },
+    {
+     "path": "/downloads/own_voice_cmp/maryam_converted.mp3",
+     "sha256": "7c248bb79fd443ecec5c45794d319827e99711dc15b26ea4015dfab31db59f77",
+     "bytes": 1322572
+    },
+    {
+     "path": "/downloads/own_voice_cmp/noor_converted.mp3",
+     "sha256": "2aae5f2dcf6619d7ae270533eeb086ac0dc2f9407738e2c9764df274f0138adb",
+     "bytes": 1322572
+    },
+    {
+     "path": "/downloads/own_voice_cmp/walad_converted.mp3",
+     "sha256": "35d79119359e1e356d55c508f7c7c1e83262f50a427599082a19b6107ecab280",
+     "bytes": 1322572
+    }
+   ],
+   "method": "8 silence-cut chunks converted one at a time (full file OOM-kills at 1.98 GB), 10 ms crossfade, 22.05 -> 24 kHz",
+   "caveats": "r_F0 0.86-0.88 for the older identities, 0.22/-0.16 for the small ones.",
+   "notes": "reference identity clips persisted under voice_repro/refs so the experiment is re-runnable after /tmp is wiped"
+  },
+  {
+   "id": "E5-voxcpm2-voice-design",
+   "title": "اختبار VoxCPM2 لتصميم صوت طفولي (مساحة عامة)",
+   "scripts": [
+    {
+     "path": "/downloads/voice_repro/scripts/vox_test.py",
+     "sha256": "cbd557204635e1a74392f631f53dd5657af5837004778b1fa88a20c08ca669dc",
+     "bytes": 1152
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/vox_retry.py",
+     "sha256": "201f75d4875c888ea6789380213bc1f6e9503658fa2ed349e3fcc09be5927291",
+     "bytes": 1322
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/vox_measure.py",
+     "sha256": "f4e4972241e460515506a8ee348f7301576942511c82ceb75a9ca7fc1341c026",
+     "bytes": 1771
+    }
+   ],
+   "inputs": [
+    {
+     "artifact": "sentence",
+     "value": "أَحْسَنْتَ يَا بَطَلُ، هَيَّا نَتَعَلَّمُ مَعًا",
+     "note": "the only sentence the owner approved for the external service"
+    },
+    {
+     "artifact": "design prompt faisal",
+     "value": "A cheerful, clear, natural young boy's voice, about eight years old, speaking Modern Standard Arabic, warm and encouraging, natural pacing for a children's educational app."
+    },
+    {
+     "artifact": "design prompt noor",
+     "value": "A cute, clear, natural little girl's voice, about six years old, speaking Modern Standard Arabic, sweet and friendly, natural pacing for a children's educational app."
+    }
+   ],
+   "outputs": [
+    {
+     "path": "/downloads/vox/faisal_1.mp3",
+     "sha256": "38f7d5f3384e6c693c21ada42f0e8e7525e26eadc0c0c9b57aadfcbe10f2dbd8",
+     "bytes": 81216
+    },
+    {
+     "path": "/downloads/vox/noor_1.mp3",
+     "sha256": "0f4e41c54a6b2a7f1fb046a9448d5f6f5e87eabe4c639e3f0a30b776a2f5bb05",
+     "bytes": 119808
+    }
+   ],
+   "method": "gradio API /generate on openbmb-voxcpm-demo.hf.space (cpu-basic public queue); 7 attempts, 2 usable",
+   "caveats": "External service. Apache-2.0; OpenBMB/VoxCPM issue #475 registered as an open question.",
+   "notes": "cannot be re-run without a new owner approval: the owner authorised exactly one sentence for the external Space"
+  },
+  {
+   "id": "E6-tinyvoca-generation",
+   "title": "توليد مباشر بأصوات tiny-voca",
+   "scripts": [
+    {
+     "path": "/downloads/voice_repro/scripts/tv_direct.py",
+     "sha256": "1a3f3eb571265e7ad245c367a63beb756e1687661e41c503d19e6a970a565f30",
+     "bytes": 1627
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/tv_allvoices.py",
+     "sha256": "d14be0abe0b7dc99750fd991bb63784ce170aa5791fb997343642de4c718c156",
+     "bytes": 1605
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/tv_identities.py",
+     "sha256": "372f5f38387eeb6d6d14eb5f400ac5809bfef1896b2b1befc0ec52d0ca90b8c3",
+     "bytes": 1290
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/tv_shift.py",
+     "sha256": "cad41c75d4a83937f155f826eb86bc2b7e0d559b57e5a1c914997bf6590321fd",
+     "bytes": 2190
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/downloads/voice_repro/models/tiny-voca-arabic-v2.1.onnx",
+     "sha256": "5e4d26c9188345142080dd84f1382678e8ec066798bdf36607a42ad23ab2d1ca",
+     "bytes": 21374796
+    },
+    {
+     "path": "/downloads/voice_repro/models/tiny-voca-arabic-v2.1.model.json",
+     "sha256": "e622c35c3a872633b6655da174fd20fc26572816f321678c3c379d9f8031a984",
+     "bytes": 871
+    },
+    {
+     "artifact": "weights source",
+     "value": "huggingface.co/oddadmix/tiny-voca-arabic-v2.1 (Apache-2.0)"
+    },
+    {
+     "artifact": "sentence",
+     "value": "هَيَّا نَتَعَلَّمُ حَرْفَ الْبَاءِ مَعًا. الْبَاءُ فِي بَيْتٍ وَبَابٍ وَبَطَّةٍ."
+    }
+   ],
+   "outputs": [
+    {
+     "path": "/downloads/tts_direct/faisal_am6.mp3",
+     "sha256": "5ded7d339df7fbb334358227811d535ef509ac1f8cb2564a22d864cf0e996aa8",
+     "bytes": 128357
+    },
+    {
+     "path": "/downloads/tts_direct/faisal_sm3.mp3",
+     "sha256": "8307ff1cd2390fe0b163ac83ea393f0bc294363731135d6e3855488f339c2586",
+     "bytes": 148837
+    },
+    {
+     "path": "/downloads/tts_direct/noor_pf4.mp3",
+     "sha256": "9bf810149d61a089dbf42f975fcf1aab9b6854db99d47b2f8348151d7de42d0b",
+     "bytes": 115818
+    },
+    {
+     "path": "/downloads/tts_direct/noor_sf1.mp3",
+     "sha256": "cebd32730c4d13e1e4d87b34024d97b4832e44d013a73e0c22457c159f58a43f",
+     "bytes": 152599
+    }
+   ],
+   "method": "onnxruntime CPU, voice ids 4 (sf1) and 5 (sm3), peak-normalised to 0.9",
+   "caveats": "pitch_shift is broken (pins F0 at 301 Hz, spread 0.1 st, CER 11-37%); natural voices only.",
+   "notes": "model weights persisted under voice_repro/models (21,374,796 bytes, sha256 5e4d26c9188345142080dd84f1382678e8ec066798bdf36607a42ad23ab2d1ca)"
+  },
+  {
+   "id": "E7-engine-benchmarks",
+   "title": "قياسات محركات عربية (Piper, Supertonic, Nabra, Silma, MeanVC2)",
+   "scripts": [
+    {
+     "path": "/downloads/voice_repro/scripts/piper_quality.py",
+     "sha256": "af1b619736d790038f4903fa3e73f6e4f85f3c3dfdf5bcaf409c6f3bf8e2c1e1",
+     "bytes": 2942
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/nabra_test.py",
+     "sha256": "0ff0cdf17d85ee994e5d6b2942c144dc45e32e47dd344b81408fdda9cf443232",
+     "bytes": 2036
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/meanvc_run.py",
+     "sha256": "2bd64af620d3239b7b351b633c02ded08dcc0e8c841c91880147a32967727ae5",
+     "bytes": 1320
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/meanvc_sb.py",
+     "sha256": "a07cc1670bf47975a3979c2a770b3fb6327033782d320d1af5c67482313856d9",
+     "bytes": 1417
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/meanvc_resemb.py",
+     "sha256": "b92024a168be107b4d1cbbcf9601424b638fed3560e94efa25b1a88110b53260",
+     "bytes": 1097
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/ov_bench.py",
+     "sha256": "967b809a48f2851ff1026eb85414cf7d1b46d880c8ecc1b417490225ad3e6aec",
+     "bytes": 2176
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/ov_eval.py",
+     "sha256": "f69d6d9b584ff95815bbe310e367131740e9ceaba55a7d7c9afe57b11a1402e4",
+     "bytes": 1608
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/ov_test.py",
+     "sha256": "c7278c386eaa0965c4b5e564d10461db210664dd882eec019c75bf8edcba5085",
+     "bytes": 1010
+    },
+    {
+     "path": "/downloads/voice_repro/scripts/ov_pairs.py",
+     "sha256": "1bf6869a969138193b58d3c9d19ba74034c82a4fbcc994b4f038f661ee0a1fdb",
+     "bytes": 705
+    }
+   ],
+   "inputs": [],
+   "outputs": [
+    {
+     "path": "/downloads/m2-samples/01-source-sf1.mp3",
+     "sha256": "c9a9bf2b67940184e5596f67dc2c8e04edc670d351a2c6a8154b685eafe2bee4",
+     "bytes": 76221
+    },
+    {
+     "path": "/downloads/m2-samples/02-target-sm3-clean.mp3",
+     "sha256": "01bec4ddad18df4a80cd2270dff2aec6e193911fa8446155a39029c9595eb6cc",
+     "bytes": 67173
+    },
+    {
+     "path": "/downloads/m2-samples/03-converted-tau0.3.mp3",
+     "sha256": "f1fbf3fd8e9a7c5eb1c2263b3b192a49b6d2e5b2acf53ebba4f1306ba4267123",
+     "bytes": 67688
+    },
+    {
+     "path": "/downloads/m2-samples/04-converted-tau0.6.mp3",
+     "sha256": "f478a80cbbc481bed440977fbeb366644fe96eefdc7537acec717cadb87070dc",
+     "bytes": 68081
+    },
+    {
+     "path": "/downloads/m2-samples/05-failed-pitchshifted-target.mp3",
+     "sha256": "9bb18118f8420ee7b0a5a3c0219a46473477302a9193fbc2461328b8e77afd76",
+     "bytes": 73154
+    },
+    {
+     "path": "/downloads/tts-samples/1-piper-clartts-tashkeel.mp3",
+     "sha256": "5eadfd22c3a89b0db5884fe7b0c6030f1d5094cb44ec636f80e07302a6d1f085",
+     "bytes": 36312
+    },
+    {
+     "path": "/downloads/tts-samples/2-piper-clartts-plain.mp3",
+     "sha256": "e03ef389664d99b4e06dbaf177285cf710ef62cfec284a82ddc5e325cc51d847",
+     "bytes": 35170
+    },
+    {
+     "path": "/downloads/tts-samples/3-piper-kareem.mp3",
+     "sha256": "d9c07d6dc3ab6d4e6b712c448ae40fc7eedceb8ff5309b73fcb9363913c170e0",
+     "bytes": 42825
+    },
+    {
+     "path": "/downloads/tts-samples/4-piper-emirati.mp3",
+     "sha256": "e904ce6a370fb428ddcca08a3a06e57d64e608c646e8403bf502283e35b1650f",
+     "bytes": 32190
+    },
+    {
+     "path": "/downloads/tts-samples/5-supertonic-M1.mp3",
+     "sha256": "e59014f7c5a7cb1d65b1cecde48208cd608777d040c9156384301c5305f7dcbc",
+     "bytes": 78102
+    },
+    {
+     "path": "/downloads/tts-samples/6-supertonic-F1.mp3",
+     "sha256": "28336da59988fc17d3feb8e18c5555854ac40590f1399673658414cada78581a",
+     "bytes": 65804
+    },
+    {
+     "path": "/downloads/tts-samples/7-supertonic-F3.mp3",
+     "sha256": "e691fd1cf8aa90cd2be4fe18fce2bb62fc451b6f3a8e0ea63c0f68599ede5245",
+     "bytes": 69078
+    },
+    {
+     "path": "/downloads/tts-samples2/00-source-piper-clartts.mp3",
+     "sha256": "5eadfd22c3a89b0db5884fe7b0c6030f1d5094cb44ec636f80e07302a6d1f085",
+     "bytes": 36312
+    },
+    {
+     "path": "/downloads/tts-samples2/01-nabra-tashkeel.mp3",
+     "sha256": "c7f145acbe3b940fd910bfc918cd8cc5760bed31c8e62d450ab7d39b0e657060",
+     "bytes": 31101
+    },
+    {
+     "path": "/downloads/tts-samples2/02-nabra-plain.mp3",
+     "sha256": "4fabbb2a925872b210c527aec90274e24fa17aeab3a2a0a73338f58a136cc1c8",
+     "bytes": 27597
+    },
+    {
+     "path": "/downloads/tts-samples2/03-nabra-madrasa.mp3",
+     "sha256": "3e09cc7543df7be145783048d1f170009a19b652af2bea436aadd922ac2ae8de",
+     "bytes": 6597
+    },
+    {
+     "path": "/downloads/tts-samples2/04-nabra-mudarrisa.mp3",
+     "sha256": "9507539a173fed5ed7d9cda6cefe2240684a1d22e75312c4b8de0d79482c5b1c",
+     "bytes": 7749
+    },
+    {
+     "path": "/downloads/tts-samples2/05-openvoice-clartts-to-F1.mp3",
+     "sha256": "6840744b7c02a9a25798a0768eab87b7314e624b6c74c37ee61109b96c638792",
+     "bytes": 30723
+    },
+    {
+     "path": "/downloads/tts-samples2/05-openvoice-clartts-to-M1.mp3",
+     "sha256": "07ab00b4997ea5394892dcf89d069b94d3753d3a0974b0e61447850e28e3a5b8",
+     "bytes": 32084
+    },
+    {
+     "path": "/downloads/tts-samples2/05-openvoice-clartts-to-emirati.mp3",
+     "sha256": "e51d44febd0195a4bd7cee28c2a814620216c2faa0aa8d90633006c8e4419236",
+     "bytes": 33406
+    },
+    {
+     "path": "/downloads/tts-samples3/assistant-female-a000.mp3",
+     "sha256": "dbf36b8fc8f733dd390ccff136ff5fdc76a02b996b493ca81bf083167bdc46b8",
+     "bytes": 39333
+    },
+    {
+     "path": "/downloads/tts-samples3/id_boy_older_sm3.mp3",
+     "sha256": "2a25864d2d27399842db7e76ede9e46d5f9d27619c09e5ba462f4ba646414ebe",
+     "bytes": 47133
+    },
+    {
+     "path": "/downloads/tts-samples3/id_boy_small_sm3_p3.mp3",
+     "sha256": "5cafba6fe5b1f44622da638d99520636bc2922b9de8eb88d465cb7fad3e71ce7",
+     "bytes": 48525
+    },
+    {
+     "path": "/downloads/tts-samples3/id_girl_older_a000.mp3",
+     "sha256": "1734ea0c204f257909ead4075bd6f72c6db731b02855aaffed231932f72145f6",
+     "bytes": 45981
+    },
+    {
+     "path": "/downloads/tts-samples3/id_girl_small_sf1_p2.mp3",
+     "sha256": "65b108c80b0449b75afa4e9160baaff3bd0b9337109462e139b12729bbdaa3fd",
+     "bytes": 48357
+    },
+    {
+     "path": "/downloads/tts-samples3/story-female-sf1.mp3",
+     "sha256": "2fc709575cabbd25f7c933235510a5e7037cdca52736e6d6238f745c00a79023",
+     "bytes": 42885
+    }
+   ],
+   "method": "each engine on CPU with its published weights; CER on diacritised sentences; F0 by pyin",
+   "caveats": "Silma cannot load (2.48 GB checkpoint vs 1.98 GB RAM). MeanVC2 speaker encoder blocked (Drive-only, unlicensed)."
+  }
+ ]
+}
