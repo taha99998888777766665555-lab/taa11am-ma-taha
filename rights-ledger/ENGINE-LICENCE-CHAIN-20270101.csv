@@ -1,0 +1,11 @@
+﻿engine,code,weights,arabic,commercial,obligation,verdict,source
+OpenVoice V2,MIT,MIT (بطاقة النموذج),لا,نعم,إشعار الحقوق,مقبول للتحويل لا كأساس عربي,huggingface.co/myshell-ai/OpenVoiceV2
+StyleTTS2,MIT,أوزان إنجليزية,لا,نعم للكود,—,بحثي للعربية,raw.githubusercontent.com/yl4579/StyleTTS2/main/LICENSE
+Seed-VC,GPL-3.0,غير موثَّق,محايد لغويًا,مقيَّد,إتاحة المصدر عند التوزيع,مقيَّد,raw.githubusercontent.com/Plachtaa/seed-vc/main/LICENSE
+XTTS v2,MPL-2.0,CPML 1.0.0 (غير تجاري),نعم,لا,لا استخدام تجاري ولا مخرجات,محجوب,huggingface.co/coqui/XTTS-v2/raw/main/LICENSE.txt
+MMS-TTS العربية,—,CC-BY-NC 4.0,نعم,لا,غير تجاري,محجوب,huggingface.co/facebook/mms-tts-ara
+Piper,MIT,مستودع MIT + بطاقة لكل صوت,نعم ar_JO-kareem,نعم للكود,بيانات الصوت: «See URL» غير معلنة,مقبول بشرط توثيق الصوت,raw.githubusercontent.com/rhasspy/piper/master/LICENSE.md
+espeak-ng,GPL-3.0,—,نعم,مقيَّد,المصدر عند التوزيع؛ العزل يقلّل ولا يمحو,يحتاج قرار توزيع,raw.githubusercontent.com/espeak-ng/espeak-ng/master/COPYING
+tiny-voca v2.1,غير موثَّق,غير موثَّق,؟,؟,—,بحثي حتى يُوثَّق,—
+MeanVC2,غير موثَّق,غير موثَّق,؟,؟,—,بحثي حتى يُوثَّق,—
+speechSynthesis,لا ترخيص,—,نعم,نعم,لا تحكم بالصوت,احتياطي فقط,—
