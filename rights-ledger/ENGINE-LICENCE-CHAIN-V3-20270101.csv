@@ -1,0 +1,15 @@
+﻿engine,code,weights,arabic,commercial,gap_type,gap_detail,verdict
+tiny-voca-arabic v2.1,Apache-2.0,Apache-2.0,نعم (8 أصوات),نعم,بيانات,المجموعة synthetic بلا مولّد مسمّى؛ لا مصدر منشور,مقبول مع تحفّظ
+styletts2-76m-arabic,MIT,Apache-2.0 + ASC CC BY 4.0,نعم (7 أصوات),نعم,لا فجوة,إسناد ASC إلزامي,مقبول بإسناد
+Piper rhasspy/piper,MIT,بطاقة لكل صوت,نعم,نعم,لا فجوة,محرك قديم غير مُصان,مقبول إن ثُبِّت الإصدار
+Piper OHF-Voice/piper1-gpl,GPL-3.0,بطاقة لكل صوت,نعم,مقيَّد,توزيع,المصدر عند التوزيع,الافتراضي المُصان
+Piper ar_JO-clartts,—,CC BY 4.0,نعم فصيح بإعراب,نعم,لا فجوة,إسناد,مقبول بإسناد
+Piper ar_JO-kareem,—,License: See URL,نعم,؟,بيانات,غير قابلة للتوثيق نهائيًا,مرفوض
+Supertonic 3,—,OpenRAIL-M,نعم (31 لغة),نعم بقيود,توزيع,قيود استخدام تنتقل مع التوزيع,مقبول بقيود
+MeanVC2,Apache-2.0,مشفّر بلا ترخيص (lawlict license=null),تحويل صوتي,—,ترخيص,سلسلة المشفّر: كود بلا ترخيص + أوزان Drive بلا بيان؛ البديل speechbrain فشل CER 100%,محجوب بحثي
+microsoft/wavlm-large (بديل),—,بطاقة بلا ترخيص (تحقق API),—,؟,ترخيص,لا وسم license ولا cardData.license؛ بصمة fdee460e؛ يحتاج تحويلًا,بديل يحتاج توثيقًا
+OpenVoice V2,MIT,MIT,لا,نعم,توزيع,unidecode GPL-2.0 في المتطلبات,مقبول بعزل مسار النص
+Seed-VC,GPL-3.0,—,محايد,مقيَّد,توزيع,المصدر عند التوزيع,مقيَّد
+XTTS v2,MPL-2.0,CPML غير تجاري,نعم,لا,ترخيص,CPML يمنع التجاري والمخرجات,محجوب
+MMS-TTS العربية,—,CC-BY-NC 4.0,نعم,لا,ترخيص,غير تجاري,محجوب
+espeak-ng,GPL-3.0,—,نعم,مقيَّد,توزيع,المصدر عند التوزيع,يحتاج قرارًا
