@@ -3,7 +3,7 @@
    service-worker.js — دعم العمل دون إنترنت والتثبيت
 ========================================================= */
 
-const CACHE_VERSION = "taha-app-v79";
+const CACHE_VERSION = "taha-app-v80"; /* v80: حقوق التشغيل — rights-guard.js + audio-rights-index.json */
 const CACHE_NAME = CACHE_VERSION;
 
 /* لعبة «مغامرة الفارس – تعلّم العد»: كاش مستقل لا يُمسح عند تحديث التطبيق (13 MB لا تُنزَّل من جديد
@@ -26,6 +26,8 @@ const APP_SHELL = [
     "./index.html",
     "./style.css",
     "./script.js",
+    "./rights/rights-guard.js",
+    "./rights/audio-rights-index.json",
     "./wbk2-data.js",
     "./wbk2.js",
     "./wbk2.css",
