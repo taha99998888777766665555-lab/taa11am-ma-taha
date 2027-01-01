@@ -54,8 +54,8 @@ for (const r of rows.slice(1)) {
 const LICENCE = 'rights-ledger/LICENCE-PATH-MAP-20270101.csv';
 const licenceRows = fs.existsSync(path.join(ROOT, LICENCE)) ? parseCsv(fs.readFileSync(path.join(ROOT, LICENCE), 'utf8').replace(/^\uFEFF/, '')) : [];
 const lHead = licenceRows[0] || [];
-const LI = { sha: lHead.indexOf('sha256'), id: lHead.indexOf('ledger_id'), tool: lHead.indexOf('tool'), cls: lHead.indexOf('source_class'), lp: lHead.indexOf('licence_path'), na: lHead.indexOf('next_action'), st: lHead.indexOf('current_state') };
-const DICT = { tool: [], source_class: [], licence_path: [], next_action: [], state_in_map: [] };
+const LI = { sha: lHead.indexOf('sha256'), id: lHead.indexOf('ledger_id'), tool: lHead.indexOf('tool'), cls: lHead.indexOf('source_class'), lp: lHead.indexOf('licence_path'), na: lHead.indexOf('next_action'), st: lHead.indexOf('current_state'), lf: lHead.indexOf('lifted_to') };
+const DICT = { tool: [], source_class: [], licence_path: [], next_action: [], state_in_map: [], lifted_to: [] };
 const dictAdd = (k, v) => { const i = DICT[k].indexOf(v); if (i >= 0) return i; DICT[k].push(v); return DICT[k].length - 1; };
 const licByHash = new Map();
 for (const r of licenceRows.slice(1)) {
@@ -63,7 +63,8 @@ for (const r of licenceRows.slice(1)) {
   if (!sha) continue;
   /* النصوص المكررة تُخزَّن مرة واحدة في القاموس؛ كل صف يشير إليها برقم */
   licByHash.set(sha, [r[LI.id] || '', dictAdd('tool', r[LI.tool] || ''), dictAdd('source_class', r[LI.cls] || ''),
-    dictAdd('licence_path', r[LI.lp] || ''), dictAdd('next_action', r[LI.na] || ''), dictAdd('state_in_map', r[LI.st] || '')]);
+    dictAdd('licence_path', r[LI.lp] || ''), dictAdd('next_action', r[LI.na] || ''), dictAdd('state_in_map', r[LI.st] || ''),
+    dictAdd('lifted_to', r[LI.lf] || '')]);
 }
 
 /* الملفات التي يشغّلها التطبيق: مسارات الصوت في script.js (قاموس EduAudio ونشاطاته) */
@@ -103,7 +104,7 @@ const index = {
     rule: 'الحالة مربوطة بالبصمة؛ مسار بلا صف = undocumented = محجوب في النسخة العامة',
   },
   state_codes: CODES,
-  decision_columns: ['ledger_id', 'tool', 'source_class', 'licence_path', 'next_action', 'state_in_map'],
+  decision_columns: ['ledger_id', 'tool', 'source_class', 'licence_path', 'next_action', 'state_in_map', 'lifted_to'],
   decision_dict: DICT,   /* النصوص مرة واحدة؛ الأرقام في decisions تشير إليها */
   decisions,             /* بصمة → [ledger_id, tool, source_class, licence_path, next_action, state_in_map] */
   files,   /* [المسار، البصمة، رمز الحالة] — يُبنى منها في التشغيل: مسار→حالة، وبصمة→حالة */

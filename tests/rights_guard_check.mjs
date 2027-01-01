@@ -69,6 +69,14 @@ out.checks['7_licence_map_joined'] = {
   ok: Object.keys(dec).length === 200 && unclassified.every(h => !!dec[h]) && paid.length === allowlisted.length
 };
 
+/* ٧ب) تطابق حالة الملف مع حالتي: الـ٢٠٠ صف، والستة المرفوعة صراحةً */
+const dict = index.decision_dict || {};
+const stateInMap = (h) => { const r = dec[h]; return r ? dict.state_in_map[r[5]] : null; };
+const lifted = (h) => { const r = dec[h]; return r ? dict.lifted_to[r[6]] : null; };
+const agree = Object.keys(dec).filter(h => stateInMap(h) === index.state_codes[files.find(f => f[1] === h)[2]]).length;
+out.checks['7b_map_state_agrees'] = { rows: Object.keys(dec).length, agree, lifted_allowlisted: Object.keys(dec).filter(h => lifted(h) === 'allowlisted').length,
+  ok: agree === 200 && Object.keys(dec).filter(h => lifted(h) === 'allowlisted').length === 6 };
+
 /* ٨) القرار لا يُغيّر الحالة: العدّ نفسه قبل وبعد الدمج (٦٦٢/٦) */
 out.checks['8_decisions_do_not_change_state'] = { blocked: publicBlocked.length, allowed: files.length - publicBlocked.length,
   ok: publicBlocked.length === EXPECT.blocked && files.length - publicBlocked.length === EXPECT.allowed };
