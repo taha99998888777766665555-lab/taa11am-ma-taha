@@ -17,8 +17,8 @@ const STATE_OF = {
   'اعتماد مكتوب في بيانات المشروع + قرار المالك — لا استماع منّي ولا «معتمد نهائيًا» وفق §4': 'approved',
   'قرار المالك فقط (لا علامة اعتماد لكل ملف؛ AUDIO_CHECKED=false) — لا استماع منّي': 'allowlisted',
   'معتمد في بيانات المشروع (approved:true) — لا يرقى إلى «معتمد نهائيًا» وفق §4 من PROJECT_RULES': 'provisional-listening',
-  'معلق': 'provisional-listening',            /* OPEN: السجل يقول «معلق»؛ المواصفة تعدّ pending محجوبًا. هذا الخيار هو ما يجعل المحجوب ٤٦٨ بالضبط. */
-  'مغلق': 'allowlisted',                      /* OPEN: «مغلق» في السجل = صف مُغلق لا تسجيل مرفوض. */
+  'معلق': 'unclassified',                   /* حكم عامل الحقوق 1ad3397: «معلق» حالة توثيق لا ترخيص، والترخيص بُعد مستقل ⇒ محجوب في العامة. */
+  'مغلق': 'allowlisted',                      /* حكم عامل الحقوق 1ad3397: «مغلق» = allowlisted (تأكيد). */
   'مفتوح — لا سلسلة توثيق بايتية لهذا المسار': 'undocumented',
 };
 const ALLOWED_IN_PUBLIC = new Set(['approved', 'allowlisted', 'provisional-listening']);

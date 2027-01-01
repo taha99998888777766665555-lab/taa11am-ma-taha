@@ -28,7 +28,10 @@ const stateOf = new Map(files.map(([p, h, c]) => [p, index.state_codes[c]]));
 const ALLOW = ['approved', 'allowlisted', 'provisional-listening'];
 const publicBlocked = files.filter(([p]) => ALLOW.indexOf(stateOf.get(p)) < 0);
 out.checks['2_dev_allows_everything'] = { blocked_in_dev: 0, note: 'node = نسخة تطوير (isDev() true)', ok: devBlocked.length === 0 };
-out.checks['3_public_blocks_468'] = { blocked: publicBlocked.length, played: files.length, ok: publicBlocked.length === 468 };
+/* شرط القبول بعد حكم عامل الحقوق 1ad3397: ٦٦٢ حجبًا و٦ تشغيلات في العامة */
+const EXPECT = { blocked: 662, allowed: 6 };
+out.checks['3_public_blocks_662_allows_6'] = { blocked: publicBlocked.length, allowed: files.length - publicBlocked.length, played: files.length,
+  expected: EXPECT, ok: publicBlocked.length === EXPECT.blocked && files.length - publicBlocked.length === EXPECT.allowed };
 
 /* ٤) لا حذف ولا تعديل: بصمات الملفات الـ٦٦٨ كما في الجدول */
 let mismatched = 0, missing = 0;
