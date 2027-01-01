@@ -53,6 +53,26 @@ for (const [p] of publicBlocked) RG.onBlock(p, 'check');
 const st = RG.stats();
 out.checks['6_every_block_logged'] = { blocks: st.blocks, logged: st.logged, ok: st.blocks === publicBlocked.length && st.logged === st.blocks };
 
+
+/* ٧) جدول ربط الترخيص مدموج: ٢٠٠ صف، وكل unclassified له صف قرار، والقرار لا يغيّر الحالة */
+const dec = index.decisions || {};
+const unclassified = files.filter(([, , c]) => index.state_codes[c] === 'unclassified').map(([, h]) => h);
+const allowlisted = files.filter(([, , c]) => index.state_codes[c] === 'allowlisted').map(([, h]) => h);
+const decTool = (h) => { const r = dec[h]; return r ? index.decision_dict.tool[r[1]] : null; };
+const paid = allowlisted.filter(h => (decTool(h) || '').indexOf('توليد المالك') >= 0);
+out.checks['7_licence_map_joined'] = {
+  decision_rows: Object.keys(dec).length,
+  unclassified_with_row: unclassified.filter(h => !!dec[h]).length,
+  unclassified_total: unclassified.length,
+  allowlisted_total: allowlisted.length,
+  allowlisted_paid_generation: paid.length,
+  ok: Object.keys(dec).length === 200 && unclassified.every(h => !!dec[h]) && paid.length === allowlisted.length
+};
+
+/* ٨) القرار لا يُغيّر الحالة: العدّ نفسه قبل وبعد الدمج (٦٦٢/٦) */
+out.checks['8_decisions_do_not_change_state'] = { blocked: publicBlocked.length, allowed: files.length - publicBlocked.length,
+  ok: publicBlocked.length === EXPECT.blocked && files.length - publicBlocked.length === EXPECT.allowed };
+
 /* إضافي: الحجب لا ينطق بديلًا ولا يحذف — لا نطق آلي في المسار؛ وملفات العامة كلها موجودة */
 out.summary = { files: files.length, blocked_public: publicBlocked.length, states: index.meta && index.meta.states, bytes: Buffer.byteLength(raw) };
 out.ok = Object.values(out.checks).every(c => c.ok);
