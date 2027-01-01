@@ -1,0 +1,21 @@
+{
+ "rows": 351,
+ "by_type": {
+  "letter_name": 28,
+  "knight_number": 20,
+  "phrase": 1,
+  "pictured_word": 302
+ },
+ "letter_names_no_audio": [],
+ "letter_names_single_source": [
+  "ز",
+  "س"
+ ],
+ "wheel_items": 302,
+ "wheel_with_app_audio": 203,
+ "wheel_overlap_batch1": 201,
+ "wheel_generated_images": 147,
+ "pics_total": 360,
+ "pics_unused": 58,
+ "knight_numbers": 20
+}

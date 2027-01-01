@@ -1,0 +1,352 @@
+﻿concept_key,type,text,vocalized,source,letter,audio_paths,audio_sha,approval_state,licence,image,tags,engine,overlap_b1,notes
+letter_name:ألف,letter_name,ألف,,bayt-games letter_name_audio + wheel_audio_map,أ,bayt-games/assets/audio/letter_names/letter_name_01_alef.mp3|bayt-games/assets/audio/letters/letter_01_alef.mp3,292dffa101b385fc0e066e368a16fdb3a56ec7c2d92b0f85402939e7e30bb5ac|21b027cee49b90287e7c99ca4cda0fce383d1a7d9ee3741dad18f30f2308fa05,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:باء,letter_name,باء,,bayt-games letter_name_audio + wheel_audio_map,ب,bayt-games/assets/audio/letter_names/letter_name_02_ba.mp3|bayt-games/assets/audio/letters/letter_02_ba.mp3,6421241b5a8d7ed58c2e556968fac1725d61a2788afc6a54f64fe9cb8f11d218|b16ff4e2eb8ed601bcd1552fbd963d93ae620dedf665111936c3364d0ee84f5a,مغلق,صوت المالك|غير معروف,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:تاء,letter_name,تاء,,bayt-games letter_name_audio + wheel_audio_map,ت,bayt-games/assets/audio/letter_names/letter_name_03_ta.mp3|bayt-games/assets/audio/letters/letter_03_ta.mp3,95a4ae0c79813debc0c1b3694b421e26f7c867efa79c6aa4f971e4b23cce2f63|754d772a22a3211cb2cadfa769134f280d9041c87c92bd1f63d14063617fb5ca,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:ثاء,letter_name,ثاء,,bayt-games letter_name_audio + wheel_audio_map,ث,bayt-games/assets/audio/letter_names/letter_name_04_tha.mp3|bayt-games/assets/audio/letters/letter_04_tha.mp3,70ef37bdd1768d89cbba0219f706ed4bc42456a2f588a3e87bb0a40fdefebbb3|3c87ad58fa63b9caf7c4d6ee6ad7d5c5144b0dea84bf3b4646773a2ee799203f,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:جيم,letter_name,جيم,,bayt-games letter_name_audio + wheel_audio_map,ج,bayt-games/assets/audio/letter_names/letter_name_05_jeem.mp3|bayt-games/assets/audio/letters/letter_05_jeem.mp3,fa0c26fc5896abce0cfedbf1d198698b4259dc13e20dabe4ca730e34bcbfe948|d4a7e0abb4de25e581034d5e8e23c674b3c31ce1e575821a8ff6fa1e89298562,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:حاء,letter_name,حاء,,bayt-games letter_name_audio + wheel_audio_map,ح,bayt-games/assets/audio/letter_names/letter_name_06_haa.mp3|bayt-games/assets/audio/letters/letter_06_haa.mp3,1d7eb3523195ac38954c056af6e6aa4a087a7cefc7b8c00f21ce64040998843b|26d41197f40a9fd44c6dbc9f4f203edc0cb14869fe29da2a315ce5a5b75a0207,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:خاء,letter_name,خاء,,bayt-games letter_name_audio + wheel_audio_map,خ,bayt-games/assets/audio/letter_names/letter_name_07_khaa.mp3|bayt-games/assets/audio/letters/letter_07_khaa.mp3,c583e212e12ec58f00d8337e38a0179618a12a0dbfdd568d6b19ab5a20c59b36|b3f004ae9fb26aa3ac0da85605609c66e32ec087d936d0ec3adf6c2142331768,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:دال,letter_name,دال,,bayt-games letter_name_audio + wheel_audio_map,د,bayt-games/assets/audio/letter_names/letter_name_08_dal.mp3|bayt-games/assets/audio/letters/letter_08_dal.mp3,d87bc776f9302cca3137eaf5504036f38ede64a1ed8a725c667062dfa3f45819|84e48f6deb3b27af2d12b18483d613d5899b8126f4e1bef8e22f126ba437ca36,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:ذال,letter_name,ذال,,bayt-games letter_name_audio + wheel_audio_map,ذ,bayt-games/assets/audio/letter_names/letter_name_09_thal.mp3|bayt-games/assets/audio/letters/letter_09_thal.mp3,b07a2f9f82418e5ef23d4ef76ef3c2c61c6014e1a01caf8645b769ff15b45c93|e79f9f174a2bf68f435c46851b4c6d78f48a69783fdc7273f71fcb46a21c31fe,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:راء,letter_name,راء,,bayt-games letter_name_audio + wheel_audio_map,ر,bayt-games/assets/audio/letter_names/letter_name_10_raa.mp3|bayt-games/assets/audio/letters/letter_10_raa.mp3,f6fd90c8c6b1c0bfbd68759309309fc9148e07dd36dfc3658094bff9714c9191|70fadcc7867a440b643deb368a3b72d82c3ad1b7790a782b08ffbe9e91c79f41,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:زاي,letter_name,زاي,,bayt-games letter_name_audio + wheel_audio_map,ز,bayt-games/assets/audio/letters/letter_11_zay.mp3,c9c486f8b22bb67152c3ee25c22eaae5790454ec2e7b2a5cabeb9b2129edb3ba,مغلق,صوت المالك,,,bayt-games/wheel,,ملف اسم الحرف مفقود
+letter_name:سين,letter_name,سين,,bayt-games letter_name_audio + wheel_audio_map,س,bayt-games/assets/audio/letters/letter_12_seen.mp3,00a1ab7bf3351f75e397a010b0c33a4000c1ec3d367b879334ea1bb733e6a228,مغلق,صوت المالك,,,bayt-games/wheel,,ملف اسم الحرف مفقود
+letter_name:شين,letter_name,شين,,bayt-games letter_name_audio + wheel_audio_map,ش,bayt-games/assets/audio/letter_names/letter_name_13_sheen.mp3|bayt-games/assets/audio/letters/letter_13_sheen.mp3,eea837bbb32aa7c10dc32b405637a183da4caac0a41df3450852ea7db1220a69|e16028511a76d96e87ba391a142a52bf4bc6e5dc90da70640b2ad4579661bb94,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:صاد,letter_name,صاد,,bayt-games letter_name_audio + wheel_audio_map,ص,bayt-games/assets/audio/letter_names/letter_name_14_sad.mp3|bayt-games/assets/audio/letters/letter_14_sad.mp3,5a1eb726b8bd315c766b3a81a6c30810d7cd7f3ae845c15f30f2e386ca40dd42|7933b6aec78e2b0808a022e29bb3a53b36b984e72bbe4db2a7c8fabda3834a10,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:ضاد,letter_name,ضاد,,bayt-games letter_name_audio + wheel_audio_map,ض,bayt-games/assets/audio/letter_names/letter_name_15_dad.mp3|bayt-games/assets/audio/letters/letter_15_dad.mp3,96f95305f4ca8966f2e399f1673ebf518968a26067b0dab90f6713e59ba301d3|536fec00cc62e95259fb0c97845715596b07bd2bd31eacee600fd5078bbc75ad,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:طاء,letter_name,طاء,,bayt-games letter_name_audio + wheel_audio_map,ط,bayt-games/assets/audio/letter_names/letter_name_16_taa.mp3|bayt-games/assets/audio/letters/letter_16_taa.mp3,d0394423622fc142558e44629369397bf9b06df69e9b91d893c2c9e901386acf|380ca10e44df11412b17930790e084d0ee6551220b4eda78ab8a076ae946d8c3,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:ظاء,letter_name,ظاء,,bayt-games letter_name_audio + wheel_audio_map,ظ,bayt-games/assets/audio/letter_names/letter_name_17_zaa.mp3|bayt-games/assets/audio/letters/letter_17_zaa.mp3,a5b0a25650f9e186967575f10e9d93a3a0a9162ca454ccd1cf24f9dd0a0b339d|9ba28325bcb5c7e4e66c3009bbd510dc411989d1618a5e179c60a0e71a26a979,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:عين,letter_name,عين,,bayt-games letter_name_audio + wheel_audio_map,ع,bayt-games/assets/audio/letter_names/letter_name_18_ain.mp3|bayt-games/assets/audio/letters/letter_18_ain.mp3,069eae31da569fa8261fb011eacb6cb2a63b76dc7018830ca0ab53c56cf76922|fc48958ec0d2e4fe265b66321db067a9b58bbf0191b637314f757b5c6c728a48,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:غين,letter_name,غين,,bayt-games letter_name_audio + wheel_audio_map,غ,bayt-games/assets/audio/letter_names/letter_name_19_ghain.mp3|bayt-games/assets/audio/letters/letter_19_ghain.mp3,cb2769370970defa59f1948013cd17880dea1a6c6577672ee138e69f22fec9b6|45e608f1a34ca586cf207b8d9f2e27d04cdff196a5603345a640d3c16f870deb,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:فاء,letter_name,فاء,,bayt-games letter_name_audio + wheel_audio_map,ف,bayt-games/assets/audio/letter_names/letter_name_20_faa.mp3|bayt-games/assets/audio/letters/letter_20_faa.mp3,451ab8ecd976c8aa7ed74b98a61a9b321ad2609cf2e54a8e6dc456c6c4100e6b|637764c4a7789f946d3f5a4172827694f8c8b3005242f00a0c5f8ef41dbd7508,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:قاف,letter_name,قاف,,bayt-games letter_name_audio + wheel_audio_map,ق,bayt-games/assets/audio/letter_names/letter_name_21_qaf.mp3|bayt-games/assets/audio/letters/letter_21_qaf.mp3,59e671879b7898290f2f0f7cc66a9af3904f08a4b1ad37958cb038f5cae47008|1103bb11d6b3ec3198f4304866aebc581bef5a45e09afe5dd551abedeb0ebbc8,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:كاف,letter_name,كاف,,bayt-games letter_name_audio + wheel_audio_map,ك,bayt-games/assets/audio/letter_names/letter_name_22_kaf.mp3|bayt-games/assets/audio/letters/letter_22_kaf.mp3,6cda3c36955f3e354624bcab893f63f363671940e1a1b7dc202e95661308d93c|de5b72fb807a7e9293a5c9fb86fd52da87af5c7122a3eebb15573146cd7cdbe3,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:لام,letter_name,لام,,bayt-games letter_name_audio + wheel_audio_map,ل,bayt-games/assets/audio/letter_names/letter_name_23_lam.mp3|bayt-games/assets/audio/letters/letter_23_lam.mp3,c5be4197eddab273444059234c52b8d13f92696ee47f592bc202f7c5bc53a6eb|fa69d6bdbd98b4b3c40f31d59f3a03c084fbd098a75d50dc00f590ad535a4e79,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:ميم,letter_name,ميم,,bayt-games letter_name_audio + wheel_audio_map,م,bayt-games/assets/audio/letter_names/letter_name_24_meem.mp3|bayt-games/assets/audio/letters/letter_24_meem.mp3,27f1e8ec58c1c60e8445bcbf3d6d439eae344dad94214fdcb23530fb6b8467c6|bd4a12a8bd7fee7c5fec3c9caba8622dd3e54917aa100029626e93ebd5d3dc91,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:نون,letter_name,نون,,bayt-games letter_name_audio + wheel_audio_map,ن,bayt-games/assets/audio/letter_names/letter_name_25_noon.mp3|bayt-games/assets/audio/letters/letter_25_noon.mp3,4a4483437cf84ce741612937f9fa83b0df69551a4dc7280c508e8249d29dffdf|54474c4f5c593470eb7997938dc5cf8427d69dacd1fa29b29d4b698c526bebf7,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:هاء,letter_name,هاء,,bayt-games letter_name_audio + wheel_audio_map,ه,bayt-games/assets/audio/letter_names/letter_name_26_ha.mp3|bayt-games/assets/audio/letters/letter_26_ha.mp3,fd6ba8d9c61a9697d55c88720c3c1557389ad78db9c79386d12045c7fbf7c4f5|42326397aae51cdce52e2ce3e454e478d6b934d4e2c286ba5a8cf752e552d366,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:واو,letter_name,واو,,bayt-games letter_name_audio + wheel_audio_map,و,bayt-games/assets/audio/letter_names/letter_name_27_waw.mp3|bayt-games/assets/audio/letters/letter_27_waw.mp3,9235a2c53529c9dee8e14838fcffe8cd6c339a3c5d0ae6fd83e83d99bb9f5068|28d842b232cdc9de7867ea4b406eaa2276d1c54de1b6974b4631663dcc182ea2,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+letter_name:ياء,letter_name,ياء,,bayt-games letter_name_audio + wheel_audio_map,ي,bayt-games/assets/audio/letter_names/letter_name_28_yaa.mp3|bayt-games/assets/audio/letters/letter_28_yaa.mp3,e4d6c31f4afe9a1b06e352547cfa74c25ec8d32aafbad32c9f15f48b3bf1411b|c3acfe183aae93a0a12c6d3bfe69670eb1b092a8141dc937b7fac22bb289f514,مغلق,صوت المالك|غير محسوم,,,bayt-games/wheel,,اسم الحرف مسموع من ملفين
+knight_number:1,knight_number,1,,knight-counting NUMF,,knight-counting/audio/number_01.mp3,3848e052ffea58a6694b7cecc77b5f8e976ffdb0e28f6faeee53e645928c5bbd,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:2,knight_number,2,,knight-counting NUMF,,knight-counting/audio/number_02.mp3,93017de8f8a4eb39208ecfe6210c240f9c9832ec12e245f51c10fd98f3997a1c,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:3,knight_number,3,,knight-counting NUMF,,knight-counting/audio/number_03.mp3,f50e928e72e9f7b80cbabd1ff818af8dd70e72aef11e1cb0c492990e2abdaa18,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:4,knight_number,4,,knight-counting NUMF,,knight-counting/audio/number_04.mp3,cf5f3a239821c4f7196f6c54dd74a7512910b75675212f148d05541652479305,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:5,knight_number,5,,knight-counting NUMF,,knight-counting/audio/number_05.mp3,dc542704f7eaa180d55a5d7e38f5cc40b6c46b85623a602584d588843930f0d0,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:6,knight_number,6,,knight-counting NUMF,,knight-counting/audio/number_06.mp3,955ee1eb5d9c5ceb97bcc3160ba1220c846d4b2187a7b96f64e09105e769f206,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:7,knight_number,7,,knight-counting NUMF,,knight-counting/audio/number_07.mp3,cf04b6193f2c89354590dd91f260ce87d4583659bd7e1d9e18bb63bdbc5a1697,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:8,knight_number,8,,knight-counting NUMF,,knight-counting/audio/number_08.mp3,ebee72baed6af9d502a4492f68e130dad735b52eec2f8c20b03306b80b5c26fe,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:9,knight_number,9,,knight-counting NUMF,,knight-counting/audio/number_09.mp3,b2adafdfeb4c24b1c1cd354f3f0fb921436c50726041b2ceae68f6334223561f,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:10,knight_number,10,,knight-counting NUMF,,knight-counting/audio/number_10.mp3,9563f663a98371ac8857b9116d8f370c594c2bb9ae11ee64744eade65790172f,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:11,knight_number,11,,knight-counting NUMF,,knight-counting/audio/number_11.mp3,2cea556a07ebe9f3c6c5ea6b52733d3ca5c48b6b24cd4cc715082ee5933303bd,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:12,knight_number,12,,knight-counting NUMF,,knight-counting/audio/number_12.mp3,241c8c54b1721220f4c581d1c09287f07eee3aae339107e4f838e6eda89f1172,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:13,knight_number,13,,knight-counting NUMF,,knight-counting/audio/number_13.mp3,41746b280378e460398a6398efb908c12131880cfeb541f7dd2a35fd40a57b0f,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:14,knight_number,14,,knight-counting NUMF,,knight-counting/audio/number_14.mp3,3ce302bacaaafcb3b7a5c2bd602ff79e72abab27bbcc8c89ff201272146ee4fa,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:15,knight_number,15,,knight-counting NUMF,,knight-counting/audio/number_15.mp3,35260708332ef98d21320a0790134677b727394305786c7386ab394ae2610e00,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:16,knight_number,16,,knight-counting NUMF,,knight-counting/audio/number_16.mp3,239663094aa40fb1f9dce23ed1da281f8e38191c3d61defb04e0b683b91e76c8,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:17,knight_number,17,,knight-counting NUMF,,knight-counting/audio/number_17.mp3,44390b16d727184500bcf8f45336ace031782b6de381f252cc34d2aef2f46608,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:18,knight_number,18,,knight-counting NUMF,,knight-counting/audio/number_18.mp3,5fc8e875fd019d287940d8aa7d40b63faa6b536d557f2882a8482e1594c7de06,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:19,knight_number,19,,knight-counting NUMF,,knight-counting/audio/number_19.mp3,f74140c2f7f7f954caac381794187a14587163dd37d8c427ae6238dedf62b790,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+knight_number:20,knight_number,20,,knight-counting NUMF,,knight-counting/audio/number_20.mp3,e1029703f8c6c218e6d5d0da197548df2cd66eb9c601e16bb449c88be1a48f99,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+phrase:ahsant_ya_batal,phrase,أحسنت يا بطل,,knight-counting PHR,,knight-counting/audio/ahsant_ya_batal.mp3,d9ac96ff07054adeb5a7b2a20be8423951409c2b4db9e9aed78cae11cdeacdff,مفتوح — لا سلسلة توثيق بايتية لهذا المسار,غير محسوم,,,knight-counting/index.html,,
+wheel:duck,pictured_word,بطة,بَطَّة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_02_03.mp3,,,,bayt-games/assets/pics/1f986.webp,q_animal|q_bird,bayt-games/wheel,yes,
+wheel:cow,pictured_word,بقرة,بَقَرَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_02_06.mp3,,,,bayt-games/assets/pics/1f404.webp,q_animal|q_milk,bayt-games/wheel,yes,
+wheel:onion,pictured_word,بصل,بَصَل,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_017.mp3,,,,bayt-games/assets/pics/bank_008.webp,q_veg,bayt-games/wheel,yes,
+wheel:watermelon,pictured_word,بطيخ,بِطِّيخ,bayt-games wheel items.json,initial,assets/audio/educational/words/word_02_07.mp3,,,,bayt-games/assets/pics/1f349.webp,q_fruit,bayt-games/wheel,yes,
+wheel:house,pictured_word,بيت,بَيْت,bayt-games wheel items.json,initial,assets/audio/educational/words/word_02_01.mp3,,,,bayt-games/assets/pics/1f3e0.webp,q_home,bayt-games/wheel,yes,
+wheel:orange,pictured_word,برتقال,بُرْتُقَال,bayt-games wheel items.json,initial,assets/audio/educational/words/word_02_05.mp3,,,,bayt-games/assets/pics/1f34a.webp,q_fruit,bayt-games/wheel,yes,
+wheel:penguin,pictured_word,بطريق,بِطْرِيق,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_018.mp3,,,,bayt-games/assets/pics/bank_010.webp,q_animal|q_bird,bayt-games/wheel,yes,
+wheel:parrot,pictured_word,ببغاء,بَبَّغَاء,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_008.mp3,,,,bayt-games/assets/pics/bank_003.webp,q_animal|q_bird|q_talk,bayt-games/wheel,yes,
+wheel:apple,pictured_word,تفاحة,تُفَّاحَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_192.mp3,,,,bayt-games/assets/pics/bank_014.webp,q_fruit,bayt-games/wheel,yes,
+wheel:airplane,pictured_word,طائرة,طَائِرَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_16_04.mp3,,,,bayt-games/assets/pics/1f6e9.webp,q_vehicle|q_air,bayt-games/wheel,yes,
+wheel:owl,pictured_word,بومة,بُومَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_027.mp3,,,,bayt-games/assets/pics/bank_012.webp,q_animal|q_bird,bayt-games/wheel,yes,
+wheel:egg,pictured_word,بيض,بَيْض,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_028.mp3,,,,bayt-games/assets/pics/bank_013.webp,,bayt-games/wheel,yes,
+wheel:girl,pictured_word,بنت,بِنْت,bayt-games wheel items.json,initial,assets/audio/educational/words/word_02_02.mp3,,,,bayt-games/assets/pics/1f467.webp,,bayt-games/wheel,yes,
+wheel:mountain,pictured_word,جبل,جَبَل,bayt-games wheel items.json,initial,assets/audio/educational/words/word_05_05.mp3,,,,bayt-games/assets/pics/26f0.webp,,bayt-games/wheel,yes,
+wheel:cheese,pictured_word,جبن,جُبْن,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_037.mp3,,,,bayt-games/assets/pics/bank_018.webp,,bayt-games/wheel,yes,
+wheel:puppy,pictured_word,جرو,جَرْو,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_040.mp3,,,,bayt-games/assets/pics/bank_021.webp,q_animal|q_howl,bayt-games/wheel,yes,
+wheel:carrot,pictured_word,جزر,جَزَر,bayt-games wheel items.json,initial,assets/audio/educational/words/word_05_04.mp3,,,,bayt-games/assets/pics/1f955.webp,q_veg,bayt-games/wheel,yes,
+wheel:camel,pictured_word,جمل,جَمَل,bayt-games wheel items.json,initial,assets/audio/educational/words/word_05_06.mp3,,,,bayt-games/assets/pics/1f42b.webp,q_animal|q_milk|q_hump,bayt-games/wheel,yes,
+wheel:bell,pictured_word,جرس,جَرَس,bayt-games wheel items.json,initial,assets/audio/educational/words/word_05_03.mp3,,,,bayt-games/assets/pics/wheel_bell.webp,,bayt-games/wheel,yes,مولّدة
+wheel:bridge,pictured_word,جسر,جِسْر,bayt-games wheel items.json,initial,assets/audio/educational/words/word_05_01.mp3,,,,bayt-games/assets/pics/wheel_bridge.webp,q_river|q_road,bayt-games/wheel,yes,مولّدة
+wheel:walnut,pictured_word,جوز,جَوْز,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_walnut.webp,,bayt-games/wheel,,مولّدة
+wheel:strawberry,pictured_word,فراولة,فَرَاوِلَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_20_04.mp3,,,,bayt-games/assets/pics/1f353.webp,q_fruit,bayt-games/wheel,yes,
+wheel:sparrow,pictured_word,عصفور,عُصْفُور,bayt-games wheel items.json,initial,assets/audio/educational/words/word_18_02.mp3,,,,bayt-games/assets/pics/bank_extra_extra_usfur.webp,q_animal|q_bird,bayt-games/wheel,yes,
+wheel:sheep,pictured_word,خروف,خَرُوف,bayt-games wheel items.json,initial,assets/audio/educational/words/word_07_06.mp3,,,,bayt-games/assets/pics/1f411.webp,q_animal|q_milk,bayt-games/wheel,yes,
+wheel:cucumber,pictured_word,خيار,خِيَار,bayt-games wheel items.json,initial,assets/audio/educational/words/word_07_02.mp3,,,,bayt-games/assets/pics/wheel_cucumber.webp,q_veg,bayt-games/wheel,yes,مولّدة
+wheel:ring,pictured_word,خاتم,خَاتَم,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_200.mp3,,,,bayt-games/assets/pics/bank_027.webp,,bayt-games/wheel,yes,
+wheel:wardrobe,pictured_word,خزانة,خِزَانَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_wardrobe.webp,q_furniture,bayt-games/wheel,,مولّدة
+wheel:bread,pictured_word,خبز,خُبْز,bayt-games wheel items.json,initial,assets/audio/educational/words/word_07_05.mp3|assets/audio/educational/verbs/verb_08.mp3,,,,bayt-games/assets/pics/1f35e.webp,,bayt-games/wheel,yes,
+wheel:lettuce,pictured_word,خس,خَسّ,bayt-games wheel items.json,initial,assets/audio/educational/words/word_07_03.mp3,,,,bayt-games/assets/pics/1f96c.webp,q_veg,bayt-games/wheel,yes,
+wheel:tent,pictured_word,خيمة,خَيْمَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_07_01.mp3,,,,bayt-games/assets/pics/wheel_tent.webp,,bayt-games/wheel,yes,مولّدة
+wheel:peach,pictured_word,خوخ,خَوْخ,bayt-games wheel items.json,initial,assets/audio/educational/words/word_07_04.mp3,,,,bayt-games/assets/pics/1f351.webp,q_fruit,bayt-games/wheel,yes,
+wheel:fish,pictured_word,سمكة,سَمَكَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_12_03.mp3,,,,bayt-games/assets/pics/1f41f.webp,q_animal|q_water,bayt-games/wheel,yes,
+wheel:clock,pictured_word,ساعة,سَاعَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_12_04.mp3,,,,bayt-games/assets/pics/23f0.webp,q_time,bayt-games/wheel,yes,
+wheel:bear,pictured_word,دب,دُبّ,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_08_02.mp3|assets/audio/educational/syllables/l5_06.mp3,,,,bayt-games/assets/pics/1f43b.webp,q_animal,bayt-games/wheel,yes,
+wheel:hen,pictured_word,دجاجة,دَجَاجَة,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_08_01.mp3,,,,bayt-games/assets/pics/1f414.webp,q_animal|q_bird,bayt-games/wheel,yes,
+wheel:bicycle,pictured_word,دراجة,دَرَّاجَة,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_08_06.mp3,,,,bayt-games/assets/pics/wheel_bicycle.webp,q_vehicle,bayt-games/wheel,yes,مولّدة
+wheel:dolphin,pictured_word,دلفين,دُلْفِين,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_08_04.mp3,,,,bayt-games/assets/pics/1f42c.webp,q_animal|q_water,bayt-games/wheel,yes,
+wheel:notebook,pictured_word,دفتر,دَفْتَر,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_08_05.mp3,,,,bayt-games/assets/pics/wheel_notebook.webp,,bayt-games/wheel,yes,مولّدة
+wheel:bucket,pictured_word,دلو,دَلْو,bayt-games wheel items.json,isolated,assets/audio/educational/words/extra_053.mp3,,,,bayt-games/assets/pics/bank_032.webp,,bayt-games/wheel,yes,
+wheel:rooster,pictured_word,ديك,دِيك,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_08_03.mp3,,,,bayt-games/assets/pics/1f413.webp,q_animal|q_bird,bayt-games/wheel,yes,
+wheel:pushpin,pictured_word,دبوس,دَبُّوس,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_pushpin.webp,,bayt-games/wheel,,مولّدة
+wheel:peacock,pictured_word,طاووس,طَاوُوس,bayt-games wheel items.json,initial,assets/audio/educational/words/word_16_05.mp3,,,,bayt-games/assets/pics/1f99a.webp,q_animal|q_bird,bayt-games/wheel,yes,
+wheel:tomato,pictured_word,طماطم,طَمَاطِم,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_098.mp3,,,,bayt-games/assets/pics/bank_053.webp,q_veg,bayt-games/wheel,yes,
+wheel:drum,pictured_word,طبلة,طَبْلَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/bank_052.webp,q_drumbeat,bayt-games/wheel,,
+wheel:road,pictured_word,طريق,طَرِيق,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_097.mp3,,,,bayt-games/assets/pics/wheel_road.webp,q_road,bayt-games/wheel,yes,مولّدة
+wheel:plate,pictured_word,طبق,طَبَق,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_211.mp3,,,,bayt-games/assets/pics/wheel_plate.webp,,bayt-games/wheel,,مولّدة
+wheel:doctor,pictured_word,طبيب,طَبِيب,bayt-games wheel items.json,initial,assets/audio/educational/words/word_16_03.mp3,,,,bayt-games/assets/pics/wheel_doctor.webp,q_doctor,bayt-games/wheel,yes,مولّدة
+wheel:table,pictured_word,طاولة,طَاوِلَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_16_02.mp3,,,,bayt-games/assets/pics/wheel_table.webp,q_furniture,bayt-games/wheel,yes,مولّدة
+wheel:monkey,pictured_word,قرد,قِرْد,bayt-games wheel items.json,initial,assets/audio/educational/words/word_21_03.mp3,,,,bayt-games/assets/pics/1f412.webp,q_animal,bayt-games/wheel,yes,
+wheel:pencil,pictured_word,قلم,قَلَم,bayt-games wheel items.json,initial,assets/audio/educational/words/word_21_02.mp3,,,,bayt-games/assets/pics/270f.webp,q_write,bayt-games/wheel,yes,
+wheel:padlock,pictured_word,قفل,قُفْل,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_padlock.webp,,bayt-games/wheel,,مولّدة
+wheel:moon,pictured_word,قمر,قَمَر,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_120.mp3,,,,bayt-games/assets/pics/bank_063.webp,,bayt-games/wheel,yes,
+wheel:train,pictured_word,قطار,قِطَار,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_119.mp3,,,,bayt-games/assets/pics/bank_062.webp,q_vehicle,bayt-games/wheel,yes,
+wheel:rowboat,pictured_word,قارب,قَارِب,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_rowboat.webp,q_vehicle,bayt-games/wheel,,مولّدة
+wheel:shirt,pictured_word,قميص,قَمِيص,bayt-games wheel items.json,initial,assets/audio/educational/words/word_21_01.mp3,,,,bayt-games/assets/pics/1f455.webp,q_wear,bayt-games/wheel,yes,
+wheel:hedgehog,pictured_word,قنفذ,قُنْفُذ,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_121.mp3,,,,bayt-games/assets/pics/bank_064.webp,q_animal,bayt-games/wheel,yes,
+wheel:candle,pictured_word,شمعة,شَمْعَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_13_04.mp3,,,,bayt-games/assets/pics/1f56f.webp,q_light,bayt-games/wheel,yes,
+wheel:book,pictured_word,كتاب,كِتَاب,bayt-games wheel items.json,initial,assets/audio/educational/words/word_22_07.mp3,,,,bayt-games/assets/pics/1f4d5.webp,,bayt-games/wheel,yes,
+wheel:dog,pictured_word,كلب,كَلْب,bayt-games wheel items.json,initial,assets/audio/educational/words/word_22_03.mp3,,,,bayt-games/assets/pics/1f436.webp,q_animal|q_howl,bayt-games/wheel,yes,
+wheel:cherry,pictured_word,كرز,كَرَز,bayt-games wheel items.json,initial,assets/audio/educational/words/word_22_06.mp3,,,,bayt-games/assets/pics/1f352.webp,q_fruit,bayt-games/wheel,yes,
+wheel:mug,pictured_word,كوب,كُوب,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_mug.webp,,bayt-games/wheel,,مولّدة
+wheel:cake,pictured_word,كيك,كَيْك,bayt-games wheel items.json,initial,assets/audio/educational/words/word_22_05.mp3,,,,bayt-games/assets/pics/wheel_cake.webp,,bayt-games/wheel,yes,مولّدة
+wheel:ball,pictured_word,كرة,كُرَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_22_01.mp3,,,,bayt-games/assets/pics/26bd.webp,q_play,bayt-games/wheel,yes,
+wheel:chair,pictured_word,كرسي,كُرْسِيّ,bayt-games wheel items.json,initial,assets/audio/educational/words/word_22_04.mp3,,,,bayt-games/assets/pics/1fa91.webp,q_furniture|q_sit,bayt-games/wheel,yes,
+wheel:pear,pictured_word,كمثرى,كُمَّثْرَى,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_123.mp3,,,,bayt-games/assets/pics/bank_065.webp,q_fruit,bayt-games/wheel,yes,
+wheel:meat,pictured_word,لحم,لَحْم,bayt-games wheel items.json,initial,assets/audio/educational/words/word_23_03.mp3,,,,bayt-games/assets/pics/1f356.webp,,bayt-games/wheel,yes,
+wheel:lemon,pictured_word,ليمون,لَيْمُون,bayt-games wheel items.json,initial,assets/audio/educational/words/word_23_01.mp3,,,,bayt-games/assets/pics/1f34b.webp,q_fruit,bayt-games/wheel,yes,
+wheel:lightbulb,pictured_word,لمبة,لَمْبَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_23_04.mp3,,,,bayt-games/assets/pics/wheel_lightbulb.webp,q_light,bayt-games/wheel,yes,مولّدة
+wheel:teddy,pictured_word,لعبة,لُعْبَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_23_05.mp3,,,,bayt-games/assets/pics/wheel_teddy.webp,q_play,bayt-games/wheel,yes,مولّدة
+wheel:tongue,pictured_word,لسان,لِسَان,bayt-games wheel items.json,initial,assets/audio/educational/words/word_23_06.mp3,,,,bayt-games/assets/pics/wheel_tongue.webp,q_taste,bayt-games/wheel,yes,مولّدة
+wheel:stork,pictured_word,لقلق,لَقْلَق,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_stork.webp,q_animal|q_bird,bayt-games/wheel,,مولّدة
+wheel:night,pictured_word,ليل,لَيْل,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_night.webp,,bayt-games/wheel,,مولّدة
+wheel:milk,pictured_word,لبن,لَبَن,bayt-games wheel items.json,initial,assets/audio/educational/words/word_23_02.mp3,,,,bayt-games/assets/pics/wheel_milk.webp,q_drink,bayt-games/wheel,yes,مولّدة
+wheel:banana,pictured_word,موز,مَوْز,bayt-games wheel items.json,initial,assets/audio/educational/words/word_24_06.mp3,,,,bayt-games/assets/pics/1f34c.webp,q_fruit,bayt-games/wheel,yes,
+wheel:key,pictured_word,مفتاح,مِفْتَاح,bayt-games wheel items.json,initial,assets/audio/educational/words/word_24_05.mp3,,,,bayt-games/assets/pics/1f511.webp,q_key,bayt-games/wheel,yes,
+wheel:scissors,pictured_word,مقص,مِقَصّ,bayt-games wheel items.json,initial,assets/audio/educational/words/word_24_04.mp3,,,,bayt-games/assets/pics/2702.webp,q_cut,bayt-games/wheel,yes,
+wheel:comb,pictured_word,مشط,مُشْط,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_145.mp3,,,,bayt-games/assets/pics/bank_075.webp,,bayt-games/wheel,yes,
+wheel:mosque,pictured_word,مسجد,مَسْجِد,bayt-games wheel items.json,initial,assets/audio/educational/words/word_24_03.mp3,,,,bayt-games/assets/pics/1f54c.webp,q_pray,bayt-games/wheel,yes,
+wheel:umbrella,pictured_word,مظلة,مِظَلَّة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_149.mp3,,,,bayt-games/assets/pics/bank_077.webp,,bayt-games/wheel,yes,
+wheel:apricot,pictured_word,مشمش,مِشْمِش,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_146.mp3,,,,bayt-games/assets/pics/bank_095.webp,q_fruit,bayt-games/wheel,yes,
+wheel:ladle,pictured_word,مغرفة,مِغْرَفَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_151.mp3,,,,bayt-games/assets/pics/bank_078.webp,,bayt-games/wheel,yes,
+wheel:hand,pictured_word,يد,يَد,bayt-games wheel items.json,initial,assets/audio/educational/words/word_28_03.mp3,,,,bayt-games/assets/pics/270b.webp,q_hold,bayt-games/wheel,yes,
+wheel:yoyo,pictured_word,يويو,يُويُو,bayt-games wheel items.json,initial,assets/audio/educational/words/word_28_05.mp3,,,,bayt-games/assets/pics/1fa80.webp,q_play,bayt-games/wheel,yes,
+wheel:pumpkin,pictured_word,يقطين,يَقْطِين,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_pumpkin.webp,q_veg,bayt-games/wheel,,مولّدة
+wheel:yacht,pictured_word,يخت,يَخْت,bayt-games wheel items.json,initial,assets/audio/educational/words/word_28_04.mp3,,,,bayt-games/assets/pics/wheel_yacht.webp,q_vehicle,bayt-games/wheel,yes,مولّدة
+wheel:jasmine,pictured_word,ياسمين,يَاسَمِين,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_jasmine.webp,q_flower,bayt-games/wheel,,مولّدة
+wheel:caterpillar,pictured_word,يرقة,يَرَقَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_caterpillar.webp,q_insect,bayt-games/wheel,,مولّدة
+wheel:spring,pictured_word,ينبوع,يَنْبُوع,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_spring.webp,,bayt-games/wheel,,مولّدة
+wheel:octopus,pictured_word,أخطبوط,أُخْطُبُوط,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_01_06.mp3,,,,bayt-games/assets/pics/1f419.webp,q_animal|q_water,bayt-games/wheel,yes,
+wheel:ear,pictured_word,أذن,أُذُن,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_01_05.mp3,,,,bayt-games/assets/pics/1f442.webp,q_hear,bayt-games/wheel,yes,
+wheel:rabbit,pictured_word,أرنب,أَرْنَب,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_01_02.mp3,,,,bayt-games/assets/pics/1f430.webp,q_animal,bayt-games/wheel,yes,
+wheel:lion,pictured_word,أسد,أَسَد,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_01_03.mp3,,,,bayt-games/assets/pics/1f981.webp,q_animal,bayt-games/wheel,yes,
+wheel:pineapple,pictured_word,أناناس,أَنَانَاس,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_01_01.mp3,,,,bayt-games/assets/pics/1f34d.webp,q_fruit,bayt-games/wheel,yes,
+wheel:nose,pictured_word,أنف,أَنْف,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_nose.webp,q_smell,bayt-games/wheel,,مولّدة
+wheel:sofa,pictured_word,أريكة,أَرِيكَة,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_sofa.webp,q_furniture|q_sit,bayt-games/wheel,,مولّدة
+wheel:needle,pictured_word,إبرة,إِبْرَة,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_needle.webp,,bayt-games/wheel,,مولّدة
+wheel:crown,pictured_word,تاج,تَاج,bayt-games wheel items.json,initial,assets/audio/educational/words/word_03_02.mp3,,,,bayt-games/assets/pics/1f451.webp,,bayt-games/wheel,yes,
+wheel:tv,pictured_word,تلفاز,تِلْفَاز,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_030.mp3,,,,bayt-games/assets/pics/bank_015.webp,q_tv,bayt-games/wheel,yes,
+wheel:croc,pictured_word,تمساح,تِمْسَاح,bayt-games wheel items.json,initial,assets/audio/educational/words/word_03_05.mp3,,,,bayt-games/assets/pics/1f40a.webp,q_animal,bayt-games/wheel,yes,
+wheel:mulberry,pictured_word,توت,تُوت,bayt-games wheel items.json,initial,assets/audio/educational/words/word_03_06.mp3,,,,bayt-games/assets/pics/wheel_mulberry.webp,q_fruit,bayt-games/wheel,yes,مولّدة
+wheel:fig,pictured_word,تين,تِين,bayt-games wheel items.json,initial,assets/audio/educational/words/word_03_04.mp3,,,,bayt-games/assets/pics/wheel_fig.webp,q_fruit,bayt-games/wheel,yes,مولّدة
+wheel:dates,pictured_word,تمر,تَمْر,bayt-games wheel items.json,initial,assets/audio/educational/words/word_03_03.mp3,,,,bayt-games/assets/pics/wheel_dates.webp,q_fruit,bayt-games/wheel,yes,مولّدة
+wheel:student,pictured_word,تلميذ,تِلْمِيذ,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_032.mp3,,,,bayt-games/assets/pics/wheel_student.webp,,bayt-games/wheel,yes,مولّدة
+wheel:car,pictured_word,سيارة,سَيَّارَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_12_02.mp3,,,,bayt-games/assets/pics/1f697.webp,q_vehicle,bayt-games/wheel,yes,
+wheel:snake,pictured_word,ثعبان,ثُعْبَان,bayt-games wheel items.json,initial,assets/audio/educational/words/word_04_03.mp3,,,,bayt-games/assets/pics/1f40d.webp,q_animal,bayt-games/wheel,yes,
+wheel:fox,pictured_word,ثعلب,ثَعْلَب,bayt-games wheel items.json,initial,assets/audio/educational/words/word_04_01.mp3,,,,bayt-games/assets/pics/1f98a.webp,q_animal,bayt-games/wheel,yes,
+wheel:ice,pictured_word,ثلج,ثَلْج,bayt-games wheel items.json,initial,assets/audio/educational/words/word_04_05.mp3,,,,bayt-games/assets/pics/1f9ca.webp,,bayt-games/wheel,yes,
+wheel:dress,pictured_word,ثوب,ثَوْب,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_035.mp3,,,,bayt-games/assets/pics/bank_016.webp,q_wear,bayt-games/wheel,yes,
+wheel:bull,pictured_word,ثور,ثَوْر,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_036.mp3,,,,bayt-games/assets/pics/bank_017.webp,q_animal,bayt-games/wheel,yes,
+wheel:garlic,pictured_word,ثوم,ثُوم,bayt-games wheel items.json,initial,assets/audio/educational/words/word_04_02.mp3,,,,bayt-games/assets/pics/1f9c4.webp,q_veg,bayt-games/wheel,yes,
+wheel:fridge,pictured_word,ثلاجة,ثَلَّاجَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_04_04.mp3,,,,bayt-games/assets/pics/wheel_fridge.webp,q_cold,bayt-games/wheel,yes,مولّدة
+wheel:chandelier,pictured_word,ثريا,ثُرَيَّا,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_chandelier.webp,q_light,bayt-games/wheel,,مولّدة
+wheel:grapes,pictured_word,عنب,عِنَب,bayt-games wheel items.json,initial,assets/audio/educational/words/word_18_04.mp3,,,,bayt-games/assets/pics/1f347.webp,q_fruit,bayt-games/wheel,yes,
+wheel:rope,pictured_word,حبل,حَبْل,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_043.mp3,,,,bayt-games/assets/pics/bank_023.webp,,bayt-games/wheel,yes,
+wheel:shoe,pictured_word,حذاء,حِذَاء,bayt-games wheel items.json,initial,assets/audio/educational/words/word_06_03.mp3,,,,bayt-games/assets/pics/1f45f.webp,q_wear,bayt-games/wheel,yes,
+wheel:horse,pictured_word,حصان,حِصَان,bayt-games wheel items.json,initial,assets/audio/educational/words/word_06_01.mp3,,,,bayt-games/assets/pics/1f434.webp,q_animal,bayt-games/wheel,yes,
+wheel:snail,pictured_word,حلزون,حَلَزُون,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_046.mp3,,,,bayt-games/assets/pics/bank_024.webp,,bayt-games/wheel,yes,
+wheel:candy,pictured_word,حلوى,حَلْوَى,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_199.mp3,,,,bayt-games/assets/pics/bank_025.webp,,bayt-games/wheel,yes,
+wheel:donkey,pictured_word,حمار,حِمَار,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_047.mp3,,,,bayt-games/assets/pics/bank_026.webp,q_animal,bayt-games/wheel,yes,
+wheel:whale,pictured_word,حوت,حُوت,bayt-games wheel items.json,initial,assets/audio/educational/words/word_06_04.mp3,,,,bayt-games/assets/pics/1f40b.webp,q_animal|q_water,bayt-games/wheel,yes,
+wheel:dove,pictured_word,حمامة,حَمَامَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_048.mp3,,,,bayt-games/assets/pics/wheel_dove.webp,q_animal|q_bird,bayt-games/wheel,yes,مولّدة
+wheel:pomegranate,pictured_word,رمان,رُمَّان,bayt-games wheel items.json,isolated,assets/audio/educational/words/extra_065.mp3,,,,bayt-games/assets/pics/bank_038.webp,q_fruit,bayt-games/wheel,yes,
+wheel:feather,pictured_word,ريشة,رِيشَة,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_10_02.mp3,,,,bayt-games/assets/pics/1fab6.webp,,bayt-games/wheel,yes,
+wheel:baby,pictured_word,رضيع,رَضِيع,bayt-games wheel items.json,isolated,assets/audio/educational/words/extra_062.mp3,,,,bayt-games/assets/pics/bank_036.webp,,bayt-games/wheel,yes,
+wheel:raccoon,pictured_word,راكون,رَاكُون,bayt-games wheel items.json,isolated,assets/audio/educational/words/extra_059.mp3,,,,bayt-games/assets/pics/bank_035.webp,q_animal,bayt-games/wheel,yes,
+wheel:radio,pictured_word,راديو,رَادِيُو,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_radio.webp,,bayt-games/wheel,,مولّدة
+wheel:sand,pictured_word,رمل,رَمْل,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_10_01.mp3,,,,bayt-games/assets/pics/wheel_sand.webp,,bayt-games/wheel,yes,مولّدة
+wheel:man,pictured_word,رجل,رَجُل,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_10_04.mp3,,,,bayt-games/assets/pics/wheel_man.webp,,bayt-games/wheel,yes,مولّدة
+wheel:rice,pictured_word,رز,رُزّ,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_rice.webp,,bayt-games/wheel,,مولّدة
+wheel:giraffe,pictured_word,زرافة,زَرَافَة,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_11_03.mp3,,,,bayt-games/assets/pics/1f992.webp,q_animal,bayt-games/wheel,yes,
+wheel:flower,pictured_word,زهرة,زَهْرَة,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_11_01.mp3,,,,bayt-games/assets/pics/1f338.webp,q_flower,bayt-games/wheel,yes,
+wheel:olives,pictured_word,زيتون,زَيْتُون,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_11_05.mp3,,,,bayt-games/assets/pics/1fad2.webp,,bayt-games/wheel,yes,
+wheel:bottle,pictured_word,زجاجة,زُجَاجَة,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_bottle.webp,,bayt-games/wheel,,مولّدة
+wheel:button,pictured_word,زرار,زِرَار,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_button.webp,q_button,bayt-games/wheel,,مولّدة
+wheel:butter,pictured_word,زبدة,زُبْدَة,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_butter.webp,,bayt-games/wheel,,مولّدة
+wheel:raisins,pictured_word,زبيب,زَبِيب,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_raisins.webp,,bayt-games/wheel,,مولّدة
+wheel:oil,pictured_word,زيت,زَيْت,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_11_04.mp3,,,,bayt-games/assets/pics/wheel_oil.webp,,bayt-games/wheel,yes,مولّدة
+wheel:knife,pictured_word,سكين,سِكِّين,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_072.mp3,,,,bayt-games/assets/pics/bank_040.webp,,bayt-games/wheel,yes,
+wheel:turtle,pictured_word,سلحفاة,سُلَحْفَاة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_073.mp3,,,,bayt-games/assets/pics/bank_041.webp,q_animal,bayt-games/wheel,yes,
+wheel:ladder,pictured_word,سلم,سُلَّم,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_206.mp3,,,,bayt-games/assets/pics/bank_042.webp,q_climb,bayt-games/wheel,yes,
+wheel:sword,pictured_word,سيف,سَيْف,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_075.mp3,,,,bayt-games/assets/pics/bank_044.webp,,bayt-games/wheel,yes,
+wheel:bed,pictured_word,سرير,سَرِير,bayt-games wheel items.json,initial,assets/audio/educational/words/word_12_05.mp3,,,,bayt-games/assets/pics/wheel_bed.webp,q_furniture|q_sleep,bayt-games/wheel,yes,مولّدة
+wheel:sun,pictured_word,شمس,شَمْس,bayt-games wheel items.json,initial,assets/audio/educational/words/word_13_01.mp3,,,,bayt-games/assets/pics/2600.webp,q_light,bayt-games/wheel,yes,
+wheel:truck,pictured_word,شاحنة,شَاحِنَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_076.mp3,,,,bayt-games/assets/pics/bank_045.webp,q_vehicle,bayt-games/wheel,yes,
+wheel:tea,pictured_word,شاي,شَاي,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_077.mp3,,,,bayt-games/assets/pics/bank_046.webp,q_drink,bayt-games/wheel,yes,
+wheel:tree,pictured_word,شجرة,شَجَرَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_13_03.mp3,,,,bayt-games/assets/pics/1f333.webp,,bayt-games/wheel,yes,
+wheel:police,pictured_word,شرطي,شُرْطِيّ,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_079.mp3,,,,bayt-games/assets/pics/bank_047.webp,,bayt-games/wheel,yes,
+wheel:window,pictured_word,شباك,شُبَّاك,bayt-games wheel items.json,initial,assets/audio/educational/words/word_13_06.mp3,,,,bayt-games/assets/pics/wheel_window.webp,,bayt-games/wheel,yes,مولّدة
+wheel:melon,pictured_word,شمام,شَمَّام,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_melon.webp,q_fruit,bayt-games/wheel,,مولّدة
+wheel:rocket,pictured_word,صاروخ,صَارُوخ,bayt-games wheel items.json,initial,assets/audio/educational/words/word_14_04.mp3,,,,bayt-games/assets/pics/1f680.webp,q_vehicle,bayt-games/wheel,yes,
+wheel:rock,pictured_word,صخرة,صَخْرَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_086.mp3,,,,bayt-games/assets/pics/bank_049.webp,,bayt-games/wheel,yes,
+wheel:hawk,pictured_word,صقر,صَقْر,bayt-games wheel items.json,initial,assets/audio/educational/words/word_14_03.mp3,,,,bayt-games/assets/pics/wheel_hawk.webp,q_animal|q_bird|q_eaglehunt,bayt-games/wheel,yes,مولّدة
+wheel:box,pictured_word,صندوق,صُنْدُوق,bayt-games wheel items.json,initial,assets/audio/educational/words/word_14_01.mp3,,,,bayt-games/assets/pics/1f4e6.webp,,bayt-games/wheel,yes,
+wheel:chick,pictured_word,صوص,صُوص,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_210.mp3,,,,bayt-games/assets/pics/bank_096.webp,q_animal|q_bird,bayt-games/wheel,yes,
+wheel:cactus,pictured_word,صبار,صَبَّار,bayt-games wheel items.json,initial,assets/audio/educational/words/word_14_07.mp3,,,,bayt-games/assets/pics/wheel_cactus.webp,,bayt-games/wheel,yes,مولّدة
+wheel:soap,pictured_word,صابون,صَابُون,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_soap.webp,q_hands,bayt-games/wheel,,مولّدة
+wheel:fisherman,pictured_word,صياد,صَيَّاد,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_fisherman.webp,,bayt-games/wheel,,مولّدة
+wheel:officer,pictured_word,ضابط,ضَابِط,bayt-games wheel items.json,initial,assets/audio/educational/words/word_15_03.mp3,,,,bayt-games/assets/pics/1f46e.webp,,bayt-games/wheel,yes,
+wheel:hyena,pictured_word,ضبع,ضَبُع,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_092.mp3,,,,bayt-games/assets/pics/bank_051.webp,q_animal,bayt-games/wheel,yes,
+wheel:tooth,pictured_word,ضرس,ضِرْس,bayt-games wheel items.json,initial,assets/audio/educational/words/word_15_01.mp3,,,,bayt-games/assets/pics/1f9b7.webp,q_chew,bayt-games/wheel,yes,
+wheel:frog,pictured_word,ضفدع,ضِفْدِع,bayt-games wheel items.json,initial,assets/audio/educational/words/word_15_02.mp3,,,,bayt-games/assets/pics/1f438.webp,q_animal,bayt-games/wheel,yes,
+wheel:lizard,pictured_word,ضب,ضَبّ,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_lizard.webp,q_animal,bayt-games/wheel,,مولّدة
+wheel:gazelle,pictured_word,ظبي,ظَبْي,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_101.mp3,,,,bayt-games/assets/pics/bank_054.webp,q_animal,bayt-games/wheel,yes,
+wheel:skunk,pictured_word,ظربان,ظَرِبَان,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_102.mp3,,,,bayt-games/assets/pics/bank_055.webp,q_animal,bayt-games/wheel,yes,
+wheel:envelope,pictured_word,ظرف,ظَرْف,bayt-games wheel items.json,initial,assets/audio/educational/words/word_17_01.mp3,,,,bayt-games/assets/pics/2709.webp,q_post,bayt-games/wheel,yes,
+wheel:shadow,pictured_word,ظل,ظِلّ,bayt-games wheel items.json,initial,assets/audio/educational/words/word_17_03.mp3,,,,bayt-games/assets/pics/wheel_shadow.webp,q_shadow,bayt-games/wheel,yes,مولّدة
+wheel:back,pictured_word,ظهر,ظَهْر,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_104.mp3,,,,bayt-games/assets/pics/wheel_back.webp,q_back,bayt-games/wheel,yes,مولّدة
+wheel:eye,pictured_word,عين,عَيْن,bayt-games wheel items.json,initial,assets/audio/educational/words/word_18_03.mp3,,,,bayt-games/assets/pics/1f441.webp,q_see,bayt-games/wheel,yes,
+wheel:honey,pictured_word,عسل,عَسَل,bayt-games wheel items.json,initial,assets/audio/educational/words/word_18_05.mp3,,,,bayt-games/assets/pics/wheel_honey.webp,,bayt-games/wheel,yes,مولّدة
+wheel:scorpion,pictured_word,عقرب,عَقْرَب,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_scorpion.webp,,bayt-games/wheel,,مولّدة
+wheel:cart,pictured_word,عربة,عَرَبَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_cart.webp,,bayt-games/wheel,,مولّدة
+wheel:tincan,pictured_word,علبة,عُلْبَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_tincan.webp,,bayt-games/wheel,,مولّدة
+wheel:spider,pictured_word,عنكبوت,عَنْكَبُوت,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_spider.webp,,bayt-games/wheel,,مولّدة
+wheel:crow,pictured_word,غراب,غُرَاب,bayt-games wheel items.json,initial,assets/audio/educational/words/word_19_03.mp3,,,,bayt-games/assets/pics/1f426-200d-2b1b.webp,q_animal|q_bird,bayt-games/wheel,yes,
+wheel:deer,pictured_word,غزال,غَزَال,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_110.mp3,,,,bayt-games/assets/pics/bank_057.webp,q_animal,bayt-games/wheel,yes,
+wheel:submarine,pictured_word,غواصة,غَوَّاصَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_111.mp3,,,,bayt-games/assets/pics/bank_058.webp,q_vehicle,bayt-games/wheel,yes,
+wheel:gorilla,pictured_word,غوريلا,غُورِيلَا,bayt-games wheel items.json,initial,assets/audio/educational/words/word_19_04.mp3,,,,bayt-games/assets/pics/1f98d.webp,q_animal,bayt-games/wheel,yes,
+wheel:cloud,pictured_word,غيمة,غَيْمَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_112.mp3,,,,bayt-games/assets/pics/bank_059.webp,q_rain,bayt-games/wheel,yes,
+wheel:washer,pictured_word,غسالة,غَسَّالَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_19_01.mp3,,,,bayt-games/assets/pics/bank_extra_extra_ghassala.webp,q_wash,bayt-games/wheel,yes,
+wheel:forest,pictured_word,غابة,غَابَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_108.mp3,,,,bayt-games/assets/pics/wheel_forest.webp,,bayt-games/wheel,yes,مولّدة
+wheel:kettle,pictured_word,غلاية,غَلَّايَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_kettle.webp,,bayt-games/wheel,,مولّدة
+wheel:mouse,pictured_word,فأر,فَأْر,bayt-games wheel items.json,initial,assets/audio/educational/words/word_20_06.mp3,,,,bayt-games/assets/pics/1f42d.webp,q_animal,bayt-games/wheel,yes,
+wheel:axe,pictured_word,فأس,فَأْس,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_113.mp3,,,,bayt-games/assets/pics/bank_060.webp,,bayt-games/wheel,yes,
+wheel:butterfly,pictured_word,فراشة,فَرَاشَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_20_01.mp3,,,,bayt-games/assets/pics/1f98b.webp,q_insect,bayt-games/wheel,yes,
+wheel:frock,pictured_word,فستان,فُسْتَان,bayt-games wheel items.json,initial,assets/audio/educational/words/word_20_02.mp3,,,,bayt-games/assets/pics/1f457.webp,q_wear,bayt-games/wheel,yes,
+wheel:elephant,pictured_word,فيل,فِيل,bayt-games wheel items.json,initial,assets/audio/educational/words/word_20_05.mp3,,,,bayt-games/assets/pics/1f418.webp,q_animal,bayt-games/wheel,yes,
+wheel:lantern,pictured_word,فانوس,فَانُوس,bayt-games wheel items.json,initial,assets/audio/educational/words/word_20_03.mp3,,,,bayt-games/assets/pics/bank_extra_extra_fanus.webp,q_light,bayt-games/wheel,yes,
+wheel:pepper,pictured_word,فلفل,فُلْفُل,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_pepper.webp,q_veg,bayt-games/wheel,,مولّدة
+wheel:star,pictured_word,نجمة,نَجْمَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_25_03.mp3,,,,bayt-games/assets/pics/1f31f.webp,,bayt-games/wheel,yes,
+wheel:river,pictured_word,نهر,نَهْر,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_177.mp3,,,,bayt-games/assets/pics/bank_089.webp,,bayt-games/wheel,yes,
+wheel:bee,pictured_word,نحلة,نَحْلَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_168.mp3,,,,bayt-games/assets/pics/bank_086.webp,q_honey|q_insect,bayt-games/wheel,yes,
+wheel:palm,pictured_word,نخلة,نَخْلَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_25_06.mp3,,,,bayt-games/assets/pics/1f334.webp,,bayt-games/wheel,yes,
+wheel:tiger,pictured_word,نمر,نَمِر,bayt-games wheel items.json,initial,assets/audio/educational/words/word_25_04.mp3,,,,bayt-games/assets/pics/1f405.webp,q_animal,bayt-games/wheel,yes,
+wheel:ant,pictured_word,نملة,نَمْلَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_176.mp3,,,,bayt-games/assets/pics/bank_088.webp,q_insect,bayt-games/wheel,yes,
+wheel:glasses,pictured_word,نظارة,نَظَّارَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_170.mp3,,,,bayt-games/assets/pics/wheel_glasses.webp,,bayt-games/wheel,yes,مولّدة
+wheel:fire,pictured_word,نار,نَار,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_162.mp3,,,,bayt-games/assets/pics/wheel_fire.webp,q_light,bayt-games/wheel,yes,مولّدة
+wheel:phone,pictured_word,هاتف,هَاتِف,bayt-games wheel items.json,initial,assets/audio/educational/words/word_26_04.mp3,,,,bayt-games/assets/pics/260e.webp,q_phone,bayt-games/wheel,yes,
+wheel:gift,pictured_word,هدية,هَدِيَّة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_26_03.mp3,,,,bayt-games/assets/pics/1f381.webp,,bayt-games/wheel,yes,
+wheel:cat,pictured_word,هرة,هِرَّة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_179.mp3,,,,bayt-games/assets/pics/bank_090.webp,q_animal,bayt-games/wheel,yes,
+wheel:crescent,pictured_word,هلال,هِلَال,bayt-games wheel items.json,initial,assets/audio/educational/words/word_26_01.mp3,,,,bayt-games/assets/pics/1f319.webp,,bayt-games/wheel,yes,
+wheel:hoopoe,pictured_word,هدهد,هُدْهُد,bayt-games wheel items.json,initial,assets/audio/educational/words/word_26_02.mp3,,,,bayt-games/assets/pics/bank_extra_extra_hudhud.webp,q_animal|q_bird,bayt-games/wheel,yes,
+wheel:helicopter,pictured_word,هليكوبتر,هِلِيكُوبْتَر,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_helicopter.webp,q_vehicle|q_air,bayt-games/wheel,,مولّدة
+wheel:rose,pictured_word,وردة,وَرْدَة,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_27_02.mp3,,,,bayt-games/assets/pics/1f339.webp,q_flower,bayt-games/wheel,yes,
+wheel:goose,pictured_word,وزة,وَزَّة,bayt-games wheel items.json,isolated,assets/audio/educational/words/extra_181.mp3,,,,bayt-games/assets/pics/bank_091.webp,q_animal|q_bird,bayt-games/wheel,yes,
+wheel:boy,pictured_word,ولد,وَلَد,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_27_03.mp3,,,,bayt-games/assets/pics/1f466.webp,,bayt-games/wheel,yes,
+wheel:pillow,pictured_word,وسادة,وِسَادَة,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_27_04.mp3,,,,bayt-games/assets/pics/wheel_pillow.webp,,bayt-games/wheel,yes,مولّدة
+wheel:oasis,pictured_word,واحة,وَاحَة,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_oasis.webp,,bayt-games/wheel,,مولّدة
+wheel:paper,pictured_word,ورق,وَرَق,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_paper.webp,,bayt-games/wheel,,مولّدة
+wheel:bowl,pictured_word,وعاء,وِعَاء,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_bowl.webp,,bayt-games/wheel,,مولّدة
+wheel:scarf,pictured_word,وشاح,وِشَاح,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_scarf.webp,q_wear|q_cold_wear,bayt-games/wheel,,مولّدة
+wheel:dragonfly,pictured_word,يعسوب,يَعْسُوب,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_185.mp3,,,,bayt-games/assets/pics/wheel_dragonfly.webp,q_insect,bayt-games/wheel,yes,مولّدة
+wheel:swing,pictured_word,أرجوحة,أُرْجُوحَة,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_swing.webp,q_swing,bayt-games/wheel,,مولّدة
+wheel:jug,pictured_word,إبريق,إِبْرِيق,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_jug.webp,,bayt-games/wheel,,مولّدة
+wheel:diamond,pictured_word,ألماس,أَلْمَاس,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_diamond.webp,,bayt-games/wheel,,مولّدة
+wheel:taxi,pictured_word,تاكسي,تَاكْسِي,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_taxi.webp,q_vehicle,bayt-games/wheel,,مولّدة
+wheel:skirt,pictured_word,تنورة,تَنُّورَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_skirt.webp,q_wear,bayt-games/wheel,,مولّدة
+wheel:telescope,pictured_word,تلسكوب,تِلِسْكُوب,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_telescope.webp,q_stars,bayt-games/wheel,,مولّدة
+wheel:guitar,pictured_word,جيتار,جِيتَار,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_guitar.webp,,bayt-games/wheel,,مولّدة
+wheel:buffalo,pictured_word,جاموس,جَامُوس,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_buffalo.webp,q_animal|q_milk,bayt-games/wheel,,مولّدة
+wheel:jacket,pictured_word,جاكيت,جَاكِيت,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_jacket.webp,q_wear|q_cold_wear,bayt-games/wheel,,مولّدة
+wheel:jar,pictured_word,جرة,جَرَّة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_jar.webp,,bayt-games/wheel,,مولّدة
+wheel:bag,pictured_word,حقيبة,حَقِيبَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_06_05.mp3,,,,bayt-games/assets/pics/wheel_bag.webp,,bayt-games/wheel,yes,مولّدة
+wheel:garden,pictured_word,حديقة,حَدِيقَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_197.mp3,,,,bayt-games/assets/pics/wheel_garden.webp,,bayt-games/wheel,,مولّدة
+wheel:laptop,pictured_word,حاسوب,حَاسُوب,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_laptop.webp,,bayt-games/wheel,,مولّدة
+wheel:map,pictured_word,خريطة,خَرِيطَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_049.mp3,,,,bayt-games/assets/pics/wheel_map.webp,q_map,bayt-games/wheel,yes,مولّدة
+wheel:helmet,pictured_word,خوذة,خُوذَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_helmet.webp,q_head,bayt-games/wheel,,مولّدة
+wheel:beehive,pictured_word,خلية,خَلِيَّة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_beehive.webp,q_hive,bayt-games/wheel,,مولّدة
+wheel:doll,pictured_word,دمية,دُمْيَة,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_doll.webp,q_play,bayt-games/wheel,,مولّدة
+wheel:stairs,pictured_word,درج,دَرَج,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_stairs.webp,q_climb,bayt-games/wheel,,مولّدة
+wheel:worm,pictured_word,دودة,دُودَة,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_worm.webp,,bayt-games/wheel,,مولّدة
+wheel:circle,pictured_word,دائرة,دَائِرَة,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_circle.webp,,bayt-games/wheel,,مولّدة
+wheel:fly,pictured_word,ذبابة,ذُبَابَة,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_09_04.mp3,,,,bayt-games/assets/pics/wheel_fly.webp,q_insect,bayt-games/wheel,yes,مولّدة
+wheel:arm,pictured_word,ذراع,ذِرَاع,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_09_03.mp3,,,,bayt-games/assets/pics/wheel_arm.webp,q_armq,bayt-games/wheel,yes,مولّدة
+wheel:tail,pictured_word,ذيل,ذَيْل,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_09_01.mp3,,,,bayt-games/assets/pics/wheel_tail.webp,,bayt-games/wheel,yes,مولّدة
+wheel:chin,pictured_word,ذقن,ذَقَن,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_chin.webp,q_chinq,bayt-games/wheel,,مولّدة
+wheel:robot,pictured_word,روبوت,رُوبُوت,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_robot.webp,,bayt-games/wheel,,مولّدة
+wheel:painter,pictured_word,رسام,رَسَّام,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_painter.webp,,bayt-games/wheel,,مولّدة
+wheel:shepherd,pictured_word,راعي,رَاعِي,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_shepherd.webp,,bayt-games/wheel,,مولّدة
+wheel:yogurt,pictured_word,زبادي,زَبَادِي,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_yogurt.webp,,bayt-games/wheel,,مولّدة
+wheel:vase,pictured_word,زهرية,زَهْرِيَّة,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_vase.webp,,bayt-games/wheel,,مولّدة
+wheel:ginger,pictured_word,زنجبيل,زَنْجَبِيل,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_ginger.webp,,bayt-games/wheel,,مولّدة
+wheel:basket,pictured_word,سلة,سَلَّة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_basket.webp,,bayt-games/wheel,,مولّدة
+wheel:squirrel,pictured_word,سنجاب,سِنْجَاب,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_squirrel.webp,q_animal,bayt-games/wheel,,مولّدة
+wheel:blackboard,pictured_word,سبورة,سَبُّورَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_blackboard.webp,,bayt-games/wheel,,مولّدة
+wheel:salad,pictured_word,سلطة,سَلَطَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_salad.webp,,bayt-games/wheel,,مولّدة
+wheel:fork,pictured_word,شوكة,شَوْكَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_13_05.mp3,,,,bayt-games/assets/pics/wheel_fork.webp,q_eatfork,bayt-games/wheel,yes,مولّدة
+wheel:beach,pictured_word,شاطئ,شَاطِئ,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_beach.webp,,bayt-games/wheel,,مولّدة
+wheel:chocolate,pictured_word,شوكولاتة,شُوكُولَاتَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_chocolate.webp,,bayt-games/wheel,,مولّدة
+wheel:tap,pictured_word,صنبور,صُنْبُور,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_tap.webp,q_tapwater,bayt-games/wheel,,مولّدة
+wheel:frame,pictured_word,صورة,صُورَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_frame.webp,,bayt-games/wheel,,مولّدة
+wheel:shell,pictured_word,صدفة,صَدَفَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_shell.webp,,bayt-games/wheel,,مولّدة
+wheel:braid,pictured_word,ضفيرة,ضَفِيرَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_094.mp3,,,,bayt-games/assets/pics/wheel_braid.webp,,bayt-games/wheel,yes,مولّدة
+wheel:child,pictured_word,طفل,طِفْل,bayt-games wheel items.json,initial,assets/audio/educational/words/word_16_06.mp3,,,,bayt-games/assets/pics/wheel_child.webp,,bayt-games/wheel,yes,مولّدة
+wheel:printer,pictured_word,طابعة,طَابِعَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_printer.webp,,bayt-games/wheel,,مولّدة
+wheel:windmill,pictured_word,طاحونة,طَاحُونَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_windmill.webp,,bayt-games/wheel,,مولّدة
+wheel:parcel,pictured_word,طرد,طَرْد,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_parcel.webp,,bayt-games/wheel,,مولّدة
+wheel:nest,pictured_word,عش,عُشّ,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_nest.webp,,bayt-games/wheel,,مولّدة
+wheel:wheel,pictured_word,عجلة,عَجَلَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_wheel.webp,,bayt-games/wheel,,مولّدة
+wheel:juice,pictured_word,عصير,عَصِير,bayt-games wheel items.json,initial,assets/audio/educational/words/word_18_06.mp3,,,,bayt-games/assets/pics/wheel_juice.webp,q_drink,bayt-games/wheel,yes,مولّدة
+wheel:coin,pictured_word,عملة,عُمْلَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_coin.webp,q_money,bayt-games/wheel,,مولّدة
+wheel:branch,pictured_word,غصن,غُصْن,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_branch.webp,,bayt-games/wheel,,مولّدة
+wheel:diver,pictured_word,غواص,غَوَّاص,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_diver.webp,,bayt-games/wheel,,مولّدة
+wheel:cup,pictured_word,فنجان,فِنْجَان,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_cup.webp,,bayt-games/wheel,,مولّدة
+wheel:mushroom,pictured_word,فطر,فُطْر,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_mushroom.webp,,bayt-games/wheel,,مولّدة
+wheel:toothbrush,pictured_word,فرشاة,فُرْشَاة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_toothbrush.webp,,bayt-games/wheel,,مولّدة
+wheel:oven,pictured_word,فرن,فُرْن,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_oven.webp,q_cook,bayt-games/wheel,,مولّدة
+wheel:pot,pictured_word,قدر,قِدْر,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_pot.webp,q_cook,bayt-games/wheel,,مولّدة
+wheel:hat,pictured_word,قبعة,قُبَّعَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_hat.webp,q_wear,bayt-games/wheel,,مولّدة
+wheel:castle,pictured_word,قلعة,قَلْعَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_castle.webp,,bayt-games/wheel,,مولّدة
+wheel:cage,pictured_word,قفص,قَفَص,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_cage.webp,,bayt-games/wheel,,مولّدة
+wheel:camera,pictured_word,كاميرا,كَامِيرَا,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_camera.webp,q_photo,bayt-games/wheel,,مولّدة
+wheel:planet,pictured_word,كوكب,كَوْكَب,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_planet.webp,,bayt-games/wheel,,مولّدة
+wheel:treasure,pictured_word,كنز,كَنْز,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_124.mp3,,,,bayt-games/assets/pics/wheel_treasure.webp,,bayt-games/wheel,yes,مولّدة
+wheel:pearl,pictured_word,لؤلؤ,لُؤْلُؤ,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_pearl.webp,,bayt-games/wheel,,مولّدة
+wheel:almond,pictured_word,لوز,لَوْز,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_almond.webp,,bayt-games/wheel,,مولّدة
+wheel:ostrich,pictured_word,نعامة,نَعَامَة,bayt-games wheel items.json,initial,assets/audio/educational/words/word_25_05.mp3,,,,bayt-games/assets/pics/wheel_ostrich.webp,q_animal|q_bird|q_ostrich,bayt-games/wheel,yes,مولّدة
+wheel:eagle,pictured_word,نسر,نَسْر,bayt-games wheel items.json,initial,assets/audio/educational/words/word_25_01.mp3,,,,bayt-games/assets/pics/wheel_eagle.webp,q_animal|q_bird|q_eaglehunt,bayt-games/wheel,yes,مولّدة
+wheel:sandal,pictured_word,نعل,نَعْل,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_sandal.webp,q_wear,bayt-games/wheel,,مولّدة
+wheel:fountain,pictured_word,نافورة,نَافُورَة,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_fountain.webp,,bayt-games/wheel,,مولّدة
+wheel:burger,pictured_word,همبرغر,هَمْبُرْغَر,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/wheel_burger.webp,,bayt-games/wheel,,مولّدة
+wheel:ibex,pictured_word,وعل,وَعِل,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_ibex.webp,q_animal,bayt-games/wheel,,مولّدة
+wheel:medal,pictured_word,وسام,وِسَام,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/wheel_medal.webp,,bayt-games/wheel,,مولّدة
+wheel:sea,pictured_word,بحر,بَحْر,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_010.mp3,,,,bayt-games/assets/pics/bank_004.webp,,bayt-games/wheel,yes,
+wheel:mosquito,pictured_word,بعوضة,بَعُوضَة,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_020.mp3,,,,bayt-games/assets/pics/bank_011.webp,q_insect,bayt-games/wheel,yes,
+wheel:screw,pictured_word,مسمار,مِسْمَار,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/bank_005.webp,,bayt-games/wheel,,
+wheel:triangle,pictured_word,مثلث,مُثَلَّث,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_132.mp3,,,,bayt-games/assets/pics/bank_069.webp,,bayt-games/wheel,yes,
+wheel:square,pictured_word,مربع,مُرَبَّع,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_139.mp3,,,,bayt-games/assets/pics/bank_073.webp,,bayt-games/wheel,yes,
+wheel:king,pictured_word,ملك,مَلِك,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_157.mp3,,,,bayt-games/assets/pics/bank_080.webp,,bayt-games/wheel,yes,
+wheel:clown,pictured_word,مهرج,مُهَرِّج,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_160.mp3,,,,bayt-games/assets/pics/bank_081.webp,,bayt-games/wheel,yes,
+wheel:salt,pictured_word,ملح,مِلْح,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_155.mp3,,,,bayt-games/assets/pics/bank_079.webp,,bayt-games/wheel,yes,
+wheel:goat,pictured_word,ماعز,مَاعِز,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_131.mp3,,,,bayt-games/assets/pics/bank_068.webp,q_animal|q_milk,bayt-games/wheel,yes,
+wheel:water,pictured_word,مياه,مِيَاه,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_161.mp3,,,,bayt-games/assets/pics/bank_083.webp,q_drink,bayt-games/wheel,yes,
+wheel:rat,pictured_word,جرذ,جُرَذ,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_039.mp3,,,,bayt-games/assets/pics/bank_020.webp,q_animal,bayt-games/wheel,yes,
+wheel:bat,pictured_word,خفاش,خُفَّاش,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_052.mp3,,,,bayt-games/assets/pics/bank_031.webp,q_animal,bayt-games/wheel,yes,
+wheel:cave,pictured_word,كهف,كَهْف,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_125.mp3,,,,bayt-games/assets/pics/bank_066.webp,,bayt-games/wheel,yes,
+wheel:aquarium,pictured_word,حوض,حَوْض,bayt-games wheel items.json,initial,,,,,bayt-games/assets/pics/bank_extra_hawd.webp,,bayt-games/wheel,,
+wheel:glue,pictured_word,صمغ,صَمْغ,bayt-games wheel items.json,initial,assets/audio/educational/words/extra_089.mp3,,,,bayt-games/assets/pics/bank_050.webp,,bayt-games/wheel,yes,
+wheel:earth,pictured_word,أرض,أَرْض,bayt-games wheel items.json,isolated,,,,,bayt-games/assets/pics/bank_extra_ard.webp,,bayt-games/wheel,,
+wheel:wolf,pictured_word,ذئب,ذِئْب,bayt-games wheel items.json,isolated,assets/audio/educational/words/word_09_05.mp3,,,,bayt-games/assets/pics/1f43a.webp,q_animal|q_howl,bayt-games/wheel,yes,
+wheel:corn,pictured_word,ذرة,ذُرَة,bayt-games wheel items.json,isolated,assets/audio/educational/words/extra_058.mp3,,,,bayt-games/assets/pics/bank_034.webp,,bayt-games/wheel,yes,
+wheel:flag,pictured_word,علم,عَلَم,bayt-games wheel items.json,initial,assets/audio/educational/words/word_18_01.mp3|assets/audio/educational/verbs/verb_24.mp3,,,,bayt-games/assets/pics/wheel_flag_sa.webp,,bayt-games/wheel,yes,مولّدة
+wheel:pyramids,pictured_word,هرم,هَرَم,bayt-games wheel items.json,initial,assets/audio/educational/words/word_26_05.mp3,,,,bayt-games/assets/pics/wheel_pyramids.webp,,bayt-games/wheel,yes,مولّدة
