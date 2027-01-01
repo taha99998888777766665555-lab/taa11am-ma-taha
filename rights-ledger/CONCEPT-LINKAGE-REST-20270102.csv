@@ -1,0 +1,8 @@
+﻿app,content,adds_concepts,generates,bank_link
+knight-counting,٢٠ عددًا + عبارة,لا,أُحصي في الدفعة ٢,—
+submarine,٣ مستويات عدّ (١–٣، ١–٥، ١–١٠),لا,عدد عشوائي داخل المدى,audio/number_01..20
+addition-heroes,٣ مسارات جمع (صور حتى ٥، حتى ٥، حتى ١٠),لا,حدّان عشوائيان + مشتّتات ±٢,ADDITION_LEVELS
+reading-race,٥ جولات، ٣ مسارات، من RACE_WORD_BANK,لا,اختيار كلمة صالحة,RACE_WORD_BANK
+reading-letters-trial,واجهة تجربة,لا,—,—
+qafiz-platformer,٤١ ملفًا محزَّمًا,لا,—,0017 (بلا ترخيص)
+reading-race-data,٧٢ معتمدًا + letters/syllables/words,لا,—,RR-approved
