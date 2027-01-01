@@ -1,0 +1,236 @@
+[
+ {
+  "section": "١ · العمليات الحسابية",
+  "text": "زائد",
+  "filename": "teacher/op_plus.mp3",
+  "usage": "كلمة العملية في مسائل الجمع",
+  "id": "REC-TCH-0001",
+  "dur_est": 0.8,
+  "kind": "جملة"
+ },
+ {
+  "section": "١ · العمليات الحسابية",
+  "text": "ناقص",
+  "filename": "teacher/op_minus.mp3",
+  "usage": "كلمة العملية في مسائل الطرح",
+  "id": "REC-TCH-0002",
+  "dur_est": 0.8,
+  "kind": "جملة"
+ },
+ {
+  "section": "١ · العمليات الحسابية",
+  "text": "يساوي كم؟",
+  "filename": "teacher/op_equals_howmuch.mp3",
+  "usage": "سؤال نتيجة العملية",
+  "id": "REC-TCH-0003",
+  "dur_est": 1.2,
+  "kind": "جملة"
+ },
+ {
+  "section": "١ · العمليات الحسابية",
+  "text": "كم المجموع؟",
+  "filename": "teacher/op_sum_howmuch.mp3",
+  "usage": "سؤال مجموع الجمع",
+  "id": "REC-TCH-0004",
+  "dur_est": 1.3,
+  "kind": "جملة"
+ },
+ {
+  "section": "٢ · تعليمات الحروف",
+  "text": "اسمع الحرف",
+  "filename": "teacher/ls_hear_letter.mp3",
+  "usage": "تعليمة شاشة الحرف",
+  "id": "REC-TCH-0005",
+  "dur_est": 1.3,
+  "kind": "جملة"
+ },
+ {
+  "section": "٢ · تعليمات الحروف",
+  "text": "اسمع الحرف المحدد",
+  "filename": "teacher/ls_hear_specific.mp3",
+  "usage": "تعليمة نشاط الحرف المحدد",
+  "id": "REC-TCH-0006",
+  "dur_est": 1.8,
+  "kind": "جملة"
+ },
+ {
+  "section": "٢ · تعليمات الحروف",
+  "text": "اسمع الصوت ثم اختر الحرف",
+  "filename": "teacher/ls_hear_then_choose.mp3",
+  "usage": "تعليمة نشاط الصوت والحرف",
+  "id": "REC-TCH-0007",
+  "dur_est": 2.3,
+  "kind": "جملة"
+ },
+ {
+  "section": "٢ · تعليمات الحروف",
+  "text": "اختر الحرف الصحيح",
+  "filename": "teacher/ls_choose_correct.mp3",
+  "usage": "تعليمة اختيار الحرف",
+  "id": "REC-TCH-0008",
+  "dur_est": 1.8,
+  "kind": "جملة"
+ },
+ {
+  "section": "٢ · تعليمات الحروف",
+  "text": "اختر الحرف المطابق",
+  "filename": "teacher/ls_choose_match.mp3",
+  "usage": "تعليمة مطابقة الحرف",
+  "id": "REC-TCH-0009",
+  "dur_est": 1.8,
+  "kind": "جملة"
+ },
+ {
+  "section": "٢ · تعليمات الحروف",
+  "text": "اختر الشكل",
+  "filename": "teacher/ls_choose_form.mp3",
+  "usage": "نشاط «اختر الشكل» (WR_ACTS 3)",
+  "id": "REC-TCH-0010",
+  "dur_est": 1.3,
+  "kind": "جملة"
+ },
+ {
+  "section": "٢ · تعليمات الحروف",
+  "text": "اختر الشكل المطابق",
+  "filename": "teacher/ls_choose_form_match.mp3",
+  "usage": "تعليمة مطابقة الشكل",
+  "id": "REC-TCH-0011",
+  "dur_est": 1.8,
+  "kind": "جملة"
+ },
+ {
+  "section": "٢ · تعليمات الحروف",
+  "text": "اكتب الحرف الناقص بإصبعك",
+  "filename": "teacher/ls_write_missing.mp3",
+  "usage": "نشاط «أكمل الحرف» (WR_ACTS 4)",
+  "id": "REC-TCH-0012",
+  "dur_est": 2.3,
+  "kind": "جملة"
+ },
+ {
+  "section": "٢ · تعليمات الحروف",
+  "text": "تتبّع الحرف",
+  "filename": "teacher/ls_trace.mp3",
+  "usage": "نشاط «تتبّع الحرف» (WR_ACTS 1)",
+  "id": "REC-TCH-0013",
+  "dur_est": 1.3,
+  "kind": "جملة"
+ },
+ {
+  "section": "٢ · تعليمات الحروف",
+  "text": "صِل بالصورة",
+  "filename": "teacher/ls_connect_picture.mp3",
+  "usage": "نشاط «صِل بالصورة» (WR_ACTS 2)",
+  "id": "REC-TCH-0014",
+  "dur_est": 1.3,
+  "kind": "جملة"
+ },
+ {
+  "section": "٢ · تعليمات الحروف",
+  "text": "أكمل الحرف",
+  "filename": "teacher/ls_complete_letter.mp3",
+  "usage": "تعليمة إكمال الحرف",
+  "id": "REC-TCH-0015",
+  "dur_est": 1.3,
+  "kind": "جملة"
+ },
+ {
+  "section": "٢ · تعليمات الحروف",
+  "text": "تتبّع النقاط بإصبعك",
+  "filename": "teacher/ls_trace_dots.mp3",
+  "usage": "مرحلة التتبّع الأولى (WR_TRACE_PASSES)",
+  "id": "REC-TCH-0016",
+  "dur_est": 1.9,
+  "kind": "جملة"
+ },
+ {
+  "section": "٢ · تعليمات الحروف",
+  "text": "اكتبه وحدك",
+  "filename": "teacher/ls_write_alone.mp3",
+  "usage": "مرحلة التتبّع الثانية (WR_TRACE_PASSES)",
+  "id": "REC-TCH-0017",
+  "dur_est": 1.3,
+  "kind": "جملة"
+ },
+ {
+  "section": "٣ · تعليمات الكلمات والحيوانات",
+  "text": "اسمع الكلمة",
+  "filename": "teacher/wd_hear_word.mp3",
+  "usage": "تعليمة شاشة الكلمة",
+  "id": "REC-TCH-0018",
+  "dur_est": 1.3,
+  "kind": "جملة"
+ },
+ {
+  "section": "٣ · تعليمات الكلمات والحيوانات",
+  "text": "اسمع الاسم واختر الحيوان",
+  "filename": "teacher/wd_hear_animal.mp3",
+  "usage": "نشاط الحيوانات",
+  "id": "REC-TCH-0019",
+  "dur_est": 2.3,
+  "kind": "جملة"
+ },
+ {
+  "section": "٣ · تعليمات الكلمات والحيوانات",
+  "text": "اسمع الاسم مرة أخرى",
+  "filename": "teacher/wd_hear_again.mp3",
+  "usage": "إعادة الاستماع",
+  "id": "REC-TCH-0020",
+  "dur_est": 1.9,
+  "kind": "جملة"
+ },
+ {
+  "section": "٣ · تعليمات الكلمات والحيوانات",
+  "text": "اختر الصورة التي لا تنتمي للمجموعة",
+  "filename": "teacher/wd_odd_one_out.mp3",
+  "usage": "نشاط التصنيف",
+  "id": "REC-TCH-0021",
+  "dur_est": 3.0,
+  "kind": "جملة"
+ },
+ {
+  "section": "٣ · تعليمات الكلمات والحيوانات",
+  "text": "اسمع السؤال",
+  "filename": "teacher/wd_hear_question.mp3",
+  "usage": "تعليمة السؤال المسموع",
+  "id": "REC-TCH-0022",
+  "dur_est": 1.3,
+  "kind": "جملة"
+ },
+ {
+  "section": "٤ · تعليمات الشاشات",
+  "text": "اختر اللون",
+  "filename": "teacher/sc_choose_colour.mp3",
+  "usage": "تعليمة اختيار اللون",
+  "id": "REC-TCH-0023",
+  "dur_est": 1.3,
+  "kind": "جملة"
+ },
+ {
+  "section": "٤ · تعليمات الشاشات",
+  "text": "اختر لون البالون",
+  "filename": "teacher/sc_balloon_colour.mp3",
+  "usage": "نشاط البالونات",
+  "id": "REC-TCH-0024",
+  "dur_est": 1.7,
+  "kind": "جملة"
+ },
+ {
+  "section": "٤ · تعليمات الشاشات",
+  "text": "اختر مستواك وانطلق",
+  "filename": "teacher/sc_choose_level.mp3",
+  "usage": "شاشة اختيار المستوى",
+  "id": "REC-TCH-0025",
+  "dur_est": 1.8,
+  "kind": "جملة"
+ },
+ {
+  "section": "٤ · تعليمات الشاشات",
+  "text": "اختر حارة",
+  "filename": "teacher/sc_choose_lane.mp3",
+  "usage": "سباق القراءة",
+  "id": "REC-TCH-0026",
+  "dur_est": 1.2,
+  "kind": "جملة"
+ }
+]
