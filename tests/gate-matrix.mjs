@@ -7,39 +7,23 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
-import { cohort, CRITERIA } from './cohort.mjs';
+import { cohort, boundary, CRITERIA } from './cohort.mjs';
 
 const require = createRequire(import.meta.url);
-const M = require('../beit-al-kalimat/mastery-v1.js');
-
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+/* مسار المحرك قابل للتوجيه لنسخة أخرى عبر MASTERY_ENGINE، ليُثبت tests/gate-selfcheck.mjs
+   أن البوابة تفشل فعلًا حين يتغيّر المحرك. الافتراضي هو محرك المشروع نفسه. */
+const ENGINE = process.env.MASTERY_ENGINE
+    ? path.resolve(process.env.MASTERY_ENGINE)
+    : path.join(HERE, '..', 'beit-al-kalimat', 'mastery-v1.js');
+const M = require(ENGINE);
 const matrix = JSON.parse(fs.readFileSync(path.join(HERE, 'gate-matrix.json'), 'utf8'));
 
 const rows = cohort(CRITERIA);
 const byKey = new Map(rows.map(r => [r.pattern + '|' + r.skill, r]));
 
-/* الخلية تُقاس أيضًا بحكم assistedQualifies من المحرك، لا من التقرير */
-function assistedQualifies(pattern, skill) {
-    let seed = 7;
-    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
-    const P = { 'مستقر مستقل': { ok: 0.9, help: 0.0, nr: 0.0 }, 'يتحسن تدريجيًا': { ok: 0.5, help: 0.2, nr: 0.05 }, 'متعثر': { ok: 0.3, help: 0.6, nr: 0.1 }, 'يبلغ بمساعدة': { ok: 0.85, help: 0.7, nr: 0.0 } };
-    for (const [name, p] of Object.entries(P)) {
-        for (const s of ['letters', 'words', 'sentences']) {
-            const store = M.makeStore();
-            for (let k = 1; k <= 4; k++) {
-                for (let i = 0; i < 10; i++) {
-                    const nr = rnd() < p.nr;
-                    const helped = !nr && rnd() < p.help;
-                    const ok = !nr && (rnd() < p.ok + (k - 1) * 0.05);
-                    M.log(store, { id: s + '-item', skill: s, session: s + '-g' + k, ok, nr, assist: helped ? ['partial'] : ['ind'], indep: helped ? 2 : 0 });
-                }
-            }
-            if (name === pattern && s === skill) return M.evaluate(store, {}, CRITERIA).assistedQualifies;
-        }
-    }
-    return null;
-}
-
+/* الخلية تُقاس أيضًا بحكم assistedQualifies، ويأتي من cohort.mjs (المولّد الوحيد).
+   كان هنا مولّد ثانٍ مدمج ببذرة 7 خاصة به، فكان يقيس مجموعة ليست مجموعة التقرير. */
 let pass = 0, fail = 0;
 const pad = (s, n) => String(s).padEnd(n);
 console.log('id'.padEnd(7), pad('النمط', 18), pad('المهارة', 10), pad('المتوقع', 24), pad('المقيس', 24), 'الحكم');
@@ -55,7 +39,7 @@ for (const c of matrix.cases) {
         if (typeof e.streak_min === 'number' && row.streak < e.streak_min) problems.push(`streak ${row.streak} < ${e.streak_min}`);
     }
     if (typeof e.assisted_qualifies === 'boolean') {
-        const aq = assistedQualifies(c.pattern, c.skill);
+        const aq = row ? row.assisted : null;
         if (aq !== e.assisted_qualifies) problems.push(`assistedQualifies ${aq} ≠ ${e.assisted_qualifies}`);
     }
     const good = problems.length === 0;
@@ -82,5 +66,19 @@ if (matrix.summary) {
         console.log(`  ${okSum ? '✓' : '✗'} ${name}: ${got}${okSum ? '' : ' ≠ ' + want}`);
     }
 }
+/* ---------- حالات الحدّ: ما لا تثبته الـ١٢ خلية الخشنة ---------- */
+const boundarySpec = JSON.parse(fs.readFileSync(path.join(HERE, 'gate-boundary.json'), 'utf8'));
+console.log('\n— حالات الحدّ —');
+for (const c of boundarySpec.cases) {
+    const got = boundary(c);
+    const problems = [];
+    if (got.verdict !== c.expect.verdict) problems.push(`verdict ${got.verdict} ≠ ${c.expect.verdict}`);
+    if (typeof c.expect.assisted === 'boolean' && got.assisted !== c.expect.assisted) problems.push(`assisted ${got.assisted} ≠ ${c.expect.assisted}`);
+    if (typeof c.expect.old_mastery === 'boolean' && got.old_mastery !== c.expect.old_mastery) problems.push(`old_mastery ${got.old_mastery} ≠ ${c.expect.old_mastery}`);
+    const good = problems.length === 0;
+    good ? pass++ : fail++;
+    console.log(pad(c.id, 18), pad(c.expect.verdict, 12), pad(got.verdict, 12), pad('pct ' + got.pctPerSession.join('/'), 18), good ? '✓' : '✗ ' + problems.join('; '));
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

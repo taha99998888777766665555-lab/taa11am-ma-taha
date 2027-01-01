@@ -37,10 +37,14 @@ export function cohort(criteria) {
                 }
             }
             const cmp = M.compare(store, {}, crit);
+            const ev = M.evaluate(store, {}, crit);
             rows.push({
                 pattern: name, skill,
                 old: cmp.old.mastery, now: cmp.next.verdict, label: cmp.next.label,
                 streak: cmp.next.streak, pct: cmp.next.pctPerSession.join('/'),
+                /* حكم البوابة المساعد يُقرأ من المحرك هنا مرة واحدة، لا من نسخة ثانية
+                   من المولّد داخل gate-matrix.mjs (كانت نسخة مكرّرة ببذرة خاصة). */
+                assisted: ev.assistedQualifies,
             });
         }
     }
@@ -50,3 +54,25 @@ export function cohort(criteria) {
 /* معرّف ثابت لكل خلية: M-<النمط>-<المهارة> */
 export const caseId = (pattern, skill) =>
     'M-' + SKILLS.indexOf(skill) + '-' + Object.keys(PATTERNS).indexOf(pattern);
+
+/* ---------- حالات الحدّ (بوابة الحساسية) ----------
+   الـ١٢ خلية الخشنة تثبت الأنماط ولا تثبت الحدود: طفرة تُرخي العتبة ١٠ نقاط أو
+   تُنقص جلسة مرّت من المصفوفة بلا فشل. هذه الحالات تقف على الحدّ نفسه:
+   عند العتبة، وتحته بواحد، وجلستان مقابل ثلاث، وأقل من minAttempts، وعدم الاستجابة. */
+export function boundary(c) {
+    const store = M.makeStore();
+    const assist = c.assist || 'ind';
+    for (let s = 1; s <= c.sessions; s++) {
+        for (let i = 0; i < c.correct; i++) M.log(store, { id: 'b', skill: 'letters', session: 'g' + s, ok: true, assist: [assist], indep: 0 });
+        for (let i = 0; i < (c.wrong || 0); i++) M.log(store, { id: 'b', skill: 'letters', session: 'g' + s, ok: false, assist: [assist], indep: 0 });
+        for (let i = 0; i < (c.nr || 0); i++) M.log(store, { id: 'b', skill: 'letters', session: 'g' + s, ok: false, nr: true, assist: [assist], indep: 0 });
+    }
+    const ev = M.evaluate(store, {}, CRITERIA);
+    const cmp = M.compare(store, {}, CRITERIA);
+    return {
+        verdict: ev.verdict, label: ev.label, streak: ev.streak,
+        assisted: ev.assistedQualifies, old_mastery: cmp.old.mastery,
+        pctPerSession: ev.sessions.map((x) => x.pct),
+        scoredPerSession: ev.sessions.map((x) => x.scored),
+    };
+}

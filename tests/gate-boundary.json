@@ -1,0 +1,15 @@
+{
+  "note": "حالات الحدّ: تُقاس على CRITERIA نفسها التي تستخدمها المصفوفة (pct 80, sessions 3, minAttempts 5, independent true). كل حالة تقف على حدّ واحد، فطفرة تُرخي ذلك الحدّ تُفشلها.",
+  "criteria": { "pct": 80, "sessions": 3, "minAttempts": 5, "independent": true },
+  "cases": [
+    { "id": "B-pct-at", "why": "٨٠٪ بالضبط على ٣ جلسات = إتقان (الحدّ الأدنى المقبول)", "sessions": 3, "correct": 8, "wrong": 2, "expect": { "verdict": "independent" } },
+    { "id": "B-pct-below", "why": "٧٠٪ = لا إتقان؛ تفشل لو رُخّيت العتبة ١٠ نقاط", "sessions": 3, "correct": 7, "wrong": 3, "expect": { "verdict": "none" } },
+    { "id": "B-sessions-2", "why": "جلستان كاملتان لا تبلغان ثلاثًا؛ تفشل لو نقص شرط الجلسات", "sessions": 2, "correct": 10, "expect": { "verdict": "none" } },
+    { "id": "B-sessions-4", "why": "أربع جلسات كاملة تبلغ (الشرط ٣ لا ٤)", "sessions": 4, "correct": 10, "expect": { "verdict": "independent" } },
+    { "id": "B-minattempts-4", "why": "٤ محاولات في الجلسة أقل من minAttempts=5 ⇒ لا تحقق", "sessions": 3, "correct": 4, "expect": { "verdict": "none" } },
+    { "id": "B-nr-denominator", "why": "عدم الاستجابة خارج المقام: ٥ عدم استجابة + ٤ صحيحة + ١ خاطئة ⇒ ٨٠٪ لا ٤٠٪", "sessions": 3, "correct": 4, "wrong": 1, "nr": 5, "expect": { "verdict": "independent" } },
+    { "id": "B-assisted-at", "why": "٣ جلسات بمساعدة لفظية ⇒ لا إتقان مستقل لكن يبلغ بمساعدة", "sessions": 3, "correct": 10, "assist": "verbal", "expect": { "verdict": "none", "assisted": true } },
+    { "id": "B-assisted-2", "why": "جلستان بمساعدة لا تبلغان ثلاثًا؛ تفشل لو رُخّي حكم المساعدة", "sessions": 2, "correct": 10, "assist": "verbal", "expect": { "verdict": "none", "assisted": false } },
+    { "id": "B-old-rule-1", "why": "نجاح مستقل واحد: القاعدة القديمة (نجاحان) لا تمنح إتقانًا", "sessions": 1, "correct": 1, "wrong": 1, "expect": { "verdict": "none", "old_mastery": false } }
+  ]
+}

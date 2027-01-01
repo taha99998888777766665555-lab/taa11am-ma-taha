@@ -226,5 +226,38 @@ console.log('mastery-v1 — unit tests');
         r3.sessions[0].meets === false && r3.verdict === 'none', r3.sessions[0]);
 }
 
+/* ===================== ١٣ — الافتراضيات مثبّتة =====================
+   الثغرة التي كشفتها طفرة: المصفوفة كانت تمرّر CRITERIA صريحة، فتغيير
+   DEFAULT_CRITERIA (pct 80→50، sessions 3→1) لم يُفشل أي اختبار. الاختبارات
+   هنا تقيس الافتراضي نفسه: قيمةً صريحةً وسلوكًا.
+   ملاحظة حدّ: هذا يثبت أن الافتراضي هو ٨٠/٣/٥ لا أن ٨٠/٣/٥ معيار صحيح تربويًا. */
+{
+    const d = M.evaluate(store(), {}).criteria;
+    ok('الافتراضي pct = 80', d.pct === 80, d.pct);
+    ok('الافتراضي sessions = 3', d.sessions === 3, d.sessions);
+    ok('الافتراضي minAttempts = 5', d.minAttempts === 5, d.minAttempts);
+    ok('الافتراضي independent = true', d.independent === true, d.independent);
+    ok('الافتراضي acceptedHelp = [ind] فقط', JSON.stringify(d.acceptedHelp) === '["ind"]', d.acceptedHelp);
+
+    const full = (nSessions, perSession, correctPer) => {
+        const s = store();
+        for (let g = 1; g <= nSessions; g++) {
+            for (let i = 0; i < correctPer; i++) M.log(s, { id: 'a', session: 'g' + g, ok: true, assist: ['ind'], indep: 0 });
+            for (let i = correctPer; i < perSession; i++) M.log(s, { id: 'a', session: 'g' + g, ok: false, assist: ['ind'], indep: 0 });
+        }
+        return s;
+    };
+    ok('ثلاث جلسات كاملة بالافتراضي ⇒ إتقان مستقل',
+        M.evaluate(full(3, 5, 5), {}).verdict === 'independent');
+    ok('جلستان فقط لا تبلغان الافتراضي (يفشل لو صار sessions=1)',
+        M.evaluate(full(2, 5, 5), {}).verdict === 'none');
+    ok('ثلاث جلسات ٦٠٪ لا تبلغ الافتراضي (يفشل لو صار pct=50)',
+        M.evaluate(full(3, 5, 3), {}).verdict === 'none');
+    ok('أربع محاولات في الجلسة لا تبلغ الافتراضي (يفشل لو صار minAttempts=1)',
+        M.evaluate(full(3, 4, 4), {}).verdict === 'none');
+    ok('جلسات بمساعدة لا تُعلن إتقانًا مستقلًا بالافتراضي',
+        M.evaluate((() => { const s = store(); for (let g = 1; g <= 3; g++) for (let i = 0; i < 5; i++) M.log(s, { id: 'a', session: 'g' + g, ok: true, assist: ['verbal'], indep: 0 }); return s; })(), {}).verdict === 'none');
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
