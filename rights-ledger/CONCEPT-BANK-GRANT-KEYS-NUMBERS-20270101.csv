@@ -1,0 +1,356 @@
+﻿grant_key,entity_type,note
+concept:number:0,concept,عدد مفرد
+concept:number:1,concept,عدد مفرد
+concept:number:2,concept,عدد مفرد
+concept:number:3,concept,عدد مفرد
+concept:number:4,concept,عدد مفرد
+concept:number:5,concept,عدد مفرد
+concept:number:6,concept,عدد مفرد
+concept:number:7,concept,عدد مفرد
+concept:number:8,concept,عدد مفرد
+concept:number:9,concept,عدد مفرد
+concept:number:10,concept,عدد مفرد
+concept:number:11,concept,عدد مفرد
+concept:number:12,concept,عدد مفرد
+concept:number:13,concept,عدد مفرد
+concept:number:14,concept,عدد مفرد
+concept:number:15,concept,عدد مفرد
+concept:number:16,concept,عدد مفرد
+concept:number:17,concept,عدد مفرد
+concept:number:18,concept,عدد مفرد
+concept:number:19,concept,عدد مفرد
+concept:number:20,concept,عدد مفرد
+concept:number:21,concept,عدد مفرد
+concept:number:22,concept,عدد مفرد
+concept:number:23,concept,عدد مفرد
+concept:number:24,concept,عدد مفرد
+concept:number:25,concept,عدد مفرد
+concept:number:26,concept,عدد مفرد
+concept:number:27,concept,عدد مفرد
+concept:number:28,concept,عدد مفرد
+concept:number:29,concept,عدد مفرد
+concept:number:30,concept,عدد مفرد
+concept:number:31,concept,عدد مفرد
+concept:number:32,concept,عدد مفرد
+concept:number:33,concept,عدد مفرد
+concept:number:34,concept,عدد مفرد
+concept:number:35,concept,عدد مفرد
+concept:number:36,concept,عدد مفرد
+concept:number:37,concept,عدد مفرد
+concept:number:38,concept,عدد مفرد
+concept:number:39,concept,عدد مفرد
+concept:number:40,concept,عدد مفرد
+concept:number:41,concept,عدد مفرد
+concept:number:42,concept,عدد مفرد
+concept:number:43,concept,عدد مفرد
+concept:number:44,concept,عدد مفرد
+concept:number:45,concept,عدد مفرد
+concept:number:46,concept,عدد مفرد
+concept:number:47,concept,عدد مفرد
+concept:number:48,concept,عدد مفرد
+concept:number:49,concept,عدد مفرد
+concept:number:50,concept,عدد مفرد
+concept:number:51,concept,عدد مفرد
+concept:number:52,concept,عدد مفرد
+concept:number:53,concept,عدد مفرد
+concept:number:54,concept,عدد مفرد
+concept:number:55,concept,عدد مفرد
+concept:number:56,concept,عدد مفرد
+concept:number:57,concept,عدد مفرد
+concept:number:58,concept,عدد مفرد
+concept:number:59,concept,عدد مفرد
+concept:number:60,concept,عدد مفرد
+concept:number:61,concept,عدد مفرد
+concept:number:62,concept,عدد مفرد
+concept:number:63,concept,عدد مفرد
+concept:number:64,concept,عدد مفرد
+concept:number:65,concept,عدد مفرد
+concept:number:66,concept,عدد مفرد
+concept:number:67,concept,عدد مفرد
+concept:number:68,concept,عدد مفرد
+concept:number:69,concept,عدد مفرد
+concept:number:70,concept,عدد مفرد
+concept:number:71,concept,عدد مفرد
+concept:number:72,concept,عدد مفرد
+concept:number:73,concept,عدد مفرد
+concept:number:74,concept,عدد مفرد
+concept:number:75,concept,عدد مفرد
+concept:number:76,concept,عدد مفرد
+concept:number:77,concept,عدد مفرد
+concept:number:78,concept,عدد مفرد
+concept:number:79,concept,عدد مفرد
+concept:number:80,concept,عدد مفرد
+concept:number:81,concept,عدد مفرد
+concept:number:82,concept,عدد مفرد
+concept:number:83,concept,عدد مفرد
+concept:number:84,concept,عدد مفرد
+concept:number:85,concept,عدد مفرد
+concept:number:86,concept,عدد مفرد
+concept:number:87,concept,عدد مفرد
+concept:number:88,concept,عدد مفرد
+concept:number:89,concept,عدد مفرد
+concept:number:90,concept,عدد مفرد
+concept:number:91,concept,عدد مفرد
+concept:number:92,concept,عدد مفرد
+concept:number:93,concept,عدد مفرد
+concept:number:94,concept,عدد مفرد
+concept:number:95,concept,عدد مفرد
+concept:number:96,concept,عدد مفرد
+concept:number:97,concept,عدد مفرد
+concept:number:98,concept,عدد مفرد
+concept:number:99,concept,عدد مفرد
+concept:number:100,concept,عدد مفرد
+recording:file:assets/audio/educational/math/nl_arrived.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/nl_arrived.mp3:وَصَلْنَا إِلَى,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/nl_go_back.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/nl_go_back.mp3:وَارْجِعْ لِلْخَلْفْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/nl_start_from.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/nl_start_from.mp3:اِبْدَأْ مِنْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/nl_step_one.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/nl_step_one.mp3:خَطْوَةً وَاحِدَة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/nl_step_two.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/nl_step_two.mp3:خَطْوَتَيْنِ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/nl_steps.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/nl_steps.mp3:خُطُوَاتْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/op_minus.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/op_minus.mp3:نَاقِصْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/op_plus.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/op_plus.mp3:زَائِدْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/q_equals_how_many.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/q_equals_how_many.mp3:يُسَاوِي كَمْ؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/q_missing_number.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/q_missing_number.mp3:مَا هُوَ العَدَدُ المَفْقُودْ؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/q_picture_sum.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/q_picture_sum.mp3:كَمْ مَجْمُوعُ هَذِهِ الصُّوَرْ؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/q_tenframe_left.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/q_tenframe_left.mp3:كَمْ قُرْصًا بَقِيَ؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/remain_bus.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/remain_bus.mp3:كَمْ رَاكِبًا بَقِيَ فِي الحَافِلَة؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/remain_carrot.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/remain_carrot.mp3:كَمْ جَزَرَةً بَقِيَتْ؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/remove_only_pre.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/remove_only_pre.mp3:أَزِلْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_balloon_post.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_balloon_post.mp3:مِنَ البَالُونَاتْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_balloon_pre.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_balloon_pre.mp3:فَرْقِعْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_bird_post.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_bird_post.mp3:مِنَ العَصَافِيرِ لِتَطِيرَ بَعِيدًا,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_bird_pre.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_bird_pre.mp3:اِضْغَطْ عَلَى,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_bus_post.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_bus_post.mp3:مِنَ الرُّكَّابِ مِنَ الحَافِلَة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_bus_pre.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_bus_pre.mp3:أَنْزِلْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_carrot_post.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_carrot_post.mp3:مِنَ الجَزَرْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/rm_carrot_pre.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/rm_carrot_pre.mp3:أَطْعِمِ الأَرْنَبَ وَأَزِلْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add1_p1.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add1_p1.mp3:عِنْدَ أَحْمَدْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add1_p2.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add1_p2.mp3:تُفَّاحَاتْ، وَأَعْطَتْهُ أُمُّهْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add1_p3.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add1_p3.mp3:تُفَّاحَاتٍ أُخْرَى. كَمْ تُفَّاحَةً أَصْبَحَتْ مَعَهْ؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add2_p1.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add2_p1.mp3:فِي الحَدِيقَة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add2_p2.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add2_p2.mp3:عُصْفُورْ، وَجَاءَ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add2_p3.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add2_p3.mp3:عُصْفُورٌ آخَرْ. كَمْ عُصْفُورًا فِي الحَدِيقَةِ الآنَ؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add3_p1.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add3_p1.mp3:مَعَ سَارَة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add3_p2.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add3_p2.mp3:بَالُونَاتْ، وَاشْتَرَتْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add3_p3.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add3_p3.mp3:بَالُونَاتٍ جَدِيدَة. كَمْ بَالُونَةً أَصْبَحَ مَعَهَا؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add4_p1.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add4_p1.mp3:عِنْدَ البَائِعْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add4_p2.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add4_p2.mp3:كُتُبْ، وَأَحْضَرَ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add4_p3.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add4_p3.mp3:كُتُبٍ أُخْرَى. كَمْ كِتَابًا أَصْبَحَ عِنْدَهْ؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add5_p1.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add5_p1.mp3:فِي الحَوْضْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add5_p2.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add5_p2.mp3:سَمَكَة، وَأَضَافَ خَالِدْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_add5_p3.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_add5_p3.mp3:سَمَكَاتْ. كَمْ سَمَكَةً فِي الحَوْضِ الآنَ؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub1_p1.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub1_p1.mp3:كَانَ فِي الشَّجَرَة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub1_p2.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub1_p2.mp3:عَصَافِيرْ، طَارَ مِنْهَا,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub1_p3.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub1_p3.mp3:كَمْ عُصْفُورًا بَقِيَ؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub2_p1.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub2_p1.mp3:عِنْدَ سَارَة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub2_p2.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub2_p2.mp3:تُفَّاحَاتْ، أَخَذَتْ مِنْهَا أُخْتُهَا,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub2_p3.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub2_p3.mp3:كَمْ تُفَّاحَةً بَقِيَتْ مَعَهَا؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub3_p1.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub3_p1.mp3:كَانَ مَعَ أَحْمَدْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub3_p2.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub3_p2.mp3:بَالُونَاتْ، اخْتَفَتْ مِنْهَا,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub3_p3.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub3_p3.mp3:كَمْ بَالُونَةً بَقِيَتْ؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub4_p1.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub4_p1.mp3:عِنْدَ خَالِدْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub4_p2.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub4_p2.mp3:حَلْوَيَاتْ، أَكَلَ مِنْهَا,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub4_p3.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub4_p3.mp3:كَمْ حَلْوَى بَقِيَتْ؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub5_p1.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub5_p1.mp3:كَانَتْ فِي المَوْقِفْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub5_p2.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub5_p2.mp3:سَيَّارَاتْ، غَادَرَتْ مِنْهَا,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/story_sub5_p3.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/story_sub5_p3.mp3:كَمْ سَيَّارَةً بَقِيَتْ؟,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/tenframe_intro.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/tenframe_intro.mp3:إِطَارُ العَشَرَة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/math/tenframe_remove_post.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/math/tenframe_remove_post.mp3:مِنَ الأَقْرَاصِ المُمْتَلِئَة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/and_tens_40.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/and_tens_40.mp3:وَأَرْبَعُونْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/and_tens_50.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/and_tens_50.mp3:وَخَمْسُونْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/and_tens_60.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/and_tens_60.mp3:وَسِتُّونْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/and_tens_70.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/and_tens_70.mp3:وَسَبْعُونْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/and_tens_80.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/and_tens_80.mp3:وَثَمَانُونْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/and_tens_90.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/and_tens_90.mp3:وَتِسْعُونْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_00.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_00.mp3:صِفْرْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_01.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_01.mp3:واحد,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_02.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_02.mp3:اثنان,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_03.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_03.mp3:ثلاثة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_04.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_04.mp3:أربعة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_05.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_05.mp3:خمسة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_06.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_06.mp3:ستة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_07.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_07.mp3:سبعة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_08.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_08.mp3:ثمانية,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_09.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_09.mp3:تسعة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_10.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_10.mp3:عشرة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_100.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_100.mp3:مِئَة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_11.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_11.mp3:أحد عشر,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_12.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_12.mp3:اثنا عشر,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_13.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_13.mp3:ثلاثة عشر,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_14.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_14.mp3:أربعة عشر,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_15.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_15.mp3:خمسة عشر,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_16.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_16.mp3:ستة عشر,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_17.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_17.mp3:سبعة عشر,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_18.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_18.mp3:ثمانية عشر,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_19.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_19.mp3:تسعة عشر,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_20.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_20.mp3:عشرون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_21.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_21.mp3:واحد وعشرون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_22.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_22.mp3:اثنان وعشرون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_23.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_23.mp3:ثلاثة وعشرون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_24.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_24.mp3:أربعة وعشرون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_25.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_25.mp3:خمسة وعشرون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_26.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_26.mp3:ستة وعشرون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_27.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_27.mp3:سبعة وعشرون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_28.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_28.mp3:ثمانية وعشرون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_29.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_29.mp3:تسعة وعشرون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_30.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_30.mp3:ثلاثون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_31.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_31.mp3:واحد وثلاثون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_32.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_32.mp3:اثنان وثلاثون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_33.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_33.mp3:ثلاثة وثلاثون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_34.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_34.mp3:أربعة وثلاثون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_35.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_35.mp3:خمسة وثلاثون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_36.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_36.mp3:ستة وثلاثون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_37.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_37.mp3:سبعة وثلاثون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_38.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_38.mp3:ثمانية وثلاثون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_39.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_39.mp3:تسعة وثلاثون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_40.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_40.mp3:أربعون,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_50.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_50.mp3:خَمْسُونْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_60.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_60.mp3:سِتُّونْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_70.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_70.mp3:سَبْعُونْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_80.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_80.mp3:ثَمَانُونْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/numbers/number_90.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/numbers/number_90.mp3:تِسْعُونْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/ahsant_ya_batal.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/ahsant_ya_batal.mp3:أحسنت يا بطل,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/balloon_no_worries_retry.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/balloon_no_worries_retry.mp3:لَا بَأْسَ. حَاوِلْ مَرَّةً أُخْرَى,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/balloon_number_game_done.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/balloon_number_game_done.mp3:مُمْتَاز! أَنْهَيْتَ لُعْبَة الأَرْقَام,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/balloon_time_up.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/balloon_time_up.mp3:اِنْتَهَى الوَقْت,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/balloon_try_again.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/balloon_try_again.mp3:حَاوِلْ مَرَّةً أُخْرَى,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/correct_answer.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/correct_answer.mp3:أحسنت! إجابة صحيحة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/correct_short.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/correct_short.mp3:صحيح,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/great_attempt_retry.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/great_attempt_retry.mp3:محاولة رائعة، لنحاول مرة أخرى,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/group_locked.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/group_locked.mp3:أكمل المجموعة السابقة أولًا لتفتح هذه المجموعة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/letter_completed.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/letter_completed.mp3:أحسنت! أتممت هذا الحرف بنجاح,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/level_completed.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/level_completed.mp3:أحسنت! أكملت المستوى بنجاح,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/level_locked.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/level_locked.mp3:أكمل المستوى السابق أولًا لتفتح هذا المستوى,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/match_game_done.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/match_game_done.mp3:أَحْسَنْتَ! أَكْمَلْتَ لُعْبَةَ المُطَابَقَة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/match_round_done.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/match_round_done.mp3:أَحْسَنْتَ! أَكْمَلْتَ الجَوْلَة,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/progress_reset.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/progress_reset.mp3:تم تصفير المكافآت والإحصائيات,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/round_completed.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/round_completed.mp3:أَحْسَنْتَ! أَتْمَمْتَ الجَوْلَةَ بِنَجَاحْ,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/time_up.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/time_up.mp3:انتهى الوقت,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/try_again.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/try_again.mp3:حاول مرة أخرى,pronunciation,نطق قائم: نص مشكَّل ← ملف
+recording:file:assets/audio/educational/phrases/writing_done.mp3,recording,ملف قائم في المستودع
+pron:assets/audio/educational/phrases/writing_done.mp3:أحسنت، عمل رائع,pronunciation,نطق قائم: نص مشكَّل ← ملف
