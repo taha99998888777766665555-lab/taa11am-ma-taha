@@ -1,0 +1,46 @@
+{
+ "rows": 1034,
+ "by_type": {
+  "curriculum_item": 857,
+  "beit_image": 114,
+  "question_prompt": 63
+ },
+ "curriculum_items": 857,
+ "curriculum_by_track": {
+  "fatha": 96,
+  "kasra": 92,
+  "damma": 93,
+  "sukun": 73,
+  "madd": 129,
+  "tanween": 147,
+  "shadda": 64,
+  "lam": 56,
+  "ta": 49,
+  "newsent": 12,
+  "blendSyl": 12,
+  "blendWords": 20,
+  "flex": 14
+ },
+ "curriculum_by_skill": {
+  "words": 168,
+  "letters": 84,
+  "pairs": 66,
+  "sent2": 48,
+  "root": 46,
+  "mix/words": 38,
+  "shams": 28,
+  "qamar": 28,
+  "damm/letters": 25,
+  "fath/letters": 25,
+  "kasr/letters": 25,
+  "sent3": 24
+ },
+ "curriculum_with_audio": 245,
+ "curriculum_with_image": 142,
+ "curriculum_overlap_b1": 117,
+ "unique_curriculum_texts": 612,
+ "img_meta": 114,
+ "img_meta_with_audio": 26,
+ "questions": 63,
+ "questions_with_audio": 63
+}
