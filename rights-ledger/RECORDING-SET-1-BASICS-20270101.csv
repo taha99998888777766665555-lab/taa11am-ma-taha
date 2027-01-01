@@ -1,0 +1,295 @@
+﻿id,serial,folder,text,filename,usage,status,note
+REC-SET1-0001,1,numbers,وَاحِد,assets/audio/educational/numbers/number_01.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف
+REC-SET1-0002,2,numbers,اِثْنَان,assets/audio/educational/numbers/number_02.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف
+REC-SET1-0003,3,numbers,ثَلَاثَة,assets/audio/educational/numbers/number_03.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف
+REC-SET1-0004,4,numbers,أَرْبَعَة,assets/audio/educational/numbers/number_04.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف
+REC-SET1-0005,5,numbers,خَمْسَة,assets/audio/educational/numbers/number_05.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف
+REC-SET1-0006,6,numbers,سِتَّة,assets/audio/educational/numbers/number_06.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف
+REC-SET1-0007,7,numbers,سَبْعَة,assets/audio/educational/numbers/number_07.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف
+REC-SET1-0008,8,numbers,ثَمَانِيَة,assets/audio/educational/numbers/number_08.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف
+REC-SET1-0009,9,numbers,تِسْعَة,assets/audio/educational/numbers/number_09.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف
+REC-SET1-0010,10,numbers,عَشَرَة,assets/audio/educational/numbers/number_10.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0011,11,numbers,أَحَدَ عَشَرَ,assets/audio/educational/numbers/number_11.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0012,12,numbers,اِثْنَا عَشَرَ,assets/audio/educational/numbers/number_12.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0013,13,numbers,ثَلَاثَةَ عَشَرَ,assets/audio/educational/numbers/number_13.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0014,14,numbers,أَرْبَعَةَ عَشَرَ,assets/audio/educational/numbers/number_14.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0015,15,numbers,خَمْسَةَ عَشَرَ,assets/audio/educational/numbers/number_15.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0016,16,numbers,سِتَّةَ عَشَرَ,assets/audio/educational/numbers/number_16.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0017,17,numbers,سَبْعَةَ عَشَرَ,assets/audio/educational/numbers/number_17.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0018,18,numbers,ثَمَانِيَةَ عَشَرَ,assets/audio/educational/numbers/number_18.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0019,19,numbers,تِسْعَةَ عَشَرَ,assets/audio/educational/numbers/number_19.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0020,20,numbers,عِشْرُونَ,assets/audio/educational/numbers/number_20.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0021,21,numbers,وَاحِدٌ وَعِشْرُونَ,assets/audio/educational/numbers/number_21.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0022,22,numbers,اِثْنَانِ وَعِشْرُونَ,assets/audio/educational/numbers/number_22.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0023,23,numbers,ثَلَاثَةٌ وَعِشْرُونَ,assets/audio/educational/numbers/number_23.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0024,24,numbers,أَرْبَعَةٌ وَعِشْرُونَ,assets/audio/educational/numbers/number_24.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0025,25,numbers,خَمْسَةٌ وَعِشْرُونَ,assets/audio/educational/numbers/number_25.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0026,26,numbers,سِتَّةٌ وَعِشْرُونَ,assets/audio/educational/numbers/number_26.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0027,27,numbers,سَبْعَةٌ وَعِشْرُونَ,assets/audio/educational/numbers/number_27.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0028,28,numbers,ثَمَانِيَةٌ وَعِشْرُونَ,assets/audio/educational/numbers/number_28.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0029,29,numbers,تِسْعَةٌ وَعِشْرُونَ,assets/audio/educational/numbers/number_29.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0030,30,numbers,ثَلَاثُونَ,assets/audio/educational/numbers/number_30.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0031,31,numbers,وَاحِدٌ وَثَلَاثُونَ,assets/audio/educational/numbers/number_31.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0032,32,numbers,اِثْنَانِ وَثَلَاثُونَ,assets/audio/educational/numbers/number_32.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0033,33,numbers,ثَلَاثَةٌ وَثَلَاثُونَ,assets/audio/educational/numbers/number_33.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0034,34,numbers,أَرْبَعَةٌ وَثَلَاثُونَ,assets/audio/educational/numbers/number_34.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0035,35,numbers,خَمْسَةٌ وَثَلَاثُونَ,assets/audio/educational/numbers/number_35.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0036,36,numbers,سِتَّةٌ وَثَلَاثُونَ,assets/audio/educational/numbers/number_36.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0037,37,numbers,سَبْعَةٌ وَثَلَاثُونَ,assets/audio/educational/numbers/number_37.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0038,38,numbers,ثَمَانِيَةٌ وَثَلَاثُونَ,assets/audio/educational/numbers/number_38.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0039,39,numbers,تِسْعَةٌ وَثَلَاثُونَ,assets/audio/educational/numbers/number_39.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0040,40,numbers,أَرْبَعُونَ,assets/audio/educational/numbers/number_40.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,أُضيف التشكيل
+REC-SET1-0041,41,numbers,وَأَرْبَعُونْ,assets/audio/educational/numbers/and_tens_40.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,تشكيله مقصود للتركيب (وقف) — لم يُغيَّر
+REC-SET1-0042,42,numbers,وَخَمْسُونْ,assets/audio/educational/numbers/and_tens_50.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,تشكيله مقصود للتركيب (وقف) — لم يُغيَّر
+REC-SET1-0043,43,numbers,وَسِتُّونْ,assets/audio/educational/numbers/and_tens_60.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,تشكيله مقصود للتركيب (وقف) — لم يُغيَّر
+REC-SET1-0044,44,numbers,وَسَبْعُونْ,assets/audio/educational/numbers/and_tens_70.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,تشكيله مقصود للتركيب (وقف) — لم يُغيَّر
+REC-SET1-0045,45,numbers,وَثَمَانُونْ,assets/audio/educational/numbers/and_tens_80.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,تشكيله مقصود للتركيب (وقف) — لم يُغيَّر
+REC-SET1-0046,46,numbers,وَتِسْعُونْ,assets/audio/educational/numbers/and_tens_90.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,تشكيله مقصود للتركيب (وقف) — لم يُغيَّر
+REC-SET1-0047,47,numbers,صِفْرْ,assets/audio/educational/numbers/number_00.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,تشكيله مقصود للتركيب (وقف) — لم يُغيَّر
+REC-SET1-0048,48,numbers,مِئَة,assets/audio/educational/numbers/number_100.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,تشكيله مقصود للتركيب (وقف) — لم يُغيَّر
+REC-SET1-0049,49,numbers,خَمْسُونْ,assets/audio/educational/numbers/number_50.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,تشكيله مقصود للتركيب (وقف) — لم يُغيَّر
+REC-SET1-0050,50,numbers,سِتُّونْ,assets/audio/educational/numbers/number_60.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,تشكيله مقصود للتركيب (وقف) — لم يُغيَّر
+REC-SET1-0051,51,numbers,سَبْعُونْ,assets/audio/educational/numbers/number_70.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,تشكيله مقصود للتركيب (وقف) — لم يُغيَّر
+REC-SET1-0052,52,numbers,ثَمَانُونْ,assets/audio/educational/numbers/number_80.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,تشكيله مقصود للتركيب (وقف) — لم يُغيَّر
+REC-SET1-0053,53,numbers,تِسْعُونْ,assets/audio/educational/numbers/number_90.mp3,شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة,سجّل,تشكيله مقصود للتركيب (وقف) — لم يُغيَّر
+REC-SET1-0054,54,harakat,بُ,assets/audio/educational/harakat/damma_02.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0055,55,harakat,تُ,assets/audio/educational/harakat/damma_03.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),مستبعد — تسجيل معتمد قائم,يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد
+REC-SET1-0056,56,harakat,ثُ,assets/audio/educational/harakat/damma_04.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),مستبعد — تسجيل معتمد قائم,يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد
+REC-SET1-0057,57,harakat,خُ,assets/audio/educational/harakat/damma_07.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0058,58,harakat,ذُ,assets/audio/educational/harakat/damma_09.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0059,59,harakat,رُ,assets/audio/educational/harakat/damma_10.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0060,60,harakat,زُ,assets/audio/educational/harakat/damma_11.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0061,61,harakat,شُ,assets/audio/educational/harakat/damma_13.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0062,62,harakat,صُ,assets/audio/educational/harakat/damma_14.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0063,63,harakat,طُ,assets/audio/educational/harakat/damma_16.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0064,64,harakat,ظُ,assets/audio/educational/harakat/damma_17.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0065,65,harakat,عُ,assets/audio/educational/harakat/damma_18.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0066,66,harakat,غُ,assets/audio/educational/harakat/damma_19.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0067,67,harakat,فُ,assets/audio/educational/harakat/damma_20.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0068,68,harakat,قُ,assets/audio/educational/harakat/damma_21.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),مستبعد — تسجيل معتمد قائم,يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد
+REC-SET1-0069,69,harakat,كُ,assets/audio/educational/harakat/damma_22.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),مستبعد — تسجيل معتمد قائم,يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد
+REC-SET1-0070,70,harakat,لُ,assets/audio/educational/harakat/damma_23.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),مستبعد — تسجيل معتمد قائم,يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد
+REC-SET1-0071,71,harakat,مُ,assets/audio/educational/harakat/damma_24.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),مستبعد — تسجيل معتمد قائم,يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد
+REC-SET1-0072,72,harakat,نُ,assets/audio/educational/harakat/damma_25.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0073,73,harakat,هُ,assets/audio/educational/harakat/damma_26.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0074,74,harakat,يُ,assets/audio/educational/harakat/damma_28.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0075,75,harakat,إِ,assets/audio/educational/harakat/kasra_01.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0076,76,harakat,بِ,assets/audio/educational/harakat/kasra_02.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0077,77,harakat,تِ,assets/audio/educational/harakat/kasra_03.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),مستبعد — تسجيل معتمد قائم,يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد
+REC-SET1-0078,78,harakat,ثِ,assets/audio/educational/harakat/kasra_04.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0079,79,harakat,جِ,assets/audio/educational/harakat/kasra_05.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0080,80,harakat,حِ,assets/audio/educational/harakat/kasra_06.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),مستبعد — تسجيل معتمد قائم,يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد
+REC-SET1-0081,81,harakat,خِ,assets/audio/educational/harakat/kasra_07.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0082,82,harakat,ذِ,assets/audio/educational/harakat/kasra_09.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0083,83,harakat,رِ,assets/audio/educational/harakat/kasra_10.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0084,84,harakat,زِ,assets/audio/educational/harakat/kasra_11.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0085,85,harakat,سِ,assets/audio/educational/harakat/kasra_12.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0086,86,harakat,شِ,assets/audio/educational/harakat/kasra_13.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0087,87,harakat,صِ,assets/audio/educational/harakat/kasra_14.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0088,88,harakat,ضِ,assets/audio/educational/harakat/kasra_15.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0089,89,harakat,طِ,assets/audio/educational/harakat/kasra_16.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0090,90,harakat,ظِ,assets/audio/educational/harakat/kasra_17.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0091,91,harakat,غِ,assets/audio/educational/harakat/kasra_19.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0092,92,harakat,فِ,assets/audio/educational/harakat/kasra_20.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0093,93,harakat,قِ,assets/audio/educational/harakat/kasra_21.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0094,94,harakat,كِ,assets/audio/educational/harakat/kasra_22.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0095,95,harakat,لِ,assets/audio/educational/harakat/kasra_23.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0096,96,harakat,هِ,assets/audio/educational/harakat/kasra_26.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0097,97,harakat,وِ,assets/audio/educational/harakat/kasra_27.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0098,98,harakat,يِ,assets/audio/educational/harakat/kasra_28.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0099,99,harakat,وُ,assets/audio/educational/harakat/damma_27.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0100,100,harakat,مِ,assets/audio/educational/harakat/kasra_24.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0101,101,harakat,نِ,assets/audio/educational/harakat/kasra_25.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0102,102,harakat,سُ,assets/audio/educational/harakat/damma_12.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0103,103,harakat,حُ,assets/audio/educational/harakat/damma_06.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0104,104,harakat,ضُ,assets/audio/educational/harakat/damma_15.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0105,105,harakat,جُ,assets/audio/educational/harakat/damma_05.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0106,106,harakat,أُ,assets/audio/educational/harakat/damma_01.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0107,107,harakat,دُ,assets/audio/educational/harakat/damma_08.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0108,108,harakat,عِ,assets/audio/educational/harakat/kasra_18.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0109,109,harakat,دِ,assets/audio/educational/harakat/kasra_08.mp3,تمارين الحركات (بيت الحروف وشاشة الحرف),سجّل,
+REC-SET1-0110,110,letters,أَ,assets/audio/educational/letters/letter_01_alef.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0111,111,letters,بَ,assets/audio/educational/letters/letter_02_ba.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0112,112,letters,تَ,assets/audio/educational/letters/letter_03_ta.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0113,113,letters,ثَ,assets/audio/educational/letters/letter_04_tha.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0114,114,letters,جَ,assets/audio/educational/letters/letter_05_jeem.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0115,115,letters,حَ,assets/audio/educational/letters/letter_06_haa.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0116,116,letters,خَ,assets/audio/educational/letters/letter_07_khaa.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0117,117,letters,دَ,assets/audio/educational/letters/letter_08_dal.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0118,118,letters,ذَ,assets/audio/educational/letters/letter_09_thal.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0119,119,letters,رَ,assets/audio/educational/letters/letter_10_raa.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0120,120,letters,زَ,assets/audio/educational/letters/letter_11_zay.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0121,121,letters,سَ,assets/audio/educational/letters/letter_12_seen.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0122,122,letters,شَ,assets/audio/educational/letters/letter_13_sheen.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0123,123,letters,صَ,assets/audio/educational/letters/letter_14_sad.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0124,124,letters,ضَ,assets/audio/educational/letters/letter_15_dad.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0125,125,letters,طَ,assets/audio/educational/letters/letter_16_taa.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0126,126,letters,ظَ,assets/audio/educational/letters/letter_17_zaa.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0127,127,letters,عَ,assets/audio/educational/letters/letter_18_ain.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0128,128,letters,غَ,assets/audio/educational/letters/letter_19_ghain.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0129,129,letters,فَ,assets/audio/educational/letters/letter_20_faa.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0130,130,letters,قَ,assets/audio/educational/letters/letter_21_qaf.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0131,131,letters,كَ,assets/audio/educational/letters/letter_22_kaf.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0132,132,letters,لَ,assets/audio/educational/letters/letter_23_lam.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0133,133,letters,مَ,assets/audio/educational/letters/letter_24_meem.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0134,134,letters,نَ,assets/audio/educational/letters/letter_25_noon.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0135,135,letters,هَ,assets/audio/educational/letters/letter_26_ha.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0136,136,letters,وَ,assets/audio/educational/letters/letter_27_waw.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0137,137,letters,يَ,assets/audio/educational/letters/letter_28_yaa.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,
+REC-SET1-0138,138,letters,آخِرُ الْكَلِمَةِ,assets/audio/educational/letters/pos_final.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,أُضيف التشكيل
+REC-SET1-0139,139,letters,أَوَّلُ الْكَلِمَةِ,assets/audio/educational/letters/pos_initial.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,أُضيف التشكيل
+REC-SET1-0140,140,letters,مُنْفَصِلٌ,assets/audio/educational/letters/pos_isolated.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,أُضيف التشكيل
+REC-SET1-0141,141,letters,وَسَطُ الْكَلِمَةِ,assets/audio/educational/letters/pos_medial.mp3,شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف,سجّل,أُضيف التشكيل
+REC-SET1-0142,142,syllables,قَرَ,assets/audio/educational/syllables/l2_01.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0143,143,syllables,كَتَ,assets/audio/educational/syllables/l2_02.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0144,144,syllables,نَظَ,assets/audio/educational/syllables/l2_03.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0145,145,syllables,جَمَ,assets/audio/educational/syllables/l2_04.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0146,146,syllables,حَمَ,assets/audio/educational/syllables/l2_05.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0147,147,syllables,خَبَ,assets/audio/educational/syllables/l2_06.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0148,148,syllables,دَخَ,assets/audio/educational/syllables/l2_07.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0149,149,syllables,وَجَ,assets/audio/educational/syllables/l2_08.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0150,150,syllables,أَكَ,assets/audio/educational/syllables/l2_09.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0151,151,syllables,هَرَ,assets/audio/educational/syllables/l2_10.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0152,152,syllables,وَقَ,assets/audio/educational/syllables/l2_11.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0153,153,syllables,طَلَ,assets/audio/educational/syllables/l2_12.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0154,154,syllables,سَكَ,assets/audio/educational/syllables/l2_13.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0155,155,syllables,فَتَ,assets/audio/educational/syllables/l2_14.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0156,156,syllables,لَبَ,assets/audio/educational/syllables/l2_16.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0157,157,syllables,رَقَ,assets/audio/educational/syllables/l2_17.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0158,158,syllables,ضَحَ,assets/audio/educational/syllables/l2_18.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0159,159,syllables,طَبَ,assets/audio/educational/syllables/l2_19.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0160,160,syllables,بَتُ,assets/audio/educational/syllables/l5_01.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0161,161,syllables,كُتَ,assets/audio/educational/syllables/l5_04.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0162,162,syllables,دُبَ,assets/audio/educational/syllables/l5_06.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0163,163,syllables,رَمُ,assets/audio/educational/syllables/l5_07.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0164,164,syllables,شُبَ,assets/audio/educational/syllables/l5_08.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0165,165,syllables,نَمُ,assets/audio/educational/syllables/l5_09.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0166,166,syllables,تُبَ,assets/audio/educational/syllables/l5_10.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0167,167,syllables,لُمَ,assets/audio/educational/syllables/l5_11.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0168,168,syllables,بَتِ,assets/audio/educational/syllables/l8_01.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0169,169,syllables,مُسَ,assets/audio/educational/syllables/l8_02.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0170,170,syllables,كِتُ,assets/audio/educational/syllables/l8_03.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0171,171,syllables,سَمِ,assets/audio/educational/syllables/l8_04.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0172,172,syllables,دُرِ,assets/audio/educational/syllables/l8_05.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0173,173,syllables,فِتُ,assets/audio/educational/syllables/l8_06.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0174,174,syllables,لَمِ,assets/audio/educational/syllables/l8_07.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0175,175,syllables,نُبَ,assets/audio/educational/syllables/l8_08.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0176,176,syllables,رِتُ,assets/audio/educational/syllables/l8_09.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0177,177,syllables,حَمِ,assets/audio/educational/syllables/l8_10.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0178,178,syllables,مُنَ,assets/audio/educational/syllables/l5_02.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0179,179,syllables,جَمُ,assets/audio/educational/syllables/l5_05.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0180,180,syllables,سَمُ,assets/audio/educational/syllables/l5_03.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0181,181,syllables,غَسَ,assets/audio/educational/syllables/l2_15.mp3,تمارين المقاطع,سجّل,
+REC-SET1-0182,182,verbs,ذَهَبَ,assets/audio/educational/verbs/verb_02.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0183,183,verbs,قَرَأَ,assets/audio/educational/verbs/verb_03.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0184,184,verbs,طَلَعَ,assets/audio/educational/verbs/verb_04.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0185,185,verbs,أَخَذَ,assets/audio/educational/verbs/verb_06.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0186,186,verbs,خَرَجَ,assets/audio/educational/verbs/verb_07.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0187,187,verbs,خَبَزَ,assets/audio/educational/verbs/verb_08.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0188,188,verbs,جَمَعَ,assets/audio/educational/verbs/verb_11.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0189,189,verbs,كَبُرَ,assets/audio/educational/verbs/verb_13.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0190,190,verbs,صَغُرَ,assets/audio/educational/verbs/verb_15.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0191,191,verbs,بَعُدَ,assets/audio/educational/verbs/verb_17.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0192,192,verbs,عَظُمَ,assets/audio/educational/verbs/verb_19.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0193,193,verbs,سَهُلَ,assets/audio/educational/verbs/verb_20.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0194,194,verbs,شَرِبَ,assets/audio/educational/verbs/verb_22.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0195,195,verbs,عَلِمَ,assets/audio/educational/verbs/verb_24.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0196,196,verbs,لَعِبَ,assets/audio/educational/verbs/verb_26.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0197,197,verbs,رَكِبَ,assets/audio/educational/verbs/verb_27.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0198,198,verbs,حَسِبَ,assets/audio/educational/verbs/verb_28.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0199,199,verbs,عَمِلَ,assets/audio/educational/verbs/verb_29.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0200,200,verbs,كَتَبَ,assets/audio/educational/verbs/verb_01.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0201,201,verbs,حَرَثَ,assets/audio/educational/verbs/verb_05.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0202,202,verbs,فَهِمَ,assets/audio/educational/verbs/verb_23.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0203,203,verbs,دَخَلَ,assets/audio/educational/verbs/verb_10.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0204,204,verbs,سَمِعَ,assets/audio/educational/verbs/verb_25.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0205,205,verbs,حَسُنَ,assets/audio/educational/verbs/verb_14.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0206,206,verbs,وَجَدَ,assets/audio/educational/verbs/verb_12.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0207,207,verbs,قَرُبَ,assets/audio/educational/verbs/verb_18.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0208,208,verbs,حَمَلَ,assets/audio/educational/verbs/verb_09.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0209,209,verbs,كَرُمَ,assets/audio/educational/verbs/verb_16.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0210,210,verbs,صَعُبَ,assets/audio/educational/verbs/verb_21.mp3,تمارين الأفعال,سجّل,
+REC-SET1-0211,211,phrases,حَاوِلْ مَرَّةً أُخْرَى,assets/audio/educational/phrases/try_again.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,أُضيف التشكيل
+REC-SET1-0212,212,phrases,أَحْسَنْتَ! إِجَابَةٌ صَحِيحَةٌ,assets/audio/educational/phrases/correct_answer.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,أُضيف التشكيل
+REC-SET1-0213,213,phrases,صَحِيحٌ,assets/audio/educational/phrases/correct_short.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,أُضيف التشكيل
+REC-SET1-0214,214,phrases,اِنْتَهَى الْوَقْتُ,assets/audio/educational/phrases/time_up.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,أُضيف التشكيل
+REC-SET1-0215,215,phrases,أَحْسَنْتَ! أَتْمَمْتَ هَذَا الْحَرْفَ بِنَجَاحٍ,assets/audio/educational/phrases/letter_completed.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,أُضيف التشكيل
+REC-SET1-0216,216,phrases,أَحْسَنْتَ يَا بَطَلْ,assets/audio/educational/phrases/ahsant_ya_batal.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,أُضيف التشكيل
+REC-SET1-0217,217,phrases,أَحْسَنْتَ! أَكْمَلْتَ الْمُسْتَوَى بِنَجَاحٍ,assets/audio/educational/phrases/level_completed.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,أُضيف التشكيل
+REC-SET1-0218,218,phrases,مُحَاوَلَةٌ رَائِعَةٌ، لِنُحَاوِلْ مَرَّةً أُخْرَى,assets/audio/educational/phrases/great_attempt_retry.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,أُضيف التشكيل
+REC-SET1-0219,219,phrases,أكمل المستوى السابق أولًا لتفتح هذا المستوى,assets/audio/educational/phrases/level_locked.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,
+REC-SET1-0220,220,phrases,أكمل المجموعة السابقة أولًا لتفتح هذه المجموعة,assets/audio/educational/phrases/group_locked.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,
+REC-SET1-0221,221,phrases,تَمَّ تَصْفِيرُ الْمُكَافَآتِ وَالْإِحْصَائِيَّاتِ,assets/audio/educational/phrases/progress_reset.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,أُضيف التشكيل
+REC-SET1-0222,222,phrases,أَحْسَنْتَ، عَمَلٌ رَائِعٌ,assets/audio/educational/phrases/writing_done.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,أُضيف التشكيل
+REC-SET1-0223,223,phrases,اِنْتَهَى الْوَقْتُ,assets/audio/educational/phrases/balloon_time_up.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,أُضيف التشكيل
+REC-SET1-0224,224,phrases,حَاوِلْ مَرَّةً أُخْرَى,assets/audio/educational/phrases/balloon_try_again.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,أُضيف التشكيل
+REC-SET1-0225,225,phrases,لَا بَأْسَ. حَاوِلْ مَرَّةً أُخْرَى,assets/audio/educational/phrases/balloon_no_worries_retry.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,
+REC-SET1-0226,226,phrases,مُمْتَاز! أَنْهَيْتَ لُعْبَة الأَرْقَام,assets/audio/educational/phrases/balloon_number_game_done.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,
+REC-SET1-0227,227,phrases,أَحْسَنْتَ! أَكْمَلْتَ لُعْبَةَ المُطَابَقَة,assets/audio/educational/phrases/match_game_done.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,
+REC-SET1-0228,228,phrases,أَحْسَنْتَ! أَكْمَلْتَ الجَوْلَة,assets/audio/educational/phrases/match_round_done.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,
+REC-SET1-0229,229,phrases,أَحْسَنْتَ! أَتْمَمْتَ الجَوْلَةَ بِنَجَاحْ,assets/audio/educational/phrases/round_completed.mp3,كل الشاشات: تعزيز وأقفال مستويات,سجّل,
+REC-SET1-0230,230,hadith,إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى.,assets/audio/educational/hadith/hadith_01.mp3,شاشة الأحاديث,سجّل,أُضيف التشكيل — يُراجَع عند التسجيل
+REC-SET1-0231,231,hadith,من لا يرحم لا يُرحم.,assets/audio/educational/hadith/hadith_02.mp3,شاشة الأحاديث,سجّل,
+REC-SET1-0232,232,hadith,تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ.,assets/audio/educational/hadith/hadith_03.mp3,شاشة الأحاديث,سجّل,أُضيف التشكيل — يُراجَع عند التسجيل
+REC-SET1-0233,233,hadith,الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ.,assets/audio/educational/hadith/hadith_04.mp3,شاشة الأحاديث,سجّل,أُضيف التشكيل — يُراجَع عند التسجيل
+REC-SET1-0234,234,hadith,خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ.,assets/audio/educational/hadith/hadith_05.mp3,شاشة الأحاديث,سجّل,أُضيف التشكيل — يُراجَع عند التسجيل
+REC-SET1-0235,235,hadith,الأَعْمَالُ تَكُونُ بِحَسَبِ نِيَّةِ الإِنْسَانِ وَقَصْدِهْ,assets/audio/educational/hadith/hadith_01_meaning.mp3,شاشة الأحاديث,سجّل,
+REC-SET1-0236,236,hadith,عَلَيْنَا أَنْ نَرْحَمَ النَّاسَ وَنُحْسِنَ مُعَامَلَتَهُمْ,assets/audio/educational/hadith/hadith_02_meaning.mp3,شاشة الأحاديث,سجّل,
+REC-SET1-0237,237,hadith,الابْتِسَامَةُ الجَمِيلَةُ صَدَقَة,assets/audio/educational/hadith/hadith_03_meaning.mp3,شاشة الأحاديث,سجّل,
+REC-SET1-0238,238,hadith,المُسْلِمُ لَا يُؤْذِي الآخَرِينَ بِكَلَامِهِ أَوْ أَفْعَالِهْ,assets/audio/educational/hadith/hadith_04_meaning.mp3,شاشة الأحاديث,سجّل,
+REC-SET1-0239,239,hadith,مِنْ أَفْضَلِ النَّاسِ مَنْ يَتَعَلَّمُ القُرْآنَ وَيُعَلِّمُهُ لِغَيْرِهْ,assets/audio/educational/hadith/hadith_05_meaning.mp3,شاشة الأحاديث,سجّل,
+REC-SET1-0240,240,math,وَصَلْنَا إِلَى,assets/audio/educational/math/nl_arrived.mp3,خط الأعداد,سجّل,
+REC-SET1-0241,241,math,وَارْجِعْ لِلْخَلْفْ,assets/audio/educational/math/nl_go_back.mp3,خط الأعداد,سجّل,
+REC-SET1-0242,242,math,اِبْدَأْ مِنْ,assets/audio/educational/math/nl_start_from.mp3,خط الأعداد,سجّل,
+REC-SET1-0243,243,math,خُطُوَاتْ,assets/audio/educational/math/nl_steps.mp3,خط الأعداد,سجّل,
+REC-SET1-0244,244,math,نَاقِصْ,assets/audio/educational/math/op_minus.mp3,العمليات الحسابية,سجّل,
+REC-SET1-0245,245,math,زَائِدْ,assets/audio/educational/math/op_plus.mp3,العمليات الحسابية,سجّل,
+REC-SET1-0246,246,math,يُسَاوِي كَمْ؟,assets/audio/educational/math/q_equals_how_many.mp3,أسئلة الجمع والطرح,سجّل,
+REC-SET1-0247,247,math,مَا هُوَ العَدَدُ المَفْقُودْ؟,assets/audio/educational/math/q_missing_number.mp3,أسئلة الجمع والطرح,سجّل,
+REC-SET1-0248,248,math,كَمْ مَجْمُوعُ هَذِهِ الصُّوَرْ؟,assets/audio/educational/math/q_picture_sum.mp3,أسئلة الجمع والطرح,سجّل,
+REC-SET1-0249,249,math,كَمْ قُرْصًا بَقِيَ؟,assets/audio/educational/math/q_tenframe_left.mp3,أسئلة الجمع والطرح,سجّل,
+REC-SET1-0250,250,math,كَمْ رَاكِبًا بَقِيَ فِي الحَافِلَة؟,assets/audio/educational/math/remain_bus.mp3,الطرح — الباقي,سجّل,
+REC-SET1-0251,251,math,كَمْ جَزَرَةً بَقِيَتْ؟,assets/audio/educational/math/remain_carrot.mp3,الطرح — الباقي,سجّل,
+REC-SET1-0252,252,math,أَزِلْ,assets/audio/educational/math/remove_only_pre.mp3,قسم الجمع,سجّل,
+REC-SET1-0253,253,math,مِنَ البَالُونَاتْ,assets/audio/educational/math/rm_balloon_post.mp3,الطرح بالصور,سجّل,
+REC-SET1-0254,254,math,فَرْقِعْ,assets/audio/educational/math/rm_balloon_pre.mp3,الطرح بالصور,سجّل,
+REC-SET1-0255,255,math,مِنَ العَصَافِيرِ لِتَطِيرَ بَعِيدًا,assets/audio/educational/math/rm_bird_post.mp3,الطرح بالصور,سجّل,
+REC-SET1-0256,256,math,اِضْغَطْ عَلَى,assets/audio/educational/math/rm_bird_pre.mp3,الطرح بالصور,سجّل,
+REC-SET1-0257,257,math,مِنَ الرُّكَّابِ مِنَ الحَافِلَة,assets/audio/educational/math/rm_bus_post.mp3,الطرح بالصور,سجّل,
+REC-SET1-0258,258,math,أَنْزِلْ,assets/audio/educational/math/rm_bus_pre.mp3,الطرح بالصور,سجّل,
+REC-SET1-0259,259,math,مِنَ الجَزَرْ,assets/audio/educational/math/rm_carrot_post.mp3,الطرح بالصور,سجّل,
+REC-SET1-0260,260,math,أَطْعِمِ الأَرْنَبَ وَأَزِلْ,assets/audio/educational/math/rm_carrot_pre.mp3,الطرح بالصور,سجّل,
+REC-SET1-0261,261,math,عِنْدَ أَحْمَدْ,assets/audio/educational/math/story_add1_p1.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0262,262,math,تُفَّاحَاتْ، وَأَعْطَتْهُ أُمُّهْ,assets/audio/educational/math/story_add1_p2.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0263,263,math,تُفَّاحَاتٍ أُخْرَى. كَمْ تُفَّاحَةً أَصْبَحَتْ مَعَهْ؟,assets/audio/educational/math/story_add1_p3.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0264,264,math,فِي الحَدِيقَة,assets/audio/educational/math/story_add2_p1.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0265,265,math,عُصْفُورْ، وَجَاءَ,assets/audio/educational/math/story_add2_p2.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0266,266,math,عُصْفُورٌ آخَرْ. كَمْ عُصْفُورًا فِي الحَدِيقَةِ الآنَ؟,assets/audio/educational/math/story_add2_p3.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0267,267,math,مَعَ سَارَة,assets/audio/educational/math/story_add3_p1.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0268,268,math,بَالُونَاتْ، وَاشْتَرَتْ,assets/audio/educational/math/story_add3_p2.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0269,269,math,بَالُونَاتٍ جَدِيدَة. كَمْ بَالُونَةً أَصْبَحَ مَعَهَا؟,assets/audio/educational/math/story_add3_p3.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0270,270,math,عِنْدَ البَائِعْ,assets/audio/educational/math/story_add4_p1.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0271,271,math,كُتُبْ، وَأَحْضَرَ,assets/audio/educational/math/story_add4_p2.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0272,272,math,كُتُبٍ أُخْرَى. كَمْ كِتَابًا أَصْبَحَ عِنْدَهْ؟,assets/audio/educational/math/story_add4_p3.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0273,273,math,فِي الحَوْضْ,assets/audio/educational/math/story_add5_p1.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0274,274,math,سَمَكَة، وَأَضَافَ خَالِدْ,assets/audio/educational/math/story_add5_p2.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0275,275,math,سَمَكَاتْ. كَمْ سَمَكَةً فِي الحَوْضِ الآنَ؟,assets/audio/educational/math/story_add5_p3.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0276,276,math,كَانَ فِي الشَّجَرَة,assets/audio/educational/math/story_sub1_p1.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0277,277,math,عَصَافِيرْ، طَارَ مِنْهَا,assets/audio/educational/math/story_sub1_p2.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0278,278,math,كَمْ عُصْفُورًا بَقِيَ؟,assets/audio/educational/math/story_sub1_p3.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0279,279,math,عِنْدَ سَارَة,assets/audio/educational/math/story_sub2_p1.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0280,280,math,تُفَّاحَاتْ، أَخَذَتْ مِنْهَا أُخْتُهَا,assets/audio/educational/math/story_sub2_p2.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0281,281,math,كَمْ تُفَّاحَةً بَقِيَتْ مَعَهَا؟,assets/audio/educational/math/story_sub2_p3.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0282,282,math,كَانَ مَعَ أَحْمَدْ,assets/audio/educational/math/story_sub3_p1.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0283,283,math,بَالُونَاتْ، اخْتَفَتْ مِنْهَا,assets/audio/educational/math/story_sub3_p2.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0284,284,math,كَمْ بَالُونَةً بَقِيَتْ؟,assets/audio/educational/math/story_sub3_p3.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0285,285,math,عِنْدَ خَالِدْ,assets/audio/educational/math/story_sub4_p1.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0286,286,math,حَلْوَيَاتْ، أَكَلَ مِنْهَا,assets/audio/educational/math/story_sub4_p2.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0287,287,math,كَمْ حَلْوَى بَقِيَتْ؟,assets/audio/educational/math/story_sub4_p3.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0288,288,math,كَانَتْ فِي المَوْقِفْ,assets/audio/educational/math/story_sub5_p1.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0289,289,math,سَيَّارَاتْ، غَادَرَتْ مِنْهَا,assets/audio/educational/math/story_sub5_p2.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0290,290,math,كَمْ سَيَّارَةً بَقِيَتْ؟,assets/audio/educational/math/story_sub5_p3.mp3,مسائل المستوى ٨ — مقطع يُركَّب,سجّل — مقطع,مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161
+REC-SET1-0291,291,math,إِطَارُ العَشَرَة,assets/audio/educational/math/tenframe_intro.mp3,إطار العشرة,سجّل,
+REC-SET1-0292,292,math,مِنَ الأَقْرَاصِ المُمْتَلِئَة,assets/audio/educational/math/tenframe_remove_post.mp3,إطار العشرة,سجّل,
+REC-SET1-0293,293,math,خَطْوَةً وَاحِدَة,assets/audio/educational/math/nl_step_one.mp3,خط الأعداد,سجّل,
+REC-SET1-0294,294,math,خَطْوَتَيْنِ,assets/audio/educational/math/nl_step_two.mp3,خط الأعداد,سجّل,

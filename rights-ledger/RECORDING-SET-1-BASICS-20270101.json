@@ -1,0 +1,2942 @@
+[
+ {
+  "id": "REC-SET1-0001",
+  "serial": 1,
+  "folder": "letters",
+  "text": "أَ",
+  "filename": "assets/audio/educational/letters/letter_01_alef.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0002",
+  "serial": 2,
+  "folder": "letters",
+  "text": "بَ",
+  "filename": "assets/audio/educational/letters/letter_02_ba.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0003",
+  "serial": 3,
+  "folder": "letters",
+  "text": "تَ",
+  "filename": "assets/audio/educational/letters/letter_03_ta.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0004",
+  "serial": 4,
+  "folder": "letters",
+  "text": "ثَ",
+  "filename": "assets/audio/educational/letters/letter_04_tha.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0005",
+  "serial": 5,
+  "folder": "letters",
+  "text": "جَ",
+  "filename": "assets/audio/educational/letters/letter_05_jeem.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0006",
+  "serial": 6,
+  "folder": "letters",
+  "text": "حَ",
+  "filename": "assets/audio/educational/letters/letter_06_haa.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0007",
+  "serial": 7,
+  "folder": "letters",
+  "text": "خَ",
+  "filename": "assets/audio/educational/letters/letter_07_khaa.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0008",
+  "serial": 8,
+  "folder": "letters",
+  "text": "دَ",
+  "filename": "assets/audio/educational/letters/letter_08_dal.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0009",
+  "serial": 9,
+  "folder": "letters",
+  "text": "ذَ",
+  "filename": "assets/audio/educational/letters/letter_09_thal.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0010",
+  "serial": 10,
+  "folder": "letters",
+  "text": "رَ",
+  "filename": "assets/audio/educational/letters/letter_10_raa.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0011",
+  "serial": 11,
+  "folder": "letters",
+  "text": "زَ",
+  "filename": "assets/audio/educational/letters/letter_11_zay.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0012",
+  "serial": 12,
+  "folder": "letters",
+  "text": "سَ",
+  "filename": "assets/audio/educational/letters/letter_12_seen.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0013",
+  "serial": 13,
+  "folder": "letters",
+  "text": "شَ",
+  "filename": "assets/audio/educational/letters/letter_13_sheen.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0014",
+  "serial": 14,
+  "folder": "letters",
+  "text": "صَ",
+  "filename": "assets/audio/educational/letters/letter_14_sad.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0015",
+  "serial": 15,
+  "folder": "letters",
+  "text": "ضَ",
+  "filename": "assets/audio/educational/letters/letter_15_dad.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0016",
+  "serial": 16,
+  "folder": "letters",
+  "text": "طَ",
+  "filename": "assets/audio/educational/letters/letter_16_taa.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0017",
+  "serial": 17,
+  "folder": "letters",
+  "text": "ظَ",
+  "filename": "assets/audio/educational/letters/letter_17_zaa.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0018",
+  "serial": 18,
+  "folder": "letters",
+  "text": "عَ",
+  "filename": "assets/audio/educational/letters/letter_18_ain.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0019",
+  "serial": 19,
+  "folder": "letters",
+  "text": "غَ",
+  "filename": "assets/audio/educational/letters/letter_19_ghain.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0020",
+  "serial": 20,
+  "folder": "letters",
+  "text": "فَ",
+  "filename": "assets/audio/educational/letters/letter_20_faa.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0021",
+  "serial": 21,
+  "folder": "letters",
+  "text": "قَ",
+  "filename": "assets/audio/educational/letters/letter_21_qaf.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0022",
+  "serial": 22,
+  "folder": "letters",
+  "text": "كَ",
+  "filename": "assets/audio/educational/letters/letter_22_kaf.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0023",
+  "serial": 23,
+  "folder": "letters",
+  "text": "لَ",
+  "filename": "assets/audio/educational/letters/letter_23_lam.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0024",
+  "serial": 24,
+  "folder": "letters",
+  "text": "مَ",
+  "filename": "assets/audio/educational/letters/letter_24_meem.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0025",
+  "serial": 25,
+  "folder": "letters",
+  "text": "نَ",
+  "filename": "assets/audio/educational/letters/letter_25_noon.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0026",
+  "serial": 26,
+  "folder": "letters",
+  "text": "هَ",
+  "filename": "assets/audio/educational/letters/letter_26_ha.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0027",
+  "serial": 27,
+  "folder": "letters",
+  "text": "وَ",
+  "filename": "assets/audio/educational/letters/letter_27_waw.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0028",
+  "serial": 28,
+  "folder": "letters",
+  "text": "يَ",
+  "filename": "assets/audio/educational/letters/letter_28_yaa.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0029",
+  "serial": 29,
+  "folder": "numbers",
+  "text": "وَاحِد",
+  "filename": "assets/audio/educational/numbers/number_01.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف"
+ },
+ {
+  "id": "REC-SET1-0030",
+  "serial": 30,
+  "folder": "numbers",
+  "text": "اِثْنَان",
+  "filename": "assets/audio/educational/numbers/number_02.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف"
+ },
+ {
+  "id": "REC-SET1-0031",
+  "serial": 31,
+  "folder": "numbers",
+  "text": "ثَلَاثَة",
+  "filename": "assets/audio/educational/numbers/number_03.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف"
+ },
+ {
+  "id": "REC-SET1-0032",
+  "serial": 32,
+  "folder": "numbers",
+  "text": "أَرْبَعَة",
+  "filename": "assets/audio/educational/numbers/number_04.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف"
+ },
+ {
+  "id": "REC-SET1-0033",
+  "serial": 33,
+  "folder": "numbers",
+  "text": "خَمْسَة",
+  "filename": "assets/audio/educational/numbers/number_05.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف"
+ },
+ {
+  "id": "REC-SET1-0034",
+  "serial": 34,
+  "folder": "numbers",
+  "text": "سِتَّة",
+  "filename": "assets/audio/educational/numbers/number_06.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف"
+ },
+ {
+  "id": "REC-SET1-0035",
+  "serial": 35,
+  "folder": "numbers",
+  "text": "سَبْعَة",
+  "filename": "assets/audio/educational/numbers/number_07.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف"
+ },
+ {
+  "id": "REC-SET1-0036",
+  "serial": 36,
+  "folder": "numbers",
+  "text": "ثَمَانِيَة",
+  "filename": "assets/audio/educational/numbers/number_08.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف"
+ },
+ {
+  "id": "REC-SET1-0037",
+  "serial": 37,
+  "folder": "numbers",
+  "text": "تِسْعَة",
+  "filename": "assets/audio/educational/numbers/number_09.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل; تُستعمل أيضًا داخل تركيب ٤١–٩٩ — راجع صيغة الوقف"
+ },
+ {
+  "id": "REC-SET1-0038",
+  "serial": 38,
+  "folder": "numbers",
+  "text": "عَشَرَة",
+  "filename": "assets/audio/educational/numbers/number_10.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0039",
+  "serial": 39,
+  "folder": "numbers",
+  "text": "أَحَدَ عَشَرَ",
+  "filename": "assets/audio/educational/numbers/number_11.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0040",
+  "serial": 40,
+  "folder": "numbers",
+  "text": "اِثْنَا عَشَرَ",
+  "filename": "assets/audio/educational/numbers/number_12.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0041",
+  "serial": 41,
+  "folder": "numbers",
+  "text": "ثَلَاثَةَ عَشَرَ",
+  "filename": "assets/audio/educational/numbers/number_13.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0042",
+  "serial": 42,
+  "folder": "numbers",
+  "text": "أَرْبَعَةَ عَشَرَ",
+  "filename": "assets/audio/educational/numbers/number_14.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0043",
+  "serial": 43,
+  "folder": "numbers",
+  "text": "خَمْسَةَ عَشَرَ",
+  "filename": "assets/audio/educational/numbers/number_15.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0044",
+  "serial": 44,
+  "folder": "numbers",
+  "text": "سِتَّةَ عَشَرَ",
+  "filename": "assets/audio/educational/numbers/number_16.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0045",
+  "serial": 45,
+  "folder": "numbers",
+  "text": "سَبْعَةَ عَشَرَ",
+  "filename": "assets/audio/educational/numbers/number_17.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0046",
+  "serial": 46,
+  "folder": "numbers",
+  "text": "ثَمَانِيَةَ عَشَرَ",
+  "filename": "assets/audio/educational/numbers/number_18.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0047",
+  "serial": 47,
+  "folder": "numbers",
+  "text": "تِسْعَةَ عَشَرَ",
+  "filename": "assets/audio/educational/numbers/number_19.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0048",
+  "serial": 48,
+  "folder": "numbers",
+  "text": "عِشْرُونَ",
+  "filename": "assets/audio/educational/numbers/number_20.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0049",
+  "serial": 49,
+  "folder": "numbers",
+  "text": "وَاحِدٌ وَعِشْرُونَ",
+  "filename": "assets/audio/educational/numbers/number_21.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0050",
+  "serial": 50,
+  "folder": "numbers",
+  "text": "اِثْنَانِ وَعِشْرُونَ",
+  "filename": "assets/audio/educational/numbers/number_22.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0051",
+  "serial": 51,
+  "folder": "numbers",
+  "text": "ثَلَاثَةٌ وَعِشْرُونَ",
+  "filename": "assets/audio/educational/numbers/number_23.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0052",
+  "serial": 52,
+  "folder": "numbers",
+  "text": "أَرْبَعَةٌ وَعِشْرُونَ",
+  "filename": "assets/audio/educational/numbers/number_24.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0053",
+  "serial": 53,
+  "folder": "numbers",
+  "text": "خَمْسَةٌ وَعِشْرُونَ",
+  "filename": "assets/audio/educational/numbers/number_25.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0054",
+  "serial": 54,
+  "folder": "numbers",
+  "text": "سِتَّةٌ وَعِشْرُونَ",
+  "filename": "assets/audio/educational/numbers/number_26.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0055",
+  "serial": 55,
+  "folder": "numbers",
+  "text": "سَبْعَةٌ وَعِشْرُونَ",
+  "filename": "assets/audio/educational/numbers/number_27.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0056",
+  "serial": 56,
+  "folder": "numbers",
+  "text": "ثَمَانِيَةٌ وَعِشْرُونَ",
+  "filename": "assets/audio/educational/numbers/number_28.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0057",
+  "serial": 57,
+  "folder": "numbers",
+  "text": "تِسْعَةٌ وَعِشْرُونَ",
+  "filename": "assets/audio/educational/numbers/number_29.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0058",
+  "serial": 58,
+  "folder": "numbers",
+  "text": "ثَلَاثُونَ",
+  "filename": "assets/audio/educational/numbers/number_30.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0059",
+  "serial": 59,
+  "folder": "numbers",
+  "text": "وَاحِدٌ وَثَلَاثُونَ",
+  "filename": "assets/audio/educational/numbers/number_31.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0060",
+  "serial": 60,
+  "folder": "numbers",
+  "text": "اِثْنَانِ وَثَلَاثُونَ",
+  "filename": "assets/audio/educational/numbers/number_32.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0061",
+  "serial": 61,
+  "folder": "numbers",
+  "text": "ثَلَاثَةٌ وَثَلَاثُونَ",
+  "filename": "assets/audio/educational/numbers/number_33.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0062",
+  "serial": 62,
+  "folder": "numbers",
+  "text": "أَرْبَعَةٌ وَثَلَاثُونَ",
+  "filename": "assets/audio/educational/numbers/number_34.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0063",
+  "serial": 63,
+  "folder": "numbers",
+  "text": "خَمْسَةٌ وَثَلَاثُونَ",
+  "filename": "assets/audio/educational/numbers/number_35.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0064",
+  "serial": 64,
+  "folder": "numbers",
+  "text": "سِتَّةٌ وَثَلَاثُونَ",
+  "filename": "assets/audio/educational/numbers/number_36.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0065",
+  "serial": 65,
+  "folder": "numbers",
+  "text": "سَبْعَةٌ وَثَلَاثُونَ",
+  "filename": "assets/audio/educational/numbers/number_37.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0066",
+  "serial": 66,
+  "folder": "numbers",
+  "text": "ثَمَانِيَةٌ وَثَلَاثُونَ",
+  "filename": "assets/audio/educational/numbers/number_38.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0067",
+  "serial": 67,
+  "folder": "numbers",
+  "text": "تِسْعَةٌ وَثَلَاثُونَ",
+  "filename": "assets/audio/educational/numbers/number_39.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0068",
+  "serial": 68,
+  "folder": "numbers",
+  "text": "أَرْبَعُونَ",
+  "filename": "assets/audio/educational/numbers/number_40.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0069",
+  "serial": 69,
+  "folder": "phrases",
+  "text": "حَاوِلْ مَرَّةً أُخْرَى",
+  "filename": "assets/audio/educational/phrases/try_again.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0070",
+  "serial": 70,
+  "folder": "phrases",
+  "text": "أَحْسَنْتَ! إِجَابَةٌ صَحِيحَةٌ",
+  "filename": "assets/audio/educational/phrases/correct_answer.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0071",
+  "serial": 71,
+  "folder": "phrases",
+  "text": "صَحِيحٌ",
+  "filename": "assets/audio/educational/phrases/correct_short.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0072",
+  "serial": 72,
+  "folder": "phrases",
+  "text": "اِنْتَهَى الْوَقْتُ",
+  "filename": "assets/audio/educational/phrases/time_up.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0073",
+  "serial": 73,
+  "folder": "phrases",
+  "text": "أَحْسَنْتَ! أَتْمَمْتَ هَذَا الْحَرْفَ بِنَجَاحٍ",
+  "filename": "assets/audio/educational/phrases/letter_completed.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0074",
+  "serial": 74,
+  "folder": "phrases",
+  "text": "أَحْسَنْتَ يَا بَطَلْ",
+  "filename": "assets/audio/educational/phrases/ahsant_ya_batal.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0075",
+  "serial": 75,
+  "folder": "phrases",
+  "text": "أَحْسَنْتَ! أَكْمَلْتَ الْمُسْتَوَى بِنَجَاحٍ",
+  "filename": "assets/audio/educational/phrases/level_completed.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0076",
+  "serial": 76,
+  "folder": "phrases",
+  "text": "مُحَاوَلَةٌ رَائِعَةٌ، لِنُحَاوِلْ مَرَّةً أُخْرَى",
+  "filename": "assets/audio/educational/phrases/great_attempt_retry.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0077",
+  "serial": 77,
+  "folder": "phrases",
+  "text": "أكمل المستوى السابق أولًا لتفتح هذا المستوى",
+  "filename": "assets/audio/educational/phrases/level_locked.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0078",
+  "serial": 78,
+  "folder": "phrases",
+  "text": "أكمل المجموعة السابقة أولًا لتفتح هذه المجموعة",
+  "filename": "assets/audio/educational/phrases/group_locked.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0079",
+  "serial": 79,
+  "folder": "phrases",
+  "text": "تَمَّ تَصْفِيرُ الْمُكَافَآتِ وَالْإِحْصَائِيَّاتِ",
+  "filename": "assets/audio/educational/phrases/progress_reset.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0080",
+  "serial": 80,
+  "folder": "phrases",
+  "text": "أَحْسَنْتَ، عَمَلٌ رَائِعٌ",
+  "filename": "assets/audio/educational/phrases/writing_done.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0081",
+  "serial": 81,
+  "folder": "phrases",
+  "text": "اِنْتَهَى الْوَقْتُ",
+  "filename": "assets/audio/educational/phrases/balloon_time_up.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0082",
+  "serial": 82,
+  "folder": "phrases",
+  "text": "حَاوِلْ مَرَّةً أُخْرَى",
+  "filename": "assets/audio/educational/phrases/balloon_try_again.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0083",
+  "serial": 83,
+  "folder": "phrases",
+  "text": "لَا بَأْسَ. حَاوِلْ مَرَّةً أُخْرَى",
+  "filename": "assets/audio/educational/phrases/balloon_no_worries_retry.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0084",
+  "serial": 84,
+  "folder": "phrases",
+  "text": "مُمْتَاز! أَنْهَيْتَ لُعْبَة الأَرْقَام",
+  "filename": "assets/audio/educational/phrases/balloon_number_game_done.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0085",
+  "serial": 85,
+  "folder": "hadith",
+  "text": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى.",
+  "filename": "assets/audio/educational/hadith/hadith_01.mp3",
+  "usage": "شاشة الأحاديث",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل — يُراجَع عند التسجيل"
+ },
+ {
+  "id": "REC-SET1-0086",
+  "serial": 86,
+  "folder": "hadith",
+  "text": "من لا يرحم لا يُرحم.",
+  "filename": "assets/audio/educational/hadith/hadith_02.mp3",
+  "usage": "شاشة الأحاديث",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0087",
+  "serial": 87,
+  "folder": "hadith",
+  "text": "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ.",
+  "filename": "assets/audio/educational/hadith/hadith_03.mp3",
+  "usage": "شاشة الأحاديث",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل — يُراجَع عند التسجيل"
+ },
+ {
+  "id": "REC-SET1-0088",
+  "serial": 88,
+  "folder": "hadith",
+  "text": "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ.",
+  "filename": "assets/audio/educational/hadith/hadith_04.mp3",
+  "usage": "شاشة الأحاديث",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل — يُراجَع عند التسجيل"
+ },
+ {
+  "id": "REC-SET1-0089",
+  "serial": 89,
+  "folder": "hadith",
+  "text": "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ.",
+  "filename": "assets/audio/educational/hadith/hadith_05.mp3",
+  "usage": "شاشة الأحاديث",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل — يُراجَع عند التسجيل"
+ },
+ {
+  "id": "REC-SET1-0090",
+  "serial": 90,
+  "folder": "math",
+  "text": "وَصَلْنَا إِلَى",
+  "filename": "assets/audio/educational/math/nl_arrived.mp3",
+  "usage": "خط الأعداد",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0091",
+  "serial": 91,
+  "folder": "math",
+  "text": "وَارْجِعْ لِلْخَلْفْ",
+  "filename": "assets/audio/educational/math/nl_go_back.mp3",
+  "usage": "خط الأعداد",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0092",
+  "serial": 92,
+  "folder": "math",
+  "text": "اِبْدَأْ مِنْ",
+  "filename": "assets/audio/educational/math/nl_start_from.mp3",
+  "usage": "خط الأعداد",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0093",
+  "serial": 93,
+  "folder": "math",
+  "text": "خُطُوَاتْ",
+  "filename": "assets/audio/educational/math/nl_steps.mp3",
+  "usage": "خط الأعداد",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0094",
+  "serial": 94,
+  "folder": "math",
+  "text": "نَاقِصْ",
+  "filename": "assets/audio/educational/math/op_minus.mp3",
+  "usage": "العمليات الحسابية",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0095",
+  "serial": 95,
+  "folder": "math",
+  "text": "زَائِدْ",
+  "filename": "assets/audio/educational/math/op_plus.mp3",
+  "usage": "العمليات الحسابية",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0096",
+  "serial": 96,
+  "folder": "math",
+  "text": "يُسَاوِي كَمْ؟",
+  "filename": "assets/audio/educational/math/q_equals_how_many.mp3",
+  "usage": "أسئلة الجمع والطرح",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0097",
+  "serial": 97,
+  "folder": "math",
+  "text": "مَا هُوَ العَدَدُ المَفْقُودْ؟",
+  "filename": "assets/audio/educational/math/q_missing_number.mp3",
+  "usage": "أسئلة الجمع والطرح",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0098",
+  "serial": 98,
+  "folder": "math",
+  "text": "كَمْ مَجْمُوعُ هَذِهِ الصُّوَرْ؟",
+  "filename": "assets/audio/educational/math/q_picture_sum.mp3",
+  "usage": "أسئلة الجمع والطرح",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0099",
+  "serial": 99,
+  "folder": "math",
+  "text": "كَمْ قُرْصًا بَقِيَ؟",
+  "filename": "assets/audio/educational/math/q_tenframe_left.mp3",
+  "usage": "أسئلة الجمع والطرح",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0100",
+  "serial": 100,
+  "folder": "math",
+  "text": "كَمْ رَاكِبًا بَقِيَ فِي الحَافِلَة؟",
+  "filename": "assets/audio/educational/math/remain_bus.mp3",
+  "usage": "الطرح — الباقي",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0101",
+  "serial": 101,
+  "folder": "math",
+  "text": "كَمْ جَزَرَةً بَقِيَتْ؟",
+  "filename": "assets/audio/educational/math/remain_carrot.mp3",
+  "usage": "الطرح — الباقي",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0102",
+  "serial": 102,
+  "folder": "math",
+  "text": "أَزِلْ",
+  "filename": "assets/audio/educational/math/remove_only_pre.mp3",
+  "usage": "قسم الجمع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0103",
+  "serial": 103,
+  "folder": "math",
+  "text": "مِنَ البَالُونَاتْ",
+  "filename": "assets/audio/educational/math/rm_balloon_post.mp3",
+  "usage": "الطرح بالصور",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0104",
+  "serial": 104,
+  "folder": "math",
+  "text": "فَرْقِعْ",
+  "filename": "assets/audio/educational/math/rm_balloon_pre.mp3",
+  "usage": "الطرح بالصور",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0105",
+  "serial": 105,
+  "folder": "math",
+  "text": "مِنَ العَصَافِيرِ لِتَطِيرَ بَعِيدًا",
+  "filename": "assets/audio/educational/math/rm_bird_post.mp3",
+  "usage": "الطرح بالصور",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0106",
+  "serial": 106,
+  "folder": "math",
+  "text": "اِضْغَطْ عَلَى",
+  "filename": "assets/audio/educational/math/rm_bird_pre.mp3",
+  "usage": "الطرح بالصور",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0107",
+  "serial": 107,
+  "folder": "math",
+  "text": "مِنَ الرُّكَّابِ مِنَ الحَافِلَة",
+  "filename": "assets/audio/educational/math/rm_bus_post.mp3",
+  "usage": "الطرح بالصور",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0108",
+  "serial": 108,
+  "folder": "math",
+  "text": "أَنْزِلْ",
+  "filename": "assets/audio/educational/math/rm_bus_pre.mp3",
+  "usage": "الطرح بالصور",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0109",
+  "serial": 109,
+  "folder": "math",
+  "text": "مِنَ الجَزَرْ",
+  "filename": "assets/audio/educational/math/rm_carrot_post.mp3",
+  "usage": "الطرح بالصور",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0110",
+  "serial": 110,
+  "folder": "math",
+  "text": "أَطْعِمِ الأَرْنَبَ وَأَزِلْ",
+  "filename": "assets/audio/educational/math/rm_carrot_pre.mp3",
+  "usage": "الطرح بالصور",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0111",
+  "serial": 111,
+  "folder": "math",
+  "text": "عِنْدَ أَحْمَدْ",
+  "filename": "assets/audio/educational/math/story_add1_p1.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0112",
+  "serial": 112,
+  "folder": "math",
+  "text": "تُفَّاحَاتْ، وَأَعْطَتْهُ أُمُّهْ",
+  "filename": "assets/audio/educational/math/story_add1_p2.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0113",
+  "serial": 113,
+  "folder": "math",
+  "text": "تُفَّاحَاتٍ أُخْرَى. كَمْ تُفَّاحَةً أَصْبَحَتْ مَعَهْ؟",
+  "filename": "assets/audio/educational/math/story_add1_p3.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0114",
+  "serial": 114,
+  "folder": "math",
+  "text": "فِي الحَدِيقَة",
+  "filename": "assets/audio/educational/math/story_add2_p1.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0115",
+  "serial": 115,
+  "folder": "math",
+  "text": "عُصْفُورْ، وَجَاءَ",
+  "filename": "assets/audio/educational/math/story_add2_p2.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0116",
+  "serial": 116,
+  "folder": "math",
+  "text": "عُصْفُورٌ آخَرْ. كَمْ عُصْفُورًا فِي الحَدِيقَةِ الآنَ؟",
+  "filename": "assets/audio/educational/math/story_add2_p3.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0117",
+  "serial": 117,
+  "folder": "math",
+  "text": "مَعَ سَارَة",
+  "filename": "assets/audio/educational/math/story_add3_p1.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0118",
+  "serial": 118,
+  "folder": "math",
+  "text": "بَالُونَاتْ، وَاشْتَرَتْ",
+  "filename": "assets/audio/educational/math/story_add3_p2.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0119",
+  "serial": 119,
+  "folder": "math",
+  "text": "بَالُونَاتٍ جَدِيدَة. كَمْ بَالُونَةً أَصْبَحَ مَعَهَا؟",
+  "filename": "assets/audio/educational/math/story_add3_p3.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0120",
+  "serial": 120,
+  "folder": "math",
+  "text": "عِنْدَ البَائِعْ",
+  "filename": "assets/audio/educational/math/story_add4_p1.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0121",
+  "serial": 121,
+  "folder": "math",
+  "text": "كُتُبْ، وَأَحْضَرَ",
+  "filename": "assets/audio/educational/math/story_add4_p2.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0122",
+  "serial": 122,
+  "folder": "math",
+  "text": "كُتُبٍ أُخْرَى. كَمْ كِتَابًا أَصْبَحَ عِنْدَهْ؟",
+  "filename": "assets/audio/educational/math/story_add4_p3.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0123",
+  "serial": 123,
+  "folder": "math",
+  "text": "فِي الحَوْضْ",
+  "filename": "assets/audio/educational/math/story_add5_p1.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0124",
+  "serial": 124,
+  "folder": "math",
+  "text": "سَمَكَة، وَأَضَافَ خَالِدْ",
+  "filename": "assets/audio/educational/math/story_add5_p2.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0125",
+  "serial": 125,
+  "folder": "math",
+  "text": "سَمَكَاتْ. كَمْ سَمَكَةً فِي الحَوْضِ الآنَ؟",
+  "filename": "assets/audio/educational/math/story_add5_p3.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0126",
+  "serial": 126,
+  "folder": "math",
+  "text": "كَانَ فِي الشَّجَرَة",
+  "filename": "assets/audio/educational/math/story_sub1_p1.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0127",
+  "serial": 127,
+  "folder": "math",
+  "text": "عَصَافِيرْ، طَارَ مِنْهَا",
+  "filename": "assets/audio/educational/math/story_sub1_p2.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0128",
+  "serial": 128,
+  "folder": "math",
+  "text": "كَمْ عُصْفُورًا بَقِيَ؟",
+  "filename": "assets/audio/educational/math/story_sub1_p3.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0129",
+  "serial": 129,
+  "folder": "math",
+  "text": "عِنْدَ سَارَة",
+  "filename": "assets/audio/educational/math/story_sub2_p1.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0130",
+  "serial": 130,
+  "folder": "math",
+  "text": "تُفَّاحَاتْ، أَخَذَتْ مِنْهَا أُخْتُهَا",
+  "filename": "assets/audio/educational/math/story_sub2_p2.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0131",
+  "serial": 131,
+  "folder": "math",
+  "text": "كَمْ تُفَّاحَةً بَقِيَتْ مَعَهَا؟",
+  "filename": "assets/audio/educational/math/story_sub2_p3.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0132",
+  "serial": 132,
+  "folder": "math",
+  "text": "كَانَ مَعَ أَحْمَدْ",
+  "filename": "assets/audio/educational/math/story_sub3_p1.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0133",
+  "serial": 133,
+  "folder": "math",
+  "text": "بَالُونَاتْ، اخْتَفَتْ مِنْهَا",
+  "filename": "assets/audio/educational/math/story_sub3_p2.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0134",
+  "serial": 134,
+  "folder": "math",
+  "text": "كَمْ بَالُونَةً بَقِيَتْ؟",
+  "filename": "assets/audio/educational/math/story_sub3_p3.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0135",
+  "serial": 135,
+  "folder": "math",
+  "text": "عِنْدَ خَالِدْ",
+  "filename": "assets/audio/educational/math/story_sub4_p1.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0136",
+  "serial": 136,
+  "folder": "math",
+  "text": "حَلْوَيَاتْ، أَكَلَ مِنْهَا",
+  "filename": "assets/audio/educational/math/story_sub4_p2.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0137",
+  "serial": 137,
+  "folder": "math",
+  "text": "كَمْ حَلْوَى بَقِيَتْ؟",
+  "filename": "assets/audio/educational/math/story_sub4_p3.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0138",
+  "serial": 138,
+  "folder": "math",
+  "text": "كَانَتْ فِي المَوْقِفْ",
+  "filename": "assets/audio/educational/math/story_sub5_p1.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0139",
+  "serial": 139,
+  "folder": "math",
+  "text": "سَيَّارَاتْ، غَادَرَتْ مِنْهَا",
+  "filename": "assets/audio/educational/math/story_sub5_p2.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0140",
+  "serial": 140,
+  "folder": "math",
+  "text": "كَمْ سَيَّارَةً بَقِيَتْ؟",
+  "filename": "assets/audio/educational/math/story_sub5_p3.mp3",
+  "usage": "مسائل المستوى ٨ — مقطع يُركَّب",
+  "status": "سجّل — مقطع",
+  "note": "مقطع يُركَّب مع الأعداد؛ البديل الجمل الكاملة REC-NUM-0157…0161"
+ },
+ {
+  "id": "REC-SET1-0141",
+  "serial": 141,
+  "folder": "math",
+  "text": "إِطَارُ العَشَرَة",
+  "filename": "assets/audio/educational/math/tenframe_intro.mp3",
+  "usage": "إطار العشرة",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0142",
+  "serial": 142,
+  "folder": "math",
+  "text": "مِنَ الأَقْرَاصِ المُمْتَلِئَة",
+  "filename": "assets/audio/educational/math/tenframe_remove_post.mp3",
+  "usage": "إطار العشرة",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0143",
+  "serial": 143,
+  "folder": "numbers",
+  "text": "وَأَرْبَعُونْ",
+  "filename": "assets/audio/educational/numbers/and_tens_40.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "تشكيله مقصود للتركيب (وقف) — لم يُغيَّر"
+ },
+ {
+  "id": "REC-SET1-0144",
+  "serial": 144,
+  "folder": "numbers",
+  "text": "وَخَمْسُونْ",
+  "filename": "assets/audio/educational/numbers/and_tens_50.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "تشكيله مقصود للتركيب (وقف) — لم يُغيَّر"
+ },
+ {
+  "id": "REC-SET1-0145",
+  "serial": 145,
+  "folder": "numbers",
+  "text": "وَسِتُّونْ",
+  "filename": "assets/audio/educational/numbers/and_tens_60.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "تشكيله مقصود للتركيب (وقف) — لم يُغيَّر"
+ },
+ {
+  "id": "REC-SET1-0146",
+  "serial": 146,
+  "folder": "numbers",
+  "text": "وَسَبْعُونْ",
+  "filename": "assets/audio/educational/numbers/and_tens_70.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "تشكيله مقصود للتركيب (وقف) — لم يُغيَّر"
+ },
+ {
+  "id": "REC-SET1-0147",
+  "serial": 147,
+  "folder": "numbers",
+  "text": "وَثَمَانُونْ",
+  "filename": "assets/audio/educational/numbers/and_tens_80.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "تشكيله مقصود للتركيب (وقف) — لم يُغيَّر"
+ },
+ {
+  "id": "REC-SET1-0148",
+  "serial": 148,
+  "folder": "numbers",
+  "text": "وَتِسْعُونْ",
+  "filename": "assets/audio/educational/numbers/and_tens_90.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "تشكيله مقصود للتركيب (وقف) — لم يُغيَّر"
+ },
+ {
+  "id": "REC-SET1-0149",
+  "serial": 149,
+  "folder": "numbers",
+  "text": "صِفْرْ",
+  "filename": "assets/audio/educational/numbers/number_00.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "تشكيله مقصود للتركيب (وقف) — لم يُغيَّر"
+ },
+ {
+  "id": "REC-SET1-0150",
+  "serial": 150,
+  "folder": "numbers",
+  "text": "مِئَة",
+  "filename": "assets/audio/educational/numbers/number_100.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "تشكيله مقصود للتركيب (وقف) — لم يُغيَّر"
+ },
+ {
+  "id": "REC-SET1-0151",
+  "serial": 151,
+  "folder": "numbers",
+  "text": "خَمْسُونْ",
+  "filename": "assets/audio/educational/numbers/number_50.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "تشكيله مقصود للتركيب (وقف) — لم يُغيَّر"
+ },
+ {
+  "id": "REC-SET1-0152",
+  "serial": 152,
+  "folder": "numbers",
+  "text": "سِتُّونْ",
+  "filename": "assets/audio/educational/numbers/number_60.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "تشكيله مقصود للتركيب (وقف) — لم يُغيَّر"
+ },
+ {
+  "id": "REC-SET1-0153",
+  "serial": 153,
+  "folder": "numbers",
+  "text": "سَبْعُونْ",
+  "filename": "assets/audio/educational/numbers/number_70.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "تشكيله مقصود للتركيب (وقف) — لم يُغيَّر"
+ },
+ {
+  "id": "REC-SET1-0154",
+  "serial": 154,
+  "folder": "numbers",
+  "text": "ثَمَانُونْ",
+  "filename": "assets/audio/educational/numbers/number_80.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "تشكيله مقصود للتركيب (وقف) — لم يُغيَّر"
+ },
+ {
+  "id": "REC-SET1-0155",
+  "serial": 155,
+  "folder": "numbers",
+  "text": "تِسْعُونْ",
+  "filename": "assets/audio/educational/numbers/number_90.mp3",
+  "usage": "شاشات الأعداد · فرقع الأرقام · سباق الجمع · إطار العشرة",
+  "status": "سجّل",
+  "note": "تشكيله مقصود للتركيب (وقف) — لم يُغيَّر"
+ },
+ {
+  "id": "REC-SET1-0156",
+  "serial": 156,
+  "folder": "harakat",
+  "text": "بُ",
+  "filename": "assets/audio/educational/harakat/damma_02.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0157",
+  "serial": 157,
+  "folder": "harakat",
+  "text": "تُ",
+  "filename": "assets/audio/educational/harakat/damma_03.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "مستبعد — تسجيل معتمد قائم",
+  "note": "يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد"
+ },
+ {
+  "id": "REC-SET1-0158",
+  "serial": 158,
+  "folder": "harakat",
+  "text": "ثُ",
+  "filename": "assets/audio/educational/harakat/damma_04.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "مستبعد — تسجيل معتمد قائم",
+  "note": "يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد"
+ },
+ {
+  "id": "REC-SET1-0159",
+  "serial": 159,
+  "folder": "harakat",
+  "text": "خُ",
+  "filename": "assets/audio/educational/harakat/damma_07.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0160",
+  "serial": 160,
+  "folder": "harakat",
+  "text": "ذُ",
+  "filename": "assets/audio/educational/harakat/damma_09.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0161",
+  "serial": 161,
+  "folder": "harakat",
+  "text": "رُ",
+  "filename": "assets/audio/educational/harakat/damma_10.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0162",
+  "serial": 162,
+  "folder": "harakat",
+  "text": "زُ",
+  "filename": "assets/audio/educational/harakat/damma_11.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0163",
+  "serial": 163,
+  "folder": "harakat",
+  "text": "شُ",
+  "filename": "assets/audio/educational/harakat/damma_13.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0164",
+  "serial": 164,
+  "folder": "harakat",
+  "text": "صُ",
+  "filename": "assets/audio/educational/harakat/damma_14.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0165",
+  "serial": 165,
+  "folder": "harakat",
+  "text": "طُ",
+  "filename": "assets/audio/educational/harakat/damma_16.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0166",
+  "serial": 166,
+  "folder": "harakat",
+  "text": "ظُ",
+  "filename": "assets/audio/educational/harakat/damma_17.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0167",
+  "serial": 167,
+  "folder": "harakat",
+  "text": "عُ",
+  "filename": "assets/audio/educational/harakat/damma_18.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0168",
+  "serial": 168,
+  "folder": "harakat",
+  "text": "غُ",
+  "filename": "assets/audio/educational/harakat/damma_19.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0169",
+  "serial": 169,
+  "folder": "harakat",
+  "text": "فُ",
+  "filename": "assets/audio/educational/harakat/damma_20.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0170",
+  "serial": 170,
+  "folder": "harakat",
+  "text": "قُ",
+  "filename": "assets/audio/educational/harakat/damma_21.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "مستبعد — تسجيل معتمد قائم",
+  "note": "يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد"
+ },
+ {
+  "id": "REC-SET1-0171",
+  "serial": 171,
+  "folder": "harakat",
+  "text": "كُ",
+  "filename": "assets/audio/educational/harakat/damma_22.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "مستبعد — تسجيل معتمد قائم",
+  "note": "يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد"
+ },
+ {
+  "id": "REC-SET1-0172",
+  "serial": 172,
+  "folder": "harakat",
+  "text": "لُ",
+  "filename": "assets/audio/educational/harakat/damma_23.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "مستبعد — تسجيل معتمد قائم",
+  "note": "يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد"
+ },
+ {
+  "id": "REC-SET1-0173",
+  "serial": 173,
+  "folder": "harakat",
+  "text": "مُ",
+  "filename": "assets/audio/educational/harakat/damma_24.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "مستبعد — تسجيل معتمد قائم",
+  "note": "يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد"
+ },
+ {
+  "id": "REC-SET1-0174",
+  "serial": 174,
+  "folder": "harakat",
+  "text": "نُ",
+  "filename": "assets/audio/educational/harakat/damma_25.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0175",
+  "serial": 175,
+  "folder": "harakat",
+  "text": "هُ",
+  "filename": "assets/audio/educational/harakat/damma_26.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0176",
+  "serial": 176,
+  "folder": "harakat",
+  "text": "يُ",
+  "filename": "assets/audio/educational/harakat/damma_28.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0177",
+  "serial": 177,
+  "folder": "harakat",
+  "text": "إِ",
+  "filename": "assets/audio/educational/harakat/kasra_01.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0178",
+  "serial": 178,
+  "folder": "harakat",
+  "text": "بِ",
+  "filename": "assets/audio/educational/harakat/kasra_02.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0179",
+  "serial": 179,
+  "folder": "harakat",
+  "text": "تِ",
+  "filename": "assets/audio/educational/harakat/kasra_03.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "مستبعد — تسجيل معتمد قائم",
+  "note": "يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد"
+ },
+ {
+  "id": "REC-SET1-0180",
+  "serial": 180,
+  "folder": "harakat",
+  "text": "ثِ",
+  "filename": "assets/audio/educational/harakat/kasra_04.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0181",
+  "serial": 181,
+  "folder": "harakat",
+  "text": "جِ",
+  "filename": "assets/audio/educational/harakat/kasra_05.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0182",
+  "serial": 182,
+  "folder": "harakat",
+  "text": "حِ",
+  "filename": "assets/audio/educational/harakat/kasra_06.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "مستبعد — تسجيل معتمد قائم",
+  "note": "يُعاد استعمال التسجيل المعتمد بدل تسجيل جديد"
+ },
+ {
+  "id": "REC-SET1-0183",
+  "serial": 183,
+  "folder": "harakat",
+  "text": "خِ",
+  "filename": "assets/audio/educational/harakat/kasra_07.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0184",
+  "serial": 184,
+  "folder": "harakat",
+  "text": "ذِ",
+  "filename": "assets/audio/educational/harakat/kasra_09.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0185",
+  "serial": 185,
+  "folder": "harakat",
+  "text": "رِ",
+  "filename": "assets/audio/educational/harakat/kasra_10.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0186",
+  "serial": 186,
+  "folder": "harakat",
+  "text": "زِ",
+  "filename": "assets/audio/educational/harakat/kasra_11.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0187",
+  "serial": 187,
+  "folder": "harakat",
+  "text": "سِ",
+  "filename": "assets/audio/educational/harakat/kasra_12.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0188",
+  "serial": 188,
+  "folder": "harakat",
+  "text": "شِ",
+  "filename": "assets/audio/educational/harakat/kasra_13.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0189",
+  "serial": 189,
+  "folder": "harakat",
+  "text": "صِ",
+  "filename": "assets/audio/educational/harakat/kasra_14.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0190",
+  "serial": 190,
+  "folder": "harakat",
+  "text": "ضِ",
+  "filename": "assets/audio/educational/harakat/kasra_15.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0191",
+  "serial": 191,
+  "folder": "harakat",
+  "text": "طِ",
+  "filename": "assets/audio/educational/harakat/kasra_16.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0192",
+  "serial": 192,
+  "folder": "harakat",
+  "text": "ظِ",
+  "filename": "assets/audio/educational/harakat/kasra_17.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0193",
+  "serial": 193,
+  "folder": "harakat",
+  "text": "غِ",
+  "filename": "assets/audio/educational/harakat/kasra_19.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0194",
+  "serial": 194,
+  "folder": "harakat",
+  "text": "فِ",
+  "filename": "assets/audio/educational/harakat/kasra_20.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0195",
+  "serial": 195,
+  "folder": "harakat",
+  "text": "قِ",
+  "filename": "assets/audio/educational/harakat/kasra_21.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0196",
+  "serial": 196,
+  "folder": "harakat",
+  "text": "كِ",
+  "filename": "assets/audio/educational/harakat/kasra_22.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0197",
+  "serial": 197,
+  "folder": "harakat",
+  "text": "لِ",
+  "filename": "assets/audio/educational/harakat/kasra_23.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0198",
+  "serial": 198,
+  "folder": "harakat",
+  "text": "هِ",
+  "filename": "assets/audio/educational/harakat/kasra_26.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0199",
+  "serial": 199,
+  "folder": "harakat",
+  "text": "وِ",
+  "filename": "assets/audio/educational/harakat/kasra_27.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0200",
+  "serial": 200,
+  "folder": "harakat",
+  "text": "يِ",
+  "filename": "assets/audio/educational/harakat/kasra_28.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0201",
+  "serial": 201,
+  "folder": "letters",
+  "text": "آخِرُ الْكَلِمَةِ",
+  "filename": "assets/audio/educational/letters/pos_final.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0202",
+  "serial": 202,
+  "folder": "letters",
+  "text": "أَوَّلُ الْكَلِمَةِ",
+  "filename": "assets/audio/educational/letters/pos_initial.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0203",
+  "serial": 203,
+  "folder": "letters",
+  "text": "مُنْفَصِلٌ",
+  "filename": "assets/audio/educational/letters/pos_isolated.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0204",
+  "serial": 204,
+  "folder": "letters",
+  "text": "وَسَطُ الْكَلِمَةِ",
+  "filename": "assets/audio/educational/letters/pos_medial.mp3",
+  "usage": "شاشة الحرف · تتبّع الحرف · أسماء مواضع الحرف",
+  "status": "سجّل",
+  "note": "أُضيف التشكيل"
+ },
+ {
+  "id": "REC-SET1-0205",
+  "serial": 205,
+  "folder": "math",
+  "text": "خَطْوَةً وَاحِدَة",
+  "filename": "assets/audio/educational/math/nl_step_one.mp3",
+  "usage": "خط الأعداد",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0206",
+  "serial": 206,
+  "folder": "math",
+  "text": "خَطْوَتَيْنِ",
+  "filename": "assets/audio/educational/math/nl_step_two.mp3",
+  "usage": "خط الأعداد",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0207",
+  "serial": 207,
+  "folder": "phrases",
+  "text": "أَحْسَنْتَ! أَكْمَلْتَ لُعْبَةَ المُطَابَقَة",
+  "filename": "assets/audio/educational/phrases/match_game_done.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0208",
+  "serial": 208,
+  "folder": "phrases",
+  "text": "أَحْسَنْتَ! أَكْمَلْتَ الجَوْلَة",
+  "filename": "assets/audio/educational/phrases/match_round_done.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0209",
+  "serial": 209,
+  "folder": "phrases",
+  "text": "أَحْسَنْتَ! أَتْمَمْتَ الجَوْلَةَ بِنَجَاحْ",
+  "filename": "assets/audio/educational/phrases/round_completed.mp3",
+  "usage": "كل الشاشات: تعزيز وأقفال مستويات",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0210",
+  "serial": 210,
+  "folder": "syllables",
+  "text": "قَرَ",
+  "filename": "assets/audio/educational/syllables/l2_01.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0211",
+  "serial": 211,
+  "folder": "syllables",
+  "text": "كَتَ",
+  "filename": "assets/audio/educational/syllables/l2_02.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0212",
+  "serial": 212,
+  "folder": "syllables",
+  "text": "نَظَ",
+  "filename": "assets/audio/educational/syllables/l2_03.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0213",
+  "serial": 213,
+  "folder": "syllables",
+  "text": "جَمَ",
+  "filename": "assets/audio/educational/syllables/l2_04.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0214",
+  "serial": 214,
+  "folder": "syllables",
+  "text": "حَمَ",
+  "filename": "assets/audio/educational/syllables/l2_05.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0215",
+  "serial": 215,
+  "folder": "syllables",
+  "text": "خَبَ",
+  "filename": "assets/audio/educational/syllables/l2_06.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0216",
+  "serial": 216,
+  "folder": "syllables",
+  "text": "دَخَ",
+  "filename": "assets/audio/educational/syllables/l2_07.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0217",
+  "serial": 217,
+  "folder": "syllables",
+  "text": "وَجَ",
+  "filename": "assets/audio/educational/syllables/l2_08.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0218",
+  "serial": 218,
+  "folder": "syllables",
+  "text": "أَكَ",
+  "filename": "assets/audio/educational/syllables/l2_09.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0219",
+  "serial": 219,
+  "folder": "syllables",
+  "text": "هَرَ",
+  "filename": "assets/audio/educational/syllables/l2_10.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0220",
+  "serial": 220,
+  "folder": "syllables",
+  "text": "وَقَ",
+  "filename": "assets/audio/educational/syllables/l2_11.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0221",
+  "serial": 221,
+  "folder": "syllables",
+  "text": "طَلَ",
+  "filename": "assets/audio/educational/syllables/l2_12.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0222",
+  "serial": 222,
+  "folder": "syllables",
+  "text": "سَكَ",
+  "filename": "assets/audio/educational/syllables/l2_13.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0223",
+  "serial": 223,
+  "folder": "syllables",
+  "text": "فَتَ",
+  "filename": "assets/audio/educational/syllables/l2_14.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0224",
+  "serial": 224,
+  "folder": "syllables",
+  "text": "لَبَ",
+  "filename": "assets/audio/educational/syllables/l2_16.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0225",
+  "serial": 225,
+  "folder": "syllables",
+  "text": "رَقَ",
+  "filename": "assets/audio/educational/syllables/l2_17.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0226",
+  "serial": 226,
+  "folder": "syllables",
+  "text": "ضَحَ",
+  "filename": "assets/audio/educational/syllables/l2_18.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0227",
+  "serial": 227,
+  "folder": "syllables",
+  "text": "طَبَ",
+  "filename": "assets/audio/educational/syllables/l2_19.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0228",
+  "serial": 228,
+  "folder": "syllables",
+  "text": "بَتُ",
+  "filename": "assets/audio/educational/syllables/l5_01.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0229",
+  "serial": 229,
+  "folder": "syllables",
+  "text": "كُتَ",
+  "filename": "assets/audio/educational/syllables/l5_04.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0230",
+  "serial": 230,
+  "folder": "syllables",
+  "text": "دُبَ",
+  "filename": "assets/audio/educational/syllables/l5_06.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0231",
+  "serial": 231,
+  "folder": "syllables",
+  "text": "رَمُ",
+  "filename": "assets/audio/educational/syllables/l5_07.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0232",
+  "serial": 232,
+  "folder": "syllables",
+  "text": "شُبَ",
+  "filename": "assets/audio/educational/syllables/l5_08.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0233",
+  "serial": 233,
+  "folder": "syllables",
+  "text": "نَمُ",
+  "filename": "assets/audio/educational/syllables/l5_09.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0234",
+  "serial": 234,
+  "folder": "syllables",
+  "text": "تُبَ",
+  "filename": "assets/audio/educational/syllables/l5_10.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0235",
+  "serial": 235,
+  "folder": "syllables",
+  "text": "لُمَ",
+  "filename": "assets/audio/educational/syllables/l5_11.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0236",
+  "serial": 236,
+  "folder": "syllables",
+  "text": "بَتِ",
+  "filename": "assets/audio/educational/syllables/l8_01.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0237",
+  "serial": 237,
+  "folder": "syllables",
+  "text": "مُسَ",
+  "filename": "assets/audio/educational/syllables/l8_02.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0238",
+  "serial": 238,
+  "folder": "syllables",
+  "text": "كِتُ",
+  "filename": "assets/audio/educational/syllables/l8_03.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0239",
+  "serial": 239,
+  "folder": "syllables",
+  "text": "سَمِ",
+  "filename": "assets/audio/educational/syllables/l8_04.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0240",
+  "serial": 240,
+  "folder": "syllables",
+  "text": "دُرِ",
+  "filename": "assets/audio/educational/syllables/l8_05.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0241",
+  "serial": 241,
+  "folder": "syllables",
+  "text": "فِتُ",
+  "filename": "assets/audio/educational/syllables/l8_06.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0242",
+  "serial": 242,
+  "folder": "syllables",
+  "text": "لَمِ",
+  "filename": "assets/audio/educational/syllables/l8_07.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0243",
+  "serial": 243,
+  "folder": "syllables",
+  "text": "نُبَ",
+  "filename": "assets/audio/educational/syllables/l8_08.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0244",
+  "serial": 244,
+  "folder": "syllables",
+  "text": "رِتُ",
+  "filename": "assets/audio/educational/syllables/l8_09.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0245",
+  "serial": 245,
+  "folder": "syllables",
+  "text": "حَمِ",
+  "filename": "assets/audio/educational/syllables/l8_10.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0246",
+  "serial": 246,
+  "folder": "verbs",
+  "text": "ذَهَبَ",
+  "filename": "assets/audio/educational/verbs/verb_02.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0247",
+  "serial": 247,
+  "folder": "verbs",
+  "text": "قَرَأَ",
+  "filename": "assets/audio/educational/verbs/verb_03.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0248",
+  "serial": 248,
+  "folder": "verbs",
+  "text": "طَلَعَ",
+  "filename": "assets/audio/educational/verbs/verb_04.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0249",
+  "serial": 249,
+  "folder": "verbs",
+  "text": "أَخَذَ",
+  "filename": "assets/audio/educational/verbs/verb_06.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0250",
+  "serial": 250,
+  "folder": "verbs",
+  "text": "خَرَجَ",
+  "filename": "assets/audio/educational/verbs/verb_07.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0251",
+  "serial": 251,
+  "folder": "verbs",
+  "text": "خَبَزَ",
+  "filename": "assets/audio/educational/verbs/verb_08.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0252",
+  "serial": 252,
+  "folder": "verbs",
+  "text": "جَمَعَ",
+  "filename": "assets/audio/educational/verbs/verb_11.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0253",
+  "serial": 253,
+  "folder": "verbs",
+  "text": "كَبُرَ",
+  "filename": "assets/audio/educational/verbs/verb_13.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0254",
+  "serial": 254,
+  "folder": "verbs",
+  "text": "صَغُرَ",
+  "filename": "assets/audio/educational/verbs/verb_15.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0255",
+  "serial": 255,
+  "folder": "verbs",
+  "text": "بَعُدَ",
+  "filename": "assets/audio/educational/verbs/verb_17.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0256",
+  "serial": 256,
+  "folder": "verbs",
+  "text": "عَظُمَ",
+  "filename": "assets/audio/educational/verbs/verb_19.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0257",
+  "serial": 257,
+  "folder": "verbs",
+  "text": "سَهُلَ",
+  "filename": "assets/audio/educational/verbs/verb_20.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0258",
+  "serial": 258,
+  "folder": "verbs",
+  "text": "شَرِبَ",
+  "filename": "assets/audio/educational/verbs/verb_22.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0259",
+  "serial": 259,
+  "folder": "verbs",
+  "text": "عَلِمَ",
+  "filename": "assets/audio/educational/verbs/verb_24.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0260",
+  "serial": 260,
+  "folder": "verbs",
+  "text": "لَعِبَ",
+  "filename": "assets/audio/educational/verbs/verb_26.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0261",
+  "serial": 261,
+  "folder": "verbs",
+  "text": "رَكِبَ",
+  "filename": "assets/audio/educational/verbs/verb_27.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0262",
+  "serial": 262,
+  "folder": "verbs",
+  "text": "حَسِبَ",
+  "filename": "assets/audio/educational/verbs/verb_28.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0263",
+  "serial": 263,
+  "folder": "verbs",
+  "text": "عَمِلَ",
+  "filename": "assets/audio/educational/verbs/verb_29.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0264",
+  "serial": 264,
+  "folder": "harakat",
+  "text": "وُ",
+  "filename": "assets/audio/educational/harakat/damma_27.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0265",
+  "serial": 265,
+  "folder": "harakat",
+  "text": "مِ",
+  "filename": "assets/audio/educational/harakat/kasra_24.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0266",
+  "serial": 266,
+  "folder": "harakat",
+  "text": "نِ",
+  "filename": "assets/audio/educational/harakat/kasra_25.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0267",
+  "serial": 267,
+  "folder": "harakat",
+  "text": "سُ",
+  "filename": "assets/audio/educational/harakat/damma_12.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0268",
+  "serial": 268,
+  "folder": "harakat",
+  "text": "حُ",
+  "filename": "assets/audio/educational/harakat/damma_06.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0269",
+  "serial": 269,
+  "folder": "harakat",
+  "text": "ضُ",
+  "filename": "assets/audio/educational/harakat/damma_15.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0270",
+  "serial": 270,
+  "folder": "harakat",
+  "text": "جُ",
+  "filename": "assets/audio/educational/harakat/damma_05.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0271",
+  "serial": 271,
+  "folder": "harakat",
+  "text": "أُ",
+  "filename": "assets/audio/educational/harakat/damma_01.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0272",
+  "serial": 272,
+  "folder": "harakat",
+  "text": "دُ",
+  "filename": "assets/audio/educational/harakat/damma_08.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0273",
+  "serial": 273,
+  "folder": "harakat",
+  "text": "عِ",
+  "filename": "assets/audio/educational/harakat/kasra_18.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0274",
+  "serial": 274,
+  "folder": "harakat",
+  "text": "دِ",
+  "filename": "assets/audio/educational/harakat/kasra_08.mp3",
+  "usage": "تمارين الحركات (بيت الحروف وشاشة الحرف)",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0275",
+  "serial": 275,
+  "folder": "syllables",
+  "text": "مُنَ",
+  "filename": "assets/audio/educational/syllables/l5_02.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0276",
+  "serial": 276,
+  "folder": "syllables",
+  "text": "جَمُ",
+  "filename": "assets/audio/educational/syllables/l5_05.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0277",
+  "serial": 277,
+  "folder": "syllables",
+  "text": "سَمُ",
+  "filename": "assets/audio/educational/syllables/l5_03.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0278",
+  "serial": 278,
+  "folder": "verbs",
+  "text": "كَتَبَ",
+  "filename": "assets/audio/educational/verbs/verb_01.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0279",
+  "serial": 279,
+  "folder": "verbs",
+  "text": "حَرَثَ",
+  "filename": "assets/audio/educational/verbs/verb_05.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0280",
+  "serial": 280,
+  "folder": "verbs",
+  "text": "فَهِمَ",
+  "filename": "assets/audio/educational/verbs/verb_23.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0281",
+  "serial": 281,
+  "folder": "verbs",
+  "text": "دَخَلَ",
+  "filename": "assets/audio/educational/verbs/verb_10.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0282",
+  "serial": 282,
+  "folder": "verbs",
+  "text": "سَمِعَ",
+  "filename": "assets/audio/educational/verbs/verb_25.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0283",
+  "serial": 283,
+  "folder": "verbs",
+  "text": "حَسُنَ",
+  "filename": "assets/audio/educational/verbs/verb_14.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0284",
+  "serial": 284,
+  "folder": "verbs",
+  "text": "وَجَدَ",
+  "filename": "assets/audio/educational/verbs/verb_12.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0285",
+  "serial": 285,
+  "folder": "verbs",
+  "text": "قَرُبَ",
+  "filename": "assets/audio/educational/verbs/verb_18.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0286",
+  "serial": 286,
+  "folder": "verbs",
+  "text": "حَمَلَ",
+  "filename": "assets/audio/educational/verbs/verb_09.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0287",
+  "serial": 287,
+  "folder": "verbs",
+  "text": "كَرُمَ",
+  "filename": "assets/audio/educational/verbs/verb_16.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0288",
+  "serial": 288,
+  "folder": "verbs",
+  "text": "صَعُبَ",
+  "filename": "assets/audio/educational/verbs/verb_21.mp3",
+  "usage": "تمارين الأفعال",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0289",
+  "serial": 289,
+  "folder": "syllables",
+  "text": "غَسَ",
+  "filename": "assets/audio/educational/syllables/l2_15.mp3",
+  "usage": "تمارين المقاطع",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0290",
+  "serial": 290,
+  "folder": "hadith",
+  "text": "الأَعْمَالُ تَكُونُ بِحَسَبِ نِيَّةِ الإِنْسَانِ وَقَصْدِهْ",
+  "filename": "assets/audio/educational/hadith/hadith_01_meaning.mp3",
+  "usage": "شاشة الأحاديث",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0291",
+  "serial": 291,
+  "folder": "hadith",
+  "text": "عَلَيْنَا أَنْ نَرْحَمَ النَّاسَ وَنُحْسِنَ مُعَامَلَتَهُمْ",
+  "filename": "assets/audio/educational/hadith/hadith_02_meaning.mp3",
+  "usage": "شاشة الأحاديث",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0292",
+  "serial": 292,
+  "folder": "hadith",
+  "text": "الابْتِسَامَةُ الجَمِيلَةُ صَدَقَة",
+  "filename": "assets/audio/educational/hadith/hadith_03_meaning.mp3",
+  "usage": "شاشة الأحاديث",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0293",
+  "serial": 293,
+  "folder": "hadith",
+  "text": "المُسْلِمُ لَا يُؤْذِي الآخَرِينَ بِكَلَامِهِ أَوْ أَفْعَالِهْ",
+  "filename": "assets/audio/educational/hadith/hadith_04_meaning.mp3",
+  "usage": "شاشة الأحاديث",
+  "status": "سجّل",
+  "note": ""
+ },
+ {
+  "id": "REC-SET1-0294",
+  "serial": 294,
+  "folder": "hadith",
+  "text": "مِنْ أَفْضَلِ النَّاسِ مَنْ يَتَعَلَّمُ القُرْآنَ وَيُعَلِّمُهُ لِغَيْرِهْ",
+  "filename": "assets/audio/educational/hadith/hadith_05_meaning.mp3",
+  "usage": "شاشة الأحاديث",
+  "status": "سجّل",
+  "note": ""
+ }
+]
