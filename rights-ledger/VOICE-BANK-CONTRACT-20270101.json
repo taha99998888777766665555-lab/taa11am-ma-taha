@@ -1,0 +1,99 @@
+{
+ "$comment": "Voice Bank Contract v1 - امتداد لـ cb1 بلا بنك موازٍ. المعرّفات ممنوحة لا مكتوبة.",
+ "recording_ext": {
+  "extends": "REC (cb1)",
+  "adds": {
+   "version": {
+    "type": "integer",
+    "min": 1,
+    "comment": "يزيد بإصدار جديد؛ لا تعديل على إصدار قائم"
+   },
+   "asset_kind": {
+    "enum": [
+     "master",
+     "derivative"
+    ]
+   },
+   "derived_from": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "pattern": "^[0-9a-f]{64}$",
+    "comment": "بصمة الأصل"
+   },
+   "derive_params": {
+    "type": [
+     "object",
+     "null"
+    ],
+    "comment": "أمر ffmpeg حرفيًا + إصداره"
+   },
+   "usages": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "project",
+      "screen",
+      "trigger",
+      "priority",
+      "fallback"
+     ],
+     "properties": {
+      "project": {
+       "type": "string"
+      },
+      "screen": {
+       "type": "string"
+      },
+      "trigger": {
+       "type": "string"
+      },
+      "priority": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 5
+      },
+      "fallback": {
+       "enum": [
+        "direct",
+        "alternate",
+        "stitched",
+        "tts",
+        "silence"
+       ]
+      }
+     }
+    }
+   },
+   "review": {
+    "enum": [
+     "pending-listening",
+     "provisional-listening",
+     "approved",
+     "unapproved",
+     "unclassified"
+    ]
+   }
+  }
+ },
+ "priority_semantics": {
+  "1": "ملف مفضَّل",
+  "2": "بديل مسموح",
+  "3": "تركيب",
+  "4": "نطق آلي",
+  "5": "صمت مسجَّل"
+ },
+ "identity_rules": {
+  "id_source": "bank grant key only",
+  "no_handwritten_ids": true,
+  "no_id_reuse": true,
+  "replacement": "REC جديد + القديم superseded"
+ },
+ "master_rule": {
+  "master_immutable": true,
+  "derivative_reproducible": true,
+  "verify": "إعادة تنفيذ derive_params على الأصل تُخرج بصمة النسخة نفسها"
+ }
+}

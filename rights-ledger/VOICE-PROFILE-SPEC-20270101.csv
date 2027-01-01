@@ -1,0 +1,5 @@
+﻿voice_key,role,f0_hz,rate_wpm,tone,character_ref,engine,reference_sample,rights_status,approval_status,notes
+voice:child_boy:small,ولد صغير,250-300,120-140,حيادي/تشجيع,unassigned,غير محدد,null,unclassified,draft,لا يُقلَّد طفل حقيقي؛ بلا استنساخ
+voice:child_boy:older,ولد أكبر,220-260,130-150,حيادي/تشجيع/سؤال,unassigned,غير محدد,null,unclassified,draft,لا يُقلَّد طفل حقيقي؛ بلا استنساخ
+voice:child_girl:small,بنت صغيرة,260-310,120-140,حيادي/تشجيع,unassigned,غير محدد,null,unclassified,draft,لا يُقلَّد طفل حقيقي؛ بلا استنساخ
+voice:child_girl:older,بنت أكبر,230-270,130-150,حيادي/تشجيع/سؤال,unassigned,غير محدد,null,unclassified,draft,لا يُقلَّد طفل حقيقي؛ بلا استنساخ
