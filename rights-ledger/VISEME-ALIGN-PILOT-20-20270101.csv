@@ -1,0 +1,61 @@
+﻿config,file,truth_words,pred_words,count_match,median_err_ms,max_err_ms,truth,pred
+base/no-prompt,t00.wav,3,3,نعم,230,580,20 5 40,عشرون خمسة 4
+base/no-prompt,t01.wav,3,3,نعم,200,340,2 3 4,إثنان سناثة أرباء
+base/no-prompt,t02.wav,3,4,لا,,,30 2 80,سلاسون إثنان سما نون
+base/no-prompt,t03.wav,3,3,نعم,170,260,7 2 3,سبعه إثنان ثناثة
+base/no-prompt,t04.wav,3,3,نعم,160,400,50 100 3,خمسون مئة فناثة
+base/no-prompt,t05.wav,3,3,نعم,180,340,8 3 50,سمانية فناثة خمسون
+base/no-prompt,t06.wav,3,3,نعم,200,400,2 4 8,إثنان أربعة سمانية
+base/no-prompt,t07.wav,3,3,نعم,190,260,100 2 40,ميأ أثنان أربعون
+base/no-prompt,t08.wav,3,3,نعم,230,380,2 8 100,إثنان سمانية ميا
+base/no-prompt,t09.wav,3,3,نعم,800,1380,90 5 10,هذه هي حمسة
+base/no-prompt,t10.wav,3,3,نعم,220,400,50 5 4,حمسون حمسة أربعة
+base/no-prompt,t11.wav,3,3,نعم,80,280,100 10 6,ميا، أشفى، ستة
+base/no-prompt,t12.wav,3,2,لا,,,4 7 30,4 .7.
+base/no-prompt,t13.wav,3,3,نعم,180,220,4 90 3,أربعة تسرون تناثة
+base/no-prompt,t14.wav,3,3,نعم,150,380,100 2 7,مياه إثنان سبعة
+base/no-prompt,t15.wav,3,3,نعم,180,320,70 90 50,سبعون، دسرون، همسون
+base/no-prompt,t16.wav,3,3,نعم,200,400,20 60 90,أشعرون ستن. تسعرون
+base/no-prompt,t17.wav,3,4,لا,,,30 10 8,سلا ثون عشرة سمانية
+base/no-prompt,t18.wav,3,3,نعم,170,360,6 8 3,ستة سمانية فناثة
+base/no-prompt,t19.wav,3,3,نعم,260,480,100 10 80,ميا عشرة تَمَعْنُون
+small/oracle-prompt,t00.wav,3,3,نعم,190,400,20 5 40,عشرون خمسة أربعون
+small/oracle-prompt,t01.wav,3,3,نعم,140,260,2 3 4,اثنان، ثلاثة، أربعة
+small/oracle-prompt,t02.wav,3,3,نعم,100,220,30 2 80,ثلاثون، اثنان، ثمانون
+small/oracle-prompt,t03.wav,3,3,نعم,100,220,7 2 3,سبعة، اثنان، ثلاثة
+small/oracle-prompt,t04.wav,3,3,نعم,100,200,50 100 3,خمسون، مئة، ثلاثة
+small/oracle-prompt,t05.wav,3,3,نعم,130,300,8 3 50,ثمانية، ثلاثة، خمسون
+small/oracle-prompt,t06.wav,3,3,نعم,100,220,2 4 8,اثنان، أربعة، ثمانية
+small/oracle-prompt,t07.wav,3,3,نعم,110,280,100 2 40,مئة، اثنان، أربعون
+small/oracle-prompt,t08.wav,3,3,نعم,130,240,2 8 100,اثنان، ثمانية، مئة
+small/oracle-prompt,t09.wav,3,3,نعم,150,280,90 5 10,تسعون، خمسة، عشرة
+small/oracle-prompt,t10.wav,3,3,نعم,100,260,50 5 4,خمسون، خمسة، أربعة
+small/oracle-prompt,t11.wav,3,3,نعم,100,220,100 10 6,مئة، عشرة، ستة
+small/oracle-prompt,t12.wav,3,3,نعم,110,280,4 7 30,أربعة، سبعة، ثلاثون
+small/oracle-prompt,t13.wav,3,3,نعم,100,200,4 90 3,أربعة، تسعون، ثلاثة
+small/oracle-prompt,t14.wav,3,3,نعم,450,1080,100 2 7,مئة، ا سبعة
+small/oracle-prompt,t15.wav,3,3,نعم,130,320,70 90 50,سبعون، تسعون، خمسون
+small/oracle-prompt,t16.wav,3,3,نعم,100,260,20 60 90,عشرون، ستون، تسعون
+small/oracle-prompt,t17.wav,3,3,نعم,100,240,30 10 8,ثلاثون، عشرة، ثمانية
+small/oracle-prompt,t18.wav,3,3,نعم,100,200,6 8 3,ستة، ثمانية، ثلاثة
+small/oracle-prompt,t19.wav,3,3,نعم,100,220,100 10 80,مئة، عشرة، ثمانون
+small/no-prompt,t00.wav,3,3,نعم,180,380,20 5 40,عشرون خمسة اربعون
+small/no-prompt,t01.wav,3,3,نعم,130,320,2 3 4,اثنان ثلاثة اربع
+small/no-prompt,t02.wav,3,3,نعم,200,380,30 2 80,ثلاثون اثنان ثمانون
+small/no-prompt,t03.wav,3,0,لا,,,7 2 3,
+small/no-prompt,t04.wav,3,3,نعم,390,620,50 100 3,5 -100 ثلاثة
+small/no-prompt,t05.wav,3,4,لا,,,8 3 50,ثمانية ثل -ثة خمسون
+small/no-prompt,t06.wav,3,3,نعم,100,220,2 4 8,اثنان. اربعة. سمانية.
+small/no-prompt,t07.wav,3,3,نعم,210,440,100 2 40,مية اثنان اربعون
+small/no-prompt,t08.wav,3,3,نعم,190,340,2 8 100,إثنان سمانية مئة
+small/no-prompt,t09.wav,3,3,نعم,240,420,90 5 10,ديزرون خمسة عشبة
+small/no-prompt,t10.wav,3,3,نعم,450,620,50 5 4,5 5 4
+small/no-prompt,t11.wav,3,3,نعم,240,460,100 10 6,ميا عشوة ستة
+small/no-prompt,t12.wav,3,3,نعم,270,400,4 7 30,4 7 سلاسون
+small/no-prompt,t13.wav,3,3,نعم,220,420,4 90 3,أربع ديسرون ثناثة
+small/no-prompt,t14.wav,3,3,نعم,230,340,100 2 7,ميا اثنان سبا
+small/no-prompt,t15.wav,3,3,نعم,220,380,70 90 50,سبارون دسارون خمسون
+small/no-prompt,t16.wav,3,3,نعم,190,400,20 60 90,أشعرون ستون ديسعون
+small/no-prompt,t17.wav,3,2,لا,,,30 10 8,عشوة سمانية
+small/no-prompt,t18.wav,3,3,نعم,170,340,6 8 3,ستة ثمانية ثناثة
+small/no-prompt,t19.wav,3,5,لا,,,100 10 80,ميا! أشفى! هل ما نون؟
