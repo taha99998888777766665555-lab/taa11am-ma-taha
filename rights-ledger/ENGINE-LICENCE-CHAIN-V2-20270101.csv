@@ -1,0 +1,13 @@
+﻿engine,code,weights,arabic,commercial,condition,verdict,source
+tiny-voca-arabic v2.1,Apache-2.0,Apache-2.0,نعم (8 أصوات),نعم,بيانات المجموعة synthetic بلا مولّد مسمّى,مقبول مع تحفّظ بيانات,huggingface.co/oddadmix/tiny-voca-arabic-v2.1
+styletts2-76m-arabic,MIT,Apache-2.0 + ASC CC BY 4.0,نعم (7 أصوات),نعم,إسناد ASC إلزامي,مقبول بإسناد,huggingface.co/adlinga/styletts2-76m-arabic
+Piper (rhasspy/piper),MIT,بطاقة لكل صوت,نعم,نعم,محرك قديم غير مُصان,مقبول إن أُثبت الإصدار,raw.githubusercontent.com/rhasspy/piper/master/LICENSE.md
+Piper (OHF-Voice/piper1-gpl),GPL-3.0,بطاقة لكل صوت,نعم,مقيَّد,المصدر عند التوزيع؛ هو المُصان,الافتراضي بشرط نمط التوزيع,github.com/OHF-Voice/piper1-gpl
+Piper ar_JO-clartts,—,CC BY 4.0 (Attribution 4.0 International),نعم فصيح بإعراب,نعم,إسناد,مقبول بإسناد,huggingface.co/rhasspy/piper-voices/…/ar_JO/clartts/medium/MODEL_CARD
+Supertonic 3,—,BigScience OpenRAIL-M,نعم (31 لغة),نعم بقيود,قيود استخدام تنتقل + إشعارات,مقبول بقيود OpenRAIL,huggingface.co/Supertone/supertonic-3
+MeanVC2,Apache-2.0,Apache-2.0 + ECAPA-TDNN بلا ترخيص منشور,تحويل صوتي,محجوب على مكوّن,ترخيص ECAPA,محجوب حتى التوثيق,github.com/ASLP-lab/MeanVC2
+OpenVoice V2,MIT,MIT,لا,نعم,unidecode GPL-2.0 في متطلباته,مقبول بعزل مسار النص,requirements.txt + بطاقة النموذج
+Seed-VC,GPL-3.0,—,محايد,مقيَّد,المصدر عند التوزيع,مقيَّد,raw.githubusercontent.com/Plachtaa/seed-vc/main/LICENSE
+XTTS v2,MPL-2.0,CPML غير تجاري,نعم,لا,—,محجوب,huggingface.co/coqui/XTTS-v2/raw/main/LICENSE.txt
+MMS-TTS العربية,—,CC-BY-NC 4.0,نعم,لا,—,محجوب,huggingface.co/facebook/mms-tts-ara
+espeak-ng,GPL-3.0,—,نعم,مقيَّد,المصدر عند التوزيع,يحتاج قرار توزيع,raw.githubusercontent.com/espeak-ng/espeak-ng/master/COPYING
