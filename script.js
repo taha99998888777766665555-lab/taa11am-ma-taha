@@ -1848,6 +1848,13 @@ const EduAudio = (function () {
             if (my !== token) return;
             if (i >= paths.length) { finish(); return; }
             const path = paths[i++];
+            /* حجب التشغيل الحقوقي: الحالة مربوطة ببصمة الملف. عند الحجب: صمت مسجَّل بلا نطق آلي بديل،
+               وسطر في rights-block-log، وشريط في نسخة التطوير فقط (PLAYBACK-RIGHTS-GUARD-SPEC §٤). */
+            try {
+                const RG = (typeof window !== "undefined") ? window.RightsGuard : null;
+                if (RG && RG.blocked(path)) { RG.onBlock(path, "edu-audio"); if (i >= paths.length) finish(); else step(); return; }
+                if (RG) RG.onPlay(path);
+            } catch (e) { /* حارس معطوب لا يمنع الصوت في التطوير، ويمنعه في العامة عبر فشله المغلق أدناه */ }
             let moved = false;
             const next = () => {
                 if (moved || my !== token) return;
