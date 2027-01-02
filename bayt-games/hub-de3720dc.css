@@ -1,0 +1,648 @@
+@font-face{font-family:"Readex Pro";font-weight:400;src:url(assets/fonts/readex-pro-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Readex Pro";font-weight:600;src:url(assets/fonts/readex-pro-arabic-600-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0d2a3f;font-family:"Readex Pro","Noto Color Emoji",sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#stage{position:absolute;width:1366px;height:768px;transform-origin:0 0;background:linear-gradient(#6cc3f5,#bfe8fb 60%,#d8f3c0 100%);overflow:hidden;direction:rtl}
+#view{position:absolute;inset:0}
+.hdr{position:absolute;left:0;right:0;top:0;height:84px;display:flex;align-items:center;gap:12px;padding:0 24px;z-index:5}
+.ttl{font-size:40px;font-weight:600;color:#3a1d08;text-shadow:0 2px 0 #fff8}.sp{flex:1}
+.iconbtn{width:64px;height:64px;border-radius:32px;border:4px solid #e8a21c;background:#fff7e0;font-size:30px;cursor:pointer;box-shadow:0 4px 0 #b9760b}
+.sub{position:absolute;top:92px;width:100%;text-align:center;font-size:30px;color:#3a1d08;font-weight:600}
+.letters{position:absolute;top:140px;left:60px;right:60px;display:grid;grid-template-columns:repeat(7,1fr);gap:16px}
+.ltile{height:96px;border:none;border-radius:22px;font:600 66px "Readex Pro";color:#fff;cursor:pointer;box-shadow:0 6px 0 #0004;text-shadow:0 3px 0 #0003;display:flex;align-items:center;justify-content:center;padding-bottom:10px}
+.ltile:active{transform:translateY(4px);box-shadow:0 2px 0 #0004}
+.journey{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);padding:14px 40px;font:600 30px "Readex Pro";border-radius:30px;border:4px solid #e8a21c;background:#fff7e0;cursor:pointer;box-shadow:0 5px 0 #b9760b;color:#3a1d08}
+.lbig{position:absolute;top:100px;left:0;right:0;height:230px;display:flex;align-items:center;justify-content:center;gap:60px;cursor:pointer}
+.lbig .gl{font:600 190px/1 "Readex Pro";color:#d62f1f;text-shadow:0 5px 0 #fff8}.lbig .fm{display:flex;gap:22px;font:600 72px "Readex Pro";color:#3a1d08}.lbig .fm span{background:#fff7e0;border-radius:18px;padding:0 22px;border:3px solid #e8a21c;min-width:90px;text-align:center}
+.games{position:absolute;top:330px;left:50px;right:50px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gcard{height:112px;border-radius:26px;border:5px solid #e8a21c;background:#fff7e0;font:600 26px "Readex Pro";color:#3a1d08;cursor:pointer;box-shadow:0 6px 0 #b9760b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.gcard .ic{font-size:38px;width:54px;height:54px;border-radius:27px;background:#ff7a45;color:#fff;display:flex;align-items:center;justify-content:center}.gcard.off{opacity:.45;cursor:default}.gcard small{font-size:16px}
+.gbox{position:absolute;top:84px;left:0;right:0;bottom:0}
+.modal{position:absolute;inset:0;background:#0007;z-index:20;display:flex;align-items:center;justify-content:center}.mbox{background:#fff7e0;border:5px solid #e8a21c;border-radius:24px;padding:28px 40px;min-width:560px;font:400 26px "Readex Pro";color:#3a1d08;display:flex;flex-direction:column;gap:16px}.mbox h2{margin:0}.stat{font-size:22px}
+.btn{font:600 26px "Readex Pro";padding:12px 28px;border-radius:18px;border:4px solid #e8a21c;background:#fff;cursor:pointer;color:#3a1d08}.btn.big{background:#5ad07a;border-color:#2e9e52;color:#fff}
+.lionframe{position:absolute;top:0;left:0;width:1366px;height:768px;border:0;z-index:1}
+.g-assemble{position:absolute;inset:0}.g-prompt{text-align:center;font:600 34px "Readex Pro";color:#3a1d08;margin-top:10px}
+.asm-board{position:absolute;left:50%;top:70px;width:420px;height:360px;margin-left:-210px;background:#fff7e0;border:6px solid #e8a21c;border-radius:36px}
+.asm-body{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 300px/1 "Readex Pro";color:#3a1d08;padding-bottom:30px}.asm-body.merged{color:#d62f1f}
+.asm-slot{position:absolute;width:50px;height:50px;border-radius:25px;border:4px dashed #c77dff}.asm-slot.filled{border:none;background:#d62f1f}
+.asm-tray{position:absolute;left:50%;bottom:50px;margin-left:-300px;width:600px;height:130px;background:#ffffffaa;border-radius:30px;display:flex;align-items:center;justify-content:center;gap:40px}
+.piece{width:62px;height:62px;position:relative;z-index:3}.piece.dot{border-radius:50%;background:#d62f1f;box-shadow:inset 0 -6px 0 #0003}.piece.sq{background:#4fb3ff;border-radius:10px}.piece.tri{background:#5ad07a;clip-path:polygon(50% 0,100% 100%,0 100%)}.dragging{z-index:10;filter:drop-shadow(0 8px 8px #0005)}
+.spark{position:absolute;font-size:28px;pointer-events:none;animation:sp .9s ease-out forwards;z-index:9}@keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.praise{position:absolute;left:0;right:0;top:6%;text-align:center;font:600 96px "Readex Pro";color:#ff7a45;text-shadow:0 5px 0 #fff;animation:pr 1.4s ease-out forwards;pointer-events:none;z-index:9}@keyframes pr{from{transform:scale(.4);opacity:0}30%{transform:scale(1.1);opacity:1}to{transform:scale(1);opacity:0}}
+.g-assemble .btn.big{position:absolute;left:50%;transform:translateX(-50%);bottom:12px}
+
+.shape{width:84px;height:84px;position:relative}.shape.circle{border-radius:50%;background:#ff7a45}.shape.square{background:#4fb3ff;border-radius:12px}.shape.star{background:#ffcf3a;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.shape.slot{position:absolute;background:transparent!important;border:none;opacity:1}.shape.slot::before{content:"";position:absolute;inset:0;background:#0003}.shape.slot.circle::before{border-radius:50%}.shape.slot.square::before{border-radius:12px}.shape.slot.star::before{clip-path:inherit;background:#0003}.shape.slot.filled::before{background:#fff0}
+.shape.slot.star{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}.shape.slot.circle{border-radius:50%}.shape.slot.square{border-radius:12px}
+.shape.slot.filled{background:#ffcf3a!important}.shape.slot.circle.filled{background:#ff7a45!important}.shape.slot.square.filled{background:#4fb3ff!important}
+.asm-body.ghost{color:#d62f1f}
+.fm-row{position:absolute;top:70px;left:60px;right:60px;display:flex;gap:20px;justify-content:center}.fm-slot{width:260px;height:250px;border-radius:26px;background:#fff7e0;border:5px dashed #e8a21c;text-align:center}.fm-lab{font:600 24px "Readex Pro";color:#3a1d08;margin-top:10px}.fm-show{font:600 150px/1.3 "Readex Pro";color:#3a1d08}.fm-slot.hid .fm-show{visibility:hidden}.fm-slot.ok{border-style:solid;border-color:#2e9e52}
+.fm-tray{width:900px;margin-left:-450px;bottom:120px}.fm-card{min-width:130px;height:120px;border-radius:22px;background:#fff;border:5px solid #4fb3ff;font:600 90px/1.4 "Readex Pro";color:#3a1d08;text-align:center;position:relative;z-index:3;padding:0 12px}
+.fm-model{position:absolute;left:30px;bottom:30px}.fm-go{position:absolute;bottom:40px;left:50%;transform:translateX(-50%)}.fm-note{position:absolute;top:330px;width:100%;text-align:center;font:400 24px "Readex Pro"}.fm-ex{position:absolute;bottom:90px;width:100%;text-align:center;font:600 44px "Readex Pro";color:#3a1d08}
+.g-forms .again,.g-shapes .again,.g-missing .again,.g-colour .again{position:absolute;left:50%;transform:translateX(-50%);bottom:12px}
+.ms-pic{position:absolute;top:60px;left:50%;margin-left:-90px;width:180px;height:180px;border-radius:30px;background:#fff7e0;border:5px solid #e8a21c;font-size:120px;text-align:center;line-height:170px;opacity:.35;filter:grayscale(1)}.ms-pic.back{opacity:1;filter:none}
+.ms-word{position:absolute;top:260px;width:100%;text-align:center;font:600 160px/1.3 "Readex Pro";color:#3a1d08}.hole{color:transparent;border-bottom:8px dashed #c77dff}.hole.on{color:#d62f1f;border-color:transparent}.hole.peek{color:#d62f1f}.ms-word.lit{text-shadow:0 0 30px #ffd23f,0 0 10px #ffd23f}
+.ms-tray{bottom:30px}
+.cl-cv{position:absolute;left:233px;top:20px;width:900px;height:360px;background:#fff7e0;border:5px solid #e8a21c;border-radius:30px;touch-action:none}
+.pal{position:absolute;bottom:60px;left:0;right:0;display:flex;justify-content:center;gap:24px}.sw{width:84px;height:84px;border-radius:50%;border:6px solid #fff;cursor:pointer;box-shadow:0 4px 0 #0003}.sw.sel{border-color:#3a1d08;transform:scale(1.15)}
+
+.g-sand,.g-ninja,.g-pass,.g-shoot,.g-friend{position:absolute;inset:0}.g-sand .again,.g-ninja .again,.g-pass .again,.g-shoot .again,.g-friend .again{position:absolute;left:50%;transform:translateX(-50%);bottom:6px;z-index:8}
+.sd-cv{position:absolute;left:233px;top:56px;width:900px;height:460px;border-radius:30px;border:6px solid #8a5a1c;touch-action:none}.sd-modes{position:absolute;bottom:20px;left:0;right:0;display:flex;gap:16px;justify-content:center}.sd-modes .btn.sel{background:#ffcf3a}
+.nj-cv{position:absolute;left:133px;top:56px;width:1100px;height:560px;border-radius:30px;border:6px solid #e8a21c;touch-action:none}
+.ps-plane{position:absolute;left:160px;top:60px;width:760px;height:300px;transition:transform 2.6s ease-in}.ps-plane.fly{transform:translate(900px,-420px) rotate(-12deg)}.ps-img{width:100%;position:absolute;inset:0}.ps-seat{position:absolute;top:100px;width:80px;height:80px;font-size:60px;text-align:center}.ps-door{position:absolute;left:500px;top:100px;width:110px;height:150px}
+.ps-ground{position:absolute;bottom:50px;left:60px;right:60px;height:200px;display:flex;gap:30px;align-items:center;justify-content:center;background:#7bc86c88;border-radius:30px}
+.ps-an{width:140px;height:150px;border-radius:24px;background:#fff7e0;border:4px solid #e8a21c;text-align:center;position:relative;z-index:3}.ps-an .e{font-size:84px;line-height:104px}.ps-an .t{font:600 26px "Readex Pro";color:#3a1d08}.ps-seat .e{font-size:60px}
+.sh-sky{position:absolute;left:60px;right:60px;top:56px;bottom:20px;border-radius:30px;background:linear-gradient(#3a7bd5,#9fd8ff);overflow:hidden}.sh-pilot{position:absolute;left:30px;bottom:10px;height:300px}
+.sh-let{position:absolute;right:-200px;font:600 150px/1 "Readex Pro";color:#fff;text-shadow:0 6px 0 #0004;animation:fl linear forwards;touch-action:none;padding:10px 20px}.sh-let.t{color:#fff}@keyframes fl{to{transform:translateX(-1500px)}}
+.sh-let.wob{animation-name:none;transform:rotate(8deg)}.sh-let.fall{animation:fall 1.1s ease-in forwards;color:#ffd23f}@keyframes fall{to{transform:translateY(700px) rotate(120deg);opacity:0}}
+.sh-beam{position:absolute;height:12px;background:linear-gradient(90deg,#fff,#ffe36a);border-radius:6px;transform-origin:0 50%;opacity:0;transition:opacity .15s;box-shadow:0 0 18px 6px #ffe36a;pointer-events:none}
+.fr-scene{position:absolute;left:80px;right:80px;top:50px;bottom:20px;border-radius:30px;background:linear-gradient(#bfe8fb,#8bd36a 60%);overflow:hidden}.fr-z{position:absolute;width:200px;height:200px;border-radius:50%;opacity:.55}.fr-z.tree{background:#2e8b3a;border-radius:50% 50% 20% 20%}.fr-z.pond{background:#4fb3ff;width:300px;height:140px;border-radius:50%}.fr-z.flowers{background:radial-gradient(#ff6b9a 30%,transparent 32%) 0 0/50px 50px;width:240px;height:140px}
+.fr-an{position:absolute;width:200px;height:200px;z-index:4}.fr-an.hop{animation:hop .6s}@keyframes hop{50%{margin-top:-50px}}.fr-lion{width:200px}.fr-head{position:absolute;width:110px;left:70px;top:-20px}.fr-em{font-size:140px;line-height:1.1}.fr-face{position:absolute;right:0;top:-20px;font-size:50px}
+.fr-bub{position:absolute;top:-90px;left:50px;width:90px;height:90px;border-radius:45px;background:#fff7e0;border:4px solid #e8a21c;font:600 66px/84px "Readex Pro";color:#d62f1f;text-align:center;opacity:0;transition:opacity .2s}.fr-bub.show{opacity:1}.fr-say{position:absolute;left:0;right:0;top:20px;text-align:center;font:600 54px "Readex Pro";color:#3a1d08}
+
+/* Noto Color Emoji (OFL 1.1), temporary pictures */
+/* noto-color-emoji-[0]-400-normal */
+@font-face {
+  font-family: 'Noto Color Emoji';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(assets/fonts/emoji/noto-color-emoji-0-400-normal.woff2) format('woff2');
+  unicode-range: U+1f1e6-1f1ff;
+}
+
+/* noto-color-emoji-[1]-400-normal */
+@font-face {
+  font-family: 'Noto Color Emoji';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(assets/fonts/emoji/noto-color-emoji-1-400-normal.woff2) format('woff2');
+  unicode-range: U+200d,U+2620,U+26a7,U+fe0f,U+1f308,U+1f38c,U+1f3c1,U+1f3f3-1f3f4,U+1f6a9,U+e0062-e0063,U+e0065,U+e0067,U+e006c,U+e006e,U+e0073-e0074,U+e0077,U+e007f;
+}
+
+/* noto-color-emoji-[2]-400-normal */
+@font-face {
+  font-family: 'Noto Color Emoji';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(assets/fonts/emoji/noto-color-emoji-2-400-normal.woff2) format('woff2');
+  unicode-range: U+23,U+2a,U+30-39,U+a9,U+ae,U+200d,U+203c,U+2049,U+20e3,U+2122,U+2139,U+2194-2199,U+21a9-21aa,U+23cf,U+23e9-23ef,U+23f8-23fa,U+24c2,U+25aa-25ab,U+25b6,U+25c0,U+25fb-25fe,U+2611,U+2622-2623,U+2626,U+262a,U+262e-262f,U+2638,U+2640,U+2642,U+2648-2653,U+2660,U+2663,U+2665-2666,U+2668,U+267b,U+267e-267f,U+2695,U+269b-269c,U+26a0,U+26a7,U+26aa-26ab,U+26ce,U+26d4,U+2705,U+2714,U+2716,U+271d,U+2721,U+2733-2734,U+2747,U+274c,U+274e,U+2753-2755,U+2757,U+2764,U+2795-2797,U+27a1,U+27b0,U+27bf,U+2934-2935,U+2b05-2b07,U+2b1b-2b1c,U+2b55,U+3030,U+303d,U+3297,U+3299,U+fe0f,U+1f170-1f171,U+1f17e-1f17f,U+1f18e,U+1f191-1f19a,U+1f201-1f202,U+1f21a,U+1f22f,U+1f232-1f23a,U+1f250-1f251,U+1f310,U+1f3a6,U+1f3b5-1f3b6,U+1f3bc,U+1f3e7,U+1f441,U+1f499-1f49c,U+1f49f-1f4a0,U+1f4ac-1f4ad,U+1f4b1-1f4b2,U+1f4b9,U+1f4db,U+1f4f2-1f4f6,U+1f500-1f507,U+1f515,U+1f518-1f524,U+1f52f-1f53d,U+1f549,U+1f54e,U+1f5a4,U+1f5e8,U+1f5ef,U+1f6ab,U+1f6ad-1f6b1,U+1f6b3,U+1f6b7-1f6bc,U+1f6be,U+1f6c2-1f6c5,U+1f6d0-1f6d1,U+1f6d7,U+1f6dc,U+1f7e0-1f7eb,U+1f7f0,U+1f90d-1f90e,U+1f9d1-1f9d2,U+1f9e1,U+1fa75-1fa77,U+1faaf;
+}
+
+/* noto-color-emoji-[3]-400-normal */
+@font-face {
+  font-family: 'Noto Color Emoji';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(assets/fonts/emoji/noto-color-emoji-3-400-normal.woff2) format('woff2');
+  unicode-range: U+200d,U+231a-231b,U+2328,U+23f0-23f3,U+2602,U+260e,U+2692,U+2694,U+2696-2697,U+2699,U+26b0-26b1,U+26cf,U+26d1,U+26d3,U+2702,U+2709,U+270f,U+2712,U+fe0f,U+1f302,U+1f321,U+1f392-1f393,U+1f3a9,U+1f3bd,U+1f3ee,U+1f3f7,U+1f3fa,U+1f451-1f462,U+1f484,U+1f489-1f48a,U+1f48c-1f48e,U+1f4a1,U+1f4a3,U+1f4a5,U+1f4b0,U+1f4b3-1f4b8,U+1f4bb-1f4da,U+1f4dc-1f4f1,U+1f4ff,U+1f508-1f514,U+1f516-1f517,U+1f526-1f529,U+1f52c-1f52e,U+1f550-1f567,U+1f56f-1f570,U+1f576,U+1f587,U+1f58a-1f58d,U+1f5a5,U+1f5a8,U+1f5b1-1f5b2,U+1f5c2-1f5c4,U+1f5d1-1f5d3,U+1f5dc-1f5de,U+1f5e1,U+1f5f3,U+1f6aa,U+1f6ac,U+1f6bd,U+1f6bf,U+1f6c1,U+1f6cb,U+1f6cd-1f6cf,U+1f6d2,U+1f6e0-1f6e1,U+1f6f0,U+1f97b-1f97f,U+1f9af,U+1f9ba,U+1f9e2-1f9e6,U+1f9ea-1f9ec,U+1f9ee-1f9f4,U+1f9f7-1f9ff,U+1fa71-1fa74,U+1fa79-1fa7b,U+1fa86,U+1fa8e-1fa8f,U+1fa91-1fa93,U+1fa96,U+1fa99-1faa0,U+1faa2-1faa7,U+1faaa-1faae;
+}
+
+/* noto-color-emoji-[4]-400-normal */
+@font-face {
+  font-family: 'Noto Color Emoji';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(assets/fonts/emoji/noto-color-emoji-4-400-normal.woff2) format('woff2');
+  unicode-range: U+265f,U+26bd-26be,U+26f3,U+26f8,U+fe0f,U+1f004,U+1f0cf,U+1f380-1f384,U+1f386-1f38b,U+1f38d-1f391,U+1f396-1f397,U+1f399-1f39b,U+1f39e-1f39f,U+1f3a3-1f3a5,U+1f3a7-1f3a9,U+1f3ab-1f3b4,U+1f3b7-1f3bb,U+1f3bd-1f3c0,U+1f3c5-1f3c6,U+1f3c8-1f3c9,U+1f3cf-1f3d3,U+1f3f8-1f3f9,U+1f47e,U+1f4e2,U+1f4f7-1f4fd,U+1f52b,U+1f579,U+1f58c-1f58d,U+1f5bc,U+1f6f7,U+1f6f9,U+1f6fc,U+1f93f,U+1f941,U+1f945,U+1f947-1f94f,U+1f9e7-1f9e9,U+1f9f5-1f9f6,U+1fa70-1fa71,U+1fa80-1fa81,U+1fa83-1fa85,U+1fa87-1fa8a,U+1fa94-1fa95,U+1fa97-1fa98,U+1faa1,U+1faa9,U+1fadf;
+}
+
+/* noto-color-emoji-[5]-400-normal */
+@font-face {
+  font-family: 'Noto Color Emoji';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(assets/fonts/emoji/noto-color-emoji-5-400-normal.woff2) format('woff2');
+  unicode-range: U+2693,U+26e9-26ea,U+26f1-26f2,U+26f4-26f5,U+26fa,U+26fd,U+2708,U+fe0f,U+1f301,U+1f303,U+1f306-1f307,U+1f309,U+1f310,U+1f3a0-1f3a2,U+1f3aa,U+1f3cd-1f3ce,U+1f3d5,U+1f3d7-1f3db,U+1f3df-1f3e6,U+1f3e8-1f3ed,U+1f3ef-1f3f0,U+1f488,U+1f492,U+1f4ba,U+1f54b-1f54d,U+1f5fa-1f5ff,U+1f680-1f6a2,U+1f6a4-1f6a8,U+1f6b2,U+1f6d1,U+1f6d5-1f6d6,U+1f6dd-1f6df,U+1f6e2-1f6e5,U+1f6e9,U+1f6eb-1f6ec,U+1f6f3-1f6f6,U+1f6f8,U+1f6fa-1f6fb,U+1f9bc-1f9bd,U+1f9ed,U+1f9f3,U+1fa7c;
+}
+
+/* noto-color-emoji-[6]-400-normal */
+@font-face {
+  font-family: 'Noto Color Emoji';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(assets/fonts/emoji/noto-color-emoji-6-400-normal.woff2) format('woff2');
+  unicode-range: U+200d,U+2615,U+fe0f,U+1f32d-1f330,U+1f336,U+1f33d,U+1f344-1f37f,U+1f382,U+1f52a,U+1f7e9,U+1f7eb,U+1f942-1f944,U+1f950-1f96f,U+1f99e,U+1f9aa,U+1f9c0-1f9cb,U+1fad0-1fadc;
+}
+
+/* noto-color-emoji-[7]-400-normal */
+@font-face {
+  font-family: 'Noto Color Emoji';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(assets/fonts/emoji/noto-color-emoji-7-400-normal.woff2) format('woff2');
+  unicode-range: U+200d,U+2600-2601,U+2603-2604,U+2614,U+2618,U+26a1,U+26c4-26c5,U+26c8,U+26f0,U+2728,U+2744,U+2b1b,U+2b50,U+fe0f,U+1f300,U+1f304-1f305,U+1f308,U+1f30a-1f30f,U+1f311-1f321,U+1f324-1f32c,U+1f331-1f335,U+1f337-1f33c,U+1f33e-1f344,U+1f3d4,U+1f3d6,U+1f3dc-1f3de,U+1f3f5,U+1f400-1f43f,U+1f490,U+1f4a7,U+1f4ae,U+1f525,U+1f54a,U+1f573,U+1f577-1f578,U+1f648-1f64a,U+1f6d8,U+1f940,U+1f980-1f9ae,U+1f9ba,U+1fa90,U+1faa8,U+1fab0-1fabf,U+1facd-1facf,U+1fae7;
+}
+
+/* noto-color-emoji-[8]-400-normal */
+@font-face {
+  font-family: 'Noto Color Emoji';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(assets/fonts/emoji/noto-color-emoji-8-400-normal.woff2) format('woff2');
+  unicode-range: U+200d,U+2640,U+2642,U+2695-2696,U+26f7,U+26f9,U+2708,U+2764,U+27a1,U+fe0f,U+1f33e,U+1f373,U+1f37c,U+1f384-1f385,U+1f393,U+1f3a4,U+1f3a8,U+1f3c2-1f3c4,U+1f3c7,U+1f3ca-1f3cc,U+1f3eb,U+1f3ed,U+1f3fb-1f3ff,U+1f430,U+1f466-1f469,U+1f46b-1f478,U+1f47c,U+1f481-1f483,U+1f486-1f487,U+1f48b,U+1f48f,U+1f491,U+1f4bb-1f4bc,U+1f527,U+1f52c,U+1f574-1f575,U+1f57a,U+1f645-1f647,U+1f64b,U+1f64d-1f64e,U+1f680,U+1f692,U+1f6a3,U+1f6b4-1f6b6,U+1f6c0,U+1f6cc,U+1f91d,U+1f926,U+1f930-1f931,U+1f934-1f93a,U+1f93c-1f93e,U+1f977,U+1f9af-1f9b3,U+1f9b8-1f9b9,U+1f9bc-1f9bd,U+1f9cc-1f9cf,U+1f9d1-1f9df,U+1fa70,U+1fa82,U+1fac3-1fac5,U+1fac8,U+1faef;
+}
+
+/* noto-color-emoji-[9]-400-normal */
+@font-face {
+  font-family: 'Noto Color Emoji';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(assets/fonts/emoji/noto-color-emoji-9-400-normal.woff2) format('woff2');
+  unicode-range: U+200d,U+2194-2195,U+2603,U+261d,U+2620,U+2639-263a,U+2665,U+26a1,U+26c4,U+270a-270d,U+2728,U+2763-2764,U+2b50,U+fe0f,U+1f31a-1f31f,U+1f32b,U+1f389-1f38a,U+1f3fb-1f3ff,U+1f440-1f450,U+1f463-1f465,U+1f479-1f47b,U+1f47d-1f480,U+1f485,U+1f48b-1f48c,U+1f493-1f49f,U+1f4a2,U+1f4a4-1f4a6,U+1f4a8-1f4ab,U+1f4af,U+1f525,U+1f573,U+1f590,U+1f595-1f596,U+1f5a4,U+1f5e3,U+1f600-1f644,U+1f648-1f64a,U+1f64c,U+1f64f,U+1f90c-1f925,U+1f927-1f92f,U+1f932-1f933,U+1f970-1f976,U+1f978-1f97a,U+1f9a0,U+1f9b4-1f9b7,U+1f9bb,U+1f9be-1f9bf,U+1f9d0,U+1f9e0-1f9e1,U+1fa75-1fa79,U+1fac0-1fac2,U+1fac6,U+1fae0-1fae6,U+1fae8-1faea,U+1faef-1fafa;
+}
+
+/* noto-color-emoji-[10]-400-normal */
+@font-face {
+  font-family: 'Noto Color Emoji';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(assets/fonts/emoji/noto-color-emoji-10-400-normal.woff2) format('woff2');
+  unicode-range: U+1f6d9,U+1fa8b-1fa8d,U+1facc,U+1fadd,U+1faeb;
+}
+.pic{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}.pic-q{font-size:60px}.ps-an .e{height:104px;padding:8px}.ps-seat .e{width:60px;height:60px}.ms-pic{padding:14px;line-height:1}.fr-em{width:170px;height:170px}
+.ico{width:36px;height:36px;vertical-align:middle;pointer-events:none}.iconbtn{display:flex;align-items:center;justify-content:center}
+#rot{display:none;position:fixed;inset:0;z-index:99;background:#0d2a3f;color:#fff;font:600 7vw 'Readex Pro';align-items:center;justify-content:center;text-align:center}@media (orientation:portrait) and (max-width:700px){#rot{display:flex}}
+.shape.slot.big{width:130px;height:130px}.shape.slot.small{width:56px;height:56px}.asm-tray .shape{margin:0 10px}.shape.slot.filled.big{background:#4fb3ff!important}
+.half-zone{position:absolute;top:10px;bottom:10px;width:46%;border:4px dashed #c77dff;border-radius:20px}.half-zone.R{right:3%}.half-zone.L{left:3%}
+.half-ov{pointer-events:none}.half-ov.R{clip-path:inset(0 0 0 50%)}.half-ov.L{clip-path:inset(0 50% 0 0)}.asm-body.ghost.merged{color:#d62f1f}
+.piece.half{width:120px;height:140px;border-radius:16px;background:#fff;border:4px solid #4fb3ff;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}.piece.half span{font:600 150px/1 "Readex Pro";color:#3a1d08;white-space:nowrap;position:absolute;width:240px;text-align:center;left:-60px;top:0;line-height:140px}.piece.half.R{}.piece.half.R span{left:-120px}.piece.half.L span{left:0}
+.piece.half{width:96px!important;height:140px!important}.piece.half span{width:192px!important;font-size:130px!important;line-height:140px!important}.piece.half.R span{left:-96px!important}.piece.half.L span{left:0!important}
+.piece.half span{top:-38px!important}
+.ps-ground{gap:14px!important}.ps-an{width:130px!important}
+
+.sh-pilot.recoil{animation:recoil .35s}@keyframes recoil{30%{transform:translateX(-14px) rotate(-3deg)}}
+.fr-z.pulse{animation:zpulse .8s}@keyframes zpulse{40%{transform:scale(1.18);filter:drop-shadow(0 0 18px #ffe36a)}}.fr-z.seen{outline:5px dashed #ffe36a;outline-offset:-8px;border-radius:40px}
+@media (prefers-reduced-motion:reduce){.sh-pilot.recoil,.fr-z.pulse{animation:none}}
+/* passengers: layout fitted to the regenerated fuselage (door at x 55-74%, y 46-94%) */
+.ps-plane{left:323px!important;top:100px!important;width:720px!important;height:334px!important}.ps-door{left:398px!important;top:153px!important;width:79px!important;height:134px!important}.ps-seat{top:112px!important;width:70px!important;height:70px!important}.ps-seat .e{width:64px!important;height:64px!important;margin:0}
+.ps-seat{top:128px!important;width:54px!important;height:54px!important}.ps-seat .e{width:50px!important;height:50px!important}
+.ps-seat{top:168px!important}
+/* friend: full garden scene (regenerated art), duck sprites */
+.fr-scene{background-size:cover!important;background-position:center!important;box-shadow:0 8px 24px #0005}
+.fr-z{background:transparent!important;border:5px dotted #ffffffb0;opacity:.85}
+.fr-z.tree{width:230px;height:260px;border-radius:40%}.fr-z.pond{width:480px;height:170px;border-radius:50%}.fr-z.flowers{width:300px;height:200px;border-radius:40%}
+.fr-an{width:200px;height:260px}.fr-duck{width:240px;display:block;transform-origin:50% 100%;animation:breathe 2.4s ease-in-out infinite;filter:drop-shadow(0 8px 6px #0004);margin-left:-20px}
+.fr-an.swim .fr-duck{animation:bob 1s ease-in-out infinite;filter:none}@keyframes breathe{50%{transform:scaleY(1.03)}}@keyframes bob{50%{margin-top:-8px}}
+.fr-scene{top:84px!important}.fr-say{background:#fff7e0e6;border:4px solid #e8a21c;border-radius:20px;padding:4px 18px;color:#3a1d08!important}
+/* passengers: airport scene */
+.g-pass{background:url(assets/bg/scene_airport.webp) center/cover;border-radius:0}
+.g-pass .g-prompt{background:#fff7e0e6;border:4px solid #e8a21c;border-radius:20px;display:inline-block;padding:4px 22px;position:relative;margin-top:10px}
+.ps-plane{top:150px!important}.ps-door{top:203px!important}.ps-seat{top:218px!important}
+.ps-ground{background:#ffffff40!important;bottom:18px!important;height:170px!important;backdrop-filter:blur(2px)}
+.g-pass .g-prompt{display:table!important;margin:12px auto 0!important}
+/* shoot: real sky scene, big high-contrast letter balloons that stay inside the screen */
+.sh-sky{background:url(assets/bg/scene_sky.webp) center/cover!important;box-shadow:0 8px 24px #0005}
+.sh-let{width:200px;height:200px;padding:0!important;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:150px!important;line-height:1;color:#12306b!important;text-shadow:none!important;background:radial-gradient(circle at 35% 30%,#fff 0,#fff8d6 55%,#ffd86b 100%);border:8px solid #ff8a1f;box-shadow:0 10px 0 #0003,inset 0 -10px 0 #ffb04733;right:-220px!important;animation-name:fl,bobv!important;animation-timing-function:linear,ease-in-out;animation-iteration-count:1,infinite;animation-fill-mode:forwards,none}
+.sh-let.t{color:#12306b!important}.sh-let:nth-of-type(3n){border-color:#2aa5ff}.sh-let:nth-of-type(3n+1){border-color:#ff4f7b}
+@keyframes fl{to{transform:translateX(-1500px)}}@keyframes bobv{50%{margin-top:-24px}}
+.sh-let.wob{animation:none!important;transform:rotate(8deg)}.sh-let.fall{animation:fall 1.1s ease-in forwards!important}
+.g-sand{background:url(assets/bg/scene_sand.webp) center/cover}.g-sand .g-prompt{background:#fff7e0e6;border:4px solid #e8a21c;border-radius:20px;display:table;margin:12px auto 0;padding:4px 22px;position:relative}
+/* unified scenes for all games (regenerated art) */
+.g-assemble,.g-shapes{position:absolute;inset:0;background:url(assets/bg/scene_workshop.webp) center/cover}
+.g-colour,.g-missing,.g-forms{position:absolute;inset:0;background:url(assets/bg/scene_meadow.webp) center/cover}
+.g-ninja{background:url(assets/bg/scene_night.webp) center/cover}.nj-cv{background:transparent!important}
+.g-assemble .g-prompt,.g-shapes .g-prompt,.g-colour .g-prompt,.g-missing .g-prompt,.g-forms .g-prompt,.g-ninja .g-prompt{background:#fff7e0ee;border:4px solid #e8a21c;border-radius:20px;display:table;margin:12px auto 0;padding:4px 22px;position:relative;z-index:2}
+.g-sand .g-prompt{z-index:5}.sd-cv{top:70px!important}
+/* uniform balloon frames: nothing reveals the target */
+.sh-let,.sh-let:nth-of-type(3n),.sh-let:nth-of-type(3n+1),.sh-let.t{border-color:#ff8a1f!important}
+/* calm mode + reduce motion: plain backgrounds, no decorative animation */
+body.calm .g-sand,body.calm .g-pass,body.calm .g-assemble,body.calm .g-shapes,body.calm .g-colour,body.calm .g-missing,body.calm .g-forms,body.calm .g-ninja{background:#f6efe0!important}
+body.calm .sh-sky,body.calm .fr-scene{background-image:none!important;background:#e8f3e0!important}
+body.calm .ps-plane{filter:none}body.calm .g-ninja{background:#33466b!important}
+body.calm .fr-duck,body.reduce .fr-duck{animation:none!important}body.calm .sh-let,body.reduce .sh-let{animation-name:fl!important}
+body.reduce .fr-an.hop,body.calm .fr-an.hop{animation:none}
+body.calm .fr-z{border-style:solid}
+.ps-seat{top:196px!important;width:76px!important;height:76px!important}.ps-seat .e{width:72px!important;height:72px!important;filter:drop-shadow(0 3px 3px #0004)}
+.ps-seat{top:162px!important;width:66px!important;height:66px!important}.ps-seat .e{width:62px!important;height:62px!important}
+.station-wip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:40px auto;padding:30px 50px;max-width:520px;background:#fff8e1;border:3px dashed #c98a00;border-radius:24px;text-align:center}
+.station-wip .gl{font-size:120px;line-height:1}
+.station-wip p{font-size:32px;color:#9a5b00;font-weight:700;margin:0}
+.g-missing .ms-bar{position:absolute;top:8px;left:0;right:0;display:flex;gap:14px;align-items:center;justify-content:center;z-index:5;flex-wrap:wrap;padding:0 10px}
+.g-missing .ms-bar .g-prompt{position:static;transform:none;margin:0}
+.g-missing .ms-bar .again{position:static;transform:none}
+.g-missing .ms-count{background:#fff7e0ee;border:3px solid #e8a21c;border-radius:16px;padding:6px 14px;font:700 24px "Readex Pro"}
+.g-missing .ms-stage{position:absolute;inset:0}
+.g-missing .ms-pic.hidden{visibility:hidden}
+.g-missing .ms-word .hole.on{color:inherit;border-bottom-color:transparent}
+.g-missing .fm-card.shake{animation:ms-shake .3s}
+@keyframes ms-shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.g-missing .ms-bar{flex-wrap:nowrap;top:92px}
+.g-missing .ms-bar .g-prompt{font-size:26px;white-space:nowrap}
+.g-missing .ms-bar .fm-model{position:static;transform:none;white-space:nowrap}
+.fmx .fmx-bar{position:absolute;top:92px;left:0;right:0;display:flex;gap:14px;align-items:center;justify-content:center;z-index:5;padding:0 10px}
+.fmx .fmx-bar .g-prompt{position:static;transform:none;margin:0;font-size:26px;white-space:nowrap}
+.fmx .fmx-bar .fm-model,.fmx .fmx-bar .again{position:static;transform:none;white-space:nowrap}
+.fmx .fmx-board{position:absolute;top:160px;left:30px;right:30px;display:flex;gap:16px;justify-content:center;align-items:flex-start}
+.fmx .fmx-cell{width:270px;height:330px;border-radius:26px;background:#fffbe8ee;border:5px solid #e8a21c;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px;box-sizing:border-box;cursor:pointer}
+.fmx .fmx-cell.lit{border-color:#3aa655}.fmx .fmx-cell.pulse{transform:scale(1.04);transition:transform .2s}
+.fmx .fmx-lab{font:600 22px "Readex Pro";color:#7a4a00}
+.fmx .fmx-pic{width:130px;height:130px}
+.fmx .fmx-word{font:600 84px/1.2 "Readex Pro";color:#3a1d08;white-space:nowrap;min-height:100px}
+.fmx .hole{color:transparent;border-bottom:6px dashed #b57edc}.fmx .hole.on{color:inherit;border-bottom-color:transparent}
+.fmx .fmx-tray{position:absolute;bottom:26px;left:0;right:0;display:flex;gap:18px;justify-content:center;min-height:130px}
+.fmx .fmx-forms{display:flex;gap:30px;background:#fff7e0ee;border:4px solid #e8a21c;border-radius:22px;padding:6px 26px;font:600 80px/1.2 "Readex Pro"}
+.fmx .fm-card.shake{animation:ms-shake .3s}
+.fmx .fmx-tray .fm-card{position:relative}
+
+.fm-card,.fmx .fm-card,.g-missing .fm-card{display:flex;align-items:center;justify-content:center;line-height:1;padding:0 12px;box-sizing:border-box}
+.fm-card{padding-top:0}
+.fmx .hole,.g-missing .hole{border-bottom:0;text-decoration:underline dashed #b57edc 5px;text-underline-offset:10px}
+.fmx .hole.on,.g-missing .hole.on{text-decoration:none}
+.tset{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.asmx .asmx-board{position:absolute;left:50%;top:96px;margin-left:-320px;background:#fff7e0;border:6px solid #e8a21c;border-radius:36px;box-sizing:content-box;transform:translate(-6px,-6px)}
+.asmx .asmx-sil{position:absolute;pointer-events:none}.asmx .asmx-sil.filled{opacity:1!important}
+.asmx .asmx-glyph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 290px/1 "Readex Pro";color:#d62f1f;opacity:0;transition:opacity .5s;padding-top:44px;box-sizing:border-box}.asmx .asmx-glyph.on{opacity:1}
+.asmx .asmx-tray{position:absolute;left:50%;bottom:10px;width:900px;margin-left:-450px;min-height:150px;background:#ffffffaa;border-radius:30px;display:flex;align-items:center;justify-content:center;gap:34px;padding:8px}
+.asmx .asmx-piece{cursor:grab;position:relative;z-index:3;filter:drop-shadow(0 3px 3px #0004)}
+.shx .shx-board{position:absolute;left:50%;top:96px;margin-left:-320px;background:#fff7e0;border:6px solid #e8a21c;border-radius:36px;box-sizing:content-box;transform:translate(-6px,-6px)}
+.shx .shx-hollow{position:absolute;left:0;top:0;pointer-events:none}
+.shx .shx-s{position:absolute;box-sizing:border-box}.shx .slot{border:3px dashed #8a56c9;background:#ffffff66;z-index:2;pointer-events:none}
+.shx .shx-circle{border-radius:50%}.shx .shx-star{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.shx .slot.shx-star{border:0;background:#8a56c955}
+.shx .shx-tray{position:absolute;left:50%;bottom:10px;width:1000px;margin-left:-500px;min-height:90px;background:#ffffffaa;border-radius:30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:10px;box-sizing:border-box}
+.shx .shx-tray .piece{position:relative;cursor:grab;z-index:5;filter:drop-shadow(0 2px 2px #0005)}.shx .slot.filled{pointer-events:none;border:0}
+
+.sh-box{position:absolute;right:30px;bottom:12px;width:260px;height:120px;border-radius:16px 16px 28px 28px;background:linear-gradient(#c88a4a,#8b5a2b);border:5px solid #5b3a18;z-index:6;box-shadow:0 6px 12px #0006;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden}
+.sh-box.bump{animation:shbump .35s}@keyframes shbump{50%{transform:scale(1.08)}}
+.sh-box-in{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;padding:6px;font:600 34px/1 "Readex Pro";color:#fff;min-height:70px}.sh-mini{background:#ffffff33;border-radius:8px;padding:0 6px}
+.sh-box-n{position:absolute;bottom:2px;font:700 26px "Readex Pro";color:#fff;text-shadow:0 2px 0 #0006}
+.g-shoot .sh-hear{position:absolute;left:30px;top:100px;z-index:7}
+
+.g-pass .ps-pilot{position:absolute;left:150px;top:250px;height:250px;z-index:2;pointer-events:none}
+.ps-door.ps-door-hint{animation:doorpulse 1.6s ease-in-out infinite}@keyframes doorpulse{50%{box-shadow:0 0 0 10px #ffd23f99}}
+body.reduce .ps-door.ps-door-hint,body.calm .ps-door.ps-door-hint{animation:none}
+.mbox{max-height:720px;overflow-y:auto;top:24px!important;transform:none!important;margin-top:0!important}
+.mbox .tset{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}.mbox .tset label{font-size:20px}.mbox select{font-size:18px;padding:2px 6px}
+
+.shx .shx-board{transform-origin:50% 0}
+.shx .shx-tray{width:1100px;margin-left:-550px;gap:6px;min-height:80px}
+.fmx .hole,.g-missing .hole{text-decoration:none!important;border-bottom:0!important;background:linear-gradient(#b57edc,#b57edc) 0 68%/100% 7px no-repeat;border-radius:4px}
+.fmx .hole.on,.g-missing .hole.on{background:none}
+.fmx .fmx-cell{width:300px;height:400px}.fmx .fmx-pic{width:170px;height:170px}.fmx .fmx-word{font-size:112px;min-height:130px}
+.fmx .fmx-board{top:150px;gap:14px}.fmx .fmx-tray .fm-card{min-width:150px;height:140px;font-size:104px}
+.g-missing .ms-word{font-size:190px}
+
+#view.hubhome::before{content:"";position:absolute;inset:84px 0 0 0;background:url(assets/bg/scene_garden.webp) center/cover;opacity:.55;z-index:-1}
+.hub-sub{top:86px;font-size:28px}
+.letters{top:128px!important;left:70px!important;right:70px!important;gap:12px 14px!important}
+.ltile{position:relative;height:118px!important;background:#fffaf0!important;color:var(--c)!important;border:4px solid var(--c)!important;border-radius:24px!important;box-shadow:0 6px 0 var(--c)!important;text-shadow:none!important;padding:0!important;overflow:hidden}
+.ltile .lg{position:absolute;right:14px;top:2px;font:700 76px/118px "Readex Pro"}
+.ltile .lp{position:absolute;left:8px;bottom:8px;width:62px;height:62px;object-fit:contain}
+.ltile .ld{position:absolute;left:8px;top:4px;font:600 14px "Readex Pro";color:#3a1d08}
+.ltile:hover{transform:translateY(-2px)}
+.journey{display:flex!important;align-items:center;gap:14px;bottom:18px!important;padding:8px 36px 8px 28px!important}
+.journey img{height:64px}
+.gcard .ic{width:62px;height:62px;display:flex;align-items:center;justify-content:center;font-size:34px}.gcard .ic img,.gcard .ic svg{width:60px;height:60px;object-fit:contain}
+.fmx .fmx-cell{height:330px}.fmx .fmx-pic{width:140px;height:140px}.fmx .fmx-word{font-size:100px;min-height:110px}
+.fmx .fmx-board{top:172px}.fmx .fmx-tray{bottom:14px}.fmx .fmx-tray .fm-card{height:118px;font-size:92px;min-width:130px}
+/* ===== station ب (interactive environment) ===== */
+.stb-world{position:absolute;left:0;top:-7px;width:1429px;height:804px;transform-origin:0 0;transform:scale(.844);overflow:hidden}
+.stb-plate{position:absolute;left:0;top:0;width:1429px;height:804px;pointer-events:none}
+.stb-world img{-webkit-user-drag:none;user-select:none}
+.stb-cloud{position:absolute;width:210px;opacity:.9;animation:stb-drift linear infinite;pointer-events:none}@keyframes stb-drift{from{transform:translateX(-300px)}to{transform:translateX(1700px)}}
+.stb-pole{position:absolute}.stb-sock{position:absolute;transform-origin:0 50%;animation:stb-sock 2.6s ease-in-out infinite}@keyframes stb-sock{0%,100%{transform:rotate(-6deg) skewY(2deg)}50%{transform:rotate(7deg) skewY(-3deg) scaleX(.96)}}
+.stb-rip{position:absolute;width:90px;height:26px;margin:-13px 0 0 -45px;border:3px solid #ffffff99;border-radius:50%;animation:stb-rip 3.2s ease-out infinite;pointer-events:none}@keyframes stb-rip{0%{transform:scale(.2);opacity:0}25%{opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.stb-lotus{position:absolute;animation:stb-bob 3.4s ease-in-out infinite;pointer-events:none}@keyframes stb-bob{50%{transform:translateY(-6px) rotate(1.5deg)}}
+.stb-plane{position:absolute;width:640px;height:300px;transform:scale(.46);transform-origin:0 0;cursor:pointer}.stb-pin{position:absolute;inset:0}.stb-pp{position:absolute;display:block}
+.stb-pp.wheel{animation:none}.stb-plane.go .wheel{animation:stb-spin .6s linear infinite}.stb-plane.go .prop{animation:stb-prop .08s linear infinite}.stb-plane .prop{transform-origin:50% 50%}.stb-plane.go .stb-pin{animation:stb-bob2 .5s ease-in-out infinite}@keyframes stb-bob2{50%{transform:translateY(-5px) rotate(-1deg)}}
+.stb-plane.go{animation:stb-roll 6.2s ease-in-out}@keyframes stb-roll{0%{transform:scale(.46) translateX(0)}45%{transform:scale(.46) translateX(1000px)}55%{transform:scale(.46) translateX(1000px)}100%{transform:scale(.46) translateX(0)}}
+@keyframes stb-spin{to{transform:rotate(360deg)}}@keyframes stb-prop{from{transform:scaleY(1)}50%{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.stb-pilot{position:absolute;height:200px;cursor:pointer;transform-origin:50% 100%;animation:breathe 2.6s ease-in-out infinite}.stb-pilot.hop{animation:hop .6s 2}
+.stb-hang{position:absolute;right:26px;top:-6px;width:300px;height:170px;z-index:3;transform-origin:50% 0;animation:stb-sway 4.5s ease-in-out infinite}@keyframes stb-sway{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
+.stb-hang i{position:absolute;top:0;width:6px;height:46px;background:#b07a2a;border-radius:3px}.stb-hang i:nth-child(1){left:50px}.stb-hang i:nth-child(2){right:50px}
+.stb-hang b{position:absolute;left:0;right:0;top:40px;height:120px;border-radius:22px;background:#f6e3b0;border:8px solid #8a5a20;box-shadow:0 8px 12px #0004;font:700 96px/104px "Readex Pro";color:#c8281d;text-align:center}
+.stb-wsign{position:absolute;right:20px;bottom:14px;z-index:3;direction:rtl;padding:8px 26px;border-radius:16px;background:#f6e3b0;border:7px solid #8a5a20;font:700 68px/1.2 "Readex Pro";color:#2a1a0a;box-shadow:0 6px 10px #0004}.stb-wsign .hl{color:#c8281d}
+body.reduce .stb-cloud,body.reduce .stb-sock,body.reduce .stb-rip,body.reduce .stb-lotus,body.reduce .stb-hang,body.calm .stb-cloud,body.calm .stb-sock,body.calm .stb-rip,body.calm .stb-lotus,body.calm .stb-hang{animation:none}
+
+/* passengers: full plane (approved parts) */
+.ps-plane .psp{position:absolute;display:block;pointer-events:none}.ps-plane .psp.wing{z-index:0}.ps-plane .ps-img{z-index:1}.ps-plane .psp.prop{z-index:2;transform-origin:50% 50%;animation:psprop 1.8s linear infinite}.ps-plane.takeoff .psp.prop{animation-duration:.1s}
+@keyframes psprop{to{transform:rotate(360deg)}}
+.ps-plane .ps-stairs{position:absolute;left:230px;top:210px;width:170px;z-index:2;pointer-events:none;transform-origin:100% 100%;animation:psstairs 1.6s ease-in-out infinite}.ps-plane:not(.hint) .ps-stairs{animation:none}@keyframes psstairs{50%{filter:drop-shadow(0 0 14px #ffd23f)}}
+.ps-plane.boarding .ps-img{animation:psbounce .9s}@keyframes psbounce{20%{transform:translateY(3px)}}
+.ps-plane.takeoff .gear{animation:psgear 1.2s ease-in 1.2s forwards}@keyframes psgear{to{transform:translateY(-30px) scale(.7);opacity:0}}
+.ps-door.ps-door-hint{animation:none!important}
+body.reduce .ps-plane .psp.prop,body.calm .ps-plane .psp.prop{animation:none}
+
+.g-sand .sd-fx{position:absolute;pointer-events:none}.sd-lvl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;background:#fff7e0;border:6px solid #e8a21c;border-radius:30px;padding:16px 44px;font:700 48px 'Readex Pro';color:#3a1d08;box-shadow:0 10px 30px #0006}
+
+.mbox{min-width:900px!important;padding:20px 32px!important}.mbox h2{margin:0 0 6px;font-size:34px}
+.mbox .tgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.mbox .tsec{background:#fff;border:3px solid #e8a21c55;border-radius:16px;padding:8px 14px;display:flex;flex-direction:column;gap:6px}.mbox .tsec.wide{grid-column:1/-1}
+.mbox .tsec h3{margin:0 0 2px;font-size:22px;color:#b9760b;border-bottom:2px solid #e8a21c55;padding-bottom:2px}
+.mbox .trow{font-size:19px;display:flex;justify-content:space-between;align-items:center;gap:8px}.mbox .stat{font-size:18px}
+
+/* station b: landing / door / takeoff sequence */
+.stb-plane{transform-origin:0 0}.stb-plane.flying{animation:stb-land 4.2s cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes stb-land{0%{transform:translate(-900px,-330px) scale(.46) rotate(-4deg)}70%{transform:translate(-120px,-40px) scale(.46) rotate(5deg)}100%{transform:translate(0,0) scale(.46) rotate(0)}}
+.stb-plane.flying .prop,.stb-plane.takeoff .prop,.stb-plane.rolling .prop{animation:stb-prop .08s linear infinite}
+.stb-plane.rolling .stb-pin{animation:stb-bob2 .3s ease-out 3}
+.stb-plane.takeoff{animation:stb-off 3.2s cubic-bezier(.6,0,.9,.6) forwards}
+@keyframes stb-off{0%{transform:scale(.46)}35%{transform:translate(260px,0) scale(.46)}100%{transform:translate(1400px,-420px) scale(.46) rotate(-10deg)}}
+.stb-plane.ready{outline:none}.stb-plane:not(.flying):not(.takeoff){cursor:pointer}
+.stb-pilot{transform:translate(-50%,-100%) scaleX(var(--f,-1));animation:none;z-index:4}.stb-pilot.breathe{animation:stb-br 2.6s ease-in-out infinite}
+.stb-pilot.hop{animation:stb-phop .6s 2}@keyframes stb-phop{50%{transform:translate(-50%,-112%) scaleX(var(--f,-1))}}
+.stb-hang,.stb-wsign{opacity:0;transition:opacity .8s}.stb-hang.show,.stb-wsign.show{opacity:1}
+@keyframes stb-br{50%{transform:translate(-50%,-100%) scaleX(var(--f,-1)) scaleY(1.03)}}
+.stb-shadow{position:absolute;left:90px;top:326px;width:480px;height:34px;border-radius:50%;background:radial-gradient(#0009,#0000 70%);pointer-events:none;transition:opacity .4s}
+.stb-plane.flying .stb-shadow,.stb-plane.takeoff .stb-shadow{opacity:.35}
+.stb .fr-z.pond{left:560px!important;top:235px!important;width:480px;height:90px}.stb-rip{width:60px;height:16px;margin:-8px 0 0 -30px}
+.stb-moonglow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(#fff6c855,#fff6c800 65%);animation:stb-moon 5s ease-in-out infinite;pointer-events:none}@keyframes stb-moon{50%{transform:scale(1.15);opacity:.6}}
+body.reduce .stb-moonglow,body.calm .stb-moonglow{animation:none}
+.fr-wolf{width:250px;display:block;transform-origin:50% 100%;filter:drop-shadow(0 8px 6px #0006);animation:breathe 2.6s ease-in-out infinite}
+.fr-an.wolfgo{transition:opacity 1s,scale 1s}.fr-an.in{opacity:0;scale:.4}
+.stb-drop{position:absolute;width:12px;height:12px;border-radius:50%;background:#bfe8ffcc;animation:stb-drop .9s ease-out forwards;pointer-events:none;z-index:6}@keyframes stb-drop{to{transform:translate(var(--dx),-60px);opacity:0}}
+.stb .fr-bub{display:none!important}
+.stb .fr-z.pond{top:240px!important;height:70px!important}.stb .fr-duck{width:170px;margin-left:0}.stb .fr-an.swim .fr-duck{width:130px}
+.stb .fr-an{display:flex;flex-direction:column;justify-content:flex-end}
+.sh-spark{position:absolute;width:90px;height:90px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe27a 35%,rgba(255,200,60,0) 70%);animation:shspark .6s ease-out forwards;pointer-events:none}
+@keyframes shspark{from{transform:scale(.3);opacity:1}to{transform:scale(2.2);opacity:0}}
+.fr-wolf.bear,.fr-wolf.fox,.fr-wolf.horse,.fr-wolf.sheep,.fr-wolf.camel,.fr-wolf.croc,.fr-wolf.peacock,.fr-wolf.deer{width:auto}
+.stb-wheel{position:absolute;pointer-events:none}.stb-wheel img{width:100%;height:100%;display:block}.stb-wheel i{position:absolute;left:46%;top:6%;width:8%;height:16%;background:#f4f4f4;border-radius:3px}
+.stb-plane.rolling .stb-wheel,.stb-plane.takeoff .stb-wheel{animation:stbspin .45s linear infinite}@keyframes stbspin{to{transform:rotate(360deg)}}
+
+.asmx2 .asmx2-play{position:absolute;left:24px;right:24px;top:100px;bottom:24px}
+.asmx2 .asmx2-hear{position:absolute;left:24px;bottom:18px;z-index:5}
+.asmx2 .asmx2-card{position:absolute;display:flex;align-items:center;justify-content:center;background:#fff7e0;border:6px solid #e8a21c;border-radius:28px;box-sizing:border-box;box-shadow:0 6px 10px #0003;touch-action:none;transition:opacity .5s;cursor:grab}
+.asmx2 .asmx2-card.dragging{cursor:grabbing;box-shadow:0 14px 18px #0004}
+.asmx2 .asmx2-piece{pointer-events:none;display:block}
+.asmx2 .asmx2-card.merged{background:transparent;border-color:transparent;box-shadow:none}
+.asmx2 .asmx2-card.merged .asmx2-piece{filter:drop-shadow(0 0 14px #ffd23f);transition:filter .5s}
+
+.stb .fr-say{left:20px;right:360px}
+
+.g-assemble::before{content:'';position:absolute;inset:0;background:#f6efe0b8;pointer-events:none}.g-assemble>*{position:relative}.g-assemble>.asmx2-play{position:absolute}.g-assemble>.asmx2-hear{position:absolute}
+.asmx2-ring{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:8px solid #ffd23f;pointer-events:none;z-index:6;animation:asmx-ring .8s ease-out forwards}@keyframes asmx-ring{from{transform:scale(.5);opacity:.95}to{transform:scale(7);opacity:0}}
+body.reduce .asmx2-ring,body.calm .asmx2-ring{animation:none;opacity:0}
+
+.fr-wolf.obj{transform-origin:50% 100%}
+.fr-wolf[data-pose=rise]{animation:obj-rise 1.2s ease-in-out}.fr-wolf[data-pose=sniff]{animation:obj-dip 1s ease-in-out}.fr-wolf[data-pose=sit]{animation:obj-sit 1.4s ease-in-out}
+@keyframes obj-rise{0%,100%{rotate:0deg}20%{rotate:-8deg}40%{rotate:8deg}60%{rotate:-6deg}80%{rotate:5deg}}
+@keyframes obj-dip{0%,100%{translate:0 0}40%{translate:0 12px}70%{translate:0 -6px}}
+@keyframes obj-sit{0%,100%{scale:1 1}30%{scale:1.08 .92}60%{scale:.96 1.05}}
+body.reduce .fr-wolf[data-pose],body.calm .fr-wolf[data-pose]{animation:none}
+
+/* games UI pass 1 (games worker): larger instruction bar for the board */
+.g-prompt{font-size:34px!important;line-height:1.25;padding:6px 28px!important;max-width:1180px;white-space:normal!important;box-shadow:0 4px 0 #b9760b;border-width:5px!important}
+.g-sand .g-prompt{font-size:28px!important;white-space:nowrap!important}
+.g-shoot .g-prompt,.g-pass .g-prompt{background:#fff7e0ee;border:5px solid #e8a21c;border-radius:20px;display:table;margin:12px auto 0;position:relative;z-index:6}
+
+.ms-duck{position:absolute;left:14px;bottom:150px;width:150px;z-index:4;pointer-events:none;filter:drop-shadow(0 6px 6px #0004)}
+.ms-duck.hop{animation:ms-hop .7s}.ms-duck.oops{animation:ms-shake .4s}
+@keyframes ms-hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-40px) rotate(-8deg)}65%{transform:translateY(-14px) rotate(6deg)}}
+.g-missing .ms-hear{font-size:26px;padding:10px 22px;background:#ffd23f;border:4px solid #e8a21c;border-radius:20px;min-height:64px}
+.g-missing .fm-card{min-width:170px!important;height:160px!important;font-size:116px!important}
+.g-missing .asm-tray{width:min(980px,94%)!important;margin-left:0!important;transform:translateX(-50%);height:190px!important}
+.g-missing .ms-word{font-size:210px!important}
+.g-missing .ms-pic{width:200px;height:200px}
+.g-missing .ms-word{font-size:165px!important;top:235px!important}
+.g-missing .ms-hear{white-space:nowrap}
+.g-missing .ms-bar{gap:10px}
+/* signature motions per object station (CSS only, one still image per object; honest limit: no expression frames) */
+.fr-wolf[data-obj=sayyara][data-pose=rise]{animation:sg-drive 1.5s ease-in-out}.fr-wolf[data-obj=sayyara][data-pose=sniff]{animation:sg-drive 1.2s ease-in-out}
+.fr-wolf[data-obj=shams][data-pose=rise]{animation:sg-glow 1.5s ease-in-out}.fr-wolf[data-obj=shams][data-pose=sniff]{animation:sg-spin 2s linear}
+.fr-wolf[data-obj=najma][data-pose=rise],.fr-wolf[data-obj=najma][data-pose=sniff]{animation:sg-twinkle 1.4s ease-in-out}
+.fr-wolf[data-obj=sarukh][data-pose=rise]{animation:sg-launch 1.6s ease-in}.fr-wolf[data-obj=sarukh][data-pose=sniff]{animation:sg-launch 1.4s ease-in}
+.fr-wolf[data-obj=zahra][data-pose=rise],.fr-wolf[data-obj=warda][data-pose=rise]{animation:sg-bloom 1.5s ease-in-out}
+.fr-wolf[data-obj=yad][data-pose=rise],.fr-wolf[data-obj=yad][data-pose=sniff]{transform-origin:50% 90%;animation:sg-wave 1.5s ease-in-out}
+.fr-wolf[data-obj=usfur][data-pose=rise],.fr-wolf[data-obj=hudhud][data-pose=rise]{animation:sg-hop 1.2s ease-out}.fr-wolf[data-obj=usfur][data-pose=sniff]{animation:sg-peck 1s ease-in-out 2}
+@keyframes sg-drive{0%,100%{translate:0 0;rotate:0deg}25%{translate:-60px 0;rotate:-2deg}50%{translate:60px 2px;rotate:2deg}75%{translate:-30px 0;rotate:-1deg}}
+@keyframes sg-glow{0%,100%{scale:1;filter:brightness(1)}50%{scale:1.18;filter:brightness(1.25) drop-shadow(0 0 18px #ffd23f)}}
+@keyframes sg-spin{from{rotate:0deg}to{rotate:360deg}}
+@keyframes sg-twinkle{0%,100%{scale:1;rotate:0deg;filter:brightness(1)}30%{scale:1.2;rotate:12deg;filter:brightness(1.3) drop-shadow(0 0 14px #fff)}60%{scale:.92;rotate:-10deg}}
+@keyframes sg-launch{0%{translate:0 0;scale:1}35%{translate:0 8px;scale:1 .94}100%{translate:0 -260px;scale:.7;opacity:.2}}
+@keyframes sg-bloom{0%,100%{scale:1}35%{scale:1.2 1.2}60%{scale:.95 1.05}}
+@keyframes sg-wave{0%,100%{rotate:0deg}20%{rotate:-18deg}40%{rotate:14deg}60%{rotate:-16deg}80%{rotate:10deg}}
+@keyframes sg-hop{0%,100%{translate:0 0}25%{translate:30px -80px;rotate:-10deg}50%{translate:70px -30px;rotate:8deg}75%{translate:30px -60px}}
+@keyframes sg-peck{0%,100%{rotate:0deg;translate:0 0}40%{rotate:22deg;translate:8px 12px}}
+body.reduce .fr-wolf[data-obj],body.calm .fr-wolf[data-obj]{animation:none!important}
+.buddy{position:absolute;width:150px;z-index:4;pointer-events:none;filter:drop-shadow(0 6px 6px #0004)}
+.buddy.hop{animation:ms-hop .7s}.buddy.oops{animation:ms-shake .4s}
+.nj-buddy{left:24px;bottom:20px}.as-buddy{right:24px;bottom:14px}
+.nj-score{position:absolute;left:24px;top:100px;z-index:6;background:#fff7e0ee;border:5px solid #e8a21c;border-radius:22px;padding:6px 26px;font:700 56px "Readex Pro";color:#3a1d08;box-shadow:0 5px 0 #b9760b}
+.g-assemble .asmx2-hear{font-size:28px;padding:12px 26px;min-height:68px;background:#ffd23f;border:4px solid #e8a21c;border-radius:22px}
+/* shared win screen: big repeat button with a celebrating duck */
+.again{font-size:40px!important;padding:14px 48px!important;border-radius:30px!important;box-shadow:0 7px 0 #b9760b;animation:again-pulse 1.2s ease-in-out infinite}
+.again::before{content:'';position:absolute;left:50%;top:-150px;margin-left:-70px;width:140px;height:140px;background:url(assets/parts/duck_happy.webp) center/contain no-repeat;animation:ms-hop .9s ease-in-out infinite;pointer-events:none}
+@keyframes again-pulse{50%{transform:translateX(-50%) scale(1.06)}}
+.ms-bar .again{animation:none}.ms-bar .again::before{display:none}
+body.calm .again,body.reduce .again,body.calm .again::before,body.reduce .again::before{animation:none}
+
+.fr-wolf[data-obj=shams][data-pose=rise]{animation:sg-sunrise 2.8s ease-out}
+@keyframes sg-sunrise{0%{translate:0 150px;scale:.7;filter:brightness(.8) saturate(.8)}55%{translate:0 -50px;scale:1.15;filter:brightness(1.2)}100%{translate:0 0;scale:1;filter:none}}
+.fr-scene.sg-dawn::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(to top,rgba(255,130,50,.55),rgba(255,200,120,.28) 55%,rgba(255,255,255,0));animation:sg-dawn 3s ease-out forwards}
+@keyframes sg-dawn{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.fr-wolf[data-obj=sayyara][data-pose=rise]{animation:sg-roll 2.4s ease-in-out}
+@keyframes sg-roll{0%{translate:-80px 0}50%{translate:120px 0}100%{translate:0 0}}
+.fr-wolf[data-obj=usfur][data-pose=rise],.fr-wolf[data-obj=hudhud][data-pose=rise]{animation:sg-fly 1.5s ease-in-out}
+@keyframes sg-fly{0%{translate:-60px 40px}35%{translate:20px -110px}70%{translate:60px -60px}100%{translate:0 0}}
+body.reduce .fr-scene.sg-dawn::after,body.calm .fr-scene.sg-dawn::after{animation:none;opacity:0}
+
+/* shared celebration screen */
+.hidden-again{opacity:0!important;pointer-events:none!important}
+.celebrate{position:absolute;inset:0;z-index:30;background:radial-gradient(circle,#fff7e0ee 0,#ffe29aee 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;animation:cel-in .4s}
+@keyframes cel-in{from{opacity:0;transform:scale(.92)}}
+.cel-duck{width:300px;animation:ms-hop 1s ease-in-out infinite;filter:drop-shadow(0 10px 8px #0004)}
+.cel-t{font:700 76px "Readex Pro";color:#3a1d08;text-shadow:0 3px 0 #fff}
+.cel-b{display:flex;gap:28px;margin-top:10px}
+.cel-b .btn{font-size:48px;padding:18px 60px;min-height:100px;border-radius:34px;border:5px solid #e8a21c;background:#ffd23f;box-shadow:0 8px 0 #b9760b}
+.cel-b .cel-home{background:#fff7e0}
+.cel-stars{position:absolute;left:50%;top:42%;width:0;height:0}
+.cel-stars i{position:absolute;width:26px;height:26px;margin:-13px;background:#ffcf3a;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%);animation:cel-star 1.6s ease-out infinite;animation-delay:calc(var(--d)*.25s)}
+@keyframes cel-star{0%{transform:rotate(var(--a)) translateY(0) scale(.3);opacity:1}100%{transform:rotate(var(--a)) translateY(-330px) scale(1.2);opacity:0}}
+body.calm .cel-duck,body.reduce .cel-duck,body.calm .cel-stars i,body.reduce .cel-stars i{animation:none}
+
+.g-sand .sd-modes .btn{font-size:34px!important;padding:12px 34px!important;min-height:78px;border-radius:24px;border:4px solid #e8a21c}
+.g-sand .sd-modes{gap:24px}
+.g-sand .sd-modes .btn.on,.g-sand .sd-modes .btn.sel{background:#ffd23f}
+.g-sand .sd-cv{top:130px!important;height:400px!important}
+
+.asm-lv{position:absolute;right:24px;top:100px;z-index:6;background:#fff7e0ee;border:5px solid #e8a21c;border-radius:22px;padding:6px 24px;font:700 34px "Readex Pro";color:#3a1d08}
+.g-assemble .asmx2-card{z-index:2}
+
+/* per-object particle effects (friend.js fxBurst) */
+.fx{position:absolute;pointer-events:none;z-index:6;opacity:0;animation:fx-go 1.5s ease-out forwards}
+@keyframes fx-go{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1.1)}}
+.fx-dot,.fx-bubble,.fx-puff{border-radius:50%}
+.fx-bubble{background:radial-gradient(circle at 35% 30%,#fff,#d8f2ff 55%,#9fd8ff)!important;border:2px solid #ffffffaa;box-shadow:inset 0 0 6px #fff}
+.fx-puff{filter:blur(2px)}
+.fx-star{clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%)}
+.fx-petal{border-radius:50% 0 50% 0}
+.fx-feather{border-radius:50% 0;height:8px!important;width:22px!important}
+.fx-flame{border-radius:50% 50% 50% 50%/30% 30% 70% 70%;filter:blur(1px)}
+.fx-ray{border-radius:6px;transform-origin:50% 100%;opacity:0;animation:fx-ray 1.4s ease-out forwards;--dx:0px;--dy:0px}
+@keyframes fx-ray{0%{opacity:0;transform:rotate(var(--rot)) translateY(-40px) scaleY(.2)}25%{opacity:.9}100%{opacity:0;transform:rotate(var(--rot)) translateY(-120px) scaleY(1.2)}}
+body.reduce .fx,body.calm .fx{display:none}
+
+.cel-row{display:flex;align-items:flex-end;gap:40px}
+.cel-pilot{height:300px;filter:drop-shadow(0 10px 8px #0004)}
+.cel-duck{width:240px!important}
+/* assemble: wooden table feel, free puzzle (no fixed assembly spot) */
+.g-assemble .asmx2-card{background:linear-gradient(#fffaf0,#fff0cf);box-shadow:0 10px 0 #b9760b55,0 14px 18px #0004}
+.g-assemble .asmx2-play{background:radial-gradient(ellipse at 50% 55%,#ffffff55,transparent 70%)}
+.fmx-cell{justify-content:space-evenly!important;padding:14px 12px!important}
+.fmx-pic img,.fmx-cell .pic{max-height:48%}
+.sh-box{width:320px!important;height:150px!important}
+.sh-box-n{font-size:44px!important;bottom:6px!important}
+.stb-pshadow{position:absolute;border-radius:50%;background:radial-gradient(ellipse,#0006,#0000 70%);pointer-events:none;z-index:3}
+
+/* animal signature motions (pose swap plus body motion) */
+.fr-wolf[data-obj=lion],.fr-wolf[data-obj=wolf],.fr-wolf[data-obj=bear],.fr-wolf[data-obj=fox],.fr-wolf[data-obj=horse],.fr-wolf[data-obj=sheep],.fr-wolf[data-obj=camel],.fr-wolf[data-obj=croc],.fr-wolf[data-obj=peacock],.fr-wolf[data-obj=deer],.fr-wolf[data-obj=frog]{transform-origin:50% 100%}
+.fr-wolf[data-obj=lion][data-pose=rise]{animation:an-roar 1.6s ease-in-out}
+.fr-wolf[data-obj=wolf][data-pose=howl]{animation:an-howl 1.6s ease-in-out}
+.fr-wolf[data-obj=bear][data-pose=rise]{animation:an-stand 1.6s ease-in-out}
+.fr-wolf[data-obj=fox][data-pose=rise]{animation:an-leap 1.2s ease-out}.fr-wolf[data-obj=fox][data-pose=sniff]{animation:an-dig .5s ease-in-out 3}
+.fr-wolf[data-obj=horse][data-pose=rise]{animation:an-rear 1.5s ease-in-out}.fr-wolf[data-obj=horse][data-pose=sniff]{animation:an-dig .35s ease-in-out 4}
+.fr-wolf[data-obj=sheep][data-pose=rise]{animation:an-boing .5s ease-out 3}
+.fr-wolf[data-obj=camel][data-pose=rise]{animation:an-sway 1.6s ease-in-out}.fr-wolf[data-obj=camel][data-pose=sit]{animation:an-kneel 1.2s ease-out forwards}
+.fr-wolf[data-obj=croc][data-pose=rise]{animation:an-snap .25s ease-in-out 5}
+.fr-wolf[data-obj=peacock][data-pose=rise]{animation:an-fan 1.6s ease-in-out}
+.fr-wolf[data-obj=deer][data-pose=rise]{animation:an-leap 1.3s ease-out}
+.fr-wolf[data-obj=frog][data-pose=rise]{animation:an-hops 1.4s ease-out}
+@keyframes an-roar{0%{scale:1}25%{scale:1.05 .95;translate:0 4px}45%{scale:1.14 1.14;rotate:-4deg}60%{scale:1.1;rotate:3deg}100%{scale:1;rotate:0deg;translate:0 0}}
+@keyframes an-howl{0%{rotate:0deg}30%{rotate:-10deg;scale:1.05}70%{rotate:-8deg;scale:1.08}100%{rotate:0deg;scale:1}}
+@keyframes an-stand{0%{scale:1}40%,70%{scale:1.1 1.18;rotate:-3deg}100%{scale:1}}
+@keyframes an-leap{0%{translate:0 0}40%{translate:40px -90px;rotate:-8deg}100%{translate:0 0;rotate:0deg}}
+@keyframes an-dig{0%,100%{rotate:0deg;translate:0 0}50%{rotate:6deg;translate:6px 8px}}
+@keyframes an-rear{0%{rotate:0deg}30%,60%{rotate:-14deg;translate:-6px 0}100%{rotate:0deg}}
+@keyframes an-boing{0%,100%{translate:0 0;scale:1}50%{translate:0 -50px;scale:.95 1.08}}
+@keyframes an-sway{0%,100%{rotate:0deg}30%{rotate:4deg}70%{rotate:-4deg}}
+@keyframes an-kneel{0%{scale:1}100%{scale:1 .92}}
+@keyframes an-snap{0%,100%{rotate:0deg}50%{rotate:-4deg;scale:1.05 .96}}
+@keyframes an-fan{0%{scale:1;filter:brightness(1)}40%,70%{scale:1.2 1.2;filter:brightness(1.18) drop-shadow(0 0 16px #6fe0ff)}100%{scale:1;filter:none}}
+@keyframes an-hops{0%{translate:0 0}20%{translate:30px -70px}40%{translate:60px 0}60%{translate:90px -70px}80%{translate:60px 0}100%{translate:0 0}}
+.fx-ring{border-radius:50%;background:transparent!important;border:5px solid #ffd23f;animation-name:fx-ring!important;width:60px!important;height:60px!important}
+@keyframes fx-ring{0%{opacity:.9;transform:translate(0,0) scale(.3)}100%{opacity:0;transform:translate(0,-30px) scale(3.2)}}
+/* ground contact shadow under the station character (soft ellipse at the feet; shrinks while lifted/dragged) */
+.stb .fr-an .fr-wolf{position:relative;z-index:1}
+.stb .fr-an::after{content:"";position:absolute;left:50%;bottom:-4px;width:66%;height:20px;translate:-50% 0;background:radial-gradient(ellipse at center,#0008 0,#0004 45%,#0000 72%);z-index:0;pointer-events:none;transition:opacity .2s,width .2s}
+.stb .fr-an.lift::after{opacity:.35;width:44%}
+body.reduce .stb .fr-an::after{transition:none}
+/* object signature motions (CSS only, existing frames): moon pulse, book page-flip squeeze, lemon squeeze, pomegranate roll, banana wiggle, lantern flicker, washing-machine shake */
+.fr-wolf[data-obj=qamar][data-pose=rise],.fr-wolf[data-obj=qamar][data-pose=sniff]{animation:ob-pulse 1.8s ease-in-out}
+.fr-wolf[data-obj=kitab][data-pose=rise],.fr-wolf[data-obj=kitab][data-pose=sniff]{animation:ob-flip 1.6s ease-in-out}
+.fr-wolf[data-obj=laymun][data-pose=rise],.fr-wolf[data-obj=laymun][data-pose=sniff]{animation:ob-squeeze 1.4s ease-in-out}
+.fr-wolf[data-obj=rumman][data-pose=rise],.fr-wolf[data-obj=rumman][data-pose=sniff]{animation:ob-roll 1.6s ease-in-out}
+.fr-wolf[data-obj=mawza][data-pose=rise],.fr-wolf[data-obj=mawza][data-pose=sniff]{animation:ob-wiggle 1.4s ease-in-out}
+.fr-wolf[data-obj=fanus][data-pose=rise],.fr-wolf[data-obj=fanus][data-pose=sniff]{animation:ob-flicker 1.8s linear}
+.fr-wolf[data-obj=ghassala][data-pose=rise],.fr-wolf[data-obj=ghassala][data-pose=sniff]{animation:ob-shake 1.6s linear}
+@keyframes ob-pulse{0%,100%{scale:1;filter:brightness(1)}30%,70%{scale:1.1 1.1;filter:brightness(1.25) drop-shadow(0 0 22px #fff7b0)}}
+@keyframes ob-flip{0%,100%{scale:1 1}25%{scale:.15 1}50%{scale:1 1}75%{scale:.15 1}}
+@keyframes ob-squeeze{0%,100%{scale:1 1}25%{scale:1.2 .8}50%{scale:.85 1.18}75%{scale:1.12 .9}}
+@keyframes ob-roll{0%,100%{rotate:0deg;translate:0 0}30%{rotate:-14deg;translate:-14px 0}70%{rotate:14deg;translate:14px 0}}
+@keyframes ob-wiggle{0%,100%{rotate:0deg}15%{rotate:-9deg}35%{rotate:9deg}55%{rotate:-6deg}75%{rotate:6deg}}
+@keyframes ob-flicker{0%,100%{filter:brightness(1)}10%{filter:brightness(1.4) drop-shadow(0 0 20px #ffb347)}20%{filter:brightness(.85)}35%{filter:brightness(1.5) drop-shadow(0 0 26px #ffcf6b)}55%{filter:brightness(.9)}75%{filter:brightness(1.35) drop-shadow(0 0 20px #ffb347)}}
+@keyframes ob-shake{0%,100%{translate:0 0;rotate:0deg}10%,30%,50%,70%,90%{translate:-5px 0;rotate:-2deg}20%,40%,60%,80%{translate:5px 0;rotate:2deg}}
+.hint-pilot{position:absolute;z-index:40;pointer-events:none;filter:drop-shadow(0 8px 6px #0004)}
+.hint-arrow{position:absolute;z-index:41;margin-left:-30px;width:60px;text-align:center;font-size:64px;line-height:1;color:#ff8a1f;text-shadow:0 4px 0 #fff,0 0 12px #ffd23f;pointer-events:none;animation:hint-bob .6s ease-in-out infinite}
+@keyframes hint-bob{50%{transform:translateY(14px)}}
+/* tap hint: ring and short line on the character until its first tap; only after the arrival sequence (signs shown) */
+.fr-scene:has(.stb-hang.show) .fr-an.hintTap::before{content:attr(data-tip);position:absolute;left:50%;top:-34px;translate:-50% 0;white-space:nowrap;background:#fff8dcee;color:#5a3a12;border:2px solid #e7b54a;border-radius:14px;padding:3px 12px;font-weight:700;font-size:17px;line-height:1.3;font-family:inherit;z-index:6;pointer-events:none;animation:tapTip 1.6s ease-in-out infinite}
+.fr-scene:has(.stb-hang.show) .fr-an.hintTap.dragging::before,.fr-scene:has(.stb-hang.show) .fr-an.hintTap.lift::before{display:none}
+@keyframes tapTip{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+body.reduce .fr-an.hintTap::before{animation:none}
+/* phone landscape: stage is scaled to ~0.5, so header buttons need ~88 stage px to be about 44 px on screen */
+@media (max-height:480px),(max-width:940px){.iconbtn{width:88px;height:88px;border-radius:44px}.hdr{height:92px;gap:10px;padding:0 14px}.ico{width:48px;height:48px}.ttl{font-size:44px}}
+/* shoot: letters appear fully on screen (fade in at the right edge) */
+.sh-let{right:12px!important;opacity:0;animation-name:fl,shin!important}
+@keyframes shin{to{opacity:1}}
+.stb-pilot[data-nf]{transform:translate(-50%,-100%)}
+.fr-z{pointer-events:none} /* zones are only drop targets by geometry; they must not swallow taps meant for the character */
+.g-colour .g-prompt{pointer-events:none}
+
+/* pilot reactions (shoot, passengers): small hop on a right answer, gentle sway on a wrong one; poses come from the approved pilot set (pk1 thumbs-up, pp1 surprised) */
+.r-hop{animation:rhop .55s ease-out}@keyframes rhop{30%{transform:translateY(-16px)}60%{transform:translateY(0)}78%{transform:translateY(-5px)}}
+.r-sway{animation:rsway .5s ease-in-out}@keyframes rsway{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.sh-pilot.r-hop,.sh-pilot.r-sway{transform-origin:50% 100%}
+body.reduce .r-hop,body.reduce .r-sway{animation:none}
+/* assemble: workbench mat + staggered pop-in; decoration only, shows no answer and fixes no place */
+.g-assemble::before{content:'';position:absolute;left:36px;right:36px;top:150px;bottom:92px;border-radius:40px;background:repeating-linear-gradient(90deg,#d6a35f2e 0 120px,#a8692c26 120px 123px),#fff1cf40;border:4px solid #e8a21c55;box-shadow:inset 0 0 40px #8a551d33;pointer-events:none;z-index:1}
+.g-assemble .asmx2-card{animation:cardpop .5s backwards}.g-assemble .asmx2-card:nth-child(2){animation-delay:.12s}.g-assemble .asmx2-card:nth-child(3){animation-delay:.24s}.g-assemble .asmx2-card:nth-child(4){animation-delay:.36s}
+@keyframes cardpop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+body.reduce .g-assemble .asmx2-card{animation:none}
+.pdet{font-family:inherit;margin-top:6px}.pdet summary{cursor:pointer;font-weight:700;font-size:18px;line-height:1.4;font-family:inherit;color:#7a4a00;padding:6px 0}.pdet .trow{font-family:inherit;font-size:17px}.pdet .stat{font-family:inherit;font-size:16px;color:#6b5a3a}
+.pdet .btn{font-size:18px;padding:4px 14px;min-height:0}
+
+/* per-station zone choreography (CSS only, existing frames): data-zone is set on the character while a zone action runs; stream = drinking/eating place, forest = resting place */
+.fr-wolf[data-obj=wolf][data-zone=stream]{animation:zc-lap .35s ease-in-out 6}.fr-wolf[data-obj=wolf][data-zone=forest]{animation:zc-circle 1.8s ease-in-out}
+.fr-wolf[data-obj=bear][data-zone=stream]{animation:zc-scoop .55s ease-in-out 4}.fr-wolf[data-obj=bear][data-zone=forest]{animation:zc-scratch .6s ease-in-out 3}
+.fr-wolf[data-obj=fox][data-zone=stream]{animation:zc-lap .25s ease-in-out 8}.fr-wolf[data-obj=fox][data-zone=forest]{animation:zc-curl 1.8s ease-in-out forwards}
+.fr-wolf[data-obj=horse][data-zone=stream]{animation:zc-bow 1.1s ease-in-out 2}.fr-wolf[data-obj=horse][data-zone=forest]{animation:zc-mane .2s ease-in-out 8}
+.fr-wolf[data-obj=sheep][data-zone=stream]{animation:zc-nibble .28s ease-in-out 8}.fr-wolf[data-obj=sheep][data-zone=forest]{animation:zc-lie 1.8s ease-in-out forwards}
+.fr-wolf[data-obj=camel][data-zone=stream]{animation:zc-bow 1.7s ease-in-out}.fr-wolf[data-obj=camel][data-zone=forest]{animation:an-kneel 1.2s ease-out forwards}
+.fr-wolf[data-obj=croc][data-zone=stream]{animation:zc-jaw .3s ease-in-out 5}.fr-wolf[data-obj=croc][data-zone=forest]{animation:zc-float 1.4s ease-in-out 2}
+.fr-wolf[data-obj=peacock][data-zone=stream]{animation:zc-peck .32s ease-in-out 6}.fr-wolf[data-obj=peacock][data-zone=forest]{animation:zc-strut 1.4s ease-in-out}
+.fr-wolf[data-obj=deer][data-zone=stream]{animation:zc-bow 1.6s ease-in-out}.fr-wolf[data-obj=deer][data-zone=forest]{animation:zc-alert .5s ease-in-out 3}
+.fr-wolf[data-obj=frog][data-zone=stream]{animation:zc-splash .55s ease-in-out 3}.fr-wolf[data-obj=frog][data-zone=forest]{animation:zc-puff .45s ease-in-out 4}
+@keyframes zc-lap{0%,100%{rotate:0deg;translate:0 0}50%{rotate:5deg;translate:3px 6px}}
+@keyframes zc-circle{0%{rotate:0deg}25%{rotate:-6deg;translate:-10px 0}50%{rotate:6deg;translate:10px 0}75%{rotate:-3deg}100%{rotate:0deg;scale:1 .94;translate:0 0}}
+@keyframes zc-scoop{0%,100%{rotate:0deg;translate:0 0}50%{rotate:7deg;translate:6px 12px}}
+@keyframes zc-scratch{0%,100%{rotate:0deg}50%{rotate:-5deg;scale:1.03 .98}}
+@keyframes zc-curl{0%{rotate:0deg;scale:1}60%,100%{rotate:-3deg;scale:1 .92;translate:0 4px}}
+@keyframes zc-bow{0%,100%{rotate:0deg;translate:0 0}45%,70%{rotate:8deg;translate:8px 10px}}
+@keyframes zc-mane{0%,100%{rotate:0deg}50%{rotate:3deg}}
+@keyframes zc-nibble{0%,100%{translate:0 0}50%{translate:4px 6px}}
+@keyframes zc-lie{0%{scale:1}60%,100%{scale:1.05 .88;translate:0 8px}}
+@keyframes zc-jaw{0%,100%{rotate:0deg}50%{rotate:-6deg;scale:1.06 .95}}
+@keyframes zc-float{0%,100%{translate:0 0}50%{translate:0 -5px;rotate:1deg}}
+@keyframes zc-peck{0%,100%{translate:0 0;rotate:0deg}50%{translate:6px 10px;rotate:5deg}}
+@keyframes zc-strut{0%,100%{rotate:0deg;translate:0 0}25%{rotate:-5deg;translate:-12px 0}75%{rotate:5deg;translate:12px 0}}
+@keyframes zc-alert{0%,100%{rotate:0deg;translate:0 0}50%{rotate:-3deg;translate:0 -6px}}
+@keyframes zc-splash{0%,100%{translate:0 0;scale:1}35%{translate:0 -40px;scale:.92 1.12}70%{translate:0 0;scale:1.12 .86}}
+@keyframes zc-puff{0%,100%{scale:1}50%{scale:1.14 1.16}}
+body.reduce .fr-wolf[data-zone]{animation:none!important}
+/* per-zone variants for the object friends (CSS only, existing frames and audio): stream and forest zones differ from the cave signature */
+.fr-wolf[data-obj=qamar][data-zone=stream]{animation:zc-float 1.2s ease-in-out 2}.fr-wolf[data-obj=qamar][data-zone=forest]{animation:zc-dim 1.8s ease-in-out}
+.fr-wolf[data-obj=kitab][data-zone=stream]{animation:zc-bow 1.1s ease-in-out 2}.fr-wolf[data-obj=kitab][data-zone=forest]{animation:zc-flap .3s ease-in-out 6}
+.fr-wolf[data-obj=laymun][data-zone=stream]{animation:zc-bounce .5s ease-in-out 3}.fr-wolf[data-obj=laymun][data-zone=forest]{animation:zc-spin 1.4s ease-in-out}
+.fr-wolf[data-obj=rumman][data-zone=stream]{animation:zc-bounce .6s ease-in-out 3}.fr-wolf[data-obj=rumman][data-zone=forest]{animation:zc-spin 1.6s linear}
+.fr-wolf[data-obj=mawza][data-zone=stream]{animation:zc-lap .35s ease-in-out 6}.fr-wolf[data-obj=mawza][data-zone=forest]{animation:zc-sway 1.6s ease-in-out}
+.fr-wolf[data-obj=fanus][data-zone=stream]{animation:zc-sway 1.8s ease-in-out}.fr-wolf[data-obj=fanus][data-zone=forest]{animation:zc-dim 1.8s ease-in-out}
+.fr-wolf[data-obj=ghassala][data-zone=stream]{animation:zc-bounce .35s ease-in-out 6}.fr-wolf[data-obj=ghassala][data-zone=forest]{animation:zc-spin 1.2s linear}
+.fr-wolf[data-obj=sarukh][data-zone=stream]{animation:zc-float 1s ease-in-out 3}.fr-wolf[data-obj=sarukh][data-zone=forest]{animation:zc-shiver .15s linear 10}
+.fr-wolf[data-obj=sayyara][data-zone=stream]{animation:zc-shiver .12s linear 12}.fr-wolf[data-obj=sayyara][data-zone=forest]{animation:zc-bow 1.2s ease-in-out 2}
+.fr-wolf[data-obj=shams][data-zone=stream]{animation:zc-dim 1.6s ease-in-out}.fr-wolf[data-obj=shams][data-zone=forest]{animation:zc-spin 3s linear}
+.fr-wolf[data-obj=usfur][data-zone=stream]{animation:zc-peck .3s ease-in-out 6}.fr-wolf[data-obj=usfur][data-zone=forest]{animation:zc-flap .25s ease-in-out 8}
+.fr-wolf[data-obj=hudhud][data-zone=stream]{animation:zc-peck .35s ease-in-out 5}.fr-wolf[data-obj=hudhud][data-zone=forest]{animation:zc-strut 1.4s ease-in-out}
+.fr-wolf[data-obj=najma][data-zone=stream]{animation:zc-float 1.2s ease-in-out 2}.fr-wolf[data-obj=najma][data-zone=forest]{animation:zc-spin 2s ease-in-out}
+.fr-wolf[data-obj=warda][data-zone=stream]{animation:zc-sway 1.6s ease-in-out}.fr-wolf[data-obj=warda][data-zone=forest]{animation:zc-puff .6s ease-in-out 3}
+.fr-wolf[data-obj=yad][data-zone=stream]{animation:zc-wave .4s ease-in-out 5}.fr-wolf[data-obj=yad][data-zone=forest]{animation:zc-flap .3s ease-in-out 6}
+.fr-wolf[data-obj=zahra][data-zone=stream]{animation:zc-sway 1.6s ease-in-out}.fr-wolf[data-obj=zahra][data-zone=forest]{animation:zc-puff .6s ease-in-out 3}
+@keyframes zc-dim{0%,100%{filter:brightness(1)}40%,70%{filter:brightness(.7)}}
+@keyframes zc-flap{0%,100%{scale:1 1}50%{scale:.75 1.05;rotate:-3deg}}
+@keyframes zc-bounce{0%,100%{translate:0 0;scale:1}40%{translate:0 -28px;scale:.95 1.06}75%{translate:0 0;scale:1.08 .92}}
+@keyframes zc-spin{0%{rotate:0deg}100%{rotate:360deg}}
+@keyframes zc-sway{0%,100%{rotate:0deg}30%{rotate:-8deg}70%{rotate:8deg}}
+@keyframes zc-shiver{0%,100%{translate:0 0}50%{translate:3px 0}}
+@keyframes zc-wave{0%,100%{rotate:0deg}50%{rotate:14deg}}
+.stb .fr-say{z-index:9}
+/* natural-pose sequences: the horse gallops across its spot while the gallop frames alternate */
+.fr-wolf[data-obj=horse][data-pose=seq]{animation:zc-run 1.7s ease-in-out}
+@keyframes zc-run{0%{translate:-110px 0}50%{translate:-35px -6px}100%{translate:-80px 0}}
+.fr-wolf[data-obj=peacock][data-pose=seq]{animation:zc-fan 2.2s ease-in-out}
+@keyframes zc-fan{0%{scale:.6;transform-origin:50% 100%}20%{scale:1}85%{scale:1.03}100%{scale:1}}
+.fr-wolf[data-obj=lion][data-pose=seq]{transform-origin:50% 100%;animation:zc-roar 2.3s ease-in-out}
+@keyframes zc-roar{0%,100%{scale:1;translate:-30px 0}25%,75%{scale:1.05;translate:-30px 0}}
+.fr-wolf[data-obj=sarukh][data-pose=seq]{animation:sg-launch 1.9s ease-in}
+.fr-wolf[data-obj=fox][data-pose=seq],.fr-wolf[data-obj=sheep][data-pose=seq],.fr-wolf[data-obj=deer][data-pose=seq],.fr-wolf[data-obj=frog][data-pose=seq]{animation:zc-hop .45s ease-out infinite alternate}
+@keyframes zc-hop{0%{translate:0 0}100%{translate:0 -34px}}
+.fr-wolf[data-obj=usfur][data-pose=seq],.fr-wolf[data-obj=hudhud][data-pose=seq]{animation:zc-fly .55s ease-in-out infinite alternate}
+@keyframes zc-fly{0%{translate:0 0}100%{translate:0 -46px}}
+.fr-wolf[data-obj=bear][data-pose=seq],.fr-wolf[data-obj=croc][data-pose=seq]{transform-origin:50% 100%;animation:zc-roar 1.8s ease-in-out}
+.fr-wolf[data-obj=wolf][data-pose=seq]{animation:zc-wolfrun 1.95s ease-in-out}
+@keyframes zc-wolfrun{0%{translate:-90px 0}35%{translate:-20px -4px}100%{translate:-20px 0}}
+
+/* phone landscape (stage scaled to ~0.5): game controls must still be >= 44 screen px, the same way .iconbtn is enlarged above.
+   Measured before: .fm-model 33, .asmx2-hear 41, .sd .sel 40, .sw 43 screen px. */
+@media (max-height:480px),(max-width:940px){
+  #view .gbox .btn{min-height:88px;min-width:88px;font-size:30px;padding:0 22px}
+  #view .gbox .sw{width:88px;height:88px}
+}
