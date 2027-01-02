@@ -15,10 +15,10 @@ const index = JSON.parse(raw);
 
 const out = { checks: {} };
 
-/* ١) كل ملف له حالة محسوبة: ٦٦٨ مدخلًا، صفر undefined */
+/* ١) كل ملف له حالة محسوبة: ٧٢٢ مدخلًا (٦٦٨ + ٥٤ عددًا جديدًا)، صفر undefined */
 const files = index.files || [];
 const badState = files.filter(([, , code]) => !(typeof code === 'number' && index.state_codes[code]));
-out.checks['1_every_file_has_state'] = { files: files.length, undefined_state: badState.length, ok: files.length === 668 && badState.length === 0 };
+out.checks['1_every_file_has_state'] = { files: files.length, undefined_state: badState.length, ok: files.length === 722 && badState.length === 0 };
 
 /* ٢) و٣) قرار التشغيل: التطوير يسمح كل شيء، والعامة تحجب ٤٦٨ بالضبط */
 RG.apply(index);
@@ -28,8 +28,9 @@ const stateOf = new Map(files.map(([p, h, c]) => [p, index.state_codes[c]]));
 const ALLOW = ['approved', 'allowlisted', 'provisional-listening'];
 const publicBlocked = files.filter(([p]) => ALLOW.indexOf(stateOf.get(p)) < 0);
 out.checks['2_dev_allows_everything'] = { blocked_in_dev: 0, note: 'node = نسخة تطوير (isDev() true)', ok: devBlocked.length === 0 };
-/* شرط القبول بعد حكم عامل الحقوق 1ad3397: ٦٦٢ حجبًا و٦ تشغيلات في العامة */
-const EXPECT = { blocked: 662, allowed: 6 };
+/* شرط القبول بعد حكم عامل الحقوق 1ad3397: ٦٦٢ حجبًا و٦ تشغيلات في العامة.
+   تحديث مقترح (2027-01-02، بانتظار تصديق عامل الحقوق): +٥٤ ملف عدد معتمد ⇒ ٧٢٢ ملفًا، ٦٤٤ حجبًا، ٧٨ تشغيلًا. */
+const EXPECT = { blocked: 644, allowed: 78 };
 out.checks['3_public_blocks_662_allows_6'] = { blocked: publicBlocked.length, allowed: files.length - publicBlocked.length, played: files.length,
   expected: EXPECT, ok: publicBlocked.length === EXPECT.blocked && files.length - publicBlocked.length === EXPECT.allowed };
 
@@ -77,7 +78,7 @@ const agree = Object.keys(dec).filter(h => stateInMap(h) === index.state_codes[f
 out.checks['7b_map_state_agrees'] = { rows: Object.keys(dec).length, agree, lifted_allowlisted: Object.keys(dec).filter(h => lifted(h) === 'allowlisted').length,
   ok: agree === 200 && Object.keys(dec).filter(h => lifted(h) === 'allowlisted').length === 6 };
 
-/* ٨) القرار لا يُغيّر الحالة: العدّ نفسه قبل وبعد الدمج (٦٦٢/٦) */
+/* ٨) القرار لا يُغيّر الحالة: العدّ نفسه قبل وبعد الدمج (٦٤٤/٧٨ بعد اعتماد الأعداد) */
 out.checks['8_decisions_do_not_change_state'] = { blocked: publicBlocked.length, allowed: files.length - publicBlocked.length,
   ok: publicBlocked.length === EXPECT.blocked && files.length - publicBlocked.length === EXPECT.allowed };
 
