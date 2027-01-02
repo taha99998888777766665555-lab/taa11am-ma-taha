@@ -1,0 +1,21 @@
+{
+  "unit": "wheel-motion",
+  "branch": "dev/wheel-motion",
+  "base_commit": "a7618c70a1b36b655b2392b9d449f00fdcdc6194",
+  "esbuild": "0.28.2",
+  "ran_at": "2026-12-31T00:17:00+03:00",
+  "node_test": { "file": "tests/test-wheel-motion.mjs", "checks": 2704, "passed": 2704, "failed": 0, "data": "bayt-games/data/wheel (28 letters, 63 questions)" },
+  "browser_test": {
+    "driver": "chrome headless, real click on #spin, angle read from the wheel's --th variable",
+    "checks": 21, "passed": 21, "failed": 0,
+    "sizes": ["1366x768", "1024x768", "390x844"],
+    "peak_speed_at_ms": { "desktop": 1019, "tablet": 713, "phone": 1276 },
+    "rest_angle_offset_from_sector_centre_deg": { "desktop": 0, "tablet": 0, "phone": 0 },
+    "rest_angle_deg": { "desktop": 2268, "tablet": 2376, "phone": 2376 }
+  },
+  "baseline_same_harness": { "checks": 21, "passed": 18, "failed": 3, "failing": "powered-first-then-long-slowdown at all three sizes", "peak_speed_at_ms": { "desktop": 2157, "tablet": 2282, "phone": 2015 } },
+  "build": {
+    "esm":  { "bytes": 91810, "sha256": "daebcfcc8ac0978badd189da1947730d5f092ab617f3708694ba7c448b40a11b" },
+    "iife": { "bytes": 96615, "sha256": "0b8432f3b164d8ba9ca16d92eeec96054ef1b168081daa26f66db67882106e66" }
+  }
+}
