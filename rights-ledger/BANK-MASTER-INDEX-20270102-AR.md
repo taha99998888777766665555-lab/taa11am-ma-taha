@@ -66,3 +66,4 @@
 | P0-9 وP0-8: الاعتماد مقابل الترخيص، وسجل المصدر | `APPROVAL-VS-RIGHTS-ASSESSMENT-20270102-AR.md` + `SPEAKER-SOURCE-RECORD-SPEC-20270102-AR.md` + `SPEAKER-ATTESTATION-COVERAGE-20270102.csv` | منفَّذ — العدّ الرسمي بقي ٨٥ |
 | إيداع الحركة ونور v39 وحزمة إعادة الإنتاج | `MOTION-ASSETS-RIGHTS-20270102.csv` · `NOOR-V39-RIGHTS-CARD-20270102.md` · `voice-bank/reproducibility/` | منفَّذ ومسجَّل |
 | قرارات الصباح السبعة | `MORNING-DECISIONS-20270102-AR.md` | مدخل القرار |
+| قواعد جنس/جمع المعدودات التسعة + طلب تسجيل ٣٧ سطحًا + تصنيف فجوات الكلمات الـ٢٧٥ | `CONCEPT-BANK-RULES-20270102-AR.md` + `.csv` + `.json` · `CONCEPT-BANK-NUMERAL-FORMS-20270102.csv` · `CONCEPT-BANK-RECORDING-REQUEST-20270102.csv` · `CONCEPT-BANK-WORD-GAPS-20270102.csv` | منفَّذ (قياس وقواعد) — لا صوت ولا اعتماد ولا كود |
