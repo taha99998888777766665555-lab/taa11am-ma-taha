@@ -540,7 +540,7 @@ const polP=new Float32Array(POLN*3),polS=[];for(let i=0;i<POLN;i++){polS.push([r
 function updNature(now){clouds.rotation.y=now*0.004;const p=pathAt(sPos).p,y=roadH(sPos);for(let k=0;k<POLN;k++){const q=polS[k];const ang=q[0]+now*0.03*q[2];const r=U*(1.5+((k*37)%100)/100*7);polP[k*3]=p.x+Math.cos(ang)*r+Math.sin(now*0.6*q[2]+q[1])*U*0.3;polP[k*3+1]=y+U*(0.3+((k*53)%100)/100*2.6)+Math.sin(now*0.9*q[2]+q[1])*U*0.2;polP[k*3+2]=p.z+Math.sin(ang)*r;}pol.geometry.attributes.position.needsUpdate=true;}
 /* ---------- audio: same design as the submarine game (one sequential queue, existing recorded MP3 only) ---------- */
 const AR='٠١٢٣٤٥٦٧٨٩';const ar=n=>String(n).replace(/\d/g,d=>AR[+d]);
-const NUMF={};for(let i=1;i<=20;i++)NUMF[i]='audio/number_'+String(i).padStart(2,'0')+'.mp3';const PHR='audio/ahsant_ya_batal.mp3';
+const NUMF={};for(let i=1;i<=20;i++)NUMF[i]='../assets/audio/educational/numbers/number_'+String(i).padStart(2,'0')+'.mp3';const PHR='../assets/audio/educational/phrases/ahsant_ya_batal.mp3';
 let AC=null,muted=false,loading=null;const bufs={},missing={};const aLog=[];
 function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==='suspended'){try{AC.resume()}catch(e){}}if(AC&&!loading)loading=loadAll();return AC;}
 async function loadAll(){const list=[...Object.values(NUMF),PHR];await Promise.all(list.map(async f=>{try{const r=await fetch(f);if(!r.ok)throw 0;bufs[f]=await AC.decodeAudioData(await r.arrayBuffer());}catch(e){missing[f]=1;}}));}

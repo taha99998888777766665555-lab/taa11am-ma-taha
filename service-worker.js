@@ -3,13 +3,13 @@
    service-worker.js — دعم العمل دون إنترنت والتثبيت
 ========================================================= */
 
-const CACHE_VERSION = "taha-app-v80"; /* v80: حقوق التشغيل — rights-guard.js + audio-rights-index.json */
+const CACHE_VERSION = "taha-app-v81"; /* v81: أصوات الأعداد V3 (اعتماد المالك 340806116) */
 const CACHE_NAME = CACHE_VERSION;
 
 /* لعبة «مغامرة الفارس – تعلّم العد»: كاش مستقل لا يُمسح عند تحديث التطبيق (13 MB لا تُنزَّل من جديد
    مع كل إصدار). ملفاتها لا تدخل APP_SHELL ولا تُحمَّل عند التثبيت؛ تُخزَّن عند فتح اللعبة فقط.
    عند تغيير أي ملف في knight-counting/ يُرفع رقم KNIGHT_CACHE ويُعاد توليد knight-assets.js. */
-const KNIGHT_CACHE = "taha-knight-game-v3";
+const KNIGHT_CACHE = "taha-knight-game-v4";
 const KNIGHT_PATH = "/knight-counting/";
 /* «قافز المنصات»: كاش مستقل (QAFIZ_CACHE) لا يدخل APP_SHELL؛ يُملأ فقط بعد أن يفتح الطالب اللعبة متصلًا.
    عند تغيير أي ملف في qafiz-platformer/ يُرفع رقم QAFIZ_CACHE ويُعاد توليد qafiz-assets.js. */
