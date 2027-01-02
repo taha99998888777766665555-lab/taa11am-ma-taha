@@ -1,0 +1,34 @@
+﻿dupe_type,key,detail,items
+word_two_emojis,ثلج,الكلمة نفسها بإيموجي مختلف في بنكين,❄️|🧊
+word_two_emojis,جمل,الكلمة نفسها بإيموجي مختلف في بنكين,🐪|🐫
+word_two_emojis,حذاء,الكلمة نفسها بإيموجي مختلف في بنكين,👞|👟
+word_two_emojis,حصان,الكلمة نفسها بإيموجي مختلف في بنكين,🐎|🐴
+word_two_emojis,حوت,الكلمة نفسها بإيموجي مختلف في بنكين,🐋|🐳
+word_two_emojis,رجل,الكلمة نفسها بإيموجي مختلف في بنكين,👨|🧑
+word_two_emojis,طائرة,الكلمة نفسها بإيموجي مختلف في بنكين,✈️|🛩️
+word_two_emojis,كتاب,الكلمة نفسها بإيموجي مختلف في بنكين,📕|📘
+word_two_emojis,لحم,الكلمة نفسها بإيموجي مختلف في بنكين,🍖|🥩
+word_two_emojis,نجمة,الكلمة نفسها بإيموجي مختلف في بنكين,⭐|🌟
+word_two_emojis,نمر,الكلمة نفسها بإيموجي مختلف في بنكين,🐅|🐯
+word_two_emojis,هاتف,الكلمة نفسها بإيموجي مختلف في بنكين,☎️|📱
+same_text_two_levels,operation:العدد المفقود,النص نفسه على أكثر من مستوى/قيمة,add-5|sub-12
+same_text_two_levels,operation:مسائل متنوعة,النص نفسه على أكثر من مستوى/قيمة,add-8|sub-16
+same_text_two_levels,skill:صل كل صورة بالعدد المناسب,النص نفسه على أكثر من مستوى/قيمة,connectPictures|connectBaseTen
+audio_identical_bytes_global,4b5a928f4e8b30b163c689cad34773f7d322ecd10ac2e78fafdda6c36338672e,2 ملفًا بالبايت نفسه,assets/audio/educational/sentences/wbk4_s03_talaa-wanazala.mp3|source-audio/batch_12/003_audio_3.mp3
+audio_identical_bytes_global,aed96083385f8413b20ec90af6334863db0f97ef30656aaa1eca0472fd9e5c3b,2 ملفًا بالبايت نفسه,assets/audio/educational/sentences/wbk4_s04_fataha-waakhatha.mp3|source-audio/batch_12/004_audio_4.mp3
+audio_identical_bytes_global,8c8d219d36353f566abb46d6d140ed9e580c207327f457386bb28d39a99d9342,2 ملفًا بالبايت نفسه,assets/audio/educational/sentences/wbk4_s05_rakaa-wasajada.mp3|source-audio/batch_12/005_audio_5.mp3
+audio_identical_bytes_global,2ab9227687290249b099279d3e60a35b0ef80e6bab6b0abb67f9cb2c3f41cfc0,2 ملفًا بالبايت نفسه,assets/audio/educational/sentences/wbk4_s06_saqata-wanahada.mp3|source-audio/batch_12/006_audio_6.mp3
+audio_identical_bytes_global,f71735904721d2f54f0ff770d0019efe72e7a8dab97e84048913f4f4382c1069,2 ملفًا بالبايت نفسه,assets/audio/educational/sentences/wbk4_s07_tabakha-waakala.mp3|source-audio/batch_12/007_audio_7.mp3
+audio_identical_bytes_global,942dc87ca627d86ea4590e05455df6ec6511af9a7d609fa5a30b6f558a1144ee,2 ملفًا بالبايت نفسه,assets/audio/educational/sentences/wbk4_s08_sabaha-waghatasa.mp3|source-audio/batch_12/008_audio_8.mp3
+audio_identical_bytes_global,d70d64fc79632c01550b1f928c9e6c68a9dcd137d3ff67bad684c91bb858fadb,2 ملفًا بالبايت نفسه,assets/audio/educational/sentences/wbk4_s09_waqafa-wanazara.mp3|source-audio/batch_12/009_audio_9.mp3
+audio_identical_bytes_global,c17b6b49fe2b7358a4cc1bfb1f2e8a86d3f9e03cc5993066bf189b24fb741edd,2 ملفًا بالبايت نفسه,assets/audio/educational/sentences/wbk4_s10_thahaba-warajaa.mp3|source-audio/batch_12/010_audio_10.mp3
+audio_identical_bytes_global,feb002825231aa8538047d93a3138d792a76892e5d10eaabaee5028bfd2d9660,2 ملفًا بالبايت نفسه,assets/audio/educational/words/wbk4_w03_noon-zay-lam.mp3|source-audio/batch_12/013_audio_13.mp3
+audio_identical_bytes_global,ad6784f3052682eb14a9f63253129b3ea5549b5aa88232321ecc3c9cfa11f584,2 ملفًا بالبايت نفسه,assets/audio/educational/words/wbk4_w04_raa-kaf-ain.mp3|source-audio/batch_12/014_audio_14.mp3
+audio_identical_bytes_global,5905ac3520b0012708a461583ee9231bf75f839f2be2f8ae0ff280ad6add1d43,2 ملفًا بالبايت نفسه,assets/audio/educational/words/wbk4_w05_seen-jeem-dal.mp3|source-audio/batch_12/015_audio_15.mp3
+audio_identical_bytes_global,e11965cc69d7c4bc348e122a97da96f6094b71d4061a6c6fbc057d03d0938f48,2 ملفًا بالبايت نفسه,assets/audio/educational/words/wbk4_w06_seen-qaf-taa.mp3|source-audio/batch_12/016_audio_16.mp3
+audio_identical_bytes_global,6d9102028f36030282b616abcfcd2f3804c0967e65fae557a1d11865b31b74b7,2 ملفًا بالبايت نفسه,assets/audio/educational/words/wbk4_w07_noon-ha-dad.mp3|source-audio/batch_12/017_audio_17.mp3
+audio_identical_bytes_global,fca6354233e39efd7937a13d5bd69117b23e8915772f9db99bef267e583419d8,2 ملفًا بالبايت نفسه,assets/audio/educational/words/wbk4_w08_taa-ba-khaa.mp3|source-audio/batch_12/018_audio_18.mp3
+audio_identical_bytes_global,204514a4243b0a14ca201c4ae2445d0d050e14095e900a473d32457308842a53,2 ملفًا بالبايت نفسه,assets/audio/educational/words/wbk4_w09_seen-ba-haa.mp3|source-audio/batch_12/019_audio_19.mp3
+audio_identical_bytes_global,b8a83c72c6eaf07be72bcaffcc1e0e7fc9e1ccca4714bedf34d09be56b384078,2 ملفًا بالبايت نفسه,assets/audio/educational/words/wbk4_w10_ghain-taa-seen.mp3|source-audio/batch_12/020_audio_20.mp3
+audio_identical_bytes_global,aae77624e9d61f66702d74e9c81a51d88bf7f0bb1c25bb32a935c781e95887f5,2 ملفًا بالبايت نفسه,assets/audio/educational/words/wbk4_w11_thal-ha-ba.mp3|source-audio/batch_12/021_audio_21.mp3
+audio_identical_bytes_global,321aa680aae0884b4605101e46443b9326f69ef9bf577e77af591b682f3825dd,2 ملفًا بالبايت نفسه,assets/audio/educational/words/wbk4_w12_raa-jeem-ain.mp3|source-audio/batch_12/022_audio_22.mp3

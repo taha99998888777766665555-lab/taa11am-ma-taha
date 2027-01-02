@@ -1,0 +1,167 @@
+{
+ "generated": "2027-01-02",
+ "repo_head": "de8f79c36ea2517ae723d4e7af0351e38cdfff72",
+ "concepts": 610,
+ "by_type": {
+  "letter": 28,
+  "number": 100,
+  "operation": 26,
+  "skill": 37,
+  "syllable": 24,
+  "word": 395
+ },
+ "with_audio": 493,
+ "without_audio": 117,
+ "with_visual": 188,
+ "emoji_no_svg": 106,
+ "audio_files_scanned": 879,
+ "audio_blobs": 861,
+ "image_files": 177,
+ "ltr_art_files": 165,
+ "dupes": {
+  "word_two_emojis": 12,
+  "same_text_two_levels": 3,
+  "audio_identical_bytes_global": 18
+ },
+ "match_methods": {
+  "undiacritized": 52,
+  "exact": 441,
+  "": 117
+ },
+ "gaps": {
+  "emoji_without_svg": 106,
+  "composed_no_single_recording": 54,
+  "no_visual": 145
+ },
+ "engines_by_const": {
+  "wbk2": [
+   "wbk2.js"
+  ],
+  "wbk3": [
+   "wbk3.js"
+  ],
+  "WBK4_DATA": [
+   "wbk4.js"
+  ],
+  "wbk4-sentence": [
+   "wbk4.js"
+  ],
+  "wbk4-new": [
+   "wbk4.js"
+  ],
+  "RACE_ALPHABET": [
+   "repeatNumberBalloonTarget",
+   "raceLetterOrder",
+   "raceDistractorShapes",
+   "rrDistractors",
+   "rr3Distractors"
+  ],
+  "RACE_WORD_BANK": [
+   "rrKnownWords",
+   "repeatNumberBalloonTarget",
+   "raceValidWords"
+  ],
+  "OL_PICTURE_BANK": [
+   "buildOLRound",
+   "renderOLGallery",
+   "exitNQGame",
+   "finishOLRound"
+  ],
+  "PW_WORD_BANK": [
+   "pwEmojiFor",
+   "wbBank",
+   "exitOLGame",
+   "resetPWLevelState",
+   "finishPWRound",
+   "count"
+  ],
+  "WR_EMOJI": [
+   "getProfile",
+   "wrUpdateHeader",
+   "wrRenderConnect",
+   "wrRenderChoose",
+   "wrRenderWrite"
+  ],
+  "POP_KINDS": [
+   "popLoad",
+   "popBuild",
+   "popStartLevel",
+   "popSetInert",
+   "stopDuaWhenLeavingScreen",
+   "pCfg"
+  ],
+  "ADDITION_LEVELS": [
+   "add2StarRow",
+   "getProfile",
+   "add2ToggleHint",
+   "add2AfterWrong",
+   "letterWithKasra",
+   "additionLevelKey"
+  ],
+  "SUBTRACTION_MAIN_LEVELS": [
+   "sub2StarRow",
+   "renderAdditionLevelResultScreen",
+   "renderSubtractionLevelsHub",
+   "getProfile"
+  ],
+  "SUBTRACTION_EXTRA_LEVELS": [
+   "renderAdditionLevelResultScreen",
+   "sub2StarRow"
+  ],
+  "AJ_TYPES": [
+   "ajBuildTraceTwo",
+   "renderAJActivity"
+  ],
+  "WR_ACTS": [
+   "renderWritingHub",
+   "wrUpdateHeader",
+   "wrAdvance",
+   "getProfile",
+   "wrDoneCount",
+   "wrLetterComplete"
+  ],
+  "WB_LEVELS": [
+   "wbFinishLevel",
+   "count",
+   "wbLoadProgress",
+   "wbPickDistractors",
+   "wbRenderLevels",
+   "startWBGame"
+  ],
+  "numberWords": [
+   "ajNumeralOption",
+   "one",
+   "generateMatchingPairs",
+   "ajSpeakNumber",
+   "ajBuildConnectIdentical",
+   "renderAJHome"
+  ],
+  "POP_NUM_WORDS": [
+   "stopDuaWhenLeavingScreen",
+   "popKey",
+   "popCorrect"
+  ],
+  "AJ_DIGIT_NAMES": [
+   "ajRenderConfetti",
+   "ajKeypad"
+  ],
+  "EDUCATIONAL_AUDIO_MANIFEST": [
+   "speak",
+   "manifest",
+   "popHas",
+   "wbValidateEntry",
+   "wbLetterSoundText",
+   "zHasAudio"
+  ],
+  "LTR_ART_FILES": [
+   "ltrArt",
+   "ltrRecordOutcome"
+  ]
+ },
+ "concept_rights": {
+  "mixed": 28,
+  "undocumented": 459,
+  "no_audio": 117,
+  "all_closed": 6
+ }
+}
